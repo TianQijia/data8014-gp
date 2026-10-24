@@ -1,0 +1,49 @@
+# Local reference material and pre-existing exploratory work
+/ProjectGuidelines.pdf
+/pilot_46b/
+/tmp/
+
+# Credentials, environments and machine-local settings
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Python caches and generated package files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+
+# Datasets and experiment output; submissions remain trackable
+/data/
+/outputs/
+/runs/
+/checkpoints/
+/wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.whl
+*.log
+
+# LaTeX build intermediates
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+
+# OS metadata
+.DS_Store
+Thumbs.db
