@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\title{DATA8014 Project Bidding}
+\author{ZHANG XINFENG\\
+The University of Hong Kong\\
+\texttt{xinfengzhang@connect.hku.hk}
+\And
+Tian Qijia\\
+The University of Hong Kong\\
+\texttt{u3577272@connect.hku.hk}
+}
+
+% Course guidelines require named team members, so enable author display.
+\iclrfinalcopy
+\hypersetup{
+  pdftitle={DATA8014 Project Bidding},
+  pdfauthor={ZHANG XINFENG and Tian Qijia},
+  pdfsubject={MedAI2 ranked project preferences}
+}
+
+\begin{document}
+\maketitle
+% Keep the official layout; replace the conference-publication claim.
+\lhead{DATA8014 Course Project \hfill MedAI2}
+
+We are \textbf{MedAI2}, two HKU PhD students in MedAI Lab, combining computer
+science training and agent research with a biomedical background. We rank
+Directions \textbf{4.6, 4.4, and 4.8}, in that order. Our main interest is how
+familiar operations or relations generalize to unfamiliar combinations,
+complemented by studying whether generation dynamics can expose unreliable answers.
+
+\section*{First choice: 4.6 Representation Learning and Self-Improvement in Language Models}
+
+Our first preference is \textbf{Do intermediate execution steps improve
+compositional generalization?} This connects to our agent research interests:
+do intermediate states support reusable computation? We would compare two
+small Transformers with identical initialization, trained on answers alone
+or intermediate states plus answers. String reversal, shifting, and
+replacement give exactly checkable tasks; holding out operation combinations
+tests generalization. We would control training budgets, include a
+length-matched baseline, and analyze the first incorrect state to separate
+operation and composition errors.
+This focused study suits our computer science background and preference for
+verifiable experiments.
+
+Our second preference is \textbf{Does compressed experience preserve
+task-relevant structure?} We are interested in which rules and rare exceptions
+an agent must retain to solve new tasks. With a fixed model and memory budget,
+we would compare selected examples and compact summaries on tasks with
+verifiable answers, separating compression from selection. This builds on our
+interest in agent memory with clear quantitative outcomes.
+
+\section*{Second choice: 4.4 Hallucination in Diffusion Language Models}
+
+We favor \textbf{Does the sampler determine what a hallucination looks like?}
+We want to test whether the sampling process can serve as a hallucination
+detector, since consistent answers can still be wrong. We would compare
+confidence-first and random-order unmasking with fixed model weights, prompts,
+output lengths, and denoising steps. Measuring accuracy and agreement across seeds
+would show whether a schedule preserves correct answers while making
+mistakes less stable.
+
+Our agent and biomedical backgrounds motivate an interest in factual
+reliability, and Xinfeng's prior reading on diffusion language models provides
+a starting point. We would use an accessible pretrained model and first check
+scoring rules and runtime on a small factual question set. This keeps the
+study manageable while addressing a complementary reliability question.
+
+\section*{Third choice: 4.8 Relational Reasoning and Compositional Generalization}
+
+The question \textbf{Do models learn relations or memorize object
+combinations?} extends our interest in compositional generalization to reusing
+visual relations across unfamiliar object combinations. We would use synthetic scenes
+with held-out color and shape combinations to compare explicit pairwise
+reasoning with self-attention and independent object processing.
+
+Controlled scenes and exact labels suit our preference for experiments with
+clear outcomes. We would first use ground-truth object descriptions to isolate
+relational reasoning, then consider image inputs to separate perceptual and
+reasoning failures. This staged scope offers a practical entry point into
+visual reasoning for our two-person team.
+
+\end{document}
