@@ -34,3 +34,13 @@ For each subsequent task, start from the latest `origin/main` using `git fetch o
 The first implementation PR must add the dependency specification and working setup, run and test commands. No shared runtime or test suite is configured yet.
 
 Repository instructions for Codex are in [AGENTS.md](AGENTS.md).
+
+## Bidding submission
+
+The [bidding PDF](submissions/bidding/DATA8014_Bidding.pdf) has an [editable LaTeX source](submissions/bidding/DATA8014_Bidding.tex) using the [official ICLR 2027 style](https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip). Rebuild from the repository root with Tectonic 0.17.0 (verified):
+
+```sh
+tectonic submissions/bidding/DATA8014_Bidding.tex
+```
+
+Tectonic downloads missing TeX packages on its first run.
