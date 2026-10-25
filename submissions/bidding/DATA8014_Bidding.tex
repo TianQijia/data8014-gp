@@ -1,0 +1,118 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage[hidelinks]{hyperref}
+
+\title{DATA 8014 Course Project Bidding}
+\author{Zhang Xinfeng\\
+Student ID: 3030144472\\
+CDS Ph.D. Student\\
+\href{mailto:xinfengzhang@connect.hku.hk}{xinfengzhang@connect.hku.hk}
+\And
+Tian Qijia\\
+Student ID: 3035772729\\
+CDS Ph.D. Student\\
+\href{mailto:u3577272@connect.hku.hk}{u3577272@connect.hku.hk}
+}
+
+% Course submissions identify team members and are not anonymous ICLR papers.
+\iclrfinalcopy
+\hypersetup{
+  pdftitle={DATA 8014 Course Project Bidding},
+  pdfauthor={Zhang Xinfeng and Tian Qijia},
+  pdfsubject={MedAI2 project bidding}
+}
+
+\begin{document}
+\maketitle
+\lhead{DATA 8014}
+\rhead{Fall 2026 -- Project Bidding}
+
+We are \textbf{MedAI2}, two Ph.D. students in MedAI Lab at HKU. Xinfeng has a
+biomedical background and has read research on diffusion language models.
+Qijia has undergraduate and master's training in computer science and focuses
+on agent research. Our shared interest is whether familiar operations and
+relations generalize to unfamiliar combinations, with generation-time
+reliability as a complementary question.
+
+\section*{First preference: 4.6 Representation Learning and Self-Improvement in Language Models}
+
+\textbf{Preferred topic:} \textit{Do intermediate execution steps improve compositional generalization?}\\
+\textbf{Also of interest:} \textit{Does compressed experience preserve task-relevant structure?}
+
+\textbf{Interest.} Final-answer accuracy alone cannot establish whether
+intermediate steps support reusable computation or merely provide longer
+patterns to imitate. We would investigate this distinction using symbolic and
+string-transformation tasks with known operations and intermediate states.
+Our focus is on separating atomic-operation errors from failures to compose
+otherwise familiar operations. Controlled replacements of intermediate
+states, followed by tests for logically consistent downstream changes, would
+provide evidence about state dependence beyond final-answer accuracy. This
+also connects to our interest in identifying which task-relevant structures
+need to survive when experience is compressed.
+
+\textbf{Suitability and initial approach.} Our two-person team would divide
+data generation and evaluation from model training and intervention
+experiments, drawing on Qijia's computer science and agent research background.
+We would use reversal, shifting, and conditional substitution, covering every
+primitive while holding out selected combinations and longer chains.
+Baselines would include direct answers, explicit steps, and length-matched
+computation placeholders, with example-matched and token-budget-matched
+comparisons. We can apply for up to four H100 GPUs, subject to queuing, to
+support independent multi-seed experiments. We would target a two-week pilot,
+then extend the intervention study after verifying basic task learning and
+the absence of data leakage.
+
+\newpage
+\section*{Second preference: 4.4 Hallucination in Diffusion Language Models}
+
+\textbf{Preferred topic:} \textit{Does the sampler determine what a hallucination looks like?}
+
+\textbf{Interest.} We are interested in whether unmasking schedules affect
+both factual accuracy and the consistency of incorrect answers. We hypothesize
+that confidence-first decoding may reinforce early mistakes and produce
+stable errors across seeds, whereas random-order decoding may yield more
+variable answers. Testing this would clarify when cross-sample agreement
+fails as a correctness signal. We would quantify stable and variable errors
+along denoising trajectories and, if time permits, explore whether sampling
+modifications can expose uncertainty without sacrificing accuracy on
+questions the model can answer.
+
+\textbf{Suitability and initial approach.} Xinfeng's reading of diffusion
+language model papers has motivated an interest in their inference dynamics.
+We would begin by studying an available implementation before modifying its
+sampling schedule, using one model and a carefully scored TriviaQA or PopQA
+subset and matching prompts, output lengths, and denoising budgets. The H100
+resources, subject to allocation, would support independent multi-seed
+sampling after runtime and answer-normalization checks. Logs would capture
+predictive entropy and changes in provisional predictions, alongside
+accuracy, agreement, and stable-error rates.
+
+\section*{Third preference: 4.8 Relational Reasoning and Compositional Generalization}
+
+\textbf{Preferred topic:} \textit{Do models learn relations or memorize object combinations?}
+
+\textbf{Interest.} Success on familiar visual configurations does not
+establish that a model has learned reusable relations. We are interested in
+what happens when familiar colors and shapes appear in unseen combinations,
+or when a scene contains more objects than those encountered during training.
+In particular, we would examine how the definition of an \textit{object} at
+the interface between a visual encoder and a relation module affects
+generalization. Comparing explicit pairwise computation with self-attention
+under controlled distribution shifts could clarify the benefits and
+limitations of their respective inductive biases, rather than assuming one
+architecture is universally superior.
+
+\textbf{Suitability and initial approach.} We would approach this direction
+through a two-stage design, extending our interest in compositional
+generalization to visual relations. First, ground-truth coordinates, colors,
+and shapes from synthetic scenes would isolate relational reasoning from
+perception. We would compare independent object processing, relation
+networks, and self-attention on held-out attribute combinations and larger
+scenes, controlling capacity and training budgets. Second, if the core
+experiments are stable, we would introduce pixel inputs and a shared encoder
+to examine perception-related generalization gaps. This design allows us to
+divide data generation and evaluation from model implementation and training,
+while keeping the core study feasible within the course timeline.
+
+\end{document}
