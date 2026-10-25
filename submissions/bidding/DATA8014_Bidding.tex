@@ -30,8 +30,8 @@ CDS Ph.D. Student\\
 
 We are \textbf{MedAI2}, two Ph.D. students in MedAI Lab at HKU. Xinfeng has a
 biomedical background and has read research on diffusion language models.
-Qijia has undergraduate and master's training in computer science and focuses
-on agent research. Our shared interest is whether familiar operations and
+Qijia has undergraduate and master's training in computer science and
+experience building and testing agents. Our shared interest is whether familiar operations and
 relations generalize to unfamiliar combinations, with generation-time
 reliability as a complementary question.
 
@@ -47,13 +47,15 @@ string-transformation tasks with known operations and intermediate states.
 Our focus is on separating atomic-operation errors from failures to compose
 otherwise familiar operations. Controlled replacements of intermediate
 states, followed by tests for logically consistent downstream changes, would
-provide evidence about state dependence beyond final-answer accuracy. This
-also connects to our interest in identifying which task-relevant structures
-need to survive when experience is compressed.
+provide evidence about state dependence beyond final-answer accuracy.
+Qijia's work with agents also motivates a question we would like to explore:
+which task-relevant information should survive compression of past interactions?
+As members of MedAI Lab, we also see potential value in understanding how
+agents retain and reuse information to inform research on medical models.
 
-\textbf{Suitability and initial approach.} Our two-person team would divide
-data generation and evaluation from model training and intervention
-experiments, drawing on Qijia's computer science and agent research background.
+\textbf{Suitability and initial approach.} Our two-person team would share
+responsibility for data generation, evaluation, model training, and
+intervention experiments, drawing on Qijia's computer science training.
 We would use reversal, shifting, and conditional substitution, covering every
 primitive while holding out selected combinations and longer chains.
 Baselines would include direct answers, explicit steps, and length-matched
@@ -63,13 +65,14 @@ support independent multi-seed experiments. We would target a two-week pilot,
 then extend the intervention study after verifying basic task learning and
 the absence of data leakage.
 
-\newpage
 \section*{Second preference: 4.4 Hallucination in Diffusion Language Models}
 
 \textbf{Preferred topic:} \textit{Does the sampler determine what a hallucination looks like?}
 
-\textbf{Interest.} We are interested in whether unmasking schedules affect
-both factual accuracy and the consistency of incorrect answers. We hypothesize
+\textbf{Interest.} Xinfeng's biomedical background motivates our interest in
+reliable medical question answering, where confidently stated factual errors
+are a particular concern. We are interested in whether unmasking schedules
+affect both factual accuracy and the consistency of incorrect answers. We hypothesize
 that confidence-first decoding may reinforce early mistakes and produce
 stable errors across seeds, whereas random-order decoding may yield more
 variable answers. Testing this would clarify when cross-sample agreement
@@ -111,8 +114,8 @@ perception. We would compare independent object processing, relation
 networks, and self-attention on held-out attribute combinations and larger
 scenes, controlling capacity and training budgets. Second, if the core
 experiments are stable, we would introduce pixel inputs and a shared encoder
-to examine perception-related generalization gaps. This design allows us to
-divide data generation and evaluation from model implementation and training,
+to examine perception-related generalization gaps. This design lets us
+coordinate data generation, evaluation, model implementation, and training,
 while keeping the core study feasible within the course timeline.
 
 \end{document}
