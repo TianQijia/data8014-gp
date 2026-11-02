@@ -52,3 +52,9 @@ The [proposal](submissions/proposal/main.pdf) has an [editable LaTeX source](sub
 ```sh
 tectonic submissions/proposal/main.tex
 ```
+
+The [Chinese companion](submissions/proposal/zh-guide/main.pdf) explains the design and interpretation for group discussion, with an [editable source](submissions/proposal/zh-guide/main.tex). Rebuild with the same Tectonic version:
+
+```sh
+tectonic submissions/proposal/zh-guide/main.tex
+```
