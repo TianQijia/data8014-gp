@@ -1,6 +1,6 @@
 # DATA8014 Group Project
 
-HKU · Fall 2026. Research code and course submissions. The research topic is not yet finalized.
+HKU · Fall 2026. Research code and course submissions for topic 4.6b: whether intermediate execution steps improve compositional generalization.
 
 ## Structure
 
@@ -44,3 +44,11 @@ tectonic submissions/bidding/DATA8014_Bidding.tex
 ```
 
 Tectonic downloads missing TeX packages on its first run.
+
+## Project proposal
+
+The [proposal](submissions/proposal/main.pdf) has an [editable LaTeX source](submissions/proposal/main.tex) and uses the same ICLR 2027 style. Rebuild with Tectonic 0.17.0 (verified):
+
+```sh
+tectonic submissions/proposal/main.tex
+```

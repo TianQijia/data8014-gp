@@ -2,7 +2,7 @@
 
 ## Scope
 
-- This repository contains DATA8014 research code and formal submission materials. The topic is undecided; do not choose one or assume an ML framework without task context.
+- This repository contains DATA8014 research code and formal submission materials for assigned topic 4.6b: intermediate execution steps and compositional generalization. Do not assume an ML framework without task context.
 - Keep README concise: project purpose, structure and actual setup/run/test commands. Do not add planning logs, meeting notes, progress reports or speculative documentation unless requested.
 - Create only the directories and dependencies needed for the current task. Use the layout in README.
 

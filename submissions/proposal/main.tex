@@ -1,0 +1,268 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{When Do Intermediate Execution Steps\\Improve Compositional Generalization?}
+\author{Xinfeng Zhang\\
+Student ID: 3030144472\\
+\href{mailto:xinfengzhang@connect.hku.hk}{xinfengzhang@connect.hku.hk}
+\And
+Qijia Tian\\
+Student ID: 3035772729\\
+\href{mailto:u3577272@connect.hku.hk}{u3577272@connect.hku.hk}
+}
+\iclrfinalcopy
+\hypersetup{
+  pdftitle={When Do Intermediate Execution Steps Improve Compositional Generalization?},
+  pdfauthor={Xinfeng Zhang and Qijia Tian},
+  pdfsubject={DATA 8014 Fall 2026 -- Group 22 -- Topic 4.6b}
+}
+
+\begin{document}
+\maketitle
+\lhead{DATA 8014 -- Group 22 (MedAI2)}
+\rhead{Fall 2026 -- Project Proposal}
+
+\begin{abstract}
+We will study how intermediate-state supervision supports execution of unfamiliar combinations of familiar string operations. Building on prior evidence for stepwise generation, we will compare direct answers, explicit states, and length-matched filler outputs. Audited program splits, stepwise evaluation, and state interventions will distinguish accuracy gains from consistent use of visible execution states.
+\end{abstract}
+
+\section{Research Question and Motivation}
+Our assigned topic is \textbf{4.6b}:
+\emph{Do intermediate execution steps improve compositional generalization?}
+Scratchpads and chain-of-thought reasoning make intermediate steps a practical
+part of model training and inference \citep{nye2021,lanham2023}. If these steps
+support reusable computation, learned operations should transfer to unfamiliar
+combinations. Yet improved accuracy alone cannot tell us whether a model uses
+the visible states, exploits familiar equivalent programs, or benefits from
+additional generation steps. Distinguishing these possibilities matters both
+for designing effective supervision and for interpreting the traces it produces.
+
+Short executable programs make these questions testable with exact answers.
+We ask: \textbf{(1)} Does state supervision improve accuracy on held-out
+combinations at familiar lengths? \textbf{(2)} Does the gain persist over a
+length-matched filler baseline and under training-token budget matching?
+\textbf{(3)} After a state is replaced, does the continuation match the
+computation implied by its replacement? Our contribution will be a controlled
+replication and diagnostic extension of prior composition studies, examining
+which benefits accompany structured state supervision and observable state use.
+
+\section{Related Work}
+\textbf{Intermediate computation and composition.}
+The closest precedent is \citet{ramesh2024}, who train autoregressive
+Transformers on synthetic function compositions and find better generalization
+with intermediate outputs than with direct prediction. We build on this finding
+by adding filler controls, functional-alias audits, and state interventions.
+ExeDec uses execution subgoals in program synthesis \citep{shi2024}; our models
+receive the complete program and learn its execution. \citet{dziri2023} document
+failures on increasingly complex compositional tasks and interpret their
+patterns as consistent with subgraph matching. \citet{chang2026} show that state
+supervision improves data efficiency but does not resolve path ambiguity in
+their non-tree task structures. Our serial programs address reuse of familiar
+operations rather than that particular structural ambiguity.
+
+\textbf{Representation and length.}
+Scratchpad format and positional encoding affect length generalization
+\citep{kazemnejad2023}, while Turing Programs use local computational updates
+to support generalization to longer inputs \citep{hou2025}. We will fix the
+architecture and state format and evaluate greater depth separately from
+unfamiliar combinations at familiar lengths.
+
+\textbf{Extra computation and state dependence.}
+Filler tokens can support hidden computation on some algorithmic tasks
+\citep{pfau2024}, making them a useful control for extra generation steps.
+\citet{lanham2023} use interventions to examine dependence on reasoning traces.
+Our exact executor permits a specific behavioral test: whether a continuation
+matches the answer implied by an altered state. This complements accuracy
+without claiming to establish the model's full internal mechanism.
+
+\newpage
+\section{Proposed Study}
+\subsection{Tasks and Generalization Splits}
+Each example contains a string $s_0$ and a program $p=(f_1,\ldots,f_L)$, with
+$s_t=f_t(s_{t-1})$ and answer $y=s_L$. We will sample strings uniformly over
+$\{a,b,c,d\}$ at lengths 8--16 and use programs of one to four operations,
+executed left to right. The primitives are reversal (\texttt{R}), cyclic left
+rotation by one position (\texttt{T}), and conditional substitution (\texttt{C}):
+simultaneously replace \emph{every} \texttt{a} whose left neighbor in the
+pre-update string is \texttt{b} with \texttt{b}, leaving the first position
+unchanged. All preserve length, and the conditional rule makes order matter.
+A deterministic executor will supply exact states; each symbol will be one token.
+
+Training candidates exclude the adjacent pair \texttt{RC} from every program;
+test candidates contain it at lengths two to four. To preserve short training
+compositions, we will first discard any test candidate equivalent to a
+\emph{strictly shorter} \texttt{RC}-free program, including the empty identity.
+We will then exclude training aliases of the retained tests. For example,
+\texttt{RRCR} is discarded because it equals \texttt{CR}, whereas \texttt{RC}
+is retained and its training alias \texttt{TRTC} is removed. A preliminary
+symbolic audit over input lengths 8--16, cross-checked with an independent
+executor, retains \textbf{86 training templates and 27 test templates
+representing 24 distinct functions}. It preserves every primitive and all eight
+non-held-out two-operation programs. Seen-program controls will match the test length
+distributions; we will also report primitive frequencies. Input strings will be
+disjoint across training, validation, and testing. Hyperparameters will be
+selected using training and seen-combination validation data. A secondary
+depth test will use longer programs containing only seen operation pairs.
+These programs will undergo the same symbolic alias audit, excluding any
+equivalent to the 24 held-out functions so that the depth test does not reuse
+the main test's functions.
+
+\subsection{Supervision and Training Controls}
+We will train a small decoder-only Transformer from scratch with the same
+architecture, positional encoding, vocabulary, and optimization settings across
+conditions. Model width and dataset size will be fixed after a pilot checking
+memory, runtime, and single-step and in-distribution learning. All conditions
+receive the same input and complete program (Table~\ref{tab:conditions}).
+
+\begin{table}[h]
+\centering
+\caption{Targets for input \texttt{caaabbdc}, program \texttt{RC}.
+Here \texttt{|} separates states and each \texttt{\#} is one filler token.}
+\label{tab:conditions}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & General target & Example target \\
+\midrule
+Direct & $s_L$ & \texttt{cdbbbaac} \\
+State & $s_1|\cdots|s_{L-1}|s_L$ & \texttt{cdbbaaac | cdbbbaac} \\
+Filler & Filler states, then $s_L$ & \texttt{\#\#\#\#\#\#\#\# | cdbbbaac} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+State and filler targets have identical lengths and separators; the final state
+appears once. The primary comparison will use identical training examples,
+order, batch size, and update count, with paired initializations across three
+seeds. Final-answer loss will be averaged within its segment with equal weight
+in all conditions. State and filler models add a separately averaged auxiliary
+loss with a common weight, avoiding dilution of answer supervision. Predicting
+constant filler is easier, so this controls output length, not supervision
+informativeness. A secondary comparison will match non-padding input-plus-target
+training-token budgets and report examples processed and runtime.
+
+\newpage
+\subsection{Evaluation and State Interventions}
+The primary endpoint is greedy final-answer exact match, averaged equally over
+the 24 held-out functions, with equal weights for program variants within each
+function and input lengths. Each function will use independently sampled test
+strings, shared across its variants, conditions, and seeds. We will also report
+seen-program controls, breakdowns by string and program length, and every seed's
+accuracy and paired differences. Depth tests will be reported separately.
+
+Within each function and input length, we will resample test strings in 10,000
+paired bootstrap replicates, keeping all variants, conditions, and fitted seeds
+together. We will report 95\% percentile intervals for the seed-averaged
+state--direct and state--filler gaps. A state advantage over both baselines will
+require positive lower bounds for both intervals and positive gaps for every
+seed. These intervals describe test-input uncertainty conditional on the 24
+functions and fitted models; seed variation will be reported separately.
+For explicit traces, we will locate the first incorrect transition and subsequent
+propagation or recovery. Single-step probes on the gold predecessor states will
+distinguish primitive-execution failures from a multi-step gap.
+
+Substitution often leaves a uniform string unchanged: approximately 62\%, 47\%,
+and 36\% at lengths 8, 12, and 16. We will retain the full uniform-input test and
+report three strata for the substitution in the \emph{first} held-out pair:
+inactive; active but its deletion leaves the final answer unchanged; and
+\emph{answer-relevant}, where deleting it changes the final answer. Strata and
+their prevalence will be determined by the executor before evaluating models.
+The answer-relevant stratum is the main diagnostic against success through an
+irrelevant held-out operation; activity alone can miss effects erased later.
+
+For the state model, we will supply a correct prefix and replace $s_t$, $t<L$,
+with a legal state $s'_t$ from the same stage of the same program on another
+equal-length input. The executor computes
+$y'=f_L\circ\cdots\circ f_{t+1}(s'_t)$. We will select cases where $y'\ne y$ and
+measure next-step consistency and whether the final output matches $y'$, matches
+$y$, or is another answer or format error. The first control keeps the original
+correct prefix unchanged. The second replaces both the input and its prefix
+through $t$ with a coherent alternative, testing whether the model can process
+$s'_t$ in its own valid context. We will report intervention positions separately.
+Returning $y$ may reflect recomputation or
+correction of the conflicting state; it is not by itself proof of state neglect.
+
+\section{Expected Findings and Feasibility}
+We expect state supervision to help when primitives are learned but their
+ordering is unfamiliar. The two-step \texttt{RC} task is favorable to this
+condition: reversal preserves the uniform input distribution, making the local
+input to substitution familiar. Strong, possibly ceiling-level state accuracy
+would therefore be unsurprising, although new program contexts and generated
+errors still matter. The more informative comparisons are state versus filler
+and the intervention responses. Similar filler gains would highlight extra
+generation opportunities; a state advantage would support informative execution
+supervision. A smaller gain under token-budget matching would indicate resource
+sensitivity. We will report negative findings and limit conclusions to the
+tested tasks; counterfactual consistency is behavioral evidence of state use.
+
+The core is one architecture, three conditions, three seeds, one split, and
+targeted diagnostics. Budget matching and depth tests are secondary; an additional
+held-out-pair split will be attempted only if pilot runtime and allocations permit,
+with its pair fixed before test evaluation. All GPUs require queueing. Runs will
+request one GPU, support checkpoint resumption, and use extra allocations for
+independent runs. November 5--10 is reserved for the generator, audits, and pilot;
+11--20 for core comparisons; 21--27 for diagnostics and feasible extensions;
+and November 28--December 3 for analysis, writing, and checks before December 4.
+Both members will contribute to design, implementation, evaluation, and
+interpretation. We will release the generator, configurations, and evaluation
+code, recording seeds, data/model versions, commands, and code revisions.
+AI assistance will be disclosed in the final report.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem[Chang et~al.(2026)]{chang2026}
+Hoyeon Chang, Jinho Park, Hanseul Cho, Sohee Yang, Miyoung Ko, Hyeonbin Hwang,
+Seungpil Won, Dohaeng Lee, Youbin Ahn, and Minjoon Seo.
+\newblock \href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/29f1595d10229ee89dcc8abbbd9c5d87-Abstract-Conference.html}{Characterizing Pattern Matching and Its Limits on Compositional Task Structures}.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
+\bibitem[Dziri et~al.(2023)]{dziri2023}
+Nouha Dziri et~al.
+\newblock \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/deb3c28192f979302c157cb653c15e90-Abstract.html}{Faith and Fate: Limits of Transformers on Compositionality}.
+\newblock \emph{Advances in Neural Information Processing Systems}, 36, 2023.
+
+\bibitem[Hou et~al.(2025)]{hou2025}
+Kaiying Hou, David Brandfonbrener, Sham M. Kakade, Samy Jelassi, and Eran Malach.
+\newblock \href{https://proceedings.mlr.press/v267/hou25a.html}{Universal Length Generalization with Turing Programs}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning},
+PMLR 267:23873--23893, 2025.
+
+\bibitem[Kazemnejad et~al.(2023)]{kazemnejad2023}
+Amirhossein Kazemnejad, Inkit Padhi, Karthikeyan Natesan Ramamurthy,
+Payel Das, and Siva Reddy.
+\newblock \href{https://papers.nips.cc/paper_files/paper/2023/hash/4e85362c02172c0c6567ce593122d31c-Abstract-Conference.html}{The Impact of Positional Encoding on Length Generalization in Transformers}.
+\newblock \emph{Advances in Neural Information Processing Systems}, 36:24892--24928, 2023.
+
+\bibitem[Lanham et~al.(2023)]{lanham2023}
+Tamera Lanham et~al.
+\newblock \href{https://arxiv.org/abs/2307.13702}{Measuring Faithfulness in Chain-of-Thought Reasoning}.
+\newblock arXiv:2307.13702, 2023.
+
+\bibitem[Nye et~al.(2021)]{nye2021}
+Maxwell Nye, Anders Johan Andreassen, Guy Gur-Ari, Henryk Michalewski,
+Jacob Austin, David Bieber, David Dohan, Aitor Lewkowycz, Maarten Bosma,
+David Luan, Charles Sutton, and Augustus Odena.
+\newblock \href{https://arxiv.org/abs/2112.00114}{Show Your Work: Scratchpads for Intermediate Computation with Language Models}.
+\newblock arXiv:2112.00114, 2021.
+
+\bibitem[Pfau et~al.(2024)]{pfau2024}
+Jacob Pfau, William Merrill, and Samuel R. Bowman.
+\newblock \href{https://openreview.net/pdf?id=NikbrdtYvG}{Let's Think Dot by Dot: Hidden Computation in Transformer Language Models}.
+\newblock In \emph{Conference on Language Modeling}, 2024.
+
+\bibitem[Ramesh et~al.(2024)]{ramesh2024}
+Rahul Ramesh, Ekdeep Singh Lubana, Mikail Khona, Robert P. Dick, and Hidenori Tanaka.
+\newblock \href{https://proceedings.mlr.press/v235/ramesh24a.html}{Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning},
+PMLR 235:42074--42103, 2024.
+
+\bibitem[Shi et~al.(2024)]{shi2024}
+Kensen Shi, Joey Hong, Yinlin Deng, Pengcheng Yin, Manzil Zaheer, and Charles Sutton.
+\newblock \href{https://arxiv.org/abs/2307.13883}{ExeDec: Execution Decomposition for Compositional Generalization in Neural Program Synthesis}.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\end{thebibliography}
+\end{document}
