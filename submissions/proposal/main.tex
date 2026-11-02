@@ -30,7 +30,7 @@ We will study how intermediate-state supervision supports execution of unfamilia
 \end{abstract}
 
 \section{Research Question and Motivation}
-Our assigned topic is \textbf{4.6b}, the second question of Direction 4.6:
+Our assigned topic is \textbf{4.6b}:
 \emph{Do intermediate execution steps improve compositional generalization?}
 Scratchpads and chain-of-thought reasoning make intermediate steps a practical
 part of model training and inference \citep{nye2021,lanham2023}. If these steps
@@ -97,14 +97,18 @@ compositions, we will first discard any test candidate equivalent to a
 \emph{strictly shorter} \texttt{RC}-free program, including the empty identity.
 We will then exclude training aliases of the retained tests. For example,
 \texttt{RRCR} is discarded because it equals \texttt{CR}, whereas \texttt{RC}
-is retained and its training alias \texttt{TRTC} is removed. Equivalence will
-be checked symbolically over all allowed input lengths, with a separate executor
-cross-check. This preserves every primitive and all eight non-held-out
-two-operation programs. Seen-program controls will match the test length
+is retained and its training alias \texttt{TRTC} is removed. A preliminary
+symbolic audit over input lengths 8--16, cross-checked with an independent
+executor, retains \textbf{86 training templates and 27 test templates
+representing 24 distinct functions}. It preserves every primitive and all eight
+non-held-out two-operation programs. Seen-program controls will match the test length
 distributions; we will also report primitive frequencies. Input strings will be
 disjoint across training, validation, and testing. Hyperparameters will be
 selected using training and seen-combination validation data. A secondary
 depth test will use longer programs containing only seen operation pairs.
+These programs will undergo the same symbolic alias audit, excluding any
+equivalent to the 24 held-out functions so that the depth test does not reuse
+the main test's functions.
 
 \subsection{Supervision and Training Controls}
 We will train a small decoder-only Transformer from scratch with the same
@@ -141,13 +145,23 @@ training-token budgets and report examples processed and runtime.
 
 \newpage
 \subsection{Evaluation and State Interventions}
-The primary measure is final-answer exact match under greedy decoding, reported
-by string and program length for seen and held-out combinations, with equal
-weight per distinct program function. We will report all three seeds and paired
-differences on common test examples. Longer programs will be evaluated separately.
+The primary endpoint is greedy final-answer exact match, averaged equally over
+the 24 held-out functions, with equal weights for program variants within each
+function and input lengths. Each function will use independently sampled test
+strings, shared across its variants, conditions, and seeds. We will also report
+seen-program controls, breakdowns by string and program length, and every seed's
+accuracy and paired differences. Depth tests will be reported separately.
+
+Within each function and input length, we will resample test strings in 10,000
+paired bootstrap replicates, keeping all variants, conditions, and fitted seeds
+together. We will report 95\% percentile intervals for the seed-averaged
+state--direct and state--filler gaps. A state advantage over both baselines will
+require positive lower bounds for both intervals and positive gaps for every
+seed. These intervals describe test-input uncertainty conditional on the 24
+functions and fitted models; seed variation will be reported separately.
 For explicit traces, we will locate the first incorrect transition and subsequent
-propagation or recovery. Single-step probes on the actual gold predecessor
-states will distinguish primitive-execution failures from a multi-step gap.
+propagation or recovery. Single-step probes on the gold predecessor states will
+distinguish primitive-execution failures from a multi-step gap.
 
 Substitution often leaves a uniform string unchanged: approximately 62\%, 47\%,
 and 36\% at lengths 8, 12, and 16. We will retain the full uniform-input test and
@@ -163,9 +177,11 @@ with a legal state $s'_t$ from the same stage of the same program on another
 equal-length input. The executor computes
 $y'=f_L\circ\cdots\circ f_{t+1}(s'_t)$. We will select cases where $y'\ne y$ and
 measure next-step consistency and whether the final output matches $y'$, matches
-$y$, or is another answer or format error. Controls will use an unchanged prefix
-and a coherent alternative input and prefix ending at $t$. We will report
-intervention positions separately. Returning $y$ may reflect recomputation or
+$y$, or is another answer or format error. The first control keeps the original
+correct prefix unchanged. The second replaces both the input and its prefix
+through $t$ with a coherent alternative, testing whether the model can process
+$s'_t$ in its own valid context. We will report intervention positions separately.
+Returning $y$ may reflect recomputation or
 correction of the conflicting state; it is not by itself proof of state neglect.
 
 \section{Expected Findings and Feasibility}

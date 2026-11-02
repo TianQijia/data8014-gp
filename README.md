@@ -47,7 +47,7 @@ Tectonic downloads missing TeX packages on its first run.
 
 ## Project proposal
 
-The [proposal draft](submissions/proposal/main.pdf) has an [editable LaTeX source](submissions/proposal/main.tex) and uses the same ICLR 2027 style. Rebuild with Tectonic 0.17.0 (verified):
+The [proposal](submissions/proposal/main.pdf) has an [editable LaTeX source](submissions/proposal/main.tex) and uses the same ICLR 2027 style. Rebuild with Tectonic 0.17.0 (verified):
 
 ```sh
 tectonic submissions/proposal/main.tex
