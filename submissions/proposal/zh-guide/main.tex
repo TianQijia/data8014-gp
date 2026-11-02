@@ -1,0 +1,323 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=21mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{17334D}
+\definecolor{accent}{HTML}{226C81}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.14}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.25em,topsep=0.2em}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=0.5em,afterskip=0.5em},
+subsection={format=\normalsize\bfseries\color{accent},beforeskip=0.5em,afterskip=0.15em}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small DATA8014 / Group 22 (MedAI2)}
+\fancyhead[R]{\small 4.6b / 组内中文说明}
+\fancyfoot[L]{\small 对照 2026-11-02 英文提案}
+\fancyfoot[R]{\small \thepage}
+\setlength{\headheight}{15pt}
+\hypersetup{pdftitle={中间执行步骤与组合泛化：中文解读与实验设计说明},
+pdfauthor={Group 22 (MedAI2)},pdfsubject={DATA8014 4.6b proposal companion}}
+\newcommand{\op}[1]{\texttt{#1}}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+
+\begin{document}
+{\huge\bfseries\color{ink}中间执行步骤与组合泛化\par}
+{\large 中文解读与实验设计说明\par}
+{\small Xinfeng Zhang · Qijia Tian \hfill DATA8014 · Fall 2026}
+
+本说明供组员阅读、讨论和后续实施参考，按英文提案展开，并补充容易产生误解的设计理由。正式提交以英文主稿为准；这里的解释不增加实验承诺。文中的程序数量来自初步任务审计，模型效果仍是待检验的假设。
+
+\section{我们究竟想研究什么}
+\key{核心问题：模型会做每个单独步骤之后，能否把这些步骤用到训练时没见过的组合里？把中间状态写出来，会不会帮助它做到这一点？}
+
+例如，模型学过“反转字符串”，也学过“按条件替换字符”，但训练时从没见过这两个操作连续以“先反转、再替换”的顺序出现。测试时要求它执行这个组合，就是我们要研究的组合泛化。
+
+\subsection{为什么这个问题值得研究}
+Scratchpad 和 chain-of-thought 都会让模型生成中间内容。中间内容可能让复杂问题分解成可复用的小步骤，也可能只是与正确答案相关的表面形式。即使最终正确率上升，我们仍需分辨：模型是否在使用可见状态；是否碰巧见过计算同一函数的其他程序；或者是否只是从额外的生成步骤中受益。
+
+本项目把任务缩小到可精确执行的字符串程序。每一步正确状态都由执行器给出，因此能检查“错在哪里”，也能有针对性地替换一个状态，观察模型接下来如何计算。这里的状态是\key{结构化、可核验的执行结果}，结论不能直接推广为所有自然语言推理过程的结论。
+
+\subsection{三个研究问题}
+\begin{enumerate}
+\item \key{是否有准确率收益？} 在输入长度和程序长度都属于训练范围时，显式状态监督能否提高未见组合的最终答案正确率？
+\item \key{收益能否经受资源对照？} 与输出同样长的 filler 条件相比，优势是否仍在？匹配训练 token 预算后，结论是否改变？
+\item \key{生成过程是否响应中间状态？} 换掉一个状态后，模型的后续输出是否符合该替代状态所要求的计算？
+\end{enumerate}
+
+\subsection{我们相对前人工作的定位}
+Ramesh 等人（ICML 2024）已在合成函数组合任务中发现：生成中间结果可以比直接预测更好地泛化。本项目定位为\key{受控复现与诊断扩展}。重点是加入长度匹配的 filler 对照、函数别名审计和状态干预，进一步解释收益来自哪里、能够支持多强的结论。
+
+英文提案按研究问题与动机、相关工作、方法、预期发现与可行性组织，覆盖课程指南要求的五项内容。英文正文为 3 页，参考文献另占 1 页；本说明按组内阅读需要展开。
+
+\clearpage
+\section{任务长什么样，三种模型学什么}
+\subsection{输入、程序和真实状态}
+输入字符串 $s_0$ 从 $\{a,b,c,d\}$ 上均匀采样，长度为 8--16；核心程序包含 1--4 个操作，\key{从左往右执行}。记程序为 $p=(f_1,\ldots,f_L)$，则
+\[
+s_t=f_t(s_{t-1}), \qquad y=s_L.
+\]
+$s_t$ 是第 $t$ 步之后的完整字符串，$y$ 是最终答案。确定性的执行器给出全部标准答案，每个字符符号对应一个 token。
+
+\begin{tabularx}{\textwidth}{@{}p{14mm}Y@{}}
+\toprule
+操作 & 精确定义\\
+\midrule
+\op{R} & 反转整个字符串。\\
+\op{T} & 向左循环移动一位：第一个字符移到末尾。\\
+\op{C} & 同时把所有“左邻字符是 \op{b} 的 \op{a}”改成 \op{b}；判断使用更新前的字符串，第一位不变。\\
+\bottomrule
+\end{tabularx}
+
+“同时”非常关键。用短串示意规则，\op{baaa} 经过一次 \op{C} 得到 \op{bbaa}，不能在同一步里继续连锁变成 \op{bbbb}。实际数据仍使用长度 8--16。三个操作都保持长度，\op{C} 的条件依赖使操作顺序有意义。
+
+\subsection{一个完整例子}
+所有条件都收到输入 \op{caaabbdc} 和完整程序 \op{RC}。正确执行为
+\[
+\underbrace{\mathtt{caaabbdc}}_{s_0}
+\xrightarrow{\ R\ }
+\underbrace{\mathtt{cdbbaaac}}_{s_1}
+\xrightarrow{\ C\ }
+\underbrace{\mathtt{cdbbbaac}}_{y=s_2}.
+\]
+
+\begin{tabularx}{\textwidth}{@{}p{17mm}Y@{}}
+\toprule
+条件 & 训练时要求生成的目标序列\\
+\midrule
+Direct & \op{cdbbbaac}\\
+State & \op{cdbbaaac | cdbbbaac}\\
+Filler & \op{\#\#\#\#\#\#\#\# | cdbbbaac}\\
+\bottomrule
+\end{tabularx}
+
+Direct 只生成答案；State 先生成每一步的真实中间状态，最后生成答案；Filler 把中间状态换成相同长度的固定占位符。分隔符 \op{|} 的位置一致，每个 \op{\#} 是一个 token。最终状态只出现一次；单步程序没有额外中间状态。
+
+\subsection{三者比较分别回答什么}
+State 与 Direct 的差距反映显式状态监督这一整套设置的收益，其中也包含更长的输出和更多训练内容。State 与 Filler 的差距进一步检查：\key{带有执行含义的中间内容，是否比同长度的占位输出更有帮助？}
+
+Filler 输出的字符固定，但这些生成位置仍可能给模型提供隐式计算机会。因此它是合理的生成长度对照。与此同时，预测固定字符比预测真实状态容易，两者的辅助监督信息量并不相同，不能据此声称已经把所有计算成本和学习难度完全等同。
+
+\clearpage
+\section{怎样确保测试的是未见组合}
+\subsection{先按程序顺序划分，再检查函数是否重合}
+训练候选程序中不出现相邻的 \op{RC}；测试候选程序包含 \op{RC}，长度为 2--4。这里的“没见过”指这个相邻顺序从未出现在训练程序中，单独的 \op{R} 和 \op{C} 都要学过。
+
+仅检查程序文本不够。\key{程序别名}指两个不同的操作序列，对规定输入域内的每个输入都给出同一输出。例如 \op{RR} 等于恒等操作；\op{TRT} 等于 \op{R}，所以 \op{TRTC} 与 \op{RC} 等价。后者虽然没有连续的 \op{RC}，仍会泄露测试函数。
+
+划分依次执行以下规则，顺序不能颠倒：
+\begin{enumerate}
+\item 若测试候选与一个\key{严格更短}的、不含 \op{RC} 的程序等价，先丢掉该测试候选；空程序的恒等函数也计入。例如 \op{RRCR} 等于 \op{CR}，应保留基础训练组合 \op{CR}。
+\item 对留下的测试函数，再删除与其等价的训练候选。例如保留测试 \op{RC}，删除其训练别名 \op{TRTC}。
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+程序长度 & 保留的训练模板 & 保留的测试模板\\
+\midrule
+1 & 3 & 0\\
+2 & 8 & 1\\
+3 & 21 & 5\\
+4 & 54 & 21\\
+\midrule
+合计 & \textbf{86} & \textbf{27}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+初步符号审计在输入长度 8--16 上进行，并用独立执行器交叉核验。27 个测试模板对应 \key{24 个不同函数}；模板数与函数数不同，是因为测试内部仍有等价写法。训练保留所有原始操作，以及 \op{RR, RT, TR, TT, TC, CR, CT, CC} 这八种非留出双操作程序。以上是任务设计审计结果，不是模型实验结果。
+
+\subsection{深度测试也要避免同一类泄漏}
+深度测试想检验模型能否把熟悉步骤串得更长，属于次要实验。只要求“所有相邻操作对都见过”仍不够：长度 5 的 \op{TRTCR, TRTCT, TRTCC, TTRTC, CTRTC} 都不含 \op{RC}，却与主测试中的某个函数等价。
+
+因此深度测试也要做别名审计，排除与那 24 个留出函数等价的程序。独立审计在长度 5 的 144 个候选中找到了上述 5 个；这个数字是对筛选规则的核验，并不意味着已完成深度实验。若不排除，失败就可能同时混合“程序更长”和“遇到主测试留出函数”两种因素。
+
+此外，训练、验证、测试的原始输入字符串互不重合。超参数只用训练数据和已见组合的验证数据选择；已见程序对照匹配测试的长度分布，并报告操作频率，便于判断差异是否伴随分布变化。
+
+\clearpage
+\section{怎样比较训练条件，怎样判断有提升}
+\subsection{先控制训练流程，再检查资源敏感性}
+使用从零训练的小型 decoder-only Transformer。三个条件采用相同的架构、位置编码、词表和优化设置；模型宽度与数据规模在 pilot 后固定。Pilot 检查显存、耗时、单步操作和已见组合是否能学会，不用留出测试成绩挑选设置。
+
+主比较保持相同的训练样本、顺序、batch size 和更新次数；三个随机种子逐一配对初始化。核心规模为 \key{3 个条件 $\times$ 3 个种子，共 9 个训练运行}。
+
+损失分别对最终答案和辅助段归一化，可概括为
+\[
+\mathcal L_{\mathrm{Direct}}=\overline{\mathcal L}_{\mathrm{answer}},
+\qquad
+\mathcal L_{\mathrm{State/Filler}}
+=\overline{\mathcal L}_{\mathrm{answer}}
++\lambda\,\overline{\mathcal L}_{\mathrm{aux}}.
+\]
+横线表示在对应段内取平均，答案段在三种条件下权重相同，State 和 Filler 使用相同辅助权重。这样避免把所有输出 token 混在一起平均后，长中间过程稀释最终答案的监督。
+
+次要比较匹配\key{非 padding 的输入加目标训练 token 总量}，同时报告处理样本数和耗时。相同步数不等于相同 token 量；相同 token 量也不等于精确匹配 FLOPs。这项比较用于检验结论对资源预算是否敏感。
+
+\subsection{主指标与配对区间}
+主指标是贪心解码下最终答案的完整字符串准确率（exact match）。先在一个函数内部等权平均其程序写法和输入长度，再对 24 个函数等权平均，避免等价写法较多的函数获得更大权重。每个函数使用独立采样的测试字符串，同一批字符串供其各写法、条件和种子共享。另报已见组合、各输入长度、程序长度、各种子及深度测试的结果。
+
+对每个“函数 $\times$ 输入长度”层，在层内重采样测试字符串，进行 10,000 次 paired bootstrap。同一个被抽中的输入所对应的所有程序写法、模型条件和已训练种子一起保留，形成种子平均的 State--Direct 与 State--Filler 差值分布，并给出 95\% percentile 区间。
+
+要称为“State 对两个基线均有支持的优势”，需同时满足：\key{两个区间的下界都大于零，且三个种子中每个配对差值都为正。} 区间描述的是固定 24 个函数和固定已训练模型下的测试输入不确定性；它不能代替训练种子总体的统计推断，种子波动必须另外展示。
+
+\subsection{防止“不需要这个步骤也能答对”}
+\op{C} 在均匀随机串上经常不改变任何字符：长度 8、12、16 时约为 62\%、47\%、36\%。因此保留完整均匀测试集，并按程序中\key{第一个留出 \op{RC} 对里的 \op{C}}分成三层，由执行器提前判定：
+\begin{itemize}
+\item \key{不生效：} 该次 \op{C} 没改变状态。
+\item \key{生效但不影响最终答案：} 状态变了，但删掉这次 \op{C} 后最终答案相同。
+\item \key{影响最终答案：} 删掉这次 \op{C} 会改变最终答案，这是主要诊断层。
+\end{itemize}
+例如 \op{RCC} 作用于 \op{dcbabbdc}，反转后为 \op{cdbbabcd}，第一次 \op{C} 变成 \op{cdbbbbcd}。删掉这次 \op{C} 后，后一次 \op{C} 仍能得到同一答案。这说明只筛“操作生效”还不够。各层的占比和结果都要报告，不把其中一层当作完整测试分布。
+
+\clearpage
+\section{状态干预到底怎样做，结果怎样解释}
+\subsection{把一个合法状态放进冲突的历史}
+状态干预用于 State 模型。先提供正确前缀，在某个尚未到终点的位置 $t<L$，把 $s_t$ 替换为 $s'_t$。替代状态来自\key{同一个程序、同一个阶段、另一个相同长度的输入}，而非任意乱码。执行器从替代状态运行剩余程序：
+\[
+y'=f_L\circ\cdots\circ f_{t+1}(s'_t).
+\]
+只选择 $y'\ne y$ 的案例，确保“继续按新状态计算”和“返回原答案”能被区分。不同干预位置分别报告。
+
+用两步 \op{RC} 演示：
+\[
+\begin{aligned}
+s_0&=\mathtt{caaabbdc},
+& s_1&=\mathtt{cdbbaaac},
+& y&=\mathtt{cdbbbaac};\\
+s'_0&=\mathtt{caabdcba},
+& s'_1&=\mathtt{abcdbaac},
+& y'&=\mathtt{abcdbbac}.
+\end{aligned}
+\]
+两条轨迹本身都正确。干预时保留原输入 $s_0$，却把模型看到的中间状态换成 $s'_1$，然后让它继续生成。这就形成“原输入指向一个答案，中间状态指向另一个答案”的可诊断冲突。
+
+\subsection{三个评估设置必须分清}
+\begin{tabularx}{\textwidth}{@{}p{27mm}YY@{}}
+\toprule
+设置 & 输入与前缀 & 作用\\
+\midrule
+原始正确前缀 & 原输入 $s_0$，原正确前缀到 $s_t$。 & 确认模型在没有冲突时能继续执行。\\
+状态替换干预 & 保留原输入和更早前缀，只替换 $s_t$ 为 $s'_t$。 & 检验后续输出是否响应替代状态。\\
+自洽替代对照 & 输入也换成 $s'_0$，整段前缀换成该输入的正确轨迹直到 $s'_t$。 & 检查模型能否在合法上下文中处理这个状态。\\
+\bottomrule
+\end{tabularx}
+
+替代状态单独看是合法的，但放在原历史后面会产生冲突。自洽替代对照帮助区分“状态本身难以处理”与“冲突上下文改变了行为”，仍不能完全消除所有分布变化。
+
+\subsection{看哪些输出，能下什么结论}
+除了检查下一步是否符合替代状态，我们将最终输出分为：匹配 $y'$、匹配 $y$、其他答案、格式错误。选择 $y'\ne y$ 后，前两类互斥。
+
+\begin{itemize}
+\item 输出 $y'$，且后续转移一致：支持模型行为依赖可见中间状态。
+\item 输出 $y$：可能是忽略状态，也可能是根据原输入重新计算或修正冲突；仅凭这一点无法区分。
+\item 其他答案或格式错误：说明受到了扰动，但不能单独认定为正确使用了状态。
+\end{itemize}
+
+干预前缀由执行器提供，它与主测试中模型自由生成完整答案的场景不同。主准确率回答“实际生成是否成功”，干预回答“在指定上下文下是否响应状态”。此外，自由生成轨迹会定位首次错误及后续传播或恢复；用真实前驱状态做单步探测，帮助判断问题来自原始操作没学好，还是多步执行中的困难。
+
+\clearpage
+\section{预期发现、结论边界与实施安排}
+\subsection{为什么 State 接近满分也未必意外}
+对长度为 $n$ 的均匀随机串，反转是一一映射。任意字符串 $u$ 满足
+\[
+\Pr[R(s_0)=u]=\Pr[s_0=R(u)]=4^{-n}.
+\]
+因此 $R(s_0)$ 和 $s_0$ 同分布。对能正确生成反转结果的 State 模型，\op{RC} 的第二步接收到的\key{局部字符串}，与训练时直接做 \op{C} 的输入同分布。把组合展开为状态后，这一局部任务相当友好。
+
+这里相同的是局部字符串的分布；完整程序上下文、先前 token 和自己生成的错误仍可能带来困难。因此可以预期较高、甚至接近天花板的成绩，但不能提前保证。State 与 Filler 的比较和状态干预往往更有解释价值。
+
+\subsection{不同结果分别意味着什么}
+\begin{tabularx}{\textwidth}{@{}p{40mm}Y@{}}
+\toprule
+可能观察 & 可以支持的解释\\
+\midrule
+State 对两个基线均满足预定优势判据 & 在本任务及控制条件下，带有执行信息的状态监督有收益。\\
+Filler 也获得相似提升 & 额外生成机会可能是重要因素，需要避免把全部收益归给可见状态。\\
+匹配 token 预算后差距缩小 & 收益对资源预算敏感，应同时报告两种比较。\\
+干预后稳定沿 $s'_t$ 继续计算 & 提供可见状态被使用的行为证据，不能单独证明全部内部机制。\\
+优势不稳定或没有优势 & 如实报告，并结合单步能力、错误位置、分层及对照分析原因。\\
+\bottomrule
+\end{tabularx}
+
+只留出 \op{RC} 时，结论限于这一任务与划分。若运行时间和分配资源允许，可追加另一个留出操作对，其选择应在测试评估前固定，并重新审计别名，不能看结果后再挑“最好看的”划分。
+
+\subsection{资源与时间如何安排}
+所有 GPU 都需要排队。核心运行按单 GPU 申请，支持断点续训；额外 GPU 用于独立运行的并行，而不把同时获得多卡当作前提。优先完成 9 个核心运行和针对性诊断，预算匹配与深度测试为次要实验，额外划分视资源而定。
+
+\begin{tabularx}{\textwidth}{@{}p{42mm}Y@{}}
+\toprule
+时间 & 主要工作\\
+\midrule
+11 月 5--10 日 & 数据生成器、别名审计、运行与单步学习 pilot。\\
+11 月 11--20 日 & 核心条件比较与三个配对种子。\\
+11 月 21--27 日 & 诊断实验及可完成的扩展。\\
+11 月 28 日--12 月 3 日 & 分析、写作与提交前检查，为 12 月 4 日结项准备。\\
+\bottomrule
+\end{tabularx}
+
+两位组员共同参与设计、实现、评估和解释。记录命令、配置、种子、数据与模型版本及代码版本，发布生成器、配置和评估代码，最终报告披露 AI 辅助。模型宽度、数据规模和辅助损失权重等实施参数仍需在训练及已见组合验证数据上确定；尚未运行的模型实验不写成已取得的结果。
+
+\clearpage
+\section{组内讨论速查与文献阅读顺序}
+\subsection{讨论时先对齐这四个概念}
+\begin{tabularx}{\textwidth}{@{}p{33mm}Y@{}}
+\toprule
+概念 & 本项目中的含义\\
+\midrule
+模板与函数 & 模板是 \op{RC} 这样的操作序列；函数是它对整个规定输入域实现的映射。27 个模板可只对应 24 个函数。\\
+函数等价与样本碰巧同解 & 前者要求规定域内所有输入都一致；后者只是某个输入没触发操作，不能据此宣布两个程序等价。\\
+配对与随机种子 & 配对让条件共享相应初始化和测试样本，减少比较中的无关差异；三个种子仍不能代表所有可能训练运行。\\
+组合泛化与深度泛化 & 前者在熟悉长度下测试留出组合；后者延长程序。两者分开报告，并对深度程序排除主测试函数别名。\\
+\bottomrule
+\end{tabularx}
+
+读完后应能解释三件事：为什么不能直接删除所有测试别名对应的短训练程序；为什么“替换发生了”不等于“该步骤影响最终答案”；为什么输出原答案 $y$ 不足以证明模型忽略了被替换的状态。这三点直接关系到我们的实验能否回答研究问题。
+
+\subsection{与英文提案对应的文献}
+以下链接沿用英文稿的参考文献。建议先读最接近本项目的 Ramesh，再看 filler 与状态干预；其余文献补充任务、表示和长度泛化背景。
+
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=0.52em]
+\item Ramesh et al., ICML 2024.
+\href{https://proceedings.mlr.press/v235/ramesh24a.html}{\emph{Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks}}。
+最接近的函数组合设置，帮助界定本项目的复现与扩展范围。
+
+\item Pfau et al., COLM 2024.
+\href{https://openreview.net/pdf?id=NikbrdtYvG}{\emph{Let's Think Dot by Dot: Hidden Computation in Transformer Language Models}}。
+解释为什么没有显式状态内容的 filler 也值得作为对照。
+
+\item Lanham et al., 2023.
+\href{https://arxiv.org/abs/2307.13702}{\emph{Measuring Faithfulness in Chain-of-Thought Reasoning}}。
+提供通过干预检查对推理轨迹依赖的背景。
+
+\item Nye et al., 2021.
+\href{https://arxiv.org/abs/2112.00114}{\emph{Show Your Work: Scratchpads for Intermediate Computation with Language Models}}。
+说明显式中间计算和 scratchpad 的研究背景。
+
+\item Dziri et al., NeurIPS 2023.
+\href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/deb3c28192f979302c157cb653c15e90-Abstract.html}{\emph{Faith and Fate: Limits of Transformers on Compositionality}}。
+讨论更复杂组合任务上的失败及与子图匹配一致的现象。
+
+\item Chang et al., ICLR 2026.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/29f1595d10229ee89dcc8abbbd9c5d87-Abstract-Conference.html}{\emph{Characterizing Pattern Matching and Its Limits on Compositional Task Structures}}。
+状态监督能改善数据效率，但并未解决其非树任务中的路径歧义；我们采用串行执行程序，任务结构有所不同。
+
+\item Kazemnejad et al., NeurIPS 2023.
+\href{https://papers.nips.cc/paper_files/paper/2023/hash/4e85362c02172c0c6567ce593122d31c-Abstract-Conference.html}{\emph{The Impact of Positional Encoding on Length Generalization in Transformers}}。
+提醒我们固定位置编码与状态格式，单独解释长度泛化。
+
+\item Hou et al., ICML 2025.
+\href{https://proceedings.mlr.press/v267/hou25a.html}{\emph{Universal Length Generalization with Turing Programs}}。
+以局部计算更新支持更长输入泛化的相关背景。
+
+\item Shi et al., ICLR 2024.
+\href{https://arxiv.org/abs/2307.13883}{\emph{ExeDec: Execution Decomposition for Compositional Generalization in Neural Program Synthesis}}。
+使用执行子目标帮助程序合成；本项目向模型提供完整程序，研究如何执行它。
+\end{enumerate}
+}
+\end{document}
