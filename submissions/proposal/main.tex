@@ -1,7 +1,7 @@
 \documentclass{article}
 \usepackage[T1]{fontenc}
 \usepackage{iclr2027_conference,times}
-\usepackage{amsmath,booktabs}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
 
 \title{When Do Intermediate Execution Steps\\Improve Compositional Generalization?}
@@ -20,214 +20,67 @@ Student ID: 3035772729\\
   pdfsubject={DATA 8014 Fall 2026 -- Group 22 -- Topic 4.6b}
 }
 
+\newcommand{\op}[1]{\texttt{#1}}
+\newcommand{\acc}[1]{\mathrm{Acc}_{\mathrm{#1}}}
+
 \begin{document}
 \maketitle
 \lhead{DATA 8014 -- Group 22 (MedAI2)}
 \rhead{Fall 2026 -- Project Proposal}
 
 \begin{abstract}
-We will study whether intermediate-state supervision improves execution of unseen combinations of familiar string operations. Building on prior evidence for stepwise generation, we will compare direct answers, explicit states, and length-matched filler outputs. Seen-program controls, audited splits, and state interventions will help distinguish accuracy gains from consistent use of visible execution states. A secondary study will restrict an operation's training contexts.
+We test whether supervising execution states helps a Transformer execute unseen combinations of familiar string operations, comparing direct-answer, explicit-state, and length-matched filler targets. An exact executor enables alias audits, seen-program controls, and state interventions that separate accuracy gains from state use.
 \end{abstract}
 
 \section{Research Question and Motivation}
-Our assigned topic is \textbf{4.6b}:
-\emph{Do intermediate execution steps improve compositional generalization?}
-Scratchpads and chain-of-thought reasoning make intermediate steps a practical
-part of model training and inference \citep{nye2021,lanham2023}. A model that
-executes familiar programs may fail on unfamiliar combinations of the same
-operations. Explicit states could help
-by reducing a new composition to a chain of familiar single steps, which
-requires each operation to be learned as a step reusable across
-contexts. Yet higher held-out accuracy alone cannot show this: it may reflect a
-general multi-step advantage that also appears on seen programs, exposure to
-equivalent programs, or additional generation steps, with traces left unused.
-Separating them matters for designing supervision and
-interpreting its traces.
+Our assigned topic is \textbf{4.6b}: \emph{Do intermediate execution steps improve compositional generalization?} Scratchpads and chain-of-thought make intermediate steps standard in training and inference \citep{nye2021,lanham2023}. Explicit states could reduce an unseen composition to a chain of familiar single steps, provided each operation is learned as a context-independent step. Higher held-out accuracy alone does not establish this: it may reflect a general multi-step advantage also present on seen programs, exposure to functionally equivalent programs, or extra generation steps, with the states unused. Separating them informs both supervision design and trace interpretation.
 
-Short executable programs make these questions testable with exact answers.
-We ask: \textbf{(1)} Does state supervision improve held-out accuracy at familiar
-lengths, and how does this gain compare with that on seen programs?
-\textbf{(2)} Does the gain persist over a length-matched filler baseline and
-under training-token budget matching? \textbf{(3)} After a state is replaced,
-does the continuation match the computation implied by its replacement? A
-secondary question asks how these gains change under narrower training contexts.
-Our contribution will be a controlled
-replication and diagnostic extension of prior composition studies, testing
-which benefits accompany state supervision and observable state use.
+Short executable programs make these alternatives testable with exact answers:
+\textbf{(RQ1)} Does state supervision raise held-out accuracy at familiar lengths, and how does the gain compare with that on seen programs?
+\textbf{(RQ2)} Does the gain persist against a length-matched filler baseline and under training-token budget matching?
+\textbf{(RQ3)} After a state is replaced, does the continuation follow the new state?
+A secondary study restricts one operation's training contexts.
 
 \section{Related Work}
 \textbf{Intermediate computation and composition.}
-The closest precedent is \citet{ramesh2024}, who train autoregressive
-Transformers on synthetic function compositions and find better generalization
-with intermediate outputs than with direct prediction. We build on this finding
-by adding seen-program comparisons, filler controls, functional-alias
-audits, a training-context study, and state interventions.
-ExeDec uses execution subgoals in program synthesis \citep{shi2024}; our models
-receive the complete program and learn its execution. \citet{dziri2023} find failure
-patterns on increasingly complex compositional tasks consistent with subgraph
-matching. \citet{chang2026} show that state
-supervision improves data efficiency but does not resolve path ambiguity in
-their non-tree tasks; our serial programs instead address reuse of familiar
-operations.
+The closest precedent is \citet{ramesh2024}: autoregressive Transformers trained on synthetic function compositions generalize better with intermediate outputs than direct prediction. We replicate it, adding seen-program comparisons, filler controls, alias audits, a training-context study, and state interventions. ExeDec uses execution subgoals for program synthesis \citep{shi2024}; our models receive the full program and learn to execute it. \citet{dziri2023} find failure patterns on increasingly complex compositions consistent with subgraph matching, and \citet{chang2026} show state supervision improves data efficiency without resolving path ambiguity in non-tree tasks; our serial programs test operation reuse.
 
 \textbf{Representation and length.}
-Scratchpad format and positional encoding affect length generalization
-\citep{kazemnejad2023}, while Turing Programs use local computational updates
-to support generalization to longer inputs \citep{hou2025}. We will fix the
-architecture and state format and evaluate greater depth separately from
-unfamiliar combinations at familiar lengths.
+Scratchpad format and positional encoding affect length generalization \citep{kazemnejad2023}, and Turing Programs use local updates to generalize to longer inputs \citep{hou2025}; we fix architecture and state format, and test depth apart from new combinations.
 
 \textbf{Extra computation and state dependence.}
-Filler tokens can support hidden computation on some algorithmic tasks
-\citep{pfau2024}, making them a useful control for extra generation steps.
-\mbox{\citet{lanham2023}} use interventions to test dependence on reasoning traces.
-Our exact executor tests whether a continuation follows an altered state,
-providing behavioral evidence of state use.
+Filler tokens can support hidden computation on some algorithmic tasks \citep{pfau2024}, so they control for extra generation steps. \citet{lanham2023} intervene on reasoning traces; our executor supplies the exact answer for any altered state.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_overview.pdf}
+\caption{\textbf{Overview.} (a)~Primitives. (b)~Template split and alias audit; widths are proportional to counts. (c)~Input, targets for the training template \op{CR}, and loss. (d)~Gains $H_b$, gap $G$, decision rule (schematic), and state intervention on the held-out \op{RC}.}
+\label{fig:overview}
+\end{figure}
 
 \section{Proposed Study}
 \subsection{Tasks and Generalization Splits}
-Each example contains a string $s_0$ and a program $p=(f_1,\ldots,f_L)$, with
-$s_t=f_t(s_{t-1})$ and answer $y=s_L$. We will sample strings uniformly over
-$\{a,b,c,d\}$ at lengths 8--16 and use programs of one to four operations,
-executed left to right. The primitives are reversal (\texttt{R}), cyclic left
-rotation by one position (\texttt{T}), and conditional substitution (\texttt{C}):
-simultaneously replace \emph{every} \texttt{a} whose left neighbor in the
-pre-update string is \texttt{b} with \texttt{b}, leaving the first position
-unchanged. All preserve length, and the conditional rule makes order matter.
-A deterministic executor will supply exact states; each symbol will be one token.
+An example is a string $s_0\in\{a,b,c,d\}^n$, $n\in\{8,\ldots,16\}$, with uniformly sampled symbols, and a program $p=(f_1,\ldots,f_L)$, $L\le 4$, executed left to right: $s_t=f_t(s_{t-1})$ and $y=s_L$. The primitives (Fig.~\ref{fig:overview}a) are reversal \op{R}, cyclic left rotation \op{T}, and conditional substitution \op{C}, which simultaneously sets to \op{b} every \op{a} whose left neighbor in $s_{t-1}$ is \op{b}. All preserve length; \op{C} makes order matter. A rule-based executor computes every state exactly; each symbol is one token.
 
-Training candidates exclude the adjacent pair \texttt{RC} from every program;
-test candidates contain it at lengths two to four. To preserve short training
-compositions, we will first discard any test candidate equivalent to a
-\emph{strictly shorter} \texttt{RC}-free program, including the empty identity.
-We will then exclude training aliases of the retained tests. For example,
-\texttt{RRCR} is discarded because it equals \texttt{CR}, whereas \texttt{RC}
-is retained and its training alias \texttt{TRTC} is removed. A preliminary
-symbolic audit over input lengths 8--16, cross-checked with an independent
-executor, retains \textbf{86 training templates and 27 test templates
-representing 24 distinct functions}. It preserves every primitive and all eight
-non-held-out two-operation programs. We will also report primitive frequencies. Input strings will be
-disjoint across training, validation, and testing. Hyperparameters will be
-selected using training and seen-combination validation data. A secondary
-depth test will use longer programs with only seen operation pairs, audited
-likewise to exclude equivalents of the 24 held-out functions.
+We call an operation sequence a \emph{template} and its input--output map on lengths 8--16 a \emph{function}. Templates containing the adjacent pair \op{RC} are held out (Fig.~\ref{fig:overview}b). A functional-alias audit, cross-checked with an independent executor, drops (i)~held-out candidates equivalent to a strictly shorter \op{RC}-free template, including the identity (e.g., \op{RRCR}\,$\equiv$\,\op{CR}), and (ii)~training templates equivalent to a retained held-out function (\op{TRTC}\,$\equiv$\,\op{RC}). This leaves 86 training templates, covering every primitive (frequencies reported) and all eight non-held-out two-operation templates, and 27 held-out templates representing 24 functions. Input strings are disjoint across training, validation, and test sets, and hyperparameters are selected on training and seen-program validation data only. A secondary depth test uses longer templates built from seen pairs, audited against the 24 held-out functions.
 
-\textbf{Training contexts and sampling.} The 86-template set defines the primary
-\emph{broad} split. A secondary \emph{narrow} split uses its 45 templates in
-which \texttt{C} occurs at most once, only first, with the same held-out test.
-Both sample program lengths uniformly. Within each length, templates are
-uniform within the \texttt{C}-free and \texttt{C}-containing groups; if the latter
-has mean \texttt{C} count $m$, it is selected with probability $1/(2m)$.
-Thus both splits average $1/2$ \texttt{C} applications per example at each length.
-The narrow split tests sensitivity to restricted contexts; reduced template
-diversity and loss of repeated-\texttt{C} training limit attribution to position alone.
+\textbf{Training contexts and sampling.}
+The 86 templates form the primary \emph{broad} split; the secondary \emph{narrow} split keeps the 45 in which \op{C} occurs at most once and only first, with the same held-out test. Both sample program length uniformly; within a length, the \op{C}-containing group is chosen with probability $1/(2m)$, where $m$ is its mean \op{C} count, and templates are uniform within groups, giving on average $1/2$ \op{C} application per example at every length. Since the narrow split also loses template diversity and repeated-\op{C} training, differences are not attributable to position alone.
 
 \subsection{Supervision and Training Controls}
-We will train a small decoder-only Transformer from scratch with the same
-architecture, positional encoding, vocabulary, and optimization settings across
-conditions and splits. Model width and dataset size will be fixed after a pilot checking
-memory, runtime, and single-step and in-distribution learning. All conditions
-receive the same input and complete program (Table~\ref{tab:conditions}).
-
-\begin{table}[h]
-\centering
-\caption{Targets for input \texttt{caaabbdc}, program \texttt{RC};
-\texttt{|} separates states and each \texttt{\#} is one filler token.}
-\label{tab:conditions}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Condition & General target & Example target \\
-\midrule
-Direct & $s_L$ & \texttt{cdbbbaac} \\
-State & $s_1|\cdots|s_{L-1}|s_L$ & \texttt{cdbbaaac | cdbbbaac} \\
-Filler & Filler states, then $s_L$ & \texttt{\#\#\#\#\#\#\#\# | cdbbbaac} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-State and filler targets have identical lengths and separators; the final state
-appears once. Within each split, conditions will use identical training examples,
-order, batch size, and update count, with paired initializations across three
-seeds. Final-answer loss will be averaged within its segment with equal weight
-in all conditions. State and filler models add a separately averaged auxiliary
-loss with a common weight, avoiding dilution of answer supervision. Predicting
-constant filler is easier, so this controls output length, not supervision
-informativeness. A secondary comparison will match non-padding input-plus-target
-training-token budgets and report examples processed and runtime.
+We train a small decoder-only Transformer from scratch with identical architecture, positional encoding, vocabulary, and optimizer across conditions and splits; width and dataset size are fixed after a pilot checking memory, runtime, and single-step and in-distribution learning. Every condition receives $(s_0,p)$; only the target preceding the answer differs (Fig.~\ref{fig:overview}c): nothing (\emph{Direct}), the gold states $s_1,\ldots,s_{L-1}$ (\emph{State}), or one \texttt{\#} per state symbol with the same separators (\emph{Filler}). Within a split, conditions share training examples, order, batch size, and update count, with paired initializations over three seeds. $\mathcal{L}_{\mathrm{ans}}$ is averaged over the answer segment with equal weight in all conditions; State and Filler add $\lambda\mathcal{L}_{\mathrm{aux}}$, averaged over the preceding segment, so answer supervision is undiluted. Since constant filler is easier to predict, Filler controls output length, not supervision informativeness. A secondary comparison matches non-padding input-plus-target training tokens, reporting runtime.
 
 \subsection{Evaluation and State Interventions}
-The primary endpoint is greedy held-out final-answer exact match, averaged
-equally over the 24 functions, their variants within each function, and input
-lengths. Seen controls use only programs shared by both training sets, with
-identical weights across conditions and splits: input lengths are uniform,
-program-length weights match the held-out metric, and templates are uniform
-within each length. We report both accuracies and the secondary gap
-$G_c=\mathrm{Acc}^{\mathrm{seen}}_c-\mathrm{Acc}^{\mathrm{held}}_c$.
-For each baseline $b$, $G_b-G_{\mathrm{state}}$ describes the difference between
-held-out and seen gains; a smaller gap alone is not an improvement if seen
-accuracy falls. We also report length breakdowns, every seed's values, and
-depth separately. Each function or seen program uses independent test strings,
-shared across its variants, conditions, seeds, and splits.
+The primary endpoint is greedy final-answer exact match on held-out functions, weighted equally over the 24 functions, their templates, and input lengths; the primary gain is $H_b=\acc{held}(\mathrm{State})-\acc{held}(b)$ for $b\in\{\mathrm{Direct},\mathrm{Filler}\}$ (Fig.~\ref{fig:overview}d). Seen controls use templates shared by both training sets, with uniform input lengths, held-out program-length proportions, and uniform templates per length. We also report $G_c=\acc{seen}(c)-\acc{held}(c)$ and $G_b-G_{\mathrm{State}}$; a smaller gap is no improvement if seen accuracy falls. Test strings, sampled independently per function or seen template and shared across its templates, conditions, seeds, and splits, are resampled per function or template and input length in 10{,}000 paired bootstrap replicates keeping templates, conditions, splits, and seeds together. A held-out advantage requires positive lower bounds of 95\% percentile intervals of seed-averaged $H_{\mathrm{Direct}}$ and $H_{\mathrm{Filler}}$ and positive gains for all seeds. Secondary intervals cover seen gains, gap reductions, and (if run) $H_b^{\mathrm{broad}}-H_b^{\mathrm{narrow}}$. Intervals reflect test-input uncertainty given the programs and models; seed variation, length breakdowns, and depth tests are reported separately.
 
-Within each function or seen program and input length, we will resample test
-strings in 10,000 paired bootstrap replicates, keeping all variants, conditions,
-splits, and fitted seeds together. We will report 95\% percentile intervals for
-seed-averaged held-out gains
-$H_b=\mathrm{Acc}^{\mathrm{held}}_{\mathrm{state}}-\mathrm{Acc}^{\mathrm{held}}_b$,
-for $b\in\{\mathrm{direct},\mathrm{filler}\}$. A held-out advantage requires
-positive lower bounds for both intervals and positive gains for every seed.
-Secondary intervals cover seen gains, gap reductions, and, if run,
-$H_b^{\mathrm{broad}}-H_b^{\mathrm{narrow}}$. Intervals describe test-input
-uncertainty for fixed evaluation programs and fitted models; seed variation is
-reported separately. We will locate the first incorrect transition and later
-propagation or recovery. Probes on gold predecessor states will distinguish
-primitive-execution failures from a multi-step gap, including \texttt{C} on
-intermediate states in the narrow study.
+\textbf{Diagnostics.} \op{C} leaves about 62\%, 47\%, and 36\% of uniformly random strings unchanged at $n=8$, 12, and 16, so a correct answer need not require executing the held-out \op{C}. We therefore stratify held-out accuracy by whether the \op{C} of the first \op{RC} is inactive, active but erased later, or answer-relevant (deleting it changes $y$); strata are fixed by the executor in advance, and the answer-relevant stratum is the main diagnostic. For State traces, we locate the first incorrect transition and its propagation or recovery, and single-step probes on gold predecessor states separate primitive-execution errors from multi-step failures, including \op{C} on intermediate states in the narrow split.
 
-Substitution often leaves a uniform string unchanged: approximately 62\%, 47\%,
-and 36\% at lengths 8, 12, and 16. We will retain the full uniform-input test and
-report three strata for the substitution in the \emph{first} held-out pair:
-inactive; active but its deletion leaves the final answer unchanged; and
-\emph{answer-relevant}, where deleting it changes the final answer, all fixed by
-the executor before evaluating models. The answer-relevant stratum is the main diagnostic against success through an
-irrelevant held-out operation; activity alone can miss effects erased later.
-
-For the state model, we will supply a correct prefix and replace $s_t$, $t<L$,
-with a legal state $s'_t$ from the same stage of the same program on another
-equal-length input. The executor computes
-$y'=f_L\circ\cdots\circ f_{t+1}(s'_t)$. We will select cases where $y'\ne y$ and
-measure next-step consistency and whether the final output matches $y'$, matches
-$y$, or is another answer or format error. One control keeps the original
-correct prefix unchanged; another replaces the input and its prefix through $t$
-with a coherent alternative, testing whether the model can process $s'_t$ in its
-own valid context. We will report intervention positions separately.
-Returning $y$ may reflect recomputation or
-correction of the conflicting state; it is not by itself proof of state neglect.
+\textbf{State interventions.} Given a correct prefix, we replace $s_t$ ($t<L$) with the state $s'_t$ of the same template and step on another equal-length input, keep cases with $y'=f_L\circ\cdots\circ f_{t+1}(s'_t)\ne y$, and record, per position, next-step consistency and whether the output equals $y'$, $y$, or neither. Controls keep the original prefix or use a coherent input and prefix through $t$, confirming that $s'_t$ is processable in context. Returning $y$ may reflect recomputation or correction, not necessarily state neglect.
 
 \section{Expected Findings and Feasibility}
-We expect state supervision to improve held-out accuracy in the broad split.
-The two-step \texttt{RC} task is favorable: reversal preserves the uniform input
-distribution, so substitution's local input is familiar; high, possibly
-ceiling-level state accuracy would be unsurprising. Seen controls show whether
-gains also occur on familiar programs. Gains that persist in the narrow study
-would support transfer under restricted training coverage; weaker gains would
-show sensitivity to that restriction. Similar filler gains would be consistent
-with benefits from extra generation steps without excluding a role for state
-content. A smaller gain under budget matching would indicate resource
-sensitivity. We will report negative findings and limit conclusions to the
-tested tasks; counterfactual consistency is behavioral evidence of state use.
+We expect State to raise held-out accuracy in the broad split. The pair \op{RC} is favorable: reversal preserves the uniform distribution, so the held-out \op{C} receives inputs distributed as when \op{C} is applied first in training, and near-ceiling State accuracy is plausible. The informative results are the contrasts: seen controls test whether the gain also occurs on familiar programs; a similar Filler gain would be consistent with extra generation steps without excluding a role for state content; a smaller gain under budget matching would indicate resource sensitivity; counterfactual consistency is behavioral evidence of state use; and gains that persist in the narrow split would indicate transfer under restricted coverage. We will report negative findings and limit conclusions to the tested tasks.
 
-The core is one architecture, three conditions, three seeds, and the broad
-split: nine runs plus targeted diagnostics. The narrow study adds nine runs
-only if pilot runtime and allocations permit; budget matching and depth tests
-are also secondary. Queued jobs request one GPU, support checkpoint resumption,
-and use extra allocations for independent runs. November 5--10 is for audits
-and pilot work; 11--20 for core comparisons; 21--27 for diagnostics and feasible
-extensions; and November 28--December 3 for analysis and writing.
-Both members will contribute to design, implementation, evaluation, and
-interpretation. We will release the generator, configurations, and evaluation
-code with seeds, data/model versions, commands, and code revisions, and will
-disclose AI assistance in the final report.
+The core is one architecture, three conditions, three seeds, and the broad split (nine runs) plus diagnostics; the narrow split adds nine runs if pilot runtime and allocations permit, and budget matching and depth tests are secondary. Runs use one queued GPU with checkpoint resumption, parallelized over extra allocations. Schedule: November 5--10, audits and pilot; 11--20, core comparisons; 21--27, diagnostics and extensions; November 28--December 3, analysis and writing. Both members contribute to all stages. We will release the generator, configurations, and code with seeds, data and model versions, commands, and code revisions, and disclose AI assistance in the final report.
 
 \clearpage
 \begin{thebibliography}{9}
