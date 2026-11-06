@@ -188,8 +188,11 @@ The default observation is 5,000 steps. For a later declared observation, add
 their complete evaluations available in each run: the gate checks every
 declared observation through the requested step. The current run must be paused
 at that step (completed at 30,000); prior snapshots are checked independently
-of the updated `last.pt`. This summarizer accepts the frozen checkout's
-unchanged protocol, not an amended protocol.
+of the updated `last.pt`. For the approved 25,000-step observation, pass
+`--step 25000 --protocol "$AMENDED_PROTOCOL"`, where the separate protocol copy
+differs from the frozen file only by adding 25000 to `pilot.observation_steps`
+in order. The summarizer rejects all other changes and records both protocol
+hashes and the added step. Keep the frozen checkout unchanged.
 
 For an explicitly approved public image, append `--public-image "$IMAGE_URI"`;
 the reference is included only if it matches every recorded runner attempt.

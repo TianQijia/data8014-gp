@@ -878,3 +878,97 @@ def test_undeclared_observation_never_runs_gate(summary_inputs, monkeypatch):
     result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=7500)
     assert result["status"] == "partial" and result["input_issue"] == "missing_or_invalid_frozen_inputs"
     assert result["gate"]["status"] == "not_run" and not calls
+
+
+def amended_protocol(repo, destination):
+    frozen = repo / "configs" / "study-protocol.json"
+    value = json.loads(frozen.read_text(encoding="utf-8"))
+    value["pilot"]["observation_steps"] = [5000, 10000, 20000, 25000, 30000]
+    destination.write_text(json.dumps(value), encoding="utf-8")
+    return value
+
+
+@pytest.mark.parametrize("tamper", ["threshold", "missing_old", "extra_step", "float_step", "formal", "duplicate_key"])
+def test_unapproved_protocol_changes_never_run_gate(summary_inputs, monkeypatch, tmp_path, tamper):
+    repo, runs, data, audit, _ = summary_inputs
+    protocol = tmp_path / "amended.json"
+    value = amended_protocol(repo, protocol)
+    if tamper == "threshold":
+        value["pilot"]["validation_gate"]["seen_overall_min"] = 0.1
+    elif tamper == "missing_old":
+        value["pilot"]["observation_steps"].remove(10000)
+    elif tamper == "extra_step":
+        value["pilot"]["observation_steps"].insert(1, 7500)
+    elif tamper == "float_step":
+        value["pilot"]["observation_steps"][3] = 25000.0
+    elif tamper == "formal":
+        value["formal"]["seeds"] = [17]
+    if tamper == "duplicate_key":
+        original = protocol.read_text(encoding="utf-8")
+        protocol.write_text(original.replace('"pilot": {', '"pilot": {"seed": 999, ', 1), encoding="utf-8")
+    else:
+        protocol.write_text(json.dumps(value), encoding="utf-8")
+    calls = []
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    monkeypatch.setattr(pilot_summary, "_run_tool", lambda *args: calls.append(args))
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=25000)
+    assert result["status"] == "partial" and result["input_issue"] == "missing_or_invalid_frozen_inputs"
+    assert result["gate"]["status"] == "not_run" and not calls
+
+
+def test_approved_25k_amendment_checks_all_history_and_records_protocol(summary_inputs, monkeypatch, tmp_path):
+    repo, runs, data, audit, _ = summary_inputs
+    protocol = tmp_path / (PRIVATE + "-protocol.json")
+    amended_protocol(repo, protocol)
+    calls = []
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    def tool(repo, script, args, output):
+        result = fake_tool(repo, script, args, output)
+        if script == "check_pilot_gate.py":
+            rows = json.loads(Path(args[args.index("--observations") + 1]).read_text(encoding="utf-8"))["observations"]
+            calls.extend(row["step"] for row in rows)
+            assert args[args.index("--protocol") + 1] == protocol
+            base = result["value"]["observations"][0]
+            history = []
+            for step in (5000, 10000, 20000, 25000):
+                row = json.loads(json.dumps(base))
+                row["step"] = step
+                if step < 20000:
+                    row["passed"] = False
+                    row["conditions"]["state"]["passed"] = False
+                    row["conditions"]["state"]["checks"]["seen_overall"] = False
+                history.append(row)
+            result["value"].update(observations=history, selected_step=25000)
+        return result
+    monkeypatch.setattr(pilot_summary, "_run_tool", tool)
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=25000)
+    assert result["status"] == "complete" and calls == [5000, 10000, 20000, 25000]
+    assert result["inputs"]["protocol_sha256"] == sha(protocol)
+    assert result["inputs"]["frozen_protocol_sha256"] == sha(repo / "configs" / "study-protocol.json")
+    assert result["inputs"]["protocol_added_observation_steps"] == [25000]
+    assert result["gate"]["selected_step"] == 25000 and result["gate"]["formal_budget_frozen"] is False
+    assert PRIVATE not in json.dumps(result) and PRIVATE not in pilot_summary.render_markdown(result)
+
+
+def test_protocol_changed_during_gate_discards_result(summary_inputs, monkeypatch, tmp_path):
+    repo, runs, data, audit, _ = summary_inputs
+    protocol = tmp_path / "amended.json"
+    amended_protocol(repo, protocol)
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    def tool(repo, script, args, output):
+        result = fake_tool(repo, script, args, output)
+        if script == "check_pilot_gate.py":
+            base = result["value"]["observations"][0]
+            history = []
+            for step in (5000, 10000, 20000, 25000):
+                row = json.loads(json.dumps(base))
+                row["step"] = step
+                history.append(row)
+            result["value"].update(observations=history, selected_step=10000)
+            protocol.write_text("{}", encoding="utf-8")
+        return result
+    monkeypatch.setattr(pilot_summary, "_run_tool", tool)
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=25000)
+    assert result["status"] == "partial" and result["gate"]["reason"] == "protocol_changed_during_summary"
+    assert result["gate"].get("selected_step") is None
+    assert all("metrics" not in item for item in result["conditions"].values())

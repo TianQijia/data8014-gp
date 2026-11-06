@@ -43,6 +43,44 @@ def _json(path):
         return json.load(handle)
 
 
+def _protocol_document(path):
+    """Reject ambiguous duplicate keys and non-JSON numeric constants."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate protocol key")
+            result[key] = value
+        return result
+    def invalid_constant(value):
+        raise ValueError("invalid protocol number")
+    with Path(path).open(encoding="utf-8") as handle:
+        return json.load(handle, object_pairs_hook=unique, parse_constant=invalid_constant)
+
+
+def _approved_protocol(path, frozen_path):
+    """Accept frozen bytes or the one approved 25k observation insertion."""
+    actual_sha, frozen_sha = sha256(path), sha256(frozen_path)
+    actual, frozen = _protocol_document(path), _protocol_document(frozen_path)
+    if actual_sha == frozen_sha:
+        return actual, actual_sha, frozen_sha, []
+    expected = json.loads(json.dumps(frozen, allow_nan=False))
+    if expected["pilot"]["observation_steps"] != [5000, 10000, 20000, 30000]:
+        raise ValueError("unexpected frozen observation protocol")
+    expected["pilot"]["observation_steps"] = [5000, 10000, 20000, 25000, 30000]
+    canonical = lambda value: json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    if canonical(actual) != canonical(expected):
+        raise ValueError("unapproved protocol amendment")
+    return actual, actual_sha, frozen_sha, [25000]
+
+
+def _file_unchanged(path, digest):
+    try:
+        return sha256(path) == digest
+    except OSError:
+        return False
+
+
 def _hash(value):
     if not isinstance(value, str) or not HEX.fullmatch(value):
         raise ValueError("invalid hash")
@@ -458,8 +496,8 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
         config["training"].pop("seed", None)
         expected_canonical = hashlib.sha256(json.dumps(config, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
         expected_data = {label: _hash(manifest["files"][f"{label}.jsonl"]["sha256"]) for label in LABELS}
-        protocol_sha = sha256(protocol)
-        declared = _json(protocol)["pilot"]
+        protocol_data, protocol_sha, frozen_protocol_sha, added_steps = _approved_protocol(protocol, repo / "configs" / "study-protocol.json")
+        declared = protocol_data["pilot"]
         all_steps = declared["observation_steps"]
         if (type(step) is not int or not isinstance(all_steps, list) or
             any(type(n) is not int for n in all_steps) or all_steps != sorted(set(all_steps)) or step not in all_steps):
@@ -468,7 +506,6 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
         lineage = manifest.get("extension", {})
         if (audit_data.get("passed") is not True or audit_data.get("candidate_manifest_sha256") != manifest_sha or
             audit_data.get("preserved_train_broad_sha256") != train_sha or
-            protocol_sha != sha256(repo / "configs" / "study-protocol.json") or
             train_sha != declared["train_broad_sha256"] or
             audit_data.get("parent_manifest_sha256") != declared["parent_manifest_sha256"] or
             lineage.get("parent_manifest_sha256") != declared["parent_manifest_sha256"] or
@@ -481,6 +518,7 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
                             "parent_manifest_sha256": _hash(audit_data.get("parent_manifest_sha256")),
                             "audit_source_sha256": _hash(audit_data.get("audit_source_sha256")),
                             "isolation_report_sha256": sha256(audit), "protocol_sha256": protocol_sha,
+                            "frozen_protocol_sha256": frozen_protocol_sha, "protocol_added_observation_steps": added_steps,
                             "config_file_sha256": config_sha, "summary_tool_sha256": sha256(Path(__file__))}
         inputs_valid = True
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
@@ -574,7 +612,9 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
                         all_records[observed_step][condition]["status"], all_paths[observed_step][condition] = "changed_during_summary", {}
                         if observed_step == step:
                             all_records[observed_step][condition].pop("matched_cells", None)
-            if observation_steps and all(all_paths[n][c] for n in observation_steps for c in CONDITIONS):
+            if observation_steps and all(all_paths[n][c] for n in observation_steps for c in CONDITIONS) and not _file_unchanged(protocol, protocol_sha):
+                report["gate"] = {"status": "failed", "reason": "protocol_changed_during_summary"}
+            elif observation_steps and all(all_paths[n][c] for n in observation_steps for c in CONDITIONS):
                 observations = {"observations": [{"step": n, "runs": {c: {k: str(v) for k, v in all_paths[n][c].items()} for c in CONDITIONS}}
                                                 for n in observation_steps]}
                 obs = temp / "observations.json"
@@ -614,14 +654,15 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
                 else:
                     report["gate"] = _tool_failure(result)
                 changed = [(n, c) for n in observation_steps for c in CONDITIONS if not _unchanged(runs[c], all_records[n][c])]
-                if changed:
+                protocol_changed = not _file_unchanged(protocol, protocol_sha)
+                if changed or protocol_changed:
                     for n, c in changed:
                         all_records[n][c]["status"] = "changed_during_summary"
                         if n == step:
                             all_records[n][c].pop("matched_cells", None)
                     for c in CONDITIONS:
                         report["conditions"][c].pop("metrics", None)
-                    report["gate"] = {"status": "failed", "reason": "run_changed_during_summary"}
+                    report["gate"] = {"status": "failed", "reason": "protocol_changed_during_summary" if protocol_changed else "run_changed_during_summary"}
     if (inputs_valid and report["gate"]["status"] == "complete" and
         all(report["conditions"][c].get("matched_cells", {}).get("status") == "complete" for c in CONDITIONS)):
         report["status"] = "complete"
@@ -655,6 +696,8 @@ def render_markdown(report):
              f"- 汇总时间（UTC）：{_timestamp(report.get('generated_at_utc')) or '未记录'}",
              f"- 已核实代码版本：`{revision_or_unknown(report.get('source_revision'))}`",
              f"- 数据 manifest SHA-256：`{digest_or_unknown(inputs.get('manifest_sha256'))}`",
+             f"- 实际协议 SHA-256：`{digest_or_unknown(inputs.get('protocol_sha256'))}`；"
+             f"新增观测点：{'25,000 步' if inputs.get('protocol_added_observation_steps') == [25000] else '无或未核实'}。",
              f"- 训练配置文件 SHA-256：`{digest_or_unknown(inputs.get('config_file_sha256'))}`",
              "- 条件：Direct、State、Filler；训练种子 17；预声明总预算 30,000 步。", "",
              "| 条件 | 状态 | 训练 EM | shared-seen EM | broad-seen EM | 单步 EM |",
