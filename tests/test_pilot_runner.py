@@ -115,6 +115,19 @@ def test_cpu_worker_pause_resume_and_completed_run_is_not_overwritten(tmp_path):
     assert "CHECKPOINT_PAUSED step=2 sha256=" in first.stdout
     assert "MILESTONE_COMPLETE step=2" in first.stdout
     assert json.loads((run / "status.json").read_text())["step"] == 2
+    conflicting = subprocess.run(command + ["--final-only"], capture_output=True, text=True, timeout=30)
+    assert conflicting.returncode == 2 and "not allowed with argument" in conflicting.stderr
+    final_only = command.copy()
+    while "--pause-step" in final_only:
+        i = final_only.index("--pause-step")
+        del final_only[i:i + 2]
+    default = subprocess.run(final_only, capture_output=True, text=True, timeout=30)
+    # The smoke configuration has max_steps=6; the default intermediate 100
+    # must remain invalid instead of silently switching to final-only.
+    assert default.returncode != 0 and "pause steps must be" in default.stdout
+    removed_with_final_only = subprocess.run(final_only + ["--final-only", "--resume"],
+                                             capture_output=True, text=True, timeout=30)
+    assert removed_with_final_only.returncode != 0 and "cannot remove existing milestones" in removed_with_final_only.stdout
     # Explicit resume can insert only future milestones without altering budget.
     amended = command.copy()
     insertion = amended.index("--pause-step") + 2
@@ -196,3 +209,30 @@ def test_cpu_worker_pause_resume_and_completed_run_is_not_overwritten(tmp_path):
     assert hashlib.sha256((run / "last.pt").read_bytes()).hexdigest() == hashlib.sha256(snapshot2).hexdigest()
     recreated2 = json.loads((directory2 / "complete.json").read_text())
     assert recreated2["checkpoint_sha256"] == hashlib.sha256(snapshot2).hexdigest()
+
+    # A fresh final-only run reaches the configured maximum in one invocation.
+    final_run = root / "runs" / "final-only"
+    final_only[final_only.index("--run") + 1] = str(final_run)
+    final_only.append("--final-only")
+    completed = subprocess.run(final_only, capture_output=True, text=True, timeout=150)
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert "PILOT_OK checkpoint_step=6" in completed.stdout and "PILOT_PAUSED" not in completed.stdout
+    assert json.loads((final_run.parent / ".final-only.pilot-plan.json").read_text())["milestones"] == [6]
+    assert json.loads((final_run / "status.json").read_text())["status"] == "completed"
+    marker = final_run / "milestones/step-000006/complete.json"
+    record = json.loads(marker.read_text())
+    assert record["step"] == 6 and set(record["evaluations"]) == {"train_broad", "validation_seen", "validation_broad"}
+    assert len(list(final_run.glob("milestones/step-*/complete.json"))) == 1
+    saved_hash = hashlib.sha256((final_run / "last.pt").read_bytes()).hexdigest()
+    for evaluation in record["evaluations"].values():
+        metrics = json.loads((marker.parent / evaluation["directory"] / "metrics.json").read_text())
+        assert metrics["training_step"] == 6 and metrics["checkpoint_sha256"] == saved_hash
+
+    # A stop after training but before publishing the marker reruns only
+    # evaluation for the same checkpoint, then publishes a new marker.
+    marker.unlink()
+    retried = subprocess.run(final_only + ["--resume"], capture_output=True, text=True, timeout=150)
+    assert retried.returncode == 0, retried.stdout + retried.stderr
+    assert "MILESTONE_COMPLETE step=6" in retried.stdout and "PHASE pause" not in retried.stdout
+    assert hashlib.sha256((final_run / "last.pt").read_bytes()).hexdigest() == saved_hash
+    assert set(json.loads(marker.read_text())["evaluations"]) == {"train_broad", "validation_seen", "validation_broad"}

@@ -211,8 +211,8 @@ def worker(args):
             raise ValueError("manifest SHA-256 differs from requested dataset")
         training = json.loads(config.read_text(encoding="utf-8"))["training"]
         maximum = training["max_steps"]
-        pauses = args.pause_step or [100]
-        if (type(maximum) is not int or not pauses or any(type(x) is not int or not 0 < x < maximum for x in pauses)
+        pauses = [] if args.final_only else (args.pause_step or [100])
+        if (type(maximum) is not int or maximum <= 0 or any(type(x) is not int or not 0 < x < maximum for x in pauses)
             or pauses != sorted(set(pauses))):
             raise ValueError("pause steps must be strictly increasing, positive and less than config max_steps")
         milestones = pauses + [maximum]
@@ -407,7 +407,9 @@ def main():
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--condition", choices=("direct", "state", "filler"), required=True)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--pause-step", type=int, action="append", help="repeat for increasing intermediate milestones; default: 100")
+    milestones = parser.add_mutually_exclusive_group()
+    milestones.add_argument("--pause-step", type=int, action="append", help="repeat for increasing intermediate milestones; default: 100")
+    milestones.add_argument("--final-only", action="store_true", help="skip intermediate milestones and evaluate at max_steps")
     parser.add_argument("--budget-seconds", type=int, required=True)
     parser.add_argument("--grace-seconds", type=int, default=45)
     parser.add_argument("--eval-batch-size", type=int, default=64)

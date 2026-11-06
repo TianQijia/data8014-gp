@@ -103,6 +103,12 @@ and paths outside the specified root; it cannot verify that the root is AFS.
 It reuses the current Python environment and never installs packages. The
 image URI is caller-supplied and must be checked against platform metadata.
 
+For a new run with no intermediate evaluations, replace the `--pause-step`
+arguments with `--final-only`; the runner trains to the configuration's
+`max_steps` and evaluates all three splits there. Resume an interrupted run
+with the same `--final-only` option. An existing plan with intermediate
+milestones cannot be changed to final-only because plans cannot remove steps.
+
 The process budget includes preflight, training, checkpoint checks and
 evaluation, with the grace period inside the budget. The supervisor sends
 SIGTERM to the worker process group, then SIGKILL at the end of the remaining
