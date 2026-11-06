@@ -9,6 +9,14 @@ records the added 25,000-step observation and its decision time.
 The [history index](../../docs/project-records/history-recovery-index.md) and [event history](../../docs/project-records/experiment-history.md)
 retain the recovered decisions, operational evidence and outstanding gaps.
 
+## Formal State seed 23 handoff
+
+The [small handoff summary](formal-state-seed23-handoff.json) records cloud-reported
+full-precision overall EM, frozen identity, environment and artifact hashes. The original
+metrics, predictions, checkpoint and completion marker remain in the cloud and have not
+been independently rehashed locally. The configuration hash is an expected identity.
+This single completed run does not establish that the nine-run gate passed.
+
 ## Three-condition 5,000-step pilot
 
 The cloud handoff includes a [full-precision evaluation and training summary](pilot-a3a5d1ce-5000-summary.json)

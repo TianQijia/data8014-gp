@@ -3,6 +3,7 @@
 - [实验运行台账](experiment-ledger.md)：当前状态、结果索引和下一步。
 - [实验过程历史](experiment-history.md)：按事件记录操作、故障和证据。
 - [实验决策与证据](study-decisions.md)：研究选择、依据和解释边界。
+- [GPU 与 CPU 资源记录](resource-usage.md)：有限采样、口径及原始证据缺口。
 - [历史恢复索引](history-recovery-index.md)：来源、已恢复内容和待核实事项。
 - [正式实验冻结记录](formal-freeze.md)：已冻结的版本、配置、九格执行与检查模板。
 

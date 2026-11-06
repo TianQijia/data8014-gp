@@ -1,0 +1,16 @@
+{
+  "condition": "state",
+  "seed": 23,
+  "step": 30000,
+  "train_broad_em": 1.0,
+  "validation_seen_em": 0.9998914930555555,
+  "validation_broad_em": 0.9984493266828337,
+  "checkpoint_sha256": "aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d",
+  "complete_json_sha256": "bf038f0192e3f7b01601020fba6e6d425d51f1bb0b636b58541153ee83173f5f",
+  "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "expected_training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+  "evidence": "Three metrics and prediction hashes match complete.json; their checkpoint, source revision and manifest verified. Platform successful. Formal nine-run gate not yet checked.",
+  "environment": {"gpu": "NVIDIA H100 80GB HBM3", "memory_total_mib": 81559, "driver": "580.95.05"}
+}
