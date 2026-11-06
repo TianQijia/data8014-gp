@@ -23,6 +23,9 @@ the three-condition evaluations; its gate and matched-cell values are cloud
 handoff reports documented in the ledger. The [10k/20k diagnostics](pilot-a3a5d1ce-20000-diagnostics.json)
 and [loss-window statistics](pilot-a3a5d1ce-loss-p90-9000-20000.json) preserve
 the later, descriptive analysis.
+The [25,000-step summary](pilot-a3a5d1ce-25000-summary.json) records the first
+common passing observation; the prior observation did not pass, so the pilot
+has not yet selected a formal budget.
 
 ## Earlier State-only pilot
 
