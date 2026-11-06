@@ -6,6 +6,8 @@ cloud access. Update it when verified results or resource status change. The
 [study decisions](study-decisions.md) explain the evidence, choices and limits
 for later reports and presentations. The [protocol amendment](../study-protocol-amendment-20261106.md)
 records the added 25,000-step observation and its decision time.
+The [history index](history-recovery-index.md) and [event history](experiment-history.md)
+retain the recovered decisions, operational evidence and outstanding gaps.
 
 ## Three-condition 5,000-step pilot
 
