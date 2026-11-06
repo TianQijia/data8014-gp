@@ -1,12 +1,12 @@
 # Experiment results and handoff
 
-Start with the [experiment ledger](experiment-ledger.md) for completed and
+Start with the [experiment ledger](../../docs/project-records/experiment-ledger.md) for completed and
 ongoing cloud runs, known limitations and work that can be assigned without
 cloud access. Update it when verified results or resource status change. The
-[study decisions](study-decisions.md) explain the evidence, choices and limits
+[study decisions](../../docs/project-records/study-decisions.md) explain the evidence, choices and limits
 for later reports and presentations. The [protocol amendment](../study-protocol-amendment-20261106.md)
 records the added 25,000-step observation and its decision time.
-The [history index](history-recovery-index.md) and [event history](experiment-history.md)
+The [history index](../../docs/project-records/history-recovery-index.md) and [event history](../../docs/project-records/experiment-history.md)
 retain the recovered decisions, operational evidence and outstanding gaps.
 
 ## Three-condition 5,000-step pilot

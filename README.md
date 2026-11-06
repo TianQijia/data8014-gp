@@ -10,6 +10,7 @@ HKU · Fall 2026. Research code and course submissions for topic 4.6b: whether i
 | `scripts/` | Experiment and evaluation entry points |
 | `tests/` | Automated checks and small fixtures |
 | `configs/` | Reproducible experiment configurations |
+| `docs/project-records/` | Shared experiment and decision records |
 | `submissions/` | Bidding, proposal and final deliverables, including their sources |
 
 Keep datasets, model weights, local runs and scratch work outside version control.

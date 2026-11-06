@@ -10,21 +10,21 @@
 
 | 来源 | 共享证据 / 定位 | 补充材料及限制 |
 | --- | --- | --- |
-| S01 | root 的当时研究与统筹消息，决定已体现在[研究协议](../study-protocol.md)和[协议配置](../../configs/study-protocol.json) | 原消息的精确内部定位保存在本地私有来源映射；下面保留发生时的决定和理由 |
+| S01 | root 的当时研究与统筹消息，决定已体现在[研究协议](../../submissions/study-protocol.md)和[协议配置](../../configs/study-protocol.json) | 原消息的精确内部定位保存在本地私有来源映射；下面保留发生时的决定和理由 |
 | S02 | 原 Terra 的当时审阅 / Git 交接；提交 `a1de053`、`a4389fd`、`0d5b672`、`a3a5d1c`、`6bbd466`、`ffd7060`、`570eb17` | 测试计数按其对应版本或回合记录，不能混成最终全量回归 |
 | S03 | 云 Terra 的当时执行记录及本地云端预检原记录 | 本机没有原始 checkpoint / predictions；云端现场核验与本机摘要校验分开 |
 | S04 | 快速 Terra 的只读审阅、5k 决策复核和草稿交接 | 未重跑实验、未访问私有云工件；静态审阅不替代运行验收 |
-| S05 | [旧 pilot 完整摘要](pilot-a1de053-seed17-summary.json) | 包含旧实际命令、环境、时间和来源哈希 |
-| S06 | [5k 完整精度摘要](pilot-a3a5d1ce-5000-summary.json)、[5k 快速摘要](pilot-a3a5d1ce-5000-quick.json) | 快速摘要部分数值六位小数，gate / matched 为云端交接 |
-| S07 | [10k 完整精度摘要](pilot-a3a5d1ce-10000-summary.json) | 九项评估完整精度；本文件不含完整 gate / matched 报告，相关数值另引 S03 |
+| S05 | [旧 pilot 完整摘要](../../submissions/results/pilot-a1de053-seed17-summary.json) | 包含旧实际命令、环境、时间和来源哈希 |
+| S06 | [5k 完整精度摘要](../../submissions/results/pilot-a3a5d1ce-5000-summary.json)、[5k 快速摘要](../../submissions/results/pilot-a3a5d1ce-5000-quick.json) | 快速摘要部分数值六位小数，gate / matched 为云端交接 |
+| S07 | [10k 完整精度摘要](../../submissions/results/pilot-a3a5d1ce-10000-summary.json) | 九项评估完整精度；本文件不含完整 gate / matched 报告，相关数值另引 S03 |
 | S08 | [主 PR #12](https://github.com/TianQijia/data8014-gp/pull/12)及各不可变提交 | PR head 会变化；云端训练冻结 revision 是独立身份 |
-| S09 | [20k完整精度摘要](pilot-a3a5d1ce-20000-summary.json) | 20k九项评估已本机归档；完整gate/matched另引S03，不声称本机复算云原始工件 |
+| S09 | [20k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-20000-summary.json) | 20k九项评估已本机归档；完整gate/matched另引S03，不声称本机复算云原始工件 |
 
 ### 运行身份
 
 | 身份 | 代码 / 数据 / 配置 / 模型 |
 | --- | --- |
-| B0：既有 proposal 基线 | `origin/main` 当时为 `d610969ef002ef9e4b3678ae7e1715329bf85b6c`；[proposal 源码](../proposal/main.tex)是研究设计依据。字符串字母表 `abcd`、输入长度 8–16、程序长度 1–4；相邻 `RC` 留出，并审计函数别名。 |
+| B0：既有 proposal 基线 | `origin/main` 当时为 `d610969ef002ef9e4b3678ae7e1715329bf85b6c`；[proposal 源码](../../submissions/proposal/main.tex)是研究设计依据。字符串字母表 `abcd`、输入长度 8–16、程序长度 1–4；相邻 `RC` 留出，并审计函数别名。 |
 | P0：旧兼容性 pilot | 代码 `a1de053e5daf97c6c6f993ad860cd53e1ba40206`；`configs/pilot.json`，seed 17、State、batch 128、max_steps 2000、checkpoint_every 100、BF16；数据 seed 8014，`configs/data-pilot.json`。训练文件 8192 行，旧 shared-seen 1620 行；详细哈希见 S05。使用旧 shell wrapper。 |
 | P1：学习曲线 pilot | 代码 `a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e`；`configs/pilot-learning-curve.json`；三条件各 seed17、batch128、max_steps30000、lr0.0003、weight_decay0.01、auxiliary_weight1、gradient_clip1、checkpoint_every100、log_every10、threads4、bfloat16。模型 width128、heads4、layers4、max_seq_len128、dropout0。原8192训练样本字节不变，扩展seed8015。 |
 | P1 数据身份 | train SHA `5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a`；parent manifest `19ac489a423ed7a9496aa5514f04589cca91d436f4c71f1370c5c88eb7b43165`；扩展 manifest `6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07`。shared-seen 12960行、45模板；broad-seen 24768行、86模板；每模板×输入长度32个输入。测试扩到64但未做模型评估。 |
@@ -300,7 +300,7 @@
 
 - **时间 / 来源（当时明确决定，S01，S02同步交接）：**root记录时间2026-11-06 10:17:12 UTC，即北京时间18:17:12；已核实的是决策者root尚未收到 / 读取20k指标，依据截至10k证据作决定，未查看test / held-out。不能据旧进度推断每张GPU当时尚未生成20k结果；实际生成时刻另待云日志。此条不是看20k结果后的重建。
 - **决定：**在原5000/10000/20000/30000之间追加25000，保留全部原点、max30000、全部gate阈值和连续两个共同点通过要求。理由是10k仍显著改善，在20k与30k间增加一次稳定性检查：20k/25k共同过可降低正式模型预算，25k首次过则30k仍有第二点。
-- **实现边界：**仅在冻结checkout外准备一致协议副本，训练source / config / data / optimizer不变。原协议SHA `845089bdcde711ea066ae3f8ba50db9a2b229d1f6d2d0d3eb9fb2f5859b3914f`，修订SHA `a57cbd7480d60c8527355289baaa04f088ebe99b1d7ddbb500e1faa8d8e59831`；原Terra已入Git `da82d69`，见[修订说明](../study-protocol-amendment-20261106.md)和[协议副本](../../configs/study-protocol-20261106-add-25000.json)。当时云端外部副本的实际保存与哈希待核对；随后云端报告哈希一致。不能直接改已启动训练checkout中的tracked协议 / configs。
+- **实现边界：**仅在冻结checkout外准备一致协议副本，训练source / config / data / optimizer不变。原协议SHA `845089bdcde711ea066ae3f8ba50db9a2b229d1f6d2d0d3eb9fb2f5859b3914f`，修订SHA `a57cbd7480d60c8527355289baaa04f088ebe99b1d7ddbb500e1faa8d8e59831`；原Terra已入Git `da82d69`，见[修订说明](../../submissions/study-protocol-amendment-20261106.md)和[协议副本](../../configs/study-protocol-20261106-add-25000.json)。当时云端外部副本的实际保存与哈希待核对；随后云端报告哈希一致。不能直接改已启动训练checkout中的tracked协议 / configs。
 - **状态 / 接手：**当前任务仍必须20000后三评估暂停；是否继续25000由root看20000后另行授权。25000没有实际启动，本次增加观测点也不提前冻结正式预算。
 
 ### E39｜约18:20收到root进度交接｜20k逐条件进入评估，未确认全部成功

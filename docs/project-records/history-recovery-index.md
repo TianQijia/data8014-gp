@@ -1,6 +1,6 @@
 # 历史恢复索引与待核实事项
 
-本稿由 Sol 文书线程于 2026-11-06 18:03（北京时间）开始整理，现已完成首轮历史恢复，并补至 20k 训练 / 评估与 25k 预声明修订。完整动作见[事件历史](experiment-history.md)，当时理由见[决策记录](study-decisions.md)；原始云记录和既有草稿保留。此三稿供 root / 原 Terra 校对后放入 `submissions/results/`，后续状态以[实验台账](experiment-ledger.md)及其明确核验时间为准。
+本稿由 Sol 文书线程于 2026-11-06 18:03（北京时间）开始整理，现已完成首轮历史恢复，并补至 20k 训练 / 评估与 25k 预声明修订。完整动作见[事件历史](experiment-history.md)，当时理由见[决策记录](study-decisions.md)；原始云记录和既有草稿保留。三稿最初经校对收录于 `submissions/results/`，后按团队要求迁至本目录；后续状态以[实验台账](experiment-ledger.md)及其明确核验时间为准。
 
 ## 先看当前已知状态
 
@@ -26,7 +26,7 @@
 | S07 | `pilot-a3a5d1ce-10000-summary.json` | 10k本机完整精度摘要 | 已归档；摘要核验与本机复算云原始工件是不同范围，完整gate/matched报告不在该JSON |
 | S08 | PR #12 `submissions/results/`、研究协议和25k修订副本 | 团队共享结果、研究协议及复现接口 | 由原Terra整合；文书不变更训练源码、配置、数据或冻结checkout |
 | S09 | `pilot-a3a5d1ce-20000-summary.json` | 20k九项完整精度及checkpoint/metadata哈希 | 云端现场核验、本机摘要核验分开；gate/matched原报告不在该JSON |
-| S10 | 本目录 `study-decisions.md` / `study-decisions-reviewed.md` | 快速 Terra 初稿与原 Terra 核对版 | 两份旧草稿保留，文书扩展另交新稿，防止覆盖已有校对 |
+| S10 | 当时本地交接目录中的 `study-decisions.md` / `study-decisions-reviewed.md` | 快速 Terra 初稿与原 Terra 核对版 | 两份旧草稿保留，文书扩展另交新稿，防止覆盖已有校对 |
 | S11 | 本地 `data8014-preflight-20261106.md`（亦属S03执行证据） | CPU预检至后续观测的原始时序记录，含失败/修复及资源收尾 | 原文件不修改；精确时间未知留未知，不用mtime冒充事件时间 |
 
 ## 第一批恢复缺口
@@ -46,6 +46,6 @@
 
 本轮已恢复45个事件、18项决策 / 澄清。两名子代理分别只读核对时序 / 证据边界及数值 / 哈希 / 链接；来源编号与25k时序措辞问题已修正。Sol复核5k/10k/20k传输canonical、引用checkpoint / tokens / timer、相对链接和私有路径筛查通过。20k后正在有界读取日志，root明确正式九格均过六项seen gate后才可test；该正式放行要求是本轮明确化，不倒写成最早协议原文。
 
-此索引与后续历史 / 决策稿的相对链接按最终仓库 `submissions/results/` 位置编写；尚未收录仓库的稿件由原 Terra 统一整合到 PR #12。先保事件完整，再整理报告和 PPT。每个事件将写目的、时间与出处、命令及 source / config / seed / data / model、执行 / 失败 / 修复 / 结果、资源与工件、已做事项和下一步接手人；不适用写明，不可核实写未知。
+此索引与历史 / 决策稿最初收录在仓库 `submissions/results/`，现已迁至 `docs/project-records/` 并更新相对链接，统一纳入 PR #12。先保事件完整，再整理报告和 PPT。每个事件将写目的、时间与出处、命令及 source / config / seed / data / model、执行 / 失败 / 修复 / 结果、资源与工件、已做事项和下一步接手人；不适用写明，不可核实写未知。
 
 证据等级分别标为“当时记录”“由已有证据重建”“无法核实”。共享稿使用语义化来源编号与可验证的仓库文件 / 提交；内部聊天 UUID、完整本机路径、云资源定位保存在本地 `history-source-map.local.md`，不随共享稿入库。Sol 本次只做文件和线程只读核对及文书写作；未启动模型训练或评估，未操作云平台，未提交或新建 PR，未切分支。
