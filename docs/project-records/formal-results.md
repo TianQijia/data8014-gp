@@ -40,13 +40,13 @@ F0为同数据、架构/优化器、每模型30000更新，三个配对训练see
 
 held-out对24函数、函数内模板及输入长度均匀加权；seen按held-out程序长度比例，再对同长度模板/输入长度均匀加权，均非简单逐行准确率。10000次bootstrap（RNG seed8014）在函数或seen模板×输入长度内重抽共享输入簇，九模型/三seed成对，**不重抽训练seed**。区间只描述固定函数和已拟合模型的输入不确定性；正均值区间不代表跨训练seed稳定。该比较匹配更新数，不是等token/FLOPs对照；不支持narrow、长度外推、可见状态使用或完整内部算法已获证明。
 
-## 接下来优先派的两项工作
+## 后续两项探索性诊断
 
 1. **先用已有预测做逐seed×函数/深度误差分解，0新训练。** 保留原函数权重/别名簇/分母，联合看长度、C答案相关性、format/EOS和State/Filler共同/独有错误，定位seed11/23的反向贡献。启动需可访问的逐样本预测及分层字段；交付可供组员离线讨论的小表，不凭聚合分数断言训练轨迹损坏。
 2. **随后做三个State模型的trace/oracle前缀诊断，0新训练。** 固定不按模型成败筛选的分层面板，比较自然rollout与gold前缀续写，记录单步state正确率、first error、最终EM及分母。需可访问checkpoint并验证诊断入口；gold续写可靠后再加反事实state/donor一致前缀控制。oracle成绩是条件诊断，不是新的primary成绩。
 
-两项为结果驱动建议，尚未执行；不因GPU闲置扩大模型。文献与其余候选见[完整后续路线](next-steps-roadmap.md)，资源证据见[GPU/CPU占用](resource-usage.md)。
+两项结果驱动诊断已在云端运行，进展与核验状态见[实验台账](experiment-ledger.md)；不因 GPU 闲置扩大模型。文献与其余候选见[完整后续路线](next-steps-roadmap.md)，资源证据见[GPU/CPU占用](resource-usage.md)。
 
 ## 来源与核验范围
 
-[完整精度分析摘要](../../submissions/results/formal-analysis-shareable-20261106-v1.json)及[资格摘要](../../submissions/results/formal-gate-shareable-20261106-v1.json)已在本机核字节SHA和九格/六项估计的代数关系；Astra已审阅结论。云端报告18/18测试输入验收。原始大预测未在本机，**没有本机重跑bootstrap或重算原始EM**；权重本地备份尚未成功。全部过程与来源更正在[实验历史](experiment-history.md)，本页不重复流水账。
+[完整精度分析摘要](../../submissions/results/formal-analysis-shareable-20261106-v1.json)及[资格摘要](../../submissions/results/formal-gate-shareable-20261106-v1.json)已在本机核字节SHA和九格/六项估计的代数关系；Astra已审阅结论。云端报告18/18测试输入验收。原始大预测未在本机，**没有本机重跑bootstrap或重算原始EM**；权重已完成本地备份和逐项哈希核验，详见[备份索引](checkpoint-backup.md)。全部过程与来源更正在[实验历史](experiment-history.md)，本页不重复流水账。
