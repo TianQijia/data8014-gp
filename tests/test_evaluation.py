@@ -102,7 +102,7 @@ class GenerationTests(unittest.TestCase):
 
         config = {
             "model": {"width": 8, "heads": 1, "layers": 1, "max_seq_len": 32},
-            "training": {"threads": 1, "seed": 123},
+            "training": {"threads": 1, "seed": 123, "max_steps": 10},
         }
         model = Decoder(config["model"])
         with tempfile.TemporaryDirectory() as directory:
@@ -117,12 +117,17 @@ class GenerationTests(unittest.TestCase):
             torch.save({
                 "model": model.state_dict(), "config": config, "condition": "direct",
                 "data_manifest_sha256": sha256_file(manifest), "vocabulary": list(VOCAB), "step": 10,
+                "data_sha256": "a" * 64, "source_sha256": "b" * 64,
             }, checkpoint)
             output = root / "evaluation"
             metrics = evaluate_checkpoint(checkpoint, data, output, device="cpu")
             self.assertEqual(metrics["status"], "completed")
             self.assertEqual(metrics["training_seed"], 123)
             self.assertEqual(metrics["training_step"], 10)
+            self.assertEqual(metrics["training_max_steps"], 10)
+            self.assertEqual(metrics["training_data_sha256"], "a" * 64)
+            self.assertEqual(metrics["training_source_sha256"], "b" * 64)
+            self.assertEqual(len(metrics["training_config_sha256"]), 64)
             self.assertEqual(len(metrics["source_sha256"]), 64)
             self.assertIn("src/data8014/evaluate.py", metrics["source_files"])
             self.assertEqual(metrics["predictions_sha256"], sha256_file(output / "predictions.jsonl"))

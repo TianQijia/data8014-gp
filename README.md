@@ -52,6 +52,34 @@ Run the test suite on Windows with:
 See [CONTRIBUTING.md](CONTRIBUTING.md) for team handoff, cloud storage,
 checkpoints and resumption.
 
+## Paired analysis
+
+After completing the three conditions for the same three seeds, evaluate each
+checkpoint on both `test_heldout.jsonl` and `test_seen.jsonl` using this version
+of `scripts/evaluate.py`. Copy [the example configuration](configs/analysis.example.json)
+and set its manifest and nine pairs of evaluation directories. Paths are
+relative to the repository root (absolute paths also work). Each directory must
+contain `metrics.json` and `predictions.jsonl`. Run, for example:
+
+```powershell
+.venv/Scripts/python.exe scripts/analyze.py --config configs/analysis.example.json --output runs/analysis/results.json
+```
+
+The example paths are placeholders; replace them before running. The CLI was
+checked with synthetic test fixtures, not completed research runs. It requires
+the data manifest, complete matching predictions and the training provenance
+recorded by this version of the evaluator. Evaluations from PR #10's original
+evaluator must be rerun using the saved trusted checkpoints. The output reports
+10,000 paired bootstrap replicates by default, per-seed effects and percentile
+intervals; intervals describe test-input uncertainty conditional on the
+programs and fitted models. The primary gains compare State with Direct and
+Filler on held-out functions; seen gains and gap reductions are secondary.
+An advantage requires both held-out interval lower bounds and each seed's two
+held-out gains to be positive. The analysis does not perform interventions.
+Each input stratum must contain at least two distinct strings. Verify the
+training environment for each run using its `run.json`; the analysis checks
+training configuration and source hashes, not the training runtime versions.
+
 ## Development
 
 ```sh

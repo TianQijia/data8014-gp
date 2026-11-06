@@ -271,6 +271,9 @@ def evaluate_checkpoint(
                 ).strip()
             except (subprocess.SubprocessError, FileNotFoundError):
                 return None
+        training_config = json.loads(json.dumps(checkpoint["config"]))
+        training_config.get("training", {}).pop("seed", None)
+        config_bytes = json.dumps(training_config, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
         metrics = {
             "schema_version": 1, "status": "completed", "condition": condition,
             "started_at": started, "completed_at": datetime.now(timezone.utc).isoformat(),
@@ -279,7 +282,11 @@ def evaluate_checkpoint(
             "data_manifest_sha256": actual_manifest_hash,
             "predictions_sha256": sha256_file(output / "predictions.jsonl"),
             "training_step": checkpoint.get("step"),
+            "training_max_steps": checkpoint["config"].get("training", {}).get("max_steps"),
             "training_seed": checkpoint["config"].get("training", {}).get("seed"),
+            "training_data_sha256": checkpoint.get("data_sha256"),
+            "training_source_sha256": checkpoint.get("source_sha256"),
+            "training_config_sha256": hashlib.sha256(config_bytes).hexdigest(),
             "command": [sys.executable, *sys.argv],
             "code_revision": git("rev-parse", "HEAD"),
             "code_status": git("status", "--porcelain", "--untracked-files=normal"),
