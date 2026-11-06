@@ -76,3 +76,41 @@ use the same environment for paired conditions. The repository scripts can be
 run directly from the repository root; `pip install -e .` is not required and
 may replace image packages. The checked-in lock is a reproducible baseline,
 not evidence that a reused cloud image matches it.
+
+## Bounded pilot runner
+
+`scripts/run_pilot.py` is a locally tested runner for a Linux host; cloud GPU,
+AFS and Linux process-group behavior still need platform validation. It starts
+the requested training condition, pauses at the given step, verifies its
+checkpoint, resumes to the configured budget, then evaluates on seen
+validation data. For example, after setting the variables to verified local
+values on the host:
+
+```bash
+python "$RUNNER_CHECKOUT/scripts/run_pilot.py" --repo "$TRAIN_CHECKOUT" --revision "$TRAIN_SHA" \
+  --root "$AFS_ROOT" --data "$DATA_DIR" --run "$RUN_DIR" --config configs/pilot.json \
+  --manifest-sha256 "$MANIFEST_SHA256" --condition state --seed 17 --pause-step 100 \
+  --budget-seconds 1500 --grace-seconds 45 --image "$IMAGE_URI"
+```
+
+Use an existing, independently verified persistent root, a data directory and
+new run directory beneath it, and the SHA-256 of the intended data manifest.
+The data directory must contain `manifest.json`, `train_broad.jsonl` and
+`validation_seen.jsonl`.
+The runner resolves paths and rejects data/run overlap, checkout/run overlap
+and paths outside the specified root; it cannot verify that the root is AFS.
+It reuses the current Python environment and never installs packages. The
+image URI is caller-supplied and must be checked against platform metadata.
+
+The process budget includes preflight, training, checkpoint checks and
+evaluation, with the grace period inside the budget. The supervisor sends
+SIGTERM to the worker process group, then SIGKILL at the end of the remaining
+grace. Storage stalls or platform failures can still prevent a checkpoint or
+timely process termination; set an independent platform resource deadline.
+An interrupted run with a trusted `last.pt` can be retried with the same
+arguments and `--resume`. If training already completed, resume only creates
+a new evaluation directory and never rewrites the completed checkpoint.
+Keep the exact training checkout and revision: adding a runner to the old
+checkout changes the source fingerprint and prevents checkpoint resumption.
+Logs and failure details are saved in a sibling directory and can contain
+private paths and image identifiers; do not commit them.

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "description": "Single compatibility pilot; evaluation is validation_seen only and is not a held-out generalization result.",
+  "code_revision": "a1de053e5daf97c6c6f993ad860cd53e1ba40206",
+  "code_checkout": "Sparse shallow copy, clean at launch; full repository not transferred.",
+  "configuration": {
+    "training_config": "configs/pilot.json",
+    "training_config_sha256": "786c7ad8fb2d10f1c4ff3792288fefc7c8dfc3bc753c80305b902f246c48a7d3",
+    "data_config": "configs/data-pilot.json",
+    "data_config_sha256": "7ecae67b26e9651d5b1c814dbf3224af1d329cd5de48428b7a145f087f8a8f45",
+    "training_seed": 17,
+    "data_seed": 8014,
+    "condition": "state",
+    "batch_size": 128,
+    "max_steps": 2000,
+    "precision": "bf16",
+    "checkpoint_every": 100
+  },
+  "environment": {
+    "gpu": "NVIDIA H100 80GB SXM5",
+    "gpu_count": 1,
+    "vcpu": 4,
+    "ram_gib": 64,
+    "image": "registry.cn-sh-01g.sensecore.cn/lepton-trainingjob/ngc-pytorch:25.06-cu12.9-py3.12-ubuntu24.04",
+    "python": "3.12.3",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "torch_cuda_build": "12.9",
+    "numpy": "1.26.4",
+    "tqdm": "4.67.1",
+    "qualification": "Image dependencies differ from the project lockfile; this is a compatibility pilot."
+  },
+  "data": {
+    "train_broad_count": 8192,
+    "train_broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "validation_seen_count": 1620,
+    "validation_seen_sha256": "382f9ddf8cda5d177e8b13448bfe04871884e828d75b4036a5d32c9c09afb4c2",
+    "manifest_sha256": "19ac489a423ed7a9496aa5514f04589cca91d436f4c71f1370c5c88eb7b43165"
+  },
+  "checkpoint": {
+    "pause": {
+      "status": "paused",
+      "step": 100,
+      "evidence": "First training phase log records paused at step 100; orchestration checked that last.pt existed before resuming.",
+      "sha256": null,
+      "hash_limitation": "The same last.pt was subsequently overwritten at step 2000; no 100-step hash was recorded."
+    },
+    "final": {
+      "status": "completed",
+      "step": 2000,
+      "sha256": "be0cae6da991679b670af07574ba0f916f417309bcf54c74c1fd2164743102c5"
+    }
+  },
+  "training": {
+    "final_logged_step": 2000,
+    "loss": 0.18618056178092957,
+    "answer_loss": 0.1210249587893486,
+    "auxiliary_loss": 0.06515561044216156,
+    "tokens": 12825001,
+    "reported_elapsed_seconds": 48.55982933193445,
+    "metrics_jsonl_sha256": "cd441749c285ce008acc4b4c019fecddade9ae32089b3e3cb8bfbbf14733c31f"
+  },
+  "validation_seen": {
+    "weighting": "Dataset-provided weights; each of program lengths 1-4 contributes weight 0.25.",
+    "count": 1620,
+    "answer_exact_match": 0.5109953703703703,
+    "format_valid_rate": 0.912037037037037,
+    "eos_rate": 0.9765625,
+    "by_program_length": {
+      "1": {
+        "count": 108,
+        "weight_sum": 0.25,
+        "answer_exact_match": 0.8240740740740741
+      },
+      "2": {
+        "count": 216,
+        "weight_sum": 0.25,
+        "answer_exact_match": 0.6990740740740741
+      },
+      "3": {
+        "count": 432,
+        "weight_sum": 0.25,
+        "answer_exact_match": 0.36342592592592593
+      },
+      "4": {
+        "count": 864,
+        "weight_sum": 0.25,
+        "answer_exact_match": 0.15740740740740738
+      }
+    },
+    "metrics_json_sha256": "b0936261ed689d760efb54e37515e48acdf3cfcc4701043f5a865cea1c66a6e3",
+    "predictions_sha256": "339c5981eb430f3c247a3ff12f6a2d9081bc584e097f2c8f07280451b201314c",
+    "reported_source_sha256": "25bb445ba6bac22839a75610c0ddc5ac3631070a79f20559bd335b6d5d98a7bb",
+    "metadata_hash_crosscheck": "Computed checkpoint, manifest, seen data and predictions hashes matched the evaluation metadata."
+  },
+  "resources": {
+    "job_created_local": "2026-11-06T16:26:38+08:00",
+    "job_terminal_update_local": "2026-11-06T16:28:18+08:00",
+    "job_status": "succeeded",
+    "script_elapsed_seconds": 67,
+    "pause_phase_wall_seconds": 4.754707098007202,
+    "resume_phase_wall_seconds": 46.9864362552762,
+    "validation_phase_wall_seconds": 2.7461276799440384,
+    "peak_training_torch_allocated_bytes": 348195840,
+    "peak_training_torch_reserved_bytes": 413138944,
+    "timing_note": "Phase timings, training cumulative elapsed, and job lifecycle are measured over different intervals."
+  },
+  "scope": "No held-out evaluation, hyperparameter tuning, or additional training was run. Raw outputs remain in cloud storage.",
+  "commands": {
+    "data_generation": "python scripts/generate_data.py --config configs/data-pilot.json --output <data_dir>",
+    "pause": "python scripts/train.py --config configs/pilot.json --data <data_dir>/train_broad.jsonl --condition state --output <run_dir> --device cuda --stop-after 100",
+    "resume": "python scripts/train.py --config configs/pilot.json --data <data_dir>/train_broad.jsonl --condition state --output <run_dir> --device cuda --resume",
+    "validation": "python scripts/evaluate.py --checkpoint <run_dir>/last.pt --data <data_dir>/validation_seen.jsonl --output <run_dir>/validation --device cuda --batch-size 64"
+  }
+}
