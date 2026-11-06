@@ -15,6 +15,8 @@ The [small handoff summary](formal-state-seed23-handoff.json) records cloud-repo
 full-precision overall EM, frozen identity, environment and artifact hashes. The original
 metrics, predictions, checkpoint and completion marker remain in the cloud and have not
 been independently rehashed locally. The configuration hash is an expected identity.
+The original handoff bytes have SHA-256 `0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1`;
+the Git blob has SHA-256 `b32e984401841cdf008b5802d2c7b75175de0c17f264e95aefbdf3fa52639122` after line-ending normalization.
 This single completed run does not establish that the nine-run gate passed.
 
 ## Three-condition 5,000-step pilot

@@ -565,7 +565,7 @@
 
 - **完成证据（S03直接交接）：**State seed23达到30000步并完成三项预定验证，runner输出 `MILESTONE_COMPLETE` / `PILOT_OK`，平台于2026-11-06 20:23:15（北京时间）成功终态。这是正式F0九格中的首个完成格，计1/9；`PILOT_OK`为runner通用前缀，不改为pilot分类。
 - **随后补齐的指标/环境（S03/S17）：**train_broad EM `1.0`、validation_seen EM `0.9998914930555555`、validation_broad EM `0.9984493266828337`；云方核验三个metrics与predictions哈希均与complete一致，checkpoint/source revision/manifest一致，step/max30000。实际GPU报告NVIDIA H100 80GB HBM3、81559MiB、driver580.95.05；这些字段不能代替尚未交接的完整per-run软件环境。
-- **工件身份与本机范围：**checkpoint SHA-256 `aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d`，complete.json SHA-256 `bf038f0192e3f7b01601020fba6e6d425d51f1bb0b636b58541153ee83173f5f` 均由云方报告。本机已读S17去标识小摘要，字节SHA `0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1`；source/revision/manifest与F0一致，配置字段是expected值。S17只有step30000，无max_steps字段，后者来自F0与云交接；原checkpoint/complete/三metrics/预测未在本机，摘要未列各metrics/predictions具体哈希，不能把云核验转述写成本机原件复算。
+- **工件身份与本机范围：**checkpoint SHA-256 `aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d`，complete.json SHA-256 `bf038f0192e3f7b01601020fba6e6d425d51f1bb0b636b58541153ee83173f5f` 均由云方报告。本机已读S17去标识小摘要，原交接文件字节SHA `0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1`；Git规范化换行后的blob字节SHA为 `b32e984401841cdf008b5802d2c7b75175de0c17f264e95aefbdf3fa52639122`；source/revision/manifest与F0一致，配置字段是expected值。S17只有step30000，无max_steps字段，后者来自F0与云交接；原checkpoint/complete/三metrics/预测未在本机，摘要未列各metrics/predictions具体哈希，不能把云核验转述写成本机原件复算。
 - **其他状态与下一边界：**云方同时报告其余格仍在运行或排队；本条未逐项确认seed11恢复训练。完整九格及环境审计核验后才进行formal seen gate；test尚未运行。E68 State23资源侧录发生在较早训练窗口，不因本次完成而改归评估采样。
 
 ## 保留下来的结果与工件
