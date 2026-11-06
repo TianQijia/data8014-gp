@@ -5,6 +5,7 @@
 - [实验决策与证据](study-decisions.md)：研究选择、依据和解释边界。
 - [正式结果解读](formal-results.md)：逐种子结果、配对区间和结论范围。
 - [检查点备份索引](checkpoint-backup.md)：云端哈希与本地备份状态。
+- [Posthoc 诊断规格](posthoc-diagnostics-v1-spec.md)：误差分解及正确前缀面板的固定口径。
 - [后续研究路线](next-steps-roadmap.md)：按优先级整理的问题、最小实验与启动条件。
 - [GPU 与 CPU 资源记录](resource-usage.md)：有限采样、口径及原始证据缺口。
 - [历史恢复索引](history-recovery-index.md)：来源、已恢复内容和待核实事项。
