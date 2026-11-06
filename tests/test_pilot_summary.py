@@ -778,6 +778,44 @@ def test_final_budget_accepts_completed_status(synthetic_run):
     assert pilot_summary._unchanged(run, record)
 
 
+@pytest.mark.parametrize("case", ["valid", "missing_target", "missing_history_step", "mismatched_final",
+                                  "late_insertion", "negative_checkpoint", "disconnected_history"])
+def test_25k_runner_plan_binds_required_steps_and_amendment_history(synthetic_run, case):
+    run, config_sha = synthetic_run
+    add_second_milestone(run, 25000)
+    path = run.parent / ".state.pilot-plan.json"
+    plan = json.loads(path.read_text(encoding="utf-8"))
+    original = plan["milestones"]
+    amended = [5000, 10000, 20000, 25000, 30000]
+    plan["milestones"] = amended
+    plan["history"] = [{"previous": original, "updated": amended, "checkpoint_step": 20000}]
+    required = [5000, 10000, 20000, 25000]
+    if case == "missing_target":
+        plan["milestones"], plan["history"] = original, []
+    elif case == "missing_history_step":
+        required.insert(2, 15000)
+    elif case == "mismatched_final":
+        plan["history"][0]["updated"] = [5000, 10000, 20000, 25000, 27000, 30000]
+    elif case == "late_insertion":
+        plan["history"][0]["checkpoint_step"] = 25000
+    elif case == "negative_checkpoint":
+        plan["history"][0]["checkpoint_step"] = -1
+    elif case == "disconnected_history":
+        plan["history"].insert(0, {"previous": original, "updated": [5000, 10000, 15000, 20000, 30000],
+                                   "checkpoint_step": 10000})
+    path.write_text(json.dumps(plan), encoding="utf-8")
+    record, paths = pilot_summary.inspect_run("state", run, REVISION, MANIFEST_SHA, TRAIN_SHA, config_sha,
+                                               step=25000, required_steps=required)
+    if case == "valid":
+        assert record["status"] == "complete" and paths
+        assert record["runner_plan"]["predeclaration_time"] == "not independently verified"
+        assert pilot_summary._unchanged(run, record)
+        path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+        assert not pilot_summary._unchanged(run, record)
+    else:
+        assert record["status"] != "complete" and not paths
+
+
 @pytest.mark.parametrize("earlier_passed,expected", [(True, 10000), (False, None)])
 def test_two_observations_send_complete_history_and_sanitize_decision(summary_inputs, monkeypatch, earlier_passed, expected):
     repo, runs, data, audit, protocol = summary_inputs
@@ -927,7 +965,8 @@ def test_approved_25k_amendment_checks_all_history_and_records_protocol(summary_
         if script == "check_pilot_gate.py":
             rows = json.loads(Path(args[args.index("--observations") + 1]).read_text(encoding="utf-8"))["observations"]
             calls.extend(row["step"] for row in rows)
-            assert args[args.index("--protocol") + 1] == protocol
+            snapshot = Path(args[args.index("--protocol") + 1])
+            assert snapshot != protocol and snapshot.read_bytes() == protocol.read_bytes()
             base = result["value"]["observations"][0]
             history = []
             for step in (5000, 10000, 20000, 25000):
@@ -972,3 +1011,29 @@ def test_protocol_changed_during_gate_discards_result(summary_inputs, monkeypatc
     assert result["status"] == "partial" and result["gate"]["reason"] == "protocol_changed_during_summary"
     assert result["gate"].get("selected_step") is None
     assert all("metrics" not in item for item in result["conditions"].values())
+
+
+def test_gate_uses_validated_snapshot_if_external_protocol_temporarily_changes(summary_inputs, monkeypatch, tmp_path):
+    repo, runs, data, audit, _ = summary_inputs
+    protocol = tmp_path / "amended.json"
+    amended_protocol(repo, protocol)
+    approved = protocol.read_bytes()
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    def tool(repo, script, args, output):
+        result = fake_tool(repo, script, args, output)
+        if script == "check_pilot_gate.py":
+            snapshot = Path(args[args.index("--protocol") + 1])
+            protocol.write_text('{"pilot": {"validation_gate": {"seen_overall_min": 0}}}', encoding="utf-8")
+            assert snapshot.read_bytes() == approved
+            protocol.write_bytes(approved)
+            base = result["value"]["observations"][0]
+            history = []
+            for step in (5000, 10000, 20000, 25000):
+                row = json.loads(json.dumps(base))
+                row["step"] = step
+                history.append(row)
+            result["value"].update(observations=history, selected_step=10000)
+        return result
+    monkeypatch.setattr(pilot_summary, "_run_tool", tool)
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=25000)
+    assert result["status"] == "complete" and result["gate"]["selected_step"] == 10000

@@ -43,7 +43,7 @@ def _json(path):
         return json.load(handle)
 
 
-def _protocol_document(path):
+def _protocol_document(data):
     """Reject ambiguous duplicate keys and non-JSON numeric constants."""
     def unique(pairs):
         result = {}
@@ -54,14 +54,15 @@ def _protocol_document(path):
         return result
     def invalid_constant(value):
         raise ValueError("invalid protocol number")
-    with Path(path).open(encoding="utf-8") as handle:
-        return json.load(handle, object_pairs_hook=unique, parse_constant=invalid_constant)
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant)
 
 
 def _approved_protocol(path, frozen_path):
     """Accept frozen bytes or the one approved 25k observation insertion."""
-    actual_sha, frozen_sha = sha256(path), sha256(frozen_path)
-    actual, frozen = _protocol_document(path), _protocol_document(frozen_path)
+    actual_bytes, frozen_bytes = Path(path).read_bytes(), Path(frozen_path).read_bytes()
+    actual_sha = hashlib.sha256(actual_bytes).hexdigest()
+    frozen_sha = hashlib.sha256(frozen_bytes).hexdigest()
+    actual, frozen = _protocol_document(actual_bytes), _protocol_document(frozen_bytes)
     if actual_sha == frozen_sha:
         return actual, actual_sha, frozen_sha, []
     expected = json.loads(json.dumps(frozen, allow_nan=False))
@@ -195,7 +196,7 @@ def _training_metrics(run, step=5000):
             **{key: _number(last.get(key)) for key in ("step", "loss", "answer_loss", "auxiliary_loss", "tokens")}}
 
 
-def _runner_plan(run, expected_revision, manifest_sha, config_sha, condition, device):
+def _runner_plan(run, expected_revision, manifest_sha, config_sha, condition, device, required_steps):
     plan_path = safe_child(run.parent, f".{run.name}.pilot-plan.json")
     plan = _json(plan_path)
     milestones = plan.get("milestones")
@@ -204,17 +205,26 @@ def _runner_plan(run, expected_revision, manifest_sha, config_sha, condition, de
         plan.get("seed") != 17 or plan.get("device") != device or
         type(plan.get("eval_batch_size")) is not int or plan["eval_batch_size"] < 1 or not isinstance(milestones, list) or
         any(type(step) is not int for step in milestones) or milestones != sorted(set(milestones)) or
-        not {5000, 10000, 20000, 30000}.issubset(milestones) or milestones[0] != 5000 or milestones[-1] != 30000):
+        not {5000, 10000, 20000, 30000}.issubset(milestones) or not set(required_steps).issubset(milestones) or
+        milestones[0] != 5000 or milestones[-1] != 30000 or not isinstance(plan.get("history"), list)):
         raise ValueError("runner plan mismatch")
     history = []
-    for item in plan.get("history", []):
+    previous_update = None
+    for item in plan["history"]:
+        if not isinstance(item, dict):
+            raise ValueError("invalid runner plan history")
         old, new, step = item.get("previous"), item.get("updated"), item.get("checkpoint_step")
-        if (not isinstance(old, list) or not isinstance(new, list) or type(step) is not int or
+        if (not isinstance(old, list) or not isinstance(new, list) or type(step) is not int or not 0 <= step < 30000 or
             any(type(n) is not int for n in old + new) or old != sorted(set(old)) or new != sorted(set(new)) or
-            not set(old).issubset(new) or any(n <= step for n in set(new) - set(old))):
+            not set(old) < set(new) or any(n <= step for n in set(new) - set(old)) or
+            (previous_update is not None and old != previous_update)):
             raise ValueError("invalid runner plan history")
         history.append({"previous": old, "updated": new, "checkpoint_step": step})
+        previous_update = new
+    if history and history[-1]["updated"] != milestones:
+        raise ValueError("runner plan history does not match milestones")
     return {"sha256": sha256(plan_path), "milestones": milestones, "history": history,
+            "predeclaration_time": "not independently verified",
             "eval_batch_size": _number(plan.get("eval_batch_size"))}
 
 
@@ -284,7 +294,7 @@ def _attempts(run):
     return attempts
 
 
-def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, config_sha, *, step=5000, current_step=None):
+def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, config_sha, *, step=5000, current_step=None, required_steps=None):
     """Verify a milestone; only the current paused checkpoint must match last.pt."""
     run = Path(run)
     current_step = step if current_step is None else current_step
@@ -331,7 +341,8 @@ def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, conf
         record.update(evidence)
         source_sha = evidence["training_source_sha256"]
         record["runner_plan"] = _runner_plan(run, expected_revision, manifest_sha, config_sha, condition,
-                                             evidence["initial_training_environment"]["device"])
+                                             evidence["initial_training_environment"]["device"],
+                                             set(required_steps or ()) | {step})
         try:
             record["training_metrics"] = _training_metrics(run, step)
         except (OSError, ValueError, KeyError, TypeError):
@@ -408,6 +419,7 @@ def _unchanged(run, record):
         marker_path = safe_child(marker_dir, "complete.json")
         if (sha256(safe_child(run, "status.json")) != record["status_json_sha256"] or
             sha256(safe_child(run, "run.json")) != record["run_json_sha256"] or
+            sha256(safe_child(run.parent, f".{run.name}.pilot-plan.json")) != record["runner_plan"]["sha256"] or
             sha256(marker_path) != record["marker_sha256"]):
             return False
         marker = _json(marker_path)
@@ -526,7 +538,7 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
     paths = {}
     for condition in CONDITIONS:
         try:
-            kwargs = {} if step == 5000 else {"step": step}
+            kwargs = {} if step == 5000 else {"step": step, "required_steps": observation_steps}
             record, found = inspect_run(condition, runs[condition], expected_revision, manifest_sha, train_sha, config_sha, **kwargs)
             if inputs_valid and record.get("status") == "complete":
                 if (record.get("training_source_sha256") != report["inputs"]["audit_source_sha256"] or
@@ -544,7 +556,7 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
         for condition in CONDITIONS:
             try:
                 record, found = inspect_run(condition, runs[condition], expected_revision, manifest_sha, train_sha, config_sha,
-                                            step=previous, current_step=step)
+                                            step=previous, current_step=step, required_steps=observation_steps)
                 if inputs_valid and record.get("status") == "complete":
                     if (record.get("training_source_sha256") != report["inputs"]["audit_source_sha256"] or
                         record.get("training_config_sha256") != expected_canonical or
@@ -615,12 +627,21 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
             if observation_steps and all(all_paths[n][c] for n in observation_steps for c in CONDITIONS) and not _file_unchanged(protocol, protocol_sha):
                 report["gate"] = {"status": "failed", "reason": "protocol_changed_during_summary"}
             elif observation_steps and all(all_paths[n][c] for n in observation_steps for c in CONDITIONS):
+                protocol_snapshot = temp / "protocol.json"
+                try:
+                    protocol_snapshot.write_bytes(protocol.read_bytes())
+                    protocol_snapshot_valid = _file_unchanged(protocol_snapshot, protocol_sha)
+                except OSError:
+                    protocol_snapshot_valid = False
+                if not protocol_snapshot_valid:
+                    report["gate"] = {"status": "failed", "reason": "protocol_changed_during_summary"}
+                    return report
                 observations = {"observations": [{"step": n, "runs": {c: {k: str(v) for k, v in all_paths[n][c].items()} for c in CONDITIONS}}
                                                 for n in observation_steps]}
                 obs = temp / "observations.json"
                 obs.write_text(json.dumps(observations), encoding="utf-8")
                 result = _run_tool(repo, "check_pilot_gate.py", ["--manifest", data / "manifest.json", "--isolation-report", audit,
-                                   "--protocol", protocol, "--observations", obs], temp / "gate.json")
+                                   "--protocol", protocol_snapshot, "--observations", obs], temp / "gate.json")
                 if result["status"] == "complete":
                     try:
                         value = result["value"]
