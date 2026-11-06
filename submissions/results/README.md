@@ -4,6 +4,13 @@ Start with the [experiment ledger](experiment-ledger.md) for completed and
 ongoing cloud runs, known limitations and work that can be assigned without
 cloud access. Update it when verified results or resource status change.
 
+## Three-condition 5,000-step pilot
+
+The cloud handoff includes a [full-precision evaluation and training summary](pilot-a3a5d1ce-5000-summary.json)
+and a [quick gate and matched-cell summary](pilot-a3a5d1ce-5000-quick.json).
+The latter rounds some values to six decimals. See the ledger for how the
+handoff was cross-checked and for the limits of cloud-only source artifacts.
+
 ## Earlier State-only pilot
 
 [The seed-17 summary](pilot-a1de053-seed17-summary.json) records commands,
