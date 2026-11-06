@@ -2,7 +2,9 @@
 
 Start with the [experiment ledger](experiment-ledger.md) for completed and
 ongoing cloud runs, known limitations and work that can be assigned without
-cloud access. Update it when verified results or resource status change.
+cloud access. Update it when verified results or resource status change. The
+[study decisions](study-decisions.md) explain the evidence, choices and limits
+for later reports and presentations.
 
 ## Three-condition 5,000-step pilot
 
