@@ -34,7 +34,7 @@ def _hash(value, label):
     return value
 
 
-def _load_evaluation(directory, condition, seed, split):
+def _load_evaluation(directory, condition, seed, split, *, require_complete=True):
     directory = Path(directory)
     metrics_path, predictions_path = directory / "metrics.json", directory / "predictions.jsonl"
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
@@ -42,8 +42,9 @@ def _load_evaluation(directory, condition, seed, split):
         raise ValueError(f"Wrong evaluation status, condition or seed: {directory}")
     for key in ("checkpoint_sha256", "data_sha256", "data_manifest_sha256", "predictions_sha256", "training_data_sha256", "training_source_sha256", "training_config_sha256", "source_sha256"):
         _hash(metrics.get(key), key)
-    if (type(metrics.get("training_step")) is not int or metrics["training_step"] < 1 or
-        metrics["training_step"] != metrics.get("training_max_steps")):
+    if (type(metrics.get("training_step")) is not int or type(metrics.get("training_max_steps")) is not int or
+        metrics["training_step"] < 1 or metrics["training_step"] > metrics["training_max_steps"] or
+        (require_complete and metrics["training_step"] != metrics["training_max_steps"])):
         raise ValueError(f"Incomplete training checkpoint: {directory}")
     if sha256(predictions_path) != metrics["predictions_sha256"]:
         raise ValueError(f"Prediction hash mismatch: {directory}")

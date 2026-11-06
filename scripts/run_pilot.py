@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import signal
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -83,6 +84,76 @@ def read_status(run, expected, step):
         raise ValueError(f"expected {expected} at step {step}; got {status.get('status')} at {status.get('step')}")
 
 
+def acquire_runner_lock(run, root):
+    """Use a separate lock from the trainer so evaluation cannot race a resume."""
+    path = run.parent / f".{run.name}.pilot-runner.lock"
+    if not within(path.resolve(strict=False), root):
+        raise ValueError("runner lock escapes approved root")
+    handle = path.open("a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            handle.seek(0)
+            if not handle.read(1):
+                handle.write(b"0"); handle.flush()
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        raise RuntimeError("another pilot runner owns this run directory")
+    return handle
+
+
+def milestone_path(run, step):
+    directory = run / "milestones" / f"step-{step:06d}"
+    if not within(directory.resolve(strict=False), run):
+        raise ValueError("milestone directory escapes run directory")
+    return directory
+
+
+def milestone_child(directory, name):
+    if not isinstance(name, str) or Path(name).name != name:
+        raise ValueError("invalid milestone artifact path")
+    path = (directory / name).resolve(strict=True)
+    if not within(path, directory):
+        raise ValueError("milestone artifact escapes its directory")
+    return path
+
+
+def validate_milestone(directory, step, maximum, data, condition, seed, current_sha=None, record=None):
+    """Revalidate checkpoint, both evaluations and hashes before advancing."""
+    if record is None:
+        marker = milestone_child(directory, "complete.json")
+        record = json.loads(marker.read_text(encoding="utf-8"))
+    if record.get("step") != step or record.get("max_steps") != maximum:
+        raise ValueError(f"invalid milestone marker at step {step}")
+    snapshot = milestone_child(directory, record.get("checkpoint_file"))
+    snapshot_sha = digest(snapshot)
+    if snapshot_sha != record.get("checkpoint_sha256") or (current_sha is not None and snapshot_sha != current_sha):
+        raise ValueError(f"checkpoint mismatch at milestone {step}")
+    for label in ("validation_seen", "validation_broad", "train_broad"):
+        entry = record.get("evaluations", {}).get(label, {})
+        evaluation = milestone_child(directory, entry.get("directory"))
+        if not evaluation.is_dir():
+            raise ValueError(f"invalid {label} directory at milestone {step}")
+        metrics_path = milestone_child(evaluation, "metrics.json")
+        prediction_path = milestone_child(evaluation, "predictions.jsonl")
+        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+        expected = {"status": "completed", "condition": condition, "training_seed": seed,
+                    "training_step": step, "training_max_steps": maximum,
+                    "checkpoint_sha256": snapshot_sha, "data_sha256": digest(data / f"{label}.jsonl"),
+                    "data_manifest_sha256": digest(data / "manifest.json"),
+                    "predictions_sha256": digest(prediction_path)}
+        if (any(metrics.get(key) != value for key, value in expected.items()) or
+            entry.get("metrics_sha256") != digest(metrics_path) or
+            entry.get("predictions_sha256") != expected["predictions_sha256"]):
+            raise ValueError(f"invalid {label} evaluation at milestone {step}")
+    return record
+
+
 def worker(args):
     """All preflight and phases run under the supervisor's shared deadline."""
     stopped = []
@@ -91,6 +162,7 @@ def worker(args):
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, request_stop)
     log_dir = None
+    lock_handle = None
     def log(message):
         print(message, flush=True)
         if log_dir is not None:
@@ -131,15 +203,19 @@ def worker(args):
         manifest = data / "manifest.json"
         train = data / "train_broad.jsonl"
         validation = data / "validation_seen.jsonl"
-        for path in (manifest, train, validation):
+        validation_broad = data / "validation_broad.jsonl"
+        for path in (manifest, train, validation, validation_broad):
             if not within(path.resolve(strict=True), data) or not path.is_file():
                 raise ValueError("data files must resolve inside the data directory")
         if not re.fullmatch(r"[0-9a-f]{64}", args.manifest_sha256) or digest(manifest) != args.manifest_sha256:
             raise ValueError("manifest SHA-256 differs from requested dataset")
         training = json.loads(config.read_text(encoding="utf-8"))["training"]
         maximum = training["max_steps"]
-        if type(maximum) is not int or not 0 < args.pause_step < maximum:
-            raise ValueError("pause step must be positive and less than config max_steps")
+        pauses = args.pause_step or [100]
+        if (type(maximum) is not int or not pauses or any(type(x) is not int or not 0 < x < maximum for x in pauses)
+            or pauses != sorted(set(pauses))):
+            raise ValueError("pause steps must be strictly increasing, positive and less than config max_steps")
+        milestones = pauses + [maximum]
         if args.resume:
             if not run.is_dir():
                 raise ValueError("resume requires an existing run directory")
@@ -148,10 +224,51 @@ def worker(args):
         run.parent.mkdir(parents=True, exist_ok=True)
         if not within(run.parent.resolve(strict=True), root) and run.parent != root:
             raise ValueError("run parent escaped the approved root")
+        lock_handle = acquire_runner_lock(run, root)
+        plan_path = run.parent / f".{run.name}.pilot-plan.json"
+        if not within(plan_path.resolve(strict=False), root):
+            raise ValueError("runner plan escapes approved root")
+        fixed = {"revision": args.revision, "config_sha256": digest(config),
+                 "manifest_sha256": args.manifest_sha256, "condition": args.condition, "seed": args.seed,
+                 "device": args.device, "eval_batch_size": args.eval_batch_size}
+        plan = {**fixed, "milestones": milestones, "history": []}
+        write_plan = False
+        if plan_path.exists():
+            existing = json.loads(plan_path.read_text(encoding="utf-8"))
+            if any(existing.get(key) != value for key, value in fixed.items()):
+                raise ValueError("runner plan differs from predeclared training inputs")
+            old = existing.get("milestones")
+            history = existing.get("history", [])
+            if (not isinstance(old, list) or not old or old != sorted(set(old)) or old[-1] != maximum
+                or not isinstance(history, list)):
+                raise ValueError("existing runner plan is invalid")
+            if old != milestones:
+                if not args.resume:
+                    raise ValueError("runner plan changes require --resume")
+                if not set(old).issubset(milestones):
+                    raise ValueError("runner plan cannot remove existing milestones")
+                current_step = checkpoint(run, repo, config, data, args.condition, args.seed, args.device)
+                additions = set(milestones) - set(old)
+                if not additions or any(point <= current_step for point in additions):
+                    raise ValueError("new milestones must be after the current checkpoint step")
+                history = history + [{"previous": old, "updated": milestones, "checkpoint_step": current_step,
+                                      "changed_at": datetime.now(timezone.utc).isoformat()}]
+                plan["history"] = history
+                write_plan = True
+            else:
+                plan = existing
+        else:
+            write_plan = True
+        if write_plan:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=run.parent, delete=False) as handle:
+                temporary_plan = Path(handle.name)
+                json.dump(plan, handle, sort_keys=True); handle.flush(); os.fsync(handle.fileno())
+            os.replace(temporary_plan, plan_path)
         log_dir = Path(tempfile.mkdtemp(prefix=f".{run.name}-pilot-", dir=run.parent))
         if not within(log_dir.resolve(strict=True), root):
             raise ValueError("log directory escaped the approved root")
         log(f"PILOT_LOG_DIR {log_dir}")
+        log(f"MILESTONE_PLAN {plan_path} milestones={milestones}")
         log("Declared image (verify against platform): " + args.image)
         log(f"revision={args.revision} manifest_sha256={args.manifest_sha256} repo={repo} data={data} run={run}")
         log("RUNNER_OPTIONS " + json.dumps({**vars(args), "runner_sha256": digest(Path(__file__)),
@@ -170,32 +287,70 @@ def worker(args):
         base = [sys.executable, "-u", "scripts/train.py", "--config", str(config), "--data", str(train),
                 "--condition", args.condition, "--output", str(run), "--device", args.device, "--seed", str(args.seed)]
         step = checkpoint(run, repo, config, data, args.condition, args.seed, args.device) if args.resume else 0
-        if step < args.pause_step:
-            phase("pause", base + (["--resume"] if args.resume else []) + ["--stop-after", str(args.pause_step)], repo)
-            step = checkpoint(run, repo, config, data, args.condition, args.seed, args.device)
-            read_status(run, "paused", args.pause_step)
-            if step != args.pause_step:
-                raise ValueError("pause checkpoint does not match requested step")
-            log(f"CHECKPOINT_PAUSED step={step} sha256={digest(run / 'last.pt')}")
-        if step < maximum:
-            phase("resume", base + ["--resume"], repo)
-            step = checkpoint(run, repo, config, data, args.condition, args.seed, args.device)
-            read_status(run, "completed", maximum)
-        if step != maximum:
-            raise ValueError("final checkpoint does not match the configured budget")
-        log(f"CHECKPOINT_FINAL step={step} sha256={digest(run / 'last.pt')}")
-        # Do not overwrite a previous evaluation, including a failed one.
-        evaluation = run / ("validation-" + log_dir.name.rsplit("-", 1)[-1])
-        phase("validation", [sys.executable, "-u", "scripts/evaluate.py", "--checkpoint", str(run / "last.pt"),
-                             "--data", str(validation), "--output", str(evaluation), "--device", args.device,
-                             "--batch-size", str(args.eval_batch_size)], repo)
-        metrics_path = (evaluation / "metrics.json").resolve(strict=True)
-        if not within(metrics_path, run):
-            raise ValueError("evaluation metrics escaped run directory")
-        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-        if metrics.get("status") != "completed" or metrics.get("training_step") != maximum or metrics.get("checkpoint_sha256") != digest(run / "last.pt"):
-            raise ValueError("evaluation did not complete on the expected checkpoint")
-        log(f"PILOT_OK checkpoint_step={step} evaluation={evaluation}")
+        live_sha = digest(run / "last.pt") if args.resume else None
+        for index, target in enumerate(milestones):
+            if live_sha is not None:
+                if (checkpoint(run, repo, config, data, args.condition, args.seed, args.device) != step or
+                    digest(run / "last.pt") != live_sha):
+                    raise ValueError("live checkpoint changed between milestone stages")
+            directory = milestone_path(run, target)
+            marker = directory / "complete.json"
+            if step > target:
+                if not marker.is_file():
+                    raise ValueError(f"missing completed milestone {target}; checkpoint already passed it")
+                validate_milestone(directory, target, maximum, data, args.condition, args.seed)
+                log(f"MILESTONE_VERIFIED step={target}")
+                continue
+            if step < target:
+                if marker.exists():
+                    raise ValueError(f"milestone {target} exists ahead of checkpoint")
+                command = base + (["--resume"] if step > 0 or args.resume else [])
+                if target < maximum:
+                    command += ["--stop-after", str(target)]
+                name = "pause" if index == 0 else "resume" if target == maximum else f"train-{target}"
+                phase(name, command, repo)
+                step = checkpoint(run, repo, config, data, args.condition, args.seed, args.device)
+                read_status(run, "completed" if target == maximum else "paused", target)
+                if step != target:
+                    raise ValueError(f"checkpoint does not match requested milestone {target}")
+                live_sha = digest(run / "last.pt")
+            current_sha = digest(run / "last.pt")
+            if marker.is_file():
+                validate_milestone(directory, target, maximum, data, args.condition, args.seed, current_sha)
+                log(f"MILESTONE_VERIFIED step={target}")
+                continue
+            directory.mkdir(parents=True, exist_ok=True)
+            if not within(directory.resolve(strict=True), run):
+                raise ValueError("milestone directory escaped run directory")
+            with (run / "last.pt").open("rb") as source:
+                with tempfile.NamedTemporaryFile(prefix="checkpoint-", suffix=".pt", dir=directory, delete=False) as dest:
+                    snapshot = Path(dest.name)
+                    shutil.copyfileobj(source, dest); dest.flush(); os.fsync(dest.fileno())
+            if digest(snapshot) != current_sha or digest(run / "last.pt") != current_sha:
+                raise ValueError(f"checkpoint changed while snapshotting milestone {target}")
+            log(f"CHECKPOINT_{'FINAL' if target == maximum else 'PAUSED'} step={target} sha256={current_sha}")
+            record = {"step": target, "max_steps": maximum, "checkpoint_file": snapshot.name,
+                      "checkpoint_sha256": current_sha, "evaluations": {}}
+            for label, input_path in (("validation_seen", validation), ("validation_broad", validation_broad), ("train_broad", train)):
+                evaluation = directory / f"{label}-{log_dir.name.rsplit('-', 1)[-1]}"
+                phase(f"{label}-{target}", [sys.executable, "-u", "scripts/evaluate.py", "--checkpoint", str(snapshot),
+                      "--data", str(input_path), "--output", str(evaluation), "--device", args.device,
+                      "--batch-size", str(args.eval_batch_size)], repo)
+                metrics_path = milestone_child(evaluation, "metrics.json")
+                predictions_path = milestone_child(evaluation, "predictions.jsonl")
+                record["evaluations"][label] = {"directory": evaluation.name, "metrics_sha256": digest(metrics_path),
+                                                 "predictions_sha256": digest(predictions_path)}
+            validate_milestone(directory, target, maximum, data, args.condition, args.seed, current_sha, record)
+            # Publish only after all evaluations validate; interrupted attempts remain unreferenced.
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as handle:
+                temporary_marker = Path(handle.name)
+                json.dump(record, handle, sort_keys=True); handle.flush(); os.fsync(handle.fileno())
+            os.replace(temporary_marker, marker)
+            log(f"MILESTONE_COMPLETE step={target} checkpoint_sha256={current_sha}")
+            if target < maximum:
+                log(f"PILOT_PAUSED step={target}; use --resume to advance")
+                return 0
+        log(f"PILOT_OK checkpoint_step={step} milestones={milestones}")
         return 0
     except BaseException as exc:
         if log_dir is not None:
@@ -209,6 +364,9 @@ def worker(args):
         except OSError:
             pass
         return 1
+    finally:
+        if lock_handle is not None:
+            lock_handle.close()
 
 
 def supervise(command, budget, grace, started, *, popen=subprocess.Popen, kill_group=None, clock=time.monotonic):
@@ -249,7 +407,7 @@ def main():
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--condition", choices=("direct", "state", "filler"), required=True)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--pause-step", type=int, default=100)
+    parser.add_argument("--pause-step", type=int, action="append", help="repeat for increasing intermediate milestones; default: 100")
     parser.add_argument("--budget-seconds", type=int, required=True)
     parser.add_argument("--grace-seconds", type=int, default=45)
     parser.add_argument("--eval-batch-size", type=int, default=64)

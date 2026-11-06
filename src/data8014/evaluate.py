@@ -116,13 +116,43 @@ def weighted_metrics(predictions: list[dict[str, Any]]) -> dict[str, Any]:
 
 def summarize(predictions: list[dict[str, Any]]) -> dict[str, Any]:
     result = weighted_metrics(predictions)
-    for key in ("stratum", "length", "program_length"):
+    for key in ("stratum", "length", "program_length", "program"):
         groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in predictions:
             groups[str(row.get(key))].append(row)
         result[f"by_{key}"] = {
             name: weighted_metrics(rows) for name, rows in sorted(groups.items())
         }
+    # These are single-operation programs on original inputs, not probes on
+    # gold predecessor states from multi-operation programs.
+    from .task import execute
+
+    single = [row for row in predictions
+              if row.get("program_length") == 1 and row.get("program") in ("R", "T", "C")]
+    by_primitive: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_length: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
+    activity: dict[str, list[dict[str, Any]]] = {"active": [], "inactive": []}
+    activity_by_length: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(
+        lambda: {"active": [], "inactive": []}
+    )
+    for row in single:
+        primitive, length = row["program"], str(row["length"])
+        by_primitive[primitive].append(row)
+        by_length[primitive][length].append(row)
+        if primitive == "C":
+            # Classify from the exact executor before inspecting model output.
+            category = "active" if execute(row["input"], "C")[-1] != row["input"] else "inactive"
+            activity[category].append(row)
+            activity_by_length[length][category].append(row)
+    def group_metrics(groups):
+        return {name: weighted_metrics(rows) if rows else None for name, rows in sorted(groups.items())}
+    result["single_step"] = {
+        "overall": weighted_metrics(single) if single else None,
+        "by_primitive": group_metrics(by_primitive),
+        "by_primitive_and_length": {primitive: group_metrics(groups) for primitive, groups in sorted(by_length.items())},
+        "c_activity": group_metrics(activity),
+        "c_activity_by_length": {length: group_metrics(groups) for length, groups in sorted(activity_by_length.items())},
+    }
     return result
 
 

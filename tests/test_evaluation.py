@@ -92,6 +92,56 @@ class ScoringTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             weighted_metrics([])
 
+    def test_single_step_diagnostics_use_weights_and_exclude_multistep(self):
+        def row(program, value, weight, correct):
+            return example(program=program, program_length=len(program), input=value,
+                           length=len(value), weight=weight, answer_correct=correct,
+                           format_valid=True, terminated=True)
+
+        predictions = [
+            row("R", "abcd", 1, True),
+            row("R", "abcda", 3, False),
+            row("T", "abcd", 2, False),
+            row("C", "baaa", 1, False),   # C is active.
+            row("C", "aaaa", 3, True),    # C is inactive.
+            row("C", "aaaaa", 2, False),  # No active C at this length.
+            row("RC", "baaa", 100, True), # Must not enter single-step C.
+        ]
+        result = summarize(predictions)
+        single = result["single_step"]
+        self.assertEqual(single["overall"]["count"], 6)
+        self.assertAlmostEqual(single["overall"]["answer_exact_match"], 1 / 3)
+        self.assertEqual(set(single["by_primitive"]), {"R", "T", "C"})
+        self.assertEqual(single["by_primitive"]["R"]["count"], 2)
+        self.assertEqual(single["by_primitive"]["R"]["answer_exact_match"], 0.25)
+        self.assertEqual(single["by_primitive_and_length"]["R"]["4"]["answer_exact_match"], 1)
+        self.assertEqual(single["by_primitive_and_length"]["R"]["5"]["answer_exact_match"], 0)
+        self.assertEqual(single["by_primitive"]["C"]["count"], 3)
+        self.assertEqual(single["by_primitive"]["C"]["answer_exact_match"], 0.5)
+        self.assertEqual(single["c_activity"]["active"]["count"], 1)
+        self.assertEqual(single["c_activity"]["active"]["answer_exact_match"], 0)
+        self.assertEqual(single["c_activity"]["inactive"]["count"], 2)
+        self.assertEqual(single["c_activity"]["inactive"]["answer_exact_match"], 0.6)
+        self.assertIsNone(single["c_activity_by_length"]["5"]["active"])
+        self.assertEqual(single["c_activity_by_length"]["5"]["inactive"]["count"], 1)
+        # Existing summaries still cover every program, including multi-step.
+        self.assertEqual(result["by_program_length"]["2"]["count"], 1)
+        self.assertEqual(result["by_program"]["RC"]["count"], 1)
+        self.assertEqual(result["by_program"]["RC"]["answer_exact_match"], 1)
+        self.assertEqual(result["by_program"]["R"]["answer_exact_match"], 0.25)
+
+    def test_missing_single_step_groups_are_not_zero_accuracy(self):
+        prediction = {**example(), "answer_correct": True, "format_valid": True, "terminated": True}
+        single = summarize([prediction])["single_step"]
+        self.assertIsNone(single["overall"])
+        self.assertEqual(single["by_primitive"], {})
+        self.assertEqual(single["by_primitive_and_length"], {})
+        self.assertEqual(single["c_activity"], {"active": None, "inactive": None})
+        self.assertEqual(single["c_activity_by_length"], {})
+        self.assertEqual(summarize([prediction])["by_program"]["RC"]["count"], 1)
+        with self.assertRaises(ValueError):
+            summarize([])
+
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "PyTorch is required for generation checks")
 class GenerationTests(unittest.TestCase):
