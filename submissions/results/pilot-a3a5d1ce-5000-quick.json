@@ -3,7 +3,6 @@
   "seed": 17,
   "step": 5000,
   "manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
-  "training_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
   "precision_note": "EM, EOS and format figures rounded to six decimal places from saved metrics.json; one pilot seed, no held-out model evaluation.",
   "gate": {
     "selected_step": null,
@@ -182,5 +181,7 @@
     "broad": 24768
   },
   "matched_scope": "Descriptive seen diagnostic; 710/710 train cells and 8192/8192 train examples covered.",
-  "formal_runs_started": false
+  "formal_runs_started": false,
+  "provided_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+  "provided_config_sha256_note": "Previously supplied configuration hash; its derivation was not independently verified in this extraction and must not be confused with training_config_sha256 in evaluation metadata."
 }
