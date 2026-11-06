@@ -1,4 +1,4 @@
-"""Create a path-free 5k pilot summary from trusted private run artifacts."""
+"""Create a path-free pilot summary from trusted private run artifacts."""
 
 import hashlib
 import json
@@ -141,17 +141,19 @@ def _metadata(meta, condition, expected_revision, manifest_sha, train_sha):
     return evidence, canonical_hash
 
 
-def _training_metrics(run):
+def _training_metrics(run, step=5000):
     path = safe_child(run, "metrics.jsonl")
     last = None
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             item = json.loads(line)
-            if item.get("step") == 5000:
+            if item.get("step") == step:
                 last = item
     if last is None:
-        return {"status": "missing_step", "sha256": sha256(path)}
+        return {"status": "missing_step", "sha256": sha256(path),
+                "sha256_scope": "complete training log at summary time, not a milestone snapshot"}
     return {"status": "available", "sha256": sha256(path),
+            "sha256_scope": "complete training log at summary time, not a milestone snapshot",
             **{key: _number(last.get(key)) for key in ("step", "loss", "answer_loss", "auxiliary_loss", "tokens")}}
 
 
@@ -244,10 +246,12 @@ def _attempts(run):
     return attempts
 
 
-def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, config_sha):
-    """Verify a completed 5k marker; return only sanitized evidence and private paths."""
+def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, config_sha, *, step=5000, current_step=None):
+    """Verify a milestone; only the current paused checkpoint must match last.pt."""
     run = Path(run)
+    current_step = step if current_step is None else current_step
     record = {"status": "missing", "training_status": None, "training_step": None,
+              "observation_step": step, "current_observation": step == current_step,
               "error_type": None, "run_json_sha256": None, "status_json_sha256": None,
               "failure_json_sha256": None, "marker_sha256": None, "attempts": []}
     record["attempts"] = _attempts(run)
@@ -269,7 +273,8 @@ def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, conf
         failure_path = run / "failure.json"
         if failure_path.is_file() and not failure_path.is_symlink():
             record["failure_json_sha256"] = sha256(failure_path)
-        if record["training_status"] != "paused" or record["training_step"] != 5000:
+        expected_status = "completed" if current_step == 30000 else "paused"
+        if record["training_status"] != expected_status or record["training_step"] != current_step:
             try:
                 run_path = safe_child(run, "run.json")
                 record["run_json_sha256"] = sha256(run_path)
@@ -290,19 +295,19 @@ def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, conf
         record["runner_plan"] = _runner_plan(run, expected_revision, manifest_sha, config_sha, condition,
                                              evidence["initial_training_environment"]["device"])
         try:
-            record["training_metrics"] = _training_metrics(run)
+            record["training_metrics"] = _training_metrics(run, step)
         except (OSError, ValueError, KeyError, TypeError):
             record["training_metrics"] = {"status": "missing_or_invalid"}
-        checkpoint_dir = safe_child(safe_child(run, "milestones"), "step-005000")
+        checkpoint_dir = safe_child(safe_child(run, "milestones"), f"step-{step:06d}")
         marker_path = safe_child(checkpoint_dir, "complete.json")
         marker = _json(marker_path)
         record["marker_sha256"] = sha256(marker_path)
-        if marker.get("step") != 5000 or marker.get("max_steps") != 30000:
+        if marker.get("step") != step or marker.get("max_steps") != 30000:
             raise ValueError("marker step mismatch")
         checkpoint_hash = _hash(marker.get("checkpoint_sha256"))
         if sha256(safe_child(checkpoint_dir, marker.get("checkpoint_file"))) != checkpoint_hash:
             raise ValueError("snapshot hash mismatch")
-        if sha256(safe_child(run, "last.pt")) != checkpoint_hash:
+        if step == current_step and sha256(safe_child(run, "last.pt")) != checkpoint_hash:
             raise ValueError("live checkpoint differs from milestone")
         record["checkpoint_sha256"] = checkpoint_hash
         evaluations, paths, canonical_hash = {}, {}, None
@@ -314,7 +319,7 @@ def inspect_run(condition, run, expected_revision, manifest_sha, train_sha, conf
                 raise ValueError("evaluation artifact hash mismatch")
             metrics = _json(metrics_path)
             if (metrics.get("status") != "completed" or metrics.get("condition") != condition or metrics.get("training_seed") != 17 or
-                metrics.get("training_step") != 5000 or metrics.get("training_max_steps") != 30000 or
+                metrics.get("training_step") != step or metrics.get("training_max_steps") != 30000 or
                 metrics.get("checkpoint_sha256") != checkpoint_hash or metrics.get("training_data_sha256") != train_sha or
                 metrics.get("data_manifest_sha256") != manifest_sha or metrics.get("training_source_sha256") != source_sha or
                 metrics.get("predictions_sha256") != entry["predictions_sha256"] or metrics.get("generation", {}).get("method") != "greedy"):
@@ -357,14 +362,27 @@ def _run_tool(repo, script, args, output):
 
 
 def _unchanged(run, record):
-    """Refuse to present a stale paused status if another process resumed it."""
+    """Reject resumed runs or altered snapshots and evaluations during analysis."""
     try:
         run = Path(run)
-        marker_dir = safe_child(safe_child(run, "milestones"), "step-005000")
-        return (sha256(safe_child(run, "status.json")) == record["status_json_sha256"] and
-                sha256(safe_child(run, "run.json")) == record["run_json_sha256"] and
-                sha256(safe_child(run, "last.pt")) == record["checkpoint_sha256"] and
-                sha256(safe_child(marker_dir, "complete.json")) == record["marker_sha256"])
+        step = record.get("observation_step", 5000)
+        marker_dir = safe_child(safe_child(run, "milestones"), f"step-{step:06d}")
+        marker_path = safe_child(marker_dir, "complete.json")
+        if (sha256(safe_child(run, "status.json")) != record["status_json_sha256"] or
+            sha256(safe_child(run, "run.json")) != record["run_json_sha256"] or
+            sha256(marker_path) != record["marker_sha256"]):
+            return False
+        marker = _json(marker_path)
+        if sha256(safe_child(marker_dir, marker["checkpoint_file"])) != record["checkpoint_sha256"]:
+            return False
+        if record.get("current_observation", True) and sha256(safe_child(run, "last.pt")) != record["checkpoint_sha256"]:
+            return False
+        for label in LABELS:
+            directory = safe_child(marker_dir, marker["evaluations"][label]["directory"])
+            for filename, key in (("metrics.json", "metrics_sha256"), ("predictions.jsonl", "predictions_sha256")):
+                if sha256(safe_child(directory, filename)) != record["evaluations"][label][key]:
+                    return False
+        return True
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -409,21 +427,22 @@ def _cell_summary(value):
             "cells": cells}
 
 
-def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_image=None):
+def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_image=None, step=5000):
     """Produce a partial or complete result without putting raw paths in it."""
     repo, data, audit, protocol = map(Path, (repo, data, audit, protocol))
-    report = {"schema_version": 1, "status": "partial", "generated_at_utc": datetime.now(timezone.utc).isoformat(), "step": 5000, "seed": 17,
+    report = {"schema_version": 1, "status": "partial", "generated_at_utc": datetime.now(timezone.utc).isoformat(), "step": step if type(step) is int else None, "seed": 17,
               "expected_revision": expected_revision if re.fullmatch(r"[0-9a-f]{40}", expected_revision) else None,
               "source_revision": None,
               "conditions": {}, "gate": {"status": "not_run", "selected_step": None},
               "limitations": ["Seen validation only; no held-out conclusion.",
-                              "A single observation cannot satisfy the two-observation gate.",
+                              "The selected step is a recommendation; this report does not freeze the formal budget.",
                               "Checkpoint contents are not loaded; hashes bind trusted runner and evaluator artifacts.",
                               "Training runtime consistency must be checked across all attempts; unknown is not a match.",
                               "Raw gate and cell reports are temporary; rerun against retained private inputs to inspect them."]}
     manifest_sha = train_sha = config_sha = expected_canonical = None
     expected_data = {}
     inputs_valid = False
+    observation_steps = []
     try:
         revision = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
         dirty = subprocess.check_output(["git", "-C", str(repo), "status", "--porcelain"], text=True, stderr=subprocess.DEVNULL).strip()
@@ -441,6 +460,11 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
         expected_data = {label: _hash(manifest["files"][f"{label}.jsonl"]["sha256"]) for label in LABELS}
         protocol_sha = sha256(protocol)
         declared = _json(protocol)["pilot"]
+        all_steps = declared["observation_steps"]
+        if (type(step) is not int or not isinstance(all_steps, list) or
+            any(type(n) is not int for n in all_steps) or all_steps != sorted(set(all_steps)) or step not in all_steps):
+            raise ValueError("observation step is not in the protocol")
+        observation_steps = [n for n in all_steps if n <= step]
         lineage = manifest.get("extension", {})
         if (audit_data.get("passed") is not True or audit_data.get("candidate_manifest_sha256") != manifest_sha or
             audit_data.get("preserved_train_broad_sha256") != train_sha or
@@ -464,7 +488,8 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
     paths = {}
     for condition in CONDITIONS:
         try:
-            record, found = inspect_run(condition, runs[condition], expected_revision, manifest_sha, train_sha, config_sha)
+            kwargs = {} if step == 5000 else {"step": step}
+            record, found = inspect_run(condition, runs[condition], expected_revision, manifest_sha, train_sha, config_sha, **kwargs)
             if inputs_valid and record.get("status") == "complete":
                 if (record.get("training_source_sha256") != report["inputs"]["audit_source_sha256"] or
                     record.get("training_config_sha256") != expected_canonical or
@@ -473,6 +498,27 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
             report["conditions"][condition], paths[condition] = record, found
         except (OSError, ValueError, KeyError, TypeError):
             report["conditions"][condition], paths[condition] = {"status": "invalid"}, {}
+    all_paths = {step: paths}
+    all_records = {step: report["conditions"]}
+    history = []
+    for previous in observation_steps[:-1]:
+        records, previous_paths = {}, {}
+        for condition in CONDITIONS:
+            try:
+                record, found = inspect_run(condition, runs[condition], expected_revision, manifest_sha, train_sha, config_sha,
+                                            step=previous, current_step=step)
+                if inputs_valid and record.get("status") == "complete":
+                    if (record.get("training_source_sha256") != report["inputs"]["audit_source_sha256"] or
+                        record.get("training_config_sha256") != expected_canonical or
+                        any(record.get("evaluations", {}).get(label, {}).get("data_sha256") != expected_data[label] for label in LABELS)):
+                        record["status"], found = "invalid", {}
+                records[condition], previous_paths[condition] = record, found
+            except (OSError, ValueError, KeyError, TypeError):
+                records[condition], previous_paths[condition] = {"status": "invalid"}, {}
+        all_records[previous], all_paths[previous] = records, previous_paths
+        history.append({"step": previous, "conditions": records})
+    if history:
+        report["historical_observations"] = history
     attempts = [attempt for record in report["conditions"].values() for attempt in record.get("attempts", [])]
     signatures = []
     for attempt in attempts:
@@ -522,11 +568,15 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
                             report["conditions"][condition]["matched_cells"] = {"status": "invalid"}
                     else:
                         report["conditions"][condition]["matched_cells"] = _tool_failure(result)
-            for condition in CONDITIONS:
-                if paths[condition] and not _unchanged(runs[condition], report["conditions"][condition]):
-                    report["conditions"][condition]["status"], paths[condition] = "changed_during_summary", {}
-            if all(paths[c] for c in CONDITIONS):
-                observations = {"observations": [{"step": 5000, "runs": {c: {k: str(v) for k, v in paths[c].items()} for c in CONDITIONS}}]}
+            for observed_step in observation_steps:
+                for condition in CONDITIONS:
+                    if all_paths[observed_step][condition] and not _unchanged(runs[condition], all_records[observed_step][condition]):
+                        all_records[observed_step][condition]["status"], all_paths[observed_step][condition] = "changed_during_summary", {}
+                        if observed_step == step:
+                            all_records[observed_step][condition].pop("matched_cells", None)
+            if observation_steps and all(all_paths[n][c] for n in observation_steps for c in CONDITIONS):
+                observations = {"observations": [{"step": n, "runs": {c: {k: str(v) for k, v in all_paths[n][c].items()} for c in CONDITIONS}}
+                                                for n in observation_steps]}
                 obs = temp / "observations.json"
                 obs.write_text(json.dumps(observations), encoding="utf-8")
                 result = _run_tool(repo, "check_pilot_gate.py", ["--manifest", data / "manifest.json", "--isolation-report", audit,
@@ -535,28 +585,42 @@ def summarize(repo, runs, data, audit, protocol, expected_revision, *, public_im
                     try:
                         value = result["value"]
                         observation = value["observations"]
-                        if len(observation) != 1 or observation[0]["step"] != 5000 or value["selected_step"] is not None or value["formal_budget_frozen"] is not False:
-                            raise ValueError("invalid one-point decision")
+                        if [row["step"] for row in observation] != observation_steps or value["formal_budget_frozen"] is not False:
+                            raise ValueError("invalid observation history")
                         check_names = ("single_step_overall", "each_single_primitive", "seen_overall", "each_program_length",
                                        "broad_seen_overall", "each_broad_program_length")
-                        checks = {c: {key: observation[0]["conditions"][c]["checks"][key] for key in check_names} for c in CONDITIONS}
-                        if type(observation[0]["passed"]) is not bool or any(type(v) is not bool for values in checks.values() for v in values.values()):
-                            raise ValueError("invalid gate check")
-                        condition_metrics = {c: {label: _metrics_summary(observation[0]["conditions"][c][label]) for label in LABELS}
+                        safe_observations = []
+                        for row in observation:
+                            checks = {c: {key: row["conditions"][c]["checks"][key] for key in check_names} for c in CONDITIONS}
+                            if (type(row["passed"]) is not bool or any(type(v) is not bool for values in checks.values() for v in values.values()) or
+                                any(type(row["conditions"][c].get("passed")) is not bool or row["conditions"][c]["passed"] != all(checks[c].values()) for c in CONDITIONS) or
+                                row["passed"] != all(v for values in checks.values() for v in values.values())):
+                                raise ValueError("invalid gate check")
+                            safe_observations.append({"step": row["step"], "passed": row["passed"], "checks": checks})
+                        selected = next((safe_observations[i]["step"] for i in range(1, len(safe_observations))
+                                         if safe_observations[i - 1]["passed"] and safe_observations[i]["passed"]), None)
+                        if value["selected_step"] != selected:
+                            raise ValueError("invalid gate selection")
+                        condition_metrics = {c: {label: _metrics_summary(observation[-1]["conditions"][c][label]) for label in LABELS}
                                              for c in CONDITIONS}
-                        report["gate"] = {"status": "complete", "raw_sha256": _hash(result["raw_sha256"]), "selected_step": None,
+                        report["gate"] = {"status": "complete", "raw_sha256": _hash(result["raw_sha256"]), "selected_step": selected,
                                           "formal_budget_frozen": False,
-                                          "observation_passed": observation[0]["passed"], "checks": checks}
+                                          "observation_passed": safe_observations[-1]["passed"], "checks": safe_observations[-1]["checks"],
+                                          "observations": safe_observations}
                         for c in CONDITIONS:
                             report["conditions"][c]["metrics"] = condition_metrics[c]
                     except (ValueError, KeyError, TypeError):
                         report["gate"] = {"status": "failed", "reason": "invalid_gate_output"}
                 else:
                     report["gate"] = _tool_failure(result)
-                if any(not _unchanged(runs[c], report["conditions"][c]) for c in CONDITIONS):
+                changed = [(n, c) for n in observation_steps for c in CONDITIONS if not _unchanged(runs[c], all_records[n][c])]
+                if changed:
+                    for n, c in changed:
+                        all_records[n][c]["status"] = "changed_during_summary"
+                        if n == step:
+                            all_records[n][c].pop("matched_cells", None)
                     for c in CONDITIONS:
-                        if not _unchanged(runs[c], report["conditions"][c]):
-                            report["conditions"][c]["status"] = "changed_during_summary"
+                        report["conditions"][c].pop("metrics", None)
                     report["gate"] = {"status": "failed", "reason": "run_changed_during_summary"}
     if (inputs_valid and report["gate"]["status"] == "complete" and
         all(report["conditions"][c].get("matched_cells", {}).get("status") == "complete" for c in CONDITIONS)):
@@ -580,11 +644,13 @@ def render_markdown(report):
                 return None
             group = group.get(key)
         return group
-    labels = {"complete": "5000步已暂停，三套评估已校验", "failed": "失败或中断",
+    observed_step = report.get("step") if type(report.get("step")) is int and 0 < report["step"] <= 30000 else None
+    step_label = f"{observed_step:,}" if observed_step else "未记录"
+    labels = {"complete": "该观测点已完成，三套评估已校验", "failed": "失败或中断",
               "missing": "缺失", "invalid": "来源或文件校验失败", "incomplete": "尚未完成",
               "changed_during_summary": "汇总期间运行状态变化", "unknown": "未知"}
     inputs = report.get("inputs") if isinstance(report.get("inputs"), dict) else {}
-    lines = ["# DATA8014：5,000 步 pilot 运行记录", "",
+    lines = [f"# DATA8014：{step_label} 步 pilot 运行记录", "",
              "本记录来自自动汇总；完整预测、checkpoint 和日志保留在私有存储。", "",
              f"- 汇总时间（UTC）：{_timestamp(report.get('generated_at_utc')) or '未记录'}",
              f"- 已核实代码版本：`{revision_or_unknown(report.get('source_revision'))}`",
@@ -639,10 +705,15 @@ def render_markdown(report):
     gate = report.get("gate") if isinstance(report.get("gate"), dict) else {}
     if gate.get("status") == "complete" and type(gate.get("observation_passed")) is bool:
         observed = "达到" if gate["observation_passed"] else "未达到"
-        lines.append(f"5,000 步这个共同观测点{observed}全部预设阈值。")
+        lines.append(f"{step_label} 步这个共同观测点{observed}全部预设阈值。")
     else:
         lines.append("三条件完整 gate 尚未得到有效结果；缺失或失败条件应先核查私有运行记录。")
-    lines.extend(["", "无论单点结果如何，正式预算尚未冻结：协议要求连续两个共同观测点通过。",
+    selected = gate.get("selected_step")
+    if type(selected) is int and 0 < selected <= 30000:
+        lines.append(f"连续共同观测点的 gate 建议步数为 {selected:,}；本汇总不冻结正式预算，实际冻结状态需单独确认。")
+    else:
+        lines.append("尚无建议步数：协议要求连续两个共同观测点通过。本汇总不冻结正式预算，实际冻结状态需单独确认。")
+    lines.extend(["",
                   "环境一致性只覆盖已记录的运行尝试；缺失信息不能视为一致。此记录仅涉及 seen 验证，不能据此宣称 held-out 泛化或条件优势。",
                   "云资源是否已释放：待云端负责人核验；runner 本身不停止平台资源。", "",
                   "## 接下来", "",

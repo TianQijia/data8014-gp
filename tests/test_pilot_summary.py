@@ -374,7 +374,7 @@ def summary_inputs(tmp_path, monkeypatch):
     return repo, runs, data, audit, protocol
 
 
-def complete_inspection(condition, run, expected_revision, manifest_sha, train_sha, config_sha):
+def complete_inspection(condition, run, expected_revision, manifest_sha, train_sha, config_sha, **kwargs):
     record = {"status": "complete", "training_source_sha256": SOURCE_SHA, "attempts": [],
               "checkpoint_sha256": "4" * 64, "training_config_sha256": CANONICAL_CONFIG_SHA,
               "evaluations": {"train_broad": {"data_sha256": TRAIN_SHA},
@@ -392,7 +392,7 @@ def fake_tool(repo, script, args, output):
                                    "c_activity": {"active": None, "inactive": None}, "c_activity_by_length": {}}}
         check_names = ("single_step_overall", "each_single_primitive", "seen_overall", "each_program_length",
                        "broad_seen_overall", "each_broad_program_length")
-        conditions = {condition: {"checks": {key: True for key in check_names}, "train_broad": metrics,
+        conditions = {condition: {"passed": True, "checks": {key: True for key in check_names}, "train_broad": metrics,
                                   "validation_seen": metrics, "validation_broad": metrics}
                       for condition in ("direct", "state", "filler")}
         return {"status": "complete", "raw_sha256": "5" * 64,
@@ -553,6 +553,7 @@ def test_run_changed_before_gate_blocks_gate(summary_inputs, monkeypatch):
     result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION)
     assert result["status"] == "partial" and result["gate"]["status"] == "not_run"
     assert result["conditions"]["state"]["status"] == "changed_during_summary"
+    assert "matched_cells" not in result["conditions"]["state"]
     assert "check_pilot_gate.py" not in calls
 
 
@@ -570,6 +571,8 @@ def test_run_changed_during_gate_discards_decision(summary_inputs, monkeypatch):
     assert result["status"] == "partial" and result["gate"]["status"] == "failed"
     assert result["gate"].get("selected_step") is None
     assert result["conditions"]["state"]["status"] == "changed_during_summary"
+    assert "matched_cells" not in result["conditions"]["state"]
+    assert all("metrics" not in item for item in result["conditions"].values())
 
 
 def test_public_image_requires_explicit_approval_and_matching_attempts(summary_inputs, monkeypatch):
@@ -702,7 +705,7 @@ def complete_summary(summary_inputs, monkeypatch):
 
 def test_render_markdown_reports_single_point_without_freezing_budget(complete_summary):
     text = pilot_summary.render_markdown(complete_summary)
-    assert "5000" in text and "17" in text
+    assert "5,000" in text and "17" in text
     assert all(name in text.lower() for name in ("direct", "state", "filler"))
     assert "99" in text or "0.99" in text
     assert REVISION in text and complete_summary["inputs"]["manifest_sha256"] in text
@@ -724,3 +727,154 @@ def test_render_markdown_partial_reports_failure_and_missing_without_zero(comple
     assert "filler" in text.lower() and ("缺失" in text or "missing" in text.lower())
     assert not re.search(r"(?<!\d)0\.00%", text)
     assert PRIVATE not in text
+
+
+def add_second_milestone(run, step=10000):
+    """Model a resumed run with its original snapshot and a new last.pt."""
+    first = run / "milestones" / "step-005000"
+    second = run / "milestones" / f"step-{step:06d}"
+    shutil.copytree(first, second)
+    marker_path = second / "complete.json"
+    marker = json.loads(marker_path.read_text(encoding="utf-8"))
+    checkpoint = second / marker["checkpoint_file"]
+    checkpoint.write_bytes(f"new synthetic {step}-step checkpoint".encode())
+    shutil.copyfile(checkpoint, run / "last.pt")
+    marker.update(step=step, checkpoint_sha256=sha(checkpoint))
+    for entry in marker["evaluations"].values():
+        path = second / entry["directory"] / "metrics.json"
+        metrics = json.loads(path.read_text(encoding="utf-8"))
+        metrics.update(training_step=step, checkpoint_sha256=sha(checkpoint))
+        path.write_text(json.dumps(metrics), encoding="utf-8")
+        entry["metrics_sha256"] = sha(path)
+    marker_path.write_text(json.dumps(marker), encoding="utf-8")
+    status_path = run / "status.json"
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    status["step"] = step
+    if step == 30000:
+        status["status"] = "completed"
+    status_path.write_text(json.dumps(status), encoding="utf-8")
+
+
+def test_resumed_history_uses_snapshot_while_current_requires_last(synthetic_run):
+    run, config_sha = synthetic_run
+    add_second_milestone(run)
+    args = ("state", run, REVISION, MANIFEST_SHA, TRAIN_SHA, config_sha)
+    old, old_paths = pilot_summary.inspect_run(*args, step=5000, current_step=10000)
+    current, current_paths = pilot_summary.inspect_run(*args, step=10000)
+    assert old["status"] == current["status"] == "complete"
+    assert old_paths and current_paths and old["checkpoint_sha256"] != current["checkpoint_sha256"]
+    assert pilot_summary._unchanged(run, old) and pilot_summary._unchanged(run, current)
+    (run / "last.pt").write_bytes(b"changed current checkpoint")
+    assert pilot_summary._unchanged(run, old) and not pilot_summary._unchanged(run, current)
+    (old_paths["validation_seen"] / "predictions.jsonl").write_text("tampered", encoding="utf-8")
+    assert not pilot_summary._unchanged(run, old)
+
+
+def test_final_budget_accepts_completed_status(synthetic_run):
+    run, config_sha = synthetic_run
+    add_second_milestone(run, 30000)
+    record, paths = pilot_summary.inspect_run("state", run, REVISION, MANIFEST_SHA, TRAIN_SHA, config_sha, step=30000)
+    assert record["status"] == "complete" and record["training_status"] == "completed" and paths
+    assert pilot_summary._unchanged(run, record)
+
+
+@pytest.mark.parametrize("earlier_passed,expected", [(True, 10000), (False, None)])
+def test_two_observations_send_complete_history_and_sanitize_decision(summary_inputs, monkeypatch, earlier_passed, expected):
+    repo, runs, data, audit, protocol = summary_inputs
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    seen = []
+    def tool(repo, script, args, output):
+        result = fake_tool(repo, script, args, output)
+        if script == "check_pilot_gate.py":
+            supplied = json.loads(Path(args[args.index("--observations") + 1]).read_text(encoding="utf-8"))["observations"]
+            seen.extend(row["step"] for row in supplied)
+            assert all(set(row["runs"]) == {"direct", "state", "filler"} for row in supplied)
+            first = json.loads(json.dumps(result["value"]["observations"][0]))
+            second = json.loads(json.dumps(first))
+            second["step"] = 10000
+            if not earlier_passed:
+                first["passed"] = False
+                first["conditions"]["state"]["passed"] = False
+                first["conditions"]["state"]["checks"]["seen_overall"] = False
+            result["value"].update(observations=[first, second], selected_step=expected)
+        return result
+    monkeypatch.setattr(pilot_summary, "_run_tool", tool)
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=10000)
+    assert result["status"] == "complete" and seen == [5000, 10000]
+    assert result["gate"]["selected_step"] == expected and result["gate"]["formal_budget_frozen"] is False
+    note = pilot_summary.render_markdown(result)
+    assert "10,000" in note and PRIVATE not in note and PRIVATE not in json.dumps(result)
+    assert ("建议步数为 10,000" in note) == (expected is not None)
+
+
+def test_missing_previous_observation_blocks_gate(summary_inputs, monkeypatch):
+    repo, runs, data, audit, protocol = summary_inputs
+    calls = []
+    def inspect(condition, *args, **kwargs):
+        if condition == "state" and kwargs.get("step") == 5000:
+            return {"status": "missing"}, {}
+        return complete_inspection(condition, *args, **kwargs)
+    monkeypatch.setattr(pilot_summary, "inspect_run", inspect)
+    monkeypatch.setattr(pilot_summary, "_run_tool", lambda repo, script, args, output: calls.append(script) or fake_tool(repo, script, args, output))
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=10000)
+    assert result["status"] == "partial" and result["gate"]["status"] == "not_run"
+    assert result["historical_observations"][0]["conditions"]["state"]["status"] == "missing"
+    assert "check_pilot_gate.py" not in calls and PRIVATE not in json.dumps(result)
+
+
+def test_history_changed_during_gate_discards_selection(summary_inputs, monkeypatch):
+    repo, runs, data, audit, protocol = summary_inputs
+    gate_ran = []
+    def inspect(condition, *args, **kwargs):
+        record, paths = complete_inspection(condition, *args, **kwargs)
+        record["observation_step"] = kwargs.get("step", 5000)
+        return record, paths
+    def unchanged(run, record):
+        return not gate_ran or not (record["observation_step"] == 5000 and "state" in str(run))
+    def tool(repo, script, args, output):
+        result = fake_tool(repo, script, args, output)
+        if script == "check_pilot_gate.py":
+            gate_ran.append(True)
+            first = result["value"]["observations"][0]
+            second = json.loads(json.dumps(first))
+            second["step"] = 10000
+            result["value"].update(observations=[first, second], selected_step=10000)
+        return result
+    monkeypatch.setattr(pilot_summary, "inspect_run", inspect)
+    monkeypatch.setattr(pilot_summary, "_unchanged", unchanged)
+    monkeypatch.setattr(pilot_summary, "_run_tool", tool)
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=10000)
+    assert result["status"] == "partial" and result["gate"]["status"] == "failed"
+    assert result["gate"].get("selected_step") is None
+    assert result["historical_observations"][0]["conditions"]["state"]["status"] == "changed_during_summary"
+    assert all("metrics" not in item for item in result["conditions"].values())
+
+
+def test_invalid_two_point_selection_is_rejected(summary_inputs, monkeypatch):
+    repo, runs, data, audit, protocol = summary_inputs
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    def tool(repo, script, args, output):
+        result = fake_tool(repo, script, args, output)
+        if script == "check_pilot_gate.py":
+            first = result["value"]["observations"][0]
+            second = json.loads(json.dumps(first))
+            second["step"] = 10000
+            first["passed"] = False
+            first["conditions"]["state"]["passed"] = False
+            first["conditions"]["state"]["checks"]["seen_overall"] = False
+            result["value"].update(observations=[first, second], selected_step=10000)
+        return result
+    monkeypatch.setattr(pilot_summary, "_run_tool", tool)
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=10000)
+    assert result["status"] == "partial" and result["gate"]["status"] == "failed"
+    assert result["gate"].get("selected_step") is None
+
+
+def test_undeclared_observation_never_runs_gate(summary_inputs, monkeypatch):
+    repo, runs, data, audit, protocol = summary_inputs
+    calls = []
+    monkeypatch.setattr(pilot_summary, "inspect_run", complete_inspection)
+    monkeypatch.setattr(pilot_summary, "_run_tool", lambda *args: calls.append(args))
+    result = pilot_summary.summarize(repo, runs, data, audit, protocol, REVISION, step=7500)
+    assert result["status"] == "partial" and result["input_issue"] == "missing_or_invalid_frozen_inputs"
+    assert result["gate"]["status"] == "not_run" and not calls

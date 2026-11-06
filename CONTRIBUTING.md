@@ -183,12 +183,21 @@ python "$SUMMARY_CHECKOUT/scripts/summarize_pilot.py" \
   --protocol "$TRAIN_CHECKOUT/configs/study-protocol.json" --output "$SUMMARY_JSON"
 ```
 
+The default observation is 5,000 steps. For a later declared observation, add
+`--step 10000` (or 20000 or 30000). Keep all prior milestone snapshots and
+their complete evaluations available in each run: the gate checks every
+declared observation through the requested step. The current run must be paused
+at that step (completed at 30,000); prior snapshots are checked independently
+of the updated `last.pt`. This summarizer accepts the frozen checkout's
+unchanged protocol, not an amended protocol.
+
 For an explicitly approved public image, append `--public-image "$IMAGE_URI"`;
 the reference is included only if it matches every recorded runner attempt.
 Without that option only image-reference hashes are exported. A partial or
 failed run still produces a partial summary and a nonzero exit status; no gate
-is claimed if a condition or required evaluation is missing. A complete 5,000
-observation reports its checks but cannot select a budget: two consecutive
-observations are required. Hashes establish artifact consistency, not signed
-attestation. Review both generated files before copying them into Git; keep raw
+is claimed if a condition or required evaluation is missing. Two consecutive
+passing common observations are required for a recommended step; the gate
+does not freeze the formal budget. Hashes establish artifact
+consistency, not signed attestation. Review both generated files before copying
+them into Git; keep raw
 predictions, checkpoints, logs and private paths on the private storage.

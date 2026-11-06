@@ -1,4 +1,4 @@
-"""Archive a sanitized 5k pilot summary; predictions and checkpoints stay private."""
+"""Archive a sanitized pilot summary; predictions and checkpoints stay private."""
 import argparse
 import json
 from pathlib import Path
@@ -13,6 +13,7 @@ def main():
     for name in ("repo", "revision", "direct", "state", "filler", "data", "audit", "protocol", "output"):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--public-image", help="explicitly approved public image reference, checked against run logs")
+    parser.add_argument("--step", type=int, default=5000, help="protocol observation step (default: 5000)")
     args = parser.parse_args()
     try:
         output, repo = Path(args.output).resolve(strict=False), Path(args.repo).resolve(strict=True)
@@ -29,7 +30,7 @@ def main():
     try:
         result = summarize(repo, {c: Path(getattr(args, c)) for c in ("direct", "state", "filler")},
                            Path(args.data), Path(args.audit), Path(args.protocol), args.revision,
-                           public_image=args.public_image)
+                           public_image=args.public_image, step=args.step)
     except Exception as error:
         kind = type(error).__name__
         result = {"schema_version": 1, "status": "partial", "issue": "summary_unavailable",
