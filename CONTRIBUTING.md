@@ -166,3 +166,29 @@ that copy with `--protocol`; preserve the amendment alongside the runner plan
 and results. The gate rejects steps absent from the supplied protocol.
 The cell report uses observed training-dataset frequencies, not per-update
 exposure counts, and is not a held-out compositional-generalization result.
+
+## Archive a 5,000-step pilot
+
+Run the summary tool from a separate checkout while leaving the frozen training
+checkout unchanged. It reads the checkpoint and predictions in place, invokes
+the frozen gate and matched-cell tools, and writes a path-free JSON and a
+same-named teammate-facing Markdown file
+outside that checkout. Set the variables to the real private locations:
+
+```bash
+python "$SUMMARY_CHECKOUT/scripts/summarize_pilot.py" \
+  --repo "$TRAIN_CHECKOUT" --revision a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e \
+  --direct "$DIRECT_RUN" --state "$STATE_RUN" --filler "$FILLER_RUN" \
+  --data "$DATA_DIR" --audit "$AUDIT_JSON" \
+  --protocol "$TRAIN_CHECKOUT/configs/study-protocol.json" --output "$SUMMARY_JSON"
+```
+
+For an explicitly approved public image, append `--public-image "$IMAGE_URI"`;
+the reference is included only if it matches every recorded runner attempt.
+Without that option only image-reference hashes are exported. A partial or
+failed run still produces a partial summary and a nonzero exit status; no gate
+is claimed if a condition or required evaluation is missing. A complete 5,000
+observation reports its checks but cannot select a budget: two consecutive
+observations are required. Hashes establish artifact consistency, not signed
+attestation. Review both generated files before copying them into Git; keep raw
+predictions, checkpoints, logs and private paths on the private storage.

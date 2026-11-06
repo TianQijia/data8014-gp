@@ -1,4 +1,10 @@
-# Pilot result
+# Experiment results and handoff
+
+Start with the [experiment ledger](experiment-ledger.md) for completed and
+ongoing cloud runs, known limitations and work that can be assigned without
+cloud access. Update it when verified results or resource status change.
+
+## Earlier State-only pilot
 
 [The seed-17 summary](pilot-a1de053-seed17-summary.json) records commands,
 configuration and data hashes, environment, checkpoint evidence and metrics
