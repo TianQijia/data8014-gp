@@ -16,6 +16,9 @@ handoff was cross-checked and for the limits of cloud-only source artifacts.
 The [10,000-step summary](pilot-a3a5d1ce-10000-summary.json) preserves the
 cloud handoff's numeric precision; its gate and matched-cell results are
 separate from that summary.
+The [20,000-step summary](pilot-a3a5d1ce-20000-summary.json) likewise records
+the three-condition evaluations; its gate and matched-cell values are cloud
+handoff reports documented in the ledger.
 
 ## Earlier State-only pilot
 
