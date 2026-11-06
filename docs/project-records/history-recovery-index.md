@@ -1,17 +1,18 @@
 # 历史恢复索引与待核实事项
 
-本稿由 Sol 文书线程于 2026-11-06 18:03（北京时间）开始整理，现已完成首轮历史恢复，并补至 20k 训练 / 评估与 25k 预声明修订。完整动作见[事件历史](experiment-history.md)，当时理由见[决策记录](study-decisions.md)；原始云记录和既有草稿保留。三稿最初经校对收录于 `submissions/results/`，后按团队要求迁至本目录；后续状态以[实验台账](experiment-ledger.md)及其明确核验时间为准。
+本稿由Sol文书线程于2026-11-06 18:03（北京时间）开始整理，现补至19:23:20 root正式冻结F0预算/source/config/data，正式启动前云端核验进行中。完整动作见[事件历史](experiment-history.md)，当时理由见[决策记录](study-decisions.md)；原始证据保留，正文统一于 `docs/project-records/`，后续状态以[实验台账](experiment-ledger.md)及其核验时间为准。
 
 ## 先看当前已知状态
 
 - 旧 `a1de053`、State、seed 17 的 2,000 步兼容性 pilot 已完成，仅评估 shared-seen，加权最终答案 EM 为 51.099537%；不是正式条件对照。
 - 新冻结训练源码 `a3a5d1c`，Direct / State / Filler 均 seed 17。三条件 5,000 与 10,000 步均已完成训练及 train_broad / validation_seen / validation_broad 自由生成评估，并在阶段末暂停。上述状态来自云 Terra 的现场记录和本地完整精度摘要；Sol 未访问云平台或复算原始 checkpoint / predictions。
-- 云 Terra 报告双观测点 gate 脚本执行成功，但 5k / 10k 均未通过；`selected_step = null`、`formal_budget_frozen = false`。三条件相同步数、同配置且连续两个共同观测点全部达标，才可选择正式预算。
+- 25k/30k连续共同过六项后，E59 root选预算，E61于19:23:20正式冻结F0预算30000、source7a5ec45、配置与数据身份；原gate false字段保留历史输出。最终只读审查无阻断，云部署/同版审计/runtime验收进行中，正式九模型尚未开始。
 - 仍为原 8,192 条 broad 训练样本，文件字节与哈希保持不变；验证 / 测试样本扩充、输入隔离审计已由云端报告通过。测试元数据用于隔离审计，不等于测试集模型评估。
-- 三条件20k均已完成三套评估、成功paused，20k完整精度摘要已归档；该点只有Direct六项gate全过，State缺单步总体与broad各深度，Filler六项未过，共同gate仍未过。Filler相对10k训练和验证同步退步，root决定先进行有界诊断，当前不授权25k；原因未知。顺序包装器CPU终止边界未通过，本轮实际采用既有三独立单卡路线，科研配置未改。
-- 18:17:12（10:17:12 UTC）root在尚未收到 / 读取20k指标时预先追加25k共同点，保留全部原节点、max30k与阈值 / 连续两点规则；不能推断所有GPU当时均未生成结果。说明/副本已入 `da82d69`，云外部副本SHA与仓库一致且仅observation_steps变更。25k仍保留协议、尚未启动，当前先诊断。正式 seeds11/23/37九模型尚未开始，held-out/test尚未模型评估。
-- PR #10 / #11 已被 PR #12 完整包含并关闭；原Terra最新交接PR #12 head为 `7f6dda6`（draft、未合并），已含20k完整精度摘要。Git head是交接快照，不能代替冻结云源码版本。
-- 最新约18:25云端资源快照：项目GPU运行/启动/排队均0，随后0GPU CCI重启读取现有loss日志。更早10k后六项单卡任务列表时长共19分钟、旧pilot另1分钟；页面未说明是否精确分配/计费时长。至10k程序累计995.3001秒含保存开销、不含暂停间隔，均不能当GPU内核时间或账单。20k的精确资源时长与CPU诊断释放仍待补。
+- 三条件20k均完成三套评估并成功paused；该点只有Direct六项gate全过，State缺单步总体与broad各深度，Filler六项未过，共同gate仍未过。Filler对10k训练和验证同步退步后，root先暂不授权25k并诊断，读取P90窗口后才授权同配置共同25k；原因仍未知，未改模型/优化/数据。
+- 从18:17:12预声明到各授权/运行/成功/共同过线分别保存；30k完整精度/来源已核对且旧CPU/GPU实例已确认停止。E61正式冻结不等于实际开跑；云核验通过后已授权直接启动，不加第二次确认，test仍先等九格seen全门槛。
+- PR #10/#11被#12完整包含后关闭；首批文书663ec4f、迁移e360822、25k精度9f1e6a3、30k精度e31d9d4及冻结记录7f61937均已推送。PR #12仍draft未合并，Git head不能代替pilot P1 a3a5或正式F0 7a5各自的固定运行身份。
+- 正式source7a5ec45/source SHA383723...e68b已由root冻结，文件名formal-30000-candidate保持不改；--seed显式11/23/37覆盖默认17。九run是3个种子各3配对条件，不是9独立重复；同版新audit/runtime核验待云完成。既有122/1与190/4分组测试不相加，formal真实工件尚未实测。
+- 30k三任务与CPU/GPU实例已核验停止；Direct19:03:21 broad评估单次31%compute、749/81559MiB、149.94W，非全程均值/峰值，三run未记录torch峰值。用户最新不用省卡、优先速度，root停止额外共卡benchmark，确认额度内最多4个独立1H100，否则3；实际获配/正式开跑尚未发生。
 
 ## 证据来源与取用范围
 
@@ -24,28 +25,32 @@
 | S05 | `pilot-a1de053-seed17-summary.json` | 旧 pilot 的命令、配置、种子、环境、指标、资源、哈希 | 本地可读去标识摘要；100步checkpoint后被覆盖，未留独立SHA |
 | S06 | `pilot-a3a5d1ce-5000-summary.json` / `pilot-a3a5d1ce-5000-quick.json` | 5k完整精度及matched-cell / gate快速摘要 | 快速摘要部分值六位小数；配置文件原字节哈希与元数据规范化配置哈希必须分开 |
 | S07 | `pilot-a3a5d1ce-10000-summary.json` | 10k本机完整精度摘要 | 已归档；摘要核验与本机复算云原始工件是不同范围，完整gate/matched报告不在该JSON |
-| S08 | PR #12 `submissions/results/`、研究协议和25k修订副本 | 团队共享结果、研究协议及复现接口 | 由原Terra整合；文书不变更训练源码、配置、数据或冻结checkout |
+| S08 | PR #12 `docs/project-records/`、`submissions/results/`及研究协议 | 团队共享文书、结果、研究协议及复现接口 | 由原Terra整合；文书不变更训练源码、配置、数据或冻结checkout |
 | S09 | `pilot-a3a5d1ce-20000-summary.json` | 20k九项完整精度及checkpoint/metadata哈希 | 云端现场核验、本机摘要核验分开；gate/matched原报告不在该JSON |
-| S10 | 当时本地交接目录中的 `study-decisions.md` / `study-decisions-reviewed.md` | 快速 Terra 初稿与原 Terra 核对版 | 两份旧草稿保留，文书扩展另交新稿，防止覆盖已有校对 |
+| S10 | 本地handoff草稿 `study-decisions.md` / `study-decisions-reviewed.md` | 快速Terra初稿与原Terra核对版 | 两份旧草稿保留；它们不是新共享文书目录下的重复正文 |
 | S11 | 本地 `data8014-preflight-20261106.md`（亦属S03执行证据） | CPU预检至后续观测的原始时序记录，含失败/修复及资源收尾 | 原文件不修改；精确时间未知留未知，不用mtime冒充事件时间 |
+| S12 | [P90分位数证据](../../submissions/results/pilot-a3a5d1ce-loss-p90-9000-20000.json) | 两端1000步各100条、每2000步各200条训练batch损失统计 | 原交接/Git字节SHA分别核对、JSON解析等值，源字段匹配；本机无原JSONL，未重算统计量 |
+| S13 | [25k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-25000-summary.json) | 25k九套评估及checkpoint/metadata，首次共同gate通过另来自S03 | 本机已有JSON，原始工件在云端核对；完整gate/matched不在摘要 |
+| S14 | [30k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-30000-summary.json) | 30k九套评估、checkpoint及来源，连续过线另来自S03 gate | 本机摘要字段核对通过，原始云工件未在本机复算 |
+| S15 | [正式冻结说明](formal-freeze.md)/[身份JSON](formal-freeze.json)，Git7f61937 | 19:23:20 root实际冻结F0预算/source/config/data | 冻结时audit/runtime为pending，正式运行尚未开始；逐格同checkpoint与三配对seed统计范围须保留 |
 
 ## 第一批恢复缺口
 
 | 优先级 | 缺口 | 已知证据 / 下一步文书动作 | 接手边界 |
 | --- | --- | --- | --- |
-| P0（部分补齐） | GPU时间的精确定义及绝对起止时间 | 已补20k创建/完成时刻和约18:25活跃0卡；既往列表约19分钟与日志995.3001秒口径不同，精确分配/计费时长仍未知 | CPU loss诊断仍在读取，释放与新资源状态后续再记 |
+| P0（部分补齐） | GPU计量与最新取舍 | 已有单次实测/粗读及30k最终资源停止；全程均值/torch峰值/精确卡时仍未知 | 用户改为优先速度，停止额外共卡benchmark；未知仍保留 |
 | P0（已补范围） | 10k/20k完整精度、gate、matched/provenance核验边界 | 完整摘要、配置两口径、canonical与关键数值已核对；gate/matched值和hash来自云端交接 | 原始工件本机不可见保留限制，不因此重跑训练 |
 | P1（已恢复） | 原Terra早期实现与修复的时间线 | E01–E05已恢复计分、数据复用、恢复日志等审阅/修复及28项验证；E13/E14恢复统计与runner历史 | 仅补记录，不向工程线程下新任务 |
 | P1（已找到） | 旧 pilot CPU / GPU 预检、传输失败与恢复的消息出处 | 已回溯云线程全部可见历史，与本地原记录对照；精确消息定位保存私有来源映射 | 未记录的精确时间、进程退出码、单独文件哈希仍保持未知 |
 | P1（已恢复） | 预算与观测点决策先后 | E15记录先10k改先5k，E27续10k、E34续20k、E38预声明25k；内部消息定位保私有来源映射 | 预声明节点不等于实际resume授权 |
-| P1（已核对） | 25k修订副本云端保存与hash | Git说明/副本入da82d69、原新SHA已核对，云端递归比较仅observation_steps变化 | 尚未恢复25k，root当前先诊断Filler退步 |
+| P1（已核对） | 推荐/选预算/正式冻结与启动区别 | E57推荐、E59选预算、E61 root正式冻结F0，均保留独立时序 | 云部署/同版audit/runtime核验与九模型实际启动待确认，通过后已授权直接开跑 |
 | P1 | 不同版本测试计数的适用范围 | 已知静态版本 166 passed / 4 skipped；跨改动的 173 / 4 不等于最终回归；多观测点定向 88 / 1 | 不写成全量最终版本或真实云端端到端验证通过 |
 | P2 | 云端产物的团队可访问索引与本地来源映射 | 共享稿只写仓库相对路径、哈希和工件类型；私有 AFS 真实路径留原始本地记录 | 代码 / 权重 / 数据 / 凭据不因文书复制进入 Git |
 
 ## 交付与续写约定
 
-本轮已恢复45个事件、18项决策 / 澄清。两名子代理分别只读核对时序 / 证据边界及数值 / 哈希 / 链接；来源编号与25k时序措辞问题已修正。Sol复核5k/10k/20k传输canonical、引用checkpoint / tokens / timer、相对链接和私有路径筛查通过。20k后正在有界读取日志，root明确正式九格均过六项seen gate后才可test；该正式放行要求是本轮明确化，不倒写成最早协议原文。
+首批45事件/18决策已入663ec4f，当前handoff扩展为61事件/25项决策或澄清。两子代理完成只读校对，30k完整精度/来源已核对，链接按新目录解析。P90字节口径差异、原正式门槛明确化时点及用户偏好变化均保留；正式启动与test/bootstrap在既有授权条件内推进，不增第二次用户审批。
 
-此索引与历史 / 决策稿最初收录在仓库 `submissions/results/`，现已迁至 `docs/project-records/` 并更新相对链接，统一纳入 PR #12。先保事件完整，再整理报告和 PPT。每个事件将写目的、时间与出处、命令及 source / config / seed / data / model、执行 / 失败 / 修复 / 结果、资源与工件、已做事项和下一步接手人；不适用写明，不可核实写未知。
+所有后续历史/决策稿相对链接按 `docs/project-records/` 编写；结果JSON仍指向 `../../submissions/results/`，协议指向 `../../submissions/`。尚未入库的稿件由原Terra统一整合PR #12；不在旧结果目录另生重复共享正文。先保事件完整，再整理报告和PPT，各事件保目的、时间/出处、命令及身份、状态/错误/修复/结果、资源与工件和接手边界。
 
 证据等级分别标为“当时记录”“由已有证据重建”“无法核实”。共享稿使用语义化来源编号与可验证的仓库文件 / 提交；内部聊天 UUID、完整本机路径、云资源定位保存在本地 `history-source-map.local.md`，不随共享稿入库。Sol 本次只做文件和线程只读核对及文书写作；未启动模型训练或评估，未操作云平台，未提交或新建 PR，未切分支。
