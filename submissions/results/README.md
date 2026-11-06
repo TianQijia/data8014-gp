@@ -4,7 +4,8 @@ Start with the [experiment ledger](experiment-ledger.md) for completed and
 ongoing cloud runs, known limitations and work that can be assigned without
 cloud access. Update it when verified results or resource status change. The
 [study decisions](study-decisions.md) explain the evidence, choices and limits
-for later reports and presentations.
+for later reports and presentations. The [protocol amendment](../study-protocol-amendment-20261106.md)
+records the added 25,000-step observation and its decision time.
 
 ## Three-condition 5,000-step pilot
 

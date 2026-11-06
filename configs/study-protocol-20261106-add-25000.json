@@ -1,0 +1,43 @@
+{
+  "pilot": {
+    "seed": 17,
+    "conditions": [
+      "direct",
+      "state",
+      "filler"
+    ],
+    "train_broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "parent_manifest_sha256": "19ac489a423ed7a9496aa5514f04589cca91d436f4c71f1370c5c88eb7b43165",
+    "parent_validation_seen_sha256": "382f9ddf8cda5d177e8b13448bfe04871884e828d75b4036a5d32c9c09afb4c2",
+    "extension_seed": 8015,
+    "validation_inputs_per_template_length": 32,
+    "max_steps": 30000,
+    "observation_steps": [
+      5000,
+      10000,
+      20000,
+      25000,
+      30000
+    ],
+    "required_consecutive_observations": 2,
+    "validation_gate": {
+      "single_step_overall_min": 0.99,
+      "each_single_primitive_min": 0.98,
+      "seen_overall_min": 0.95,
+      "each_program_length_min": 0.9,
+      "broad_seen_overall_min": 0.95,
+      "each_broad_program_length_min": 0.9
+    }
+  },
+  "formal": {
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "initialization": "fresh training; never reuse pilot weights",
+    "minimum_validation_inputs_per_template_length": 32,
+    "minimum_test_inputs_per_function_or_template_length": 64,
+    "training_budget": "select only after the pilot gate; freeze before formal training"
+  }
+}
