@@ -25,8 +25,9 @@
 | S13 | [25k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-25000-summary.json) | 云端已核验九套评估及checkpoint/来源，本机保存摘要；gate/matched另引S03，不能据摘要声称重算原报告 |
 | S14 | [30k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-30000-summary.json) | 云端核验九套评估/工件来源，本机核对摘要元数据与数值；gate/matched原报告仍另引S03 |
 | S15 | [正式冻结记录](formal-freeze.md)及[机器可读身份](formal-freeze.json)，Git7f61937 | root19:23:20实际冻结budget/source/config/data；冻结时同版audit/runtime验收为pending，冻结记录本身不启动训练 |
-| S16 | [GPU/CPU资源占用汇总](resource-usage.md) | 现有pilot/正式采样摘录、时间窗/单位/分母及云交接哈希完整性缺口；原始采样归submissions/results，摘录不冒充raw |
+| S16 | [GPU/CPU资源占用汇总](resource-usage.md) | 现有pilot/正式采样摘录、时间窗/单位/分母及云交接/更正后的哈希；原件待回收核验，摘录不冒充raw |
 | S17 | [正式State seed23完成交接](../../submissions/results/formal-state-seed23-handoff.json) | 本机可读的去标识小摘要；EM/source/config预期值/manifest/环境及云核验说明，不是原metrics、predictions或checkpoint副本；云端原件未在本机复算 |
+| S18 | [后续研究路线](next-steps-roadmap.md) | 用户新增交付、Astra只读研究复核与原始论文；区分本轮已授权工作、建议与未批准的新实验批次 |
 
 ### 运行身份
 
@@ -548,7 +549,7 @@
 ### E67｜九格均已创建的云交接｜三seed11原attempt中断，核checkpoint后恢复请求排队
 
 - **创建覆盖（S03直接交接）：**正式九格均已创建，仍是3个种子×3配对条件的9模型，不是9个独立重复。平台attempt数量与模型格数分开；创建/入队不等于9格均已分配或同时训练。
-- **中断/恢复队列：**原Direct/State/Filler seed11三个attempt均中断，其中Direct和State已确认因预算触发，Filler原因待核，云方报告checkpoint已核验后各自续跑请求排队。Direct/Filler中断的精确时刻、日志step、三个已核checkpoint step/hash及逐项锁检查结果未在本条给出；State11先前20:00:10日志23583仍按E66来源保留，不补成其他两格的值。
+- **中断/恢复队列及后续更正：**原Direct/State/Filler seed11三个attempt中断，云方报告checkpoint已核验后各自续跑请求排队。当次交接曾统称三格“因预算中断”；E70随后更正为State11/Direct11有timeout/SIGTERM证据，Filler11触发原因待核，不能沿用三格均因预算的结论。Direct/Filler中断的精确时刻、日志step、三个已核checkpoint step/hash及逐项锁检查结果未在本条给出；State11先前20:00:10日志23583仍按E66来源保留，不补成其他两格的值。
 - **已确认与待确认：**checkpoint核验通过是新的云端执行回报，但恢复请求排队仍不表示训练已resume。后续真实resume日志/step、每attempt预算和资源分配另记，不把恢复attempt算新模型或重新初始化。
 - **其他正在训练的直接证据：**E68资源侧录明确State23、Filler37、Direct23处于训练（Direct23在20:09:10为step7120），补充此前部分23/37状态未知。其余格具体运行/排队状态仍需逐格台账；本条没有test模型评估。
 
@@ -556,9 +557,9 @@
 
 - **非阻塞取证（S01/S03/S04）：**用户要求本轮结束保留真实GPU/CPU占用供后续选资源参考；云方未改训练、未另开GPU，在现有作业旁路保存三份独立JSON。Rapid Terra提供口径/低开销采样准备，没有新增benchmark；取证不作为实验完成前阻塞条件。
 - **State23训练：**GPU设备级离散点0%/6%/22%，交接显存1159/81559MiB；约20:08:11–20:08:56 cgroup CPU窗口均值约0.350等效核/4vCPU配额≈8.7%。单点GPU时间/间隔和计数器原值待JSON，不把CPU窗口当GPU同频序列。原件云交接SHA `96f7281e4c9203a981d0b5562c52f47ebae386e4b93aec0de99d0c4deabca3e8`。
-- **Filler37训练：**20:08:30及20:09:31设备GPU0%/22%，交接显存1159/81559MiB、功率134.90/137.02W；CPU约60.6秒cgroup窗口均值0.406等效核/4vCPU≈10.1%。云交接哈希 `923703fc53127235110412bed669056fbe736eae80e49c8b82d1ba7a99aebaf` 仅63位，不是完整64位SHA-256；保留原转述、不补猜字符；后续云端直接从原文件重算完整值 `923703fc53127235110412bed669056fbe736ebae80e49c8b82d1ba7a99aebaf`，原件未回传，本机未复算。
+- **Filler37训练：**20:08:30及20:09:31设备GPU0%/22%，交接显存1159/81559MiB、功率134.90/137.02W；CPU约60.6秒cgroup窗口均值0.406等效核/4vCPU≈10.1%。更正后的云交接SHA-256为 `923703fc53127235110412bed669056fbe736ebae80e49c8b82d1ba7a99aebaf`；初次转述漏一位、仅63位，随后云方直接sha256sum复核补正。本机仍未取得原JSON，没有自行补猜或重算原件。
 - **Direct23训练：**20:09:10 step7120，GPU0%、显存969/81559MiB、功率124.56W、4vCPU规格；未交接CPU窗口占用，不填0。原件SHA `9be26561366ed8046feeca73d3ac406a5683f9cc29838b69ab7ecd64ff7abaac`。
-- **口径/原件界限：**GPU字段是设备级点读，CPU是明确窗口的cgroup平均，不能当全程均值/峰值或理论FLOP效率，也不从显存算“算力浪费”。完整采样方法、主机内存、attempt标识等字段待原JSON确认；Sol未本机复算原件SHA，Filler37交接哈希另有长度缺口。已有摘录集中S16，不伪造raw文件。
+- **口径/原件界限：**GPU字段是设备级点读，CPU是明确窗口的cgroup平均，不能当全程均值/峰值或理论FLOP效率，也不从显存算“算力浪费”。完整采样方法、主机内存、attempt标识等字段待原JSON确认；Sol未本机复算原件SHA，Filler37初次哈希转述漏位已获云端复核更正。已有摘录集中S16，不伪造raw文件。
 - **交付：**资源摘要按用户要求放docs/project-records，小原始采样回收核验后由原Terra放submissions/results；新采样回传只补已知字段，不等待/停止训练、不加额外完成门槛。既有F0配置与test门槛不变。
 
 ### E69｜20:23:15首个正式格成功终态｜State seed23完成30000步及三项验证
@@ -567,6 +568,37 @@
 - **随后补齐的指标/环境（S03/S17）：**train_broad EM `1.0`、validation_seen EM `0.9998914930555555`、validation_broad EM `0.9984493266828337`；云方核验三个metrics与predictions哈希均与complete一致，checkpoint/source revision/manifest一致，step/max30000。实际GPU报告NVIDIA H100 80GB HBM3、81559MiB、driver580.95.05；这些字段不能代替尚未交接的完整per-run软件环境。
 - **工件身份与本机范围：**checkpoint SHA-256 `aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d`，complete.json SHA-256 `bf038f0192e3f7b01601020fba6e6d425d51f1bb0b636b58541153ee83173f5f` 均由云方报告。本机已读S17去标识小摘要，原交接文件字节SHA `0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1`；Git规范化换行后的blob字节SHA为 `b32e984401841cdf008b5802d2c7b75175de0c17f264e95aefbdf3fa52639122`；source/revision/manifest与F0一致，配置字段是expected值。S17只有step30000，无max_steps字段，后者来自F0与云交接；原checkpoint/complete/三metrics/预测未在本机，摘要未列各metrics/predictions具体哈希，不能把云核验转述写成本机原件复算。
 - **其他状态与下一边界：**云方同时报告其余格仍在运行或排队；本条未逐项确认seed11恢复训练。完整九格及环境审计核验后才进行formal seen gate；test尚未运行。E68 State23资源侧录发生在较早训练窗口，不因本次完成而改归评估采样。
+
+### E70｜中断原因更正与Filler11合法恢复｜当次AFS完成标记已见、平台终态待核
+
+- **触发原因更正（S03直接交接）：**State11和Direct11原attempt有 `PILOT_TIMEOUT` / `SIGTERM` 日志证据；Filler11原attempt目前只见 `InterruptedError`，时间与预算吻合，尚未找到明确timeout/SIGTERM证据。因此更正E67此前“三格均因预算中断”的说法，Filler11中断触发原因保留“待核”；时间吻合不能替代触发日志。
+- **检查点与恢复：**Filler11原checkpoint step22233及身份/锁已由云方核验，并合法恢复同一formal run。此前“恢复请求排队、无实际resume证据”是较早交接状态，不能再概括Filler11当前进展；恢复不增加模型格数、不重置seed或改变F0训练预算。该checkpoint哈希及逐项原日志尚未在本条给出，本机没有复算原件。
+- **当次完成证据层次：**合法恢复后AFS显示 `completed` 且complete标记存在，当次平台最终日志仍在核对。该消息未交接Filler11最终训练step、三项验证指标/工件或平台成功终态，因此当时已闭合的成功格仍为E69 State23（1/9），未提前计第二格。随后E71补齐Filler11及其他格平台成功。
+- **接手与边界：**当次等待既有平台日志/工件核验结果，不为文书加重跑或暂停要求。后续逐格状态按E71更新，checkpoint/恢复来源与验证工件仍各有核验范围，九格formal seen gate/test边界不变。
+
+### E71｜截至约20:41正式七格完成并平台成功｜最后两格训练中
+
+- **核验范围（S03直接交接）：**截至2026-11-06约20:41（北京时间），云方已只读逐格查看AFS status/step及 `step-030000/complete.json`，七格为completed且complete标记存在，并分别确认平台成功。具体逐格完成时刻未在本条给出，不把20:41写成七格共同完成时刻。
+
+| 条件 | 已确认30000步、complete标记及平台成功的seeds | 尚在训练的格及当次日志step |
+| --- | --- | --- |
+| Direct | 11、23 | seed37约24400 |
+| State | 11、23 | seed37已实际启动，约13680 |
+| Filler | 11、23、37 | 本条无未完成格 |
+
+- **计数与更正延续：**当前确认7/9完成且平台成功，替代E69/E70较早仅1/9闭合的快照；Filler11平台成功已确认，不再列平台待核。其原首次attempt仍只有InterruptedError与时间吻合，触发信号/原因继续待核，成功恢复不补证首次中断原因；已核恢复起点22233仍是原checkpoint step，不是最终checkpoint。
+- **不等同整体gate：**七格的完整metrics/predictions/checkpoint/source/config/data/环境一致性并未在本条逐项交接，本机也未取得原件。正式整体gate未运行，test未运行；最后两格step只是当次普通进度，不预测完成时刻、不改变F0/30000步或3配对seed统计结构。
+
+### E72｜新增后续路线交付与相关工作复核｜只写建议，不启动额外实验
+
+- **交付扩展（S01）：**用户要求整理本轮结果时同时写“接下来还能做什么”，参考related work；按优先级、问题、最小实验、工作量与启动条件独立整理。负责人另要求列下一轮单卡多独立run短基准候选，当前不执行。摘要为S18，不改变F0或已有test授权。
+- **研究输入与组织：**Astra核对冻结代码/提案及Ramesh、Lanham、Pfau、Kazemnejad四篇原始文献，给出固定权重的状态/oracle前缀与独立长度/深度诊断优先路线；新增训练按证据最多选择一个覆盖、预算或监督形式问题。Sol核对论文入口、Pfau全文与冻结模型/manifest约束，补入Chang关于结构边界的限定。
+- **资源候选：**已有点读显存约0.95–1.13GiB及有限GPU util不能证明共卡更快；未来先候选1进程/2独立run、同总工作量的短基准，训练与评估分开，记录GPU/CPU范围和失败/吞吐。当前仍独立单卡完成本轮，不为占满卡放大模型、不重跑九格。
+- **状态：**后续路线是建议清单，不是新实验执行授权；全部held-out结论等待本轮结果，不能预写State优势或内部机制。新增诊断/训练未执行，整体gate/test状态仍按E71及后续直接证据更新。
+
+### E73｜Filler seed 11 首次中断原因补证
+
+- **后续云端直接交接：**云端进一步找到 Filler seed 11 原 attempt 的明确超时日志，确认其首次中断由软时限触发；此前 E70 所记“原因待核”反映当时已掌握的证据，不作倒写。该 run 已从核验检查点恢复并完成 30,000 步。原日志尚未在本机复算或归档。
 
 ## 保留下来的结果与工件
 
@@ -616,12 +648,13 @@ tokens和计时均直接摘自S06/S07各条件final_training。相同更新数�
 | 25k共同观测 | 成功paused、首次共同过线，完整精度已归档 | 后续30k再次过线后root已选预算；原工件保留 |
 | 30k终点观察 | pilot成功、连续过线、完整精度已归档；F0冻结后E62同版审计通过、E63正式seed11训练已核实 | 不重跑pilot或重生成数据；正式最终评估/九格gate待完成 |
 | 最新资源偏好 | E60用户改为优先速度，不再加共卡/吞吐benchmark | 确认额度内最多4个独立1H100，否则3；不等未验证wrapper |
-| 正式source/部署 | F0部署/同版审计通过；E67三seed11中断后（Direct和State因预算触发、Filler原因待核）checkpoint已报核验，恢复请求排队 | 实际resume与per-run runtime继续核；恢复保持同run及冻结身份 |
+| 正式source/部署 | F0部署/同版审计通过；三seed11最终已completed/平台成功，Filler11合法恢复起点22233；仅State11/Direct11首次有timeout/SIGTERM证据 | Filler11首次触发原因后由E73云端超时日志补证；逐run身份/恢复来源/环境工件继续核；恢复保持同run及冻结身份 |
 | 20k后资源 / loss取证 | 约18:25项目GPU活跃0；E46分位数已提取、CPU诊断CCI已确认停止 | 不重复取日志；新25k资源另核验，EM下降原因仍未知 |
 | 新顺序包装器 | CPU终止边界仍修复；未用GPU | 工程进度只由root协调，文书不派新修复任务 |
-| 正式九模型 / test | E69 State23于20:23:15完成30000步及三验证，1/9；S17小摘要有完整精度EM和实际GPU/driver；其余格运行或排队，三seed11实际resume未逐项核；test未做 | 完整九格/环境核验后formal seen gate，完成/overall EM不等于全部gate通过；恢复不增模型数，F0与30000步不变 |
-| GPU/CPU占用交付 | E68三份正式云JSON已有摘录/交接哈希，Filler37原交接哈希仅63位、后续云端原文件重算已更正；S16集中记录设备点读与cgroup短窗，原件未回传 | 原Terra归档小raw到results；不制造全程均值/峰值，不让取证阻塞实验 |
+| 正式九模型 / test | E71截至约20:41七格completed/complete存在且平台成功；Direct37约24400、State37约13680训练中；整体gate/test均未做 | 完整九格/环境/工件核验后formal seen gate；平台成功不代替全部gate或逐项工件核验 |
+| GPU/CPU占用交付 | E68三份正式云JSON已有摘录/交接哈希，Filler37漏位已由云端sha256sum补正为64位；S16记录设备点读与cgroup短窗，原件未回传 | 原Terra归档小raw到results；不制造全程均值/峰值，不让取证阻塞实验 |
 | 报告 / PPT | 当前是过程证据材料，尚非正式结论 | 无云权限同学可按本历史整理方法与限制；后续结果齐后再组织研究叙述 |
+| 后续研究路线 | E72/S18已整理带文献来源的优先级、最小实验、工作量/启动条件及资源短基准候选 | 建议不等于新批次获准/执行；本轮主结果不因未来探索改写，原Terra随最终结果统一同步 |
 
 ## 仍无法核实的项目
 
@@ -632,6 +665,6 @@ tokens和计时均直接摘自S06/S07各条件final_training。相同更新数�
 - 原始checkpoint、完整预测及audit/gate/matched报告未在本机独立重算；云提取核验、传输canonical核验、本机Git来源核验各有范围。
 - 最新代码最终全量CPU回归与真实私有产物端到端summary工具验收，在本次素材中尚无完整终态；不能使用跨修改的173/4替代。
 - 20k作业创建与日志完成时刻、评估和checkpoint已补齐；约18:25 GPU活跃0及E46 CPU诊断停止已有快照，实际worker分配精确起止、计费/累计时长定义仍待核实。
-- E67已报三seed11原attempt中断，Direct和State因预算触发、Filler原因待核并通过checkpoint核验，恢复请求排队；实际resume、checkpoint具体step/hash与逐格锁/终态证据待补。九格已创建不等于全在跑，非同步资源采样也不合成当前总卡数；条件性完工粗估非承诺。
+- E70更正Filler11首次中断触发原因待核，State11/Direct11有timeout/SIGTERM证据。E71已确认七格30000步/complete存在且平台成功；此前Filler11平台待核状态已被更新，但首次触发原因后由E73云端超时日志补证；各checkpoint具体hash/恢复来源、原日志和完整三验证原件仍未在本机核验。最后两格仍训练，非同步资源采样不合成当前总卡数，条件性完工粗估非承诺。
 - E68三份资源原JSON未在本机，设备/CPU窗口/分母已交接但原字段和字节SHA待回收核验；S16明确缺失项，不把短窗当全程，不为资料取证加实验阻塞。
 - E69/S17已补State23三个overall EM及实际GPU/driver，但原checkpoint/complete/三metrics/预测仍未在本机，各深度/单步gate指标未随摘要给出；1/9完成不替代九格gate，test未运行。

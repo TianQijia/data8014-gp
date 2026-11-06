@@ -1,7 +1,7 @@
 # 历史恢复索引与待核实事项
 
 本文保留交接时点的历史快照；当前任务状态和完成数以[实验运行台账](experiment-ledger.md)为准。
-本稿由Sol文书线程于2026-11-06 18:03（北京时间）开始整理，现补至九格均创建、三seed11中断核checkpoint后恢复请求排队、三份正式GPU/CPU资源侧录，以及20:23:15 State23首个完成（1/9）。完整动作见[事件历史](experiment-history.md)，理由见[决策记录](study-decisions.md)，资源口径见[占用汇总](resource-usage.md)；正文统一于 `docs/project-records/`，实际状态以[台账](experiment-ledger.md)核验时间为准。
+本稿由Sol文书线程于2026-11-06 18:03（北京时间）开始整理，现补至三seed11中断/恢复及原因更正、三份正式GPU/CPU资源侧录，以及约20:41七格完成且平台成功（7/9）、最后两格训练。完整动作见[事件历史](experiment-history.md)，理由见[决策记录](study-decisions.md)，资源口径见[占用汇总](resource-usage.md)；正文统一于 `docs/project-records/`，实际状态以[台账](experiment-ledger.md)核验时间为准。
 
 ## 先看当前已知状态
 
@@ -10,10 +10,10 @@
 - 25k/30k连续共同过后，root于19:23:20冻结F0预算30000/source7a5/config/data，E62部署/同版审计通过；E63已直接核实seed11三条件训练。19:50 D/S/F分别7800/11010/9320步，非同刻，不当方法效率比较；完整per-run runtime字段与最终评估后续补。
 - 仍为原 8,192 条 broad 训练样本，文件字节与哈希保持不变；验证 / 测试样本扩充、输入隔离审计已由云端报告通过。测试元数据用于隔离审计，不等于测试集模型评估。
 - 三条件20k均完成三套评估并成功paused；该点只有Direct六项gate全过，State缺单步总体与broad各深度，Filler六项未过，共同gate仍未过。Filler对10k训练和验证同步退步后，root先暂不授权25k并诊断，读取P90窗口后才授权同配置共同25k；原因仍未知，未改模型/优化/数据。
-- E66 State11在20:00:10中断、日志23583；E67补报原三seed11均中断，其中Direct和State因预算触发、Filler原因待核，checkpoint已核验后各自恢复请求排队。具体checkpoint step/hash、逐项锁/旧进程证据未在消息给，实际训练resume尚未核；同run2400秒/grace45不改30000步，不把排队恢复当已resume。
+- E66 State11在20:00:10中断、日志23583；E67三seed11中断后checkpoint已报核验、恢复请求排队。E70更正只有State11/Direct11有timeout/SIGTERM证据，Filler11首次触发原因当时待核，后由E73云端超时日志补证；后者原checkpoint step22233/身份/锁已核并合法恢复，E71随后确认最终30000步/complete及平台成功。恢复日志/hash等完整原件未在本机，同run2400秒/grace45不改30000步。
 - PR #10/#11被#12完整包含后关闭；首批文书663ec4f、迁移e360822、25k精度9f1e6a3、30k精度e31d9d4及冻结记录7f61937均已推送。PR #12仍draft未合并，Git head不能代替pilot P1 a3a5或正式F0 7a5各自的固定运行身份。
 - 正式source7a5ec45/source SHA383723...e68b保持；--seed11/23/37覆盖默认17，3配对seed各3条件而非9独立重复。E62 audit exit0/passed，全部交叠和missing_shared_validation_ids均0，report SHA21e45a...cd93d。首次safe.directory失败发生在审计前、进程级重试成功；不称数据审计失败。GPU runtime仍逐run核，既有CPU分组测试不相加。
-- E67正式九格均创建；E69 State23于20:23:15达到30000步、完成三验证并成功终态，首个完成计1/9；S17小摘要有train/shared/broad EM 1.0/0.9998914930555555/0.9984493266828337和GPU/driver，原checkpoint/complete/metrics/预测未回传。其余格仍运行或排队，三seed11实际resume待逐项核；完整九格/环境核验后再formal seen gate，test未运行。
+- E71截至约20:41确认Direct11/23、State11/23、Filler11/23/37均30000步/complete存在且平台成功，计7/9；Direct37约24400、State37已实际启动约13680训练中。E69 State23最早于20:23:15成功，S17有train/shared/broad EM 1.0/0.9998914930555555/0.9984493266828337和GPU/driver，原checkpoint/complete/metrics/预测未回传。完整九格/环境/工件核验后再formal seen gate；整体gate及test均未运行。
 - E68确认较早State23/Filler37/Direct23训练，三份云资源JSON有GPU点读和两条cgroup CPU短窗。其他逐格状态与当前总占卡不能由非同步采样推定；粗估完工非承诺。原件仍在云，摘要不冒充已本机核验raw。
 
 ## 证据来源与取用范围
@@ -36,7 +36,8 @@
 | S14 | [30k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-30000-summary.json) | 30k九套评估、checkpoint及来源，连续过线另来自S03 gate | 本机摘要字段核对通过，原始云工件未在本机复算 |
 | S15 | [正式冻结说明](formal-freeze.md)/[身份JSON](formal-freeze.json)，Git7f61937 | 19:23:20 root实际冻结F0预算/source/config/data | 冻结时audit/runtime为pending，正式运行尚未开始；逐格同checkpoint与三配对seed统计范围须保留 |
 | S16 | [GPU/CPU实际占用](resource-usage.md) | 三份正式云采样摘录、两CPU窗口均值、旧pilot参考与官方定义 | 云原JSON待本机回收；仅覆盖已标窗口/阶段，均值/峰值不推到全程 |
-| S17 | [正式State23完成小摘要](../../submissions/results/formal-state-seed23-handoff.json) | 本机可读的去标识EM/身份/环境交接及云核验说明 | 不是原metrics/预测/checkpoint，后者哈希核验为云转述；配置字段为expected值，云端原件未在本机复算 |
+| S17 | [正式State23完成小摘要](../../submissions/results/formal-state-seed23-handoff.json) | 本机可读的去标识EM/身份/环境交接及云核验说明 | 不是原metrics/预测/checkpoint，后者哈希核验为云转述；配置字段为expected值，待统一归档 |
+| S18 | [后续研究路线](next-steps-roadmap.md) | Astra研究简报与原始论文，按问题/最小实验/工作量/启动条件排序 | 先完成本轮；新诊断/训练/共卡短基准均为建议，未启动，不预写held-out结论 |
 
 ## 第一批恢复缺口
 
@@ -47,13 +48,13 @@
 | P1（已恢复） | 原Terra早期实现与修复的时间线 | E01–E05已恢复计分、数据复用、恢复日志等审阅/修复及28项验证；E13/E14恢复统计与runner历史 | 仅补记录，不向工程线程下新任务 |
 | P1（已找到） | 旧 pilot CPU / GPU 预检、传输失败与恢复的消息出处 | 已回溯云线程全部可见历史，与本地原记录对照；精确消息定位保存私有来源映射 | 未记录的精确时间、进程退出码、单独文件哈希仍保持未知 |
 | P1（已恢复） | 预算与观测点决策先后 | E15记录先10k改先5k，E27续10k、E34续20k、E38预声明25k；内部消息定位保私有来源映射 | 预声明节点不等于实际resume授权 |
-| P1（已核对） | 真实中断/核验/恢复排队与运行区别 | 三seed11均已报中断，Direct和State因预算触发、Filler原因待核、checkpoint核验后恢复请求排队，九格已创建 | 具体checkpoint/锁字段和实际resume待报，不把排队当恢复，F0/30000步/3配对重复不变 |
+| P1（持续核对） | 中断原因与恢复/完成证据层次 | State11/Direct11首次有timeout/SIGTERM证据，Filler11首次触发原因当时待核，后由E73云端超时日志补证；后者恢复起点22233，E71已确认平台成功，共七格成功 | 首次原因与恢复成功分开；完整验证/工件/环境和最后两格终态待核，F0/30000步/3配对重复不变 |
 | P1 | 不同版本测试计数的适用范围 | 已知静态版本 166 passed / 4 skipped；跨改动的 173 / 4 不等于最终回归；多观测点定向 88 / 1 | 不写成全量最终版本或真实云端端到端验证通过 |
 | P2 | 云端产物的团队可访问索引与本地来源映射 | 共享稿只写仓库相对路径、哈希和工件类型；私有 AFS 真实路径留原始本地记录 | 代码 / 权重 / 数据 / 凭据不因文书复制进入 Git |
 
 ## 交付与续写约定
 
-前61事件/25决策已入b74b1e1，handoff保留校对基线，现69事件/28项决策及独立资源摘要。普通step汇总，完成/真实中断/恢复队列/资源和交付要求按关键节点记。采样不阻塞实验，既有授权与九格seen门槛不变，不增第二次用户审批。
+前61事件/25决策已入b74b1e1，handoff保留校对基线，现72事件/29项决策，以及独立资源摘要和后续路线。普通step汇总，完成/真实中断/恢复队列/资源、事实更正和交付要求按关键节点记。采样不阻塞实验，既有授权与九格seen门槛不变，不增第二次用户审批。
 
 所有后续历史/决策稿相对链接按 `docs/project-records/` 编写；结果JSON仍指向 `../../submissions/results/`，协议指向 `../../submissions/`。尚未入库的稿件由原Terra统一整合PR #12；不在旧结果目录另生重复共享正文。先保事件完整，再整理报告和PPT，各事件保目的、时间/出处、命令及身份、状态/错误/修复/结果、资源与工件和接手边界。
 
