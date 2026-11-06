@@ -102,6 +102,17 @@ attempts and never retrains. Inspect its commands with:
 .venv/Scripts/python.exe scripts/evaluate_prefixes.py --help
 ```
 
+## Initial model reconstruction
+
+Where historical step-zero weights are unavailable, a separate helper can
+reconstruct model parameters without training after verifying the original
+source, data and runtime. A reconstruction is not the historical checkpoint.
+Inspect its required arguments with:
+
+```powershell
+.venv/Scripts/python.exe scripts/rebuild_initial_model.py --help
+```
+
 ## Development
 
 ```sh
