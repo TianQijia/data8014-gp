@@ -1,0 +1,10 @@
+{
+  "panel_version": "posthoc-oracle-v1",
+  "lengths": [8, 12, 16],
+  "group_counts": {"test_heldout": 24, "test_seen": 42},
+  "quotas": {"test_heldout": 32, "test_seen": 16},
+  "expected_rows": {"test_heldout": 2592, "test_seen": 2016},
+  "prefix_depths": [0, 1, 2, 3],
+  "training_seeds": [11, 23, 37],
+  "extra_tokens": 4
+}

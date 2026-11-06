@@ -94,7 +94,13 @@ replace its placeholder paths, and inspect the available arguments with:
 
 Results use the original evaluation weights; the tool does not retrain models.
 The [diagnostic specification](docs/project-records/posthoc-diagnostics-v1-spec.md)
-describes grouping and interpretation.
+describes grouping and interpretation. The fixed-panel State prefix diagnostic
+uses [its versioned settings](configs/posthoc-prefix-v1.json), creates independent
+attempts and never retrains. Inspect its commands with:
+
+```powershell
+.venv/Scripts/python.exe scripts/evaluate_prefixes.py --help
+```
 
 ## Development
 
