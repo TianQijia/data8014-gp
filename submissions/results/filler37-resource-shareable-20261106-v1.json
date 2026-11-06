@@ -1,0 +1,38 @@
+{
+  "original_bytes": 1117,
+  "original_sha256": "923703fc53127235110412bed669056fbe736ebae80e49c8b82d1ba7a99aebaf",
+  "sample": {
+    "condition": "filler",
+    "cpu_note": "cgroup v2 cumulative usage_usec, quota 400000/100000 = 4 vCPUs; interval average computed from the two points",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "gpu_note": "nvidia-smi instantaneous samples, not an average",
+    "memory_note": "cgroup v2 memory.current and memory.max in bytes",
+    "phase": "training",
+    "samples": [
+      {
+        "cgroup_cpu_usage_usec": 119345268,
+        "cgroup_memory_current_bytes": 1186643968,
+        "cgroup_memory_max_bytes": 68719476736,
+        "gpu_memory_total_mib": 81559,
+        "gpu_memory_used_mib": 1159,
+        "gpu_power_w": 134.9,
+        "gpu_util_percent": 0,
+        "step": 4930,
+        "timestamp": "2026-11-06T12:08:30.469Z"
+      },
+      {
+        "cgroup_cpu_usage_usec": 143948592,
+        "cgroup_memory_current_bytes": 1187164160,
+        "cgroup_memory_max_bytes": 68719476736,
+        "gpu_memory_total_mib": 81559,
+        "gpu_memory_used_mib": 1159,
+        "gpu_power_w": 137.02,
+        "gpu_util_percent": 22,
+        "step": 6160,
+        "timestamp": "2026-11-06T12:09:31.092Z"
+      }
+    ],
+    "seed": 37,
+    "timezone": "UTC"
+  }
+}

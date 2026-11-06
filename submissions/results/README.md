@@ -9,6 +9,14 @@ records the added 25,000-step observation and its decision time.
 The [history index](../../docs/project-records/history-recovery-index.md) and [event history](../../docs/project-records/experiment-history.md)
 retain the recovered decisions, operational evidence and outstanding gaps.
 
+## Formal results and resource handoffs
+
+- [Analysis summary](formal-analysis-shareable-20261106-v1.json): cloud-sanitized per-seed weighted EM, paired comparisons and bootstrap intervals. The local bytes match the cloud-sanitized copy (SHA-256 `4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48`). The cloud-reported original analysis `results.json` SHA-256 is `070f24607e47e2a0e69768a19640e2c2485f543acb9e0c6f4176034005094925`.
+- [Formal gate summary](formal-gate-shareable-20261106-v1.json): nine cells, checkpoint hashes and six metric checks. The local sanitized copy SHA-256 is `16d639f0c488ee347549f51524a58e18f7c1ba8633bdfe56334c28a76d179c23`; the cloud-reported original gate report SHA-256 is `1c5aa71228d50e81e7287d20e9c512e8307dbaff26a5e14bca1fc7b4e1874c9f`. The gate itself does not certify environment or prior freeze approval; cloud reports those were checked separately.
+- Sanitized resource samples: [Direct seed 23](direct23-resource-shareable-20261106-v1.json), [State seed 23](state23-resource-shareable-20261106-v1.json), and [Filler seed 37](filler37-resource-shareable-20261106-v1.json). Sampling scope, source identities and hashes are explained in the [resource record](../../docs/project-records/resource-usage.md).
+
+Original predictions, metrics, gate report, checkpoint bytes and resource samples remain in the cloud and have not been independently rehashed locally. The analysis summary does not reproduce the bootstrap from raw predictions. See the [formal results](../../docs/project-records/formal-results.md) for the weighting, intervals and interpretation.
+
 ## Formal State seed 23 handoff
 
 The [small handoff summary](formal-state-seed23-handoff.json) records cloud-reported
