@@ -81,6 +81,21 @@ Each input stratum must contain at least two distinct strings. Verify the
 training environment for each run using its `run.json`; the analysis checks
 training configuration and source hashes, not the training runtime versions.
 
+## Posthoc error analysis
+
+The exploratory error breakdown consumes the nine existing seen/held-out
+prediction pairs and checks them against the formal gate and analysis summaries.
+Start from [the example configuration](configs/posthoc-errors.example.json),
+replace its placeholder paths, and inspect the available arguments with:
+
+```powershell
+.venv/Scripts/python.exe scripts/analyze_errors.py --help
+```
+
+Results use the original evaluation weights; the tool does not retrain models.
+The [diagnostic specification](docs/project-records/posthoc-diagnostics-v1-spec.md)
+describes grouping and interpretation.
+
 ## Development
 
 ```sh
