@@ -12,6 +12,9 @@ The cloud handoff includes a [full-precision evaluation and training summary](pi
 and a [quick gate and matched-cell summary](pilot-a3a5d1ce-5000-quick.json).
 The latter rounds some values to six decimals. See the ledger for how the
 handoff was cross-checked and for the limits of cloud-only source artifacts.
+The [10,000-step summary](pilot-a3a5d1ce-10000-summary.json) preserves the
+cloud handoff's numeric precision; its gate and matched-cell results are
+separate from that summary.
 
 ## Earlier State-only pilot
 

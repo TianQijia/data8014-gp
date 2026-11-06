@@ -454,10 +454,11 @@
   "schema_version": 1,
   "seed": 17,
   "step": 5000,
-  "training_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
   "notes": {
     "precision": "Values preserve the original numeric precision from evaluation metrics and training log.",
     "training_metrics_sha256": "SHA-256 of the training metrics file observed at step 5000 before continuation; later appends change the file hash.",
-    "scope": "Single-seed pilot; no held-out test evaluation."
-  }
+    "scope": "Single-seed pilot; no held-out test evaluation.",
+    "provided_config_sha256": "Previously supplied configuration hash; its derivation was not independently verified in this extraction and must not be confused with training_config_sha256 in evaluation metadata."
+  },
+  "provided_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60"
 }
