@@ -210,3 +210,81 @@ does not freeze the formal budget. Hashes establish artifact
 consistency, not signed attestation. Review both generated files before copying
 them into Git; keep raw
 predictions, checkpoints, logs and private paths on the private storage.
+
+## Check formal seen evaluations
+
+Before any formal test evaluation, check all nine completed formal runs:
+Direct, State and Filler for seeds 11, 23 and 37. The team's 2026-11-06
+decision requires each model to meet all six seen thresholds; this makes the
+formal release criterion explicit beyond the original instruction to inspect
+all nine seen runs. The pilot's consecutive-observation rule applies to budget
+selection, not to this single formal endpoint.
+
+After the budget, configuration and source revision have actually been frozen,
+use that version to rerun the data isolation audit. The formal config's
+`training.max_steps` must equal the selected budget; a 30,000-step config
+paused at 25,000 is not a completed 25,000-step formal run. Each model starts
+in a fresh run directory with the prescribed seed; recovery of that same run
+after interruption is allowed. Keep the initial `run.json` and terminal
+milestone's checkpoint and complete shared/broad prediction files.
+
+`configs/formal-30000-candidate.json` is an unfrozen candidate matching the
+pilot configuration at a 30,000-step maximum. It does not select a budget or
+authorize launching runs. If the team freezes it, pass `--seed 11`, `23` or
+`37` for each fresh run; the trainer's seed argument overrides the candidate's
+default seed. Freeze one clean formal code revision and rerun the isolation
+audit from that revision: adding scripts or configs changes the recorded source
+fingerprint even when the dataset itself is unchanged.
+
+Once those decisions are complete, the following is one fresh formal run;
+use a distinct `$RUN_DIR` for every condition and seed, and run the complete
+three-condition × three-seed grid. All paths must satisfy the bounded runner's
+root and non-overlap requirements described above:
+
+```bash
+python "$FORMAL_CHECKOUT/scripts/run_pilot.py" \
+  --repo "$FORMAL_CHECKOUT" --revision "$FORMAL_REVISION" \
+  --root "$APPROVED_ROOT" --data "$DATA_DIR" --run "$RUN_DIR" \
+  --config configs/formal-30000-candidate.json --manifest-sha256 "$MANIFEST_SHA256" \
+  --condition "$CONDITION" --seed "$SEED" --final-only \
+  --budget-seconds "$JOB_BUDGET_SECONDS" --grace-seconds 45 --image "$IMAGE_URI"
+```
+
+Create a private runs mapping containing all nine distinct entries, using the
+real run directories (paths resolve relative to the working directory):
+
+```json
+{"runs": [
+  {"condition": "direct", "seed": 11, "run_dir": "runs/direct-11"},
+  {"condition": "direct", "seed": 23, "run_dir": "runs/direct-23"},
+  {"condition": "direct", "seed": 37, "run_dir": "runs/direct-37"},
+  {"condition": "state", "seed": 11, "run_dir": "runs/state-11"},
+  {"condition": "state", "seed": 23, "run_dir": "runs/state-23"},
+  {"condition": "state", "seed": 37, "run_dir": "runs/state-37"},
+  {"condition": "filler", "seed": 11, "run_dir": "runs/filler-11"},
+  {"condition": "filler", "seed": 23, "run_dir": "runs/filler-23"},
+  {"condition": "filler", "seed": 37, "run_dir": "runs/filler-37"}
+]}
+```
+
+Run the gate from the frozen formal source, with an output outside that
+checkout. Replace each variable with the real location or frozen value:
+
+```bash
+python "$FORMAL_CHECKOUT/scripts/check_formal_gate.py" \
+  --manifest "$DATA_DIR/manifest.json" --audit "$FORMAL_AUDIT_JSON" \
+  --protocol "$PROTOCOL_JSON" --config "$FORMAL_CONFIG_JSON" \
+  --revision "$FORMAL_REVISION" --source "$FORMAL_SOURCE_SHA256" \
+  --budget "$FORMAL_BUDGET" --runs "$FORMAL_RUNS_JSON" --output "$REPORT_JSON"
+```
+
+The CLI never reads or runs held-out/test evaluations. It reports every grid
+cell and six checks, rejects incomplete or mismatched evidence, and returns
+exit 0 only when all nine metric checks pass. Exit 0 alone is not complete
+technical readiness: independently match the report's config hash to the
+frozen record and verify budget, image, GPU, software and driver for each run
+and attempt. Initial-run records are trusted evidence of fresh initialization,
+not cryptographic proof. Prediction hashes bind trusted evaluator records;
+they do not independently prove the correctness of generated-score labels.
+Review the sanitized report before sharing; retain private paths, full logs,
+checkpoints and predictions in private storage.
