@@ -4,8 +4,6 @@ HKU · Fall 2026. Research code and course submissions for topic 4.6b: whether i
 
 ## Structure
 
-Create directories as they become necessary:
-
 | Path | Contents |
 | --- | --- |
 | `src/` | Reusable implementation |
@@ -15,6 +13,44 @@ Create directories as they become necessary:
 | `submissions/` | Bidding, proposal and final deliverables, including their sources |
 
 Keep datasets, model weights, local runs and scratch work outside version control.
+
+## Local CPU smoke run
+
+The pilot foundation generates synthetic data and trains a small decoder in
+Direct, State or Filler mode. It is not the complete proposal evaluation.
+The following setup was exercised on Windows with Python 3.12 and `uv`:
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv/Scripts/python.exe numpy==2.2.6 tqdm==4.67.1 pytest==8.4.2
+```
+
+From the repository root, generate pilot data and run a short CPU check:
+
+```powershell
+.venv/Scripts/python.exe scripts/generate_data.py --config configs/data-pilot.json --output data/pilot
+.venv/Scripts/python.exe scripts/train.py --config configs/smoke.json --data data/pilot/train_broad.jsonl --condition state --output runs/smoke-state --device cpu
+.venv/Scripts/python.exe scripts/evaluate.py --checkpoint runs/smoke-state/last.pt --data data/pilot/validation_seen.jsonl --output runs/smoke-state/validation --device cpu --batch-size 64
+```
+
+The generator verifies the manifest and file hashes if the output already
+exists; use a new dataset directory when changing the generator. The trainer
+requires a new run directory; use a different output path
+for another run. `configs/pilot.json` requests bfloat16 and a compatible CUDA
+device; it is not the CPU smoke configuration. The checked-in `uv.lock`
+resolves dependencies for multiple platforms, but the Windows CPU environment
+above is not a locked sync and Linux CUDA compatibility must be verified on
+the target machine.
+
+Run the test suite on Windows with:
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for team handoff, cloud storage,
+checkpoints and resumption.
 
 ## Development
 
@@ -30,8 +66,6 @@ For each subsequent task, start from the latest `origin/main` using `git fetch o
 - Open a PR against `main`; include the change, verification and any remaining limitations.
 - Peer review is recommended for changes to shared interfaces, dependencies or experiment logic; approval is not required for every PR. Resolve any review conversations, then squash merge. Use a new branch for the next task.
 - Fetch and merge `origin/main` into an active branch when needed; do not force-push shared history.
-
-The first implementation PR must add the dependency specification and working setup, run and test commands. No shared runtime or test suite is configured yet.
 
 Repository instructions for Codex are in [AGENTS.md](AGENTS.md).
 

@@ -1,0 +1,6 @@
+{
+  "seed": 8014,
+  "train_examples": 8192,
+  "validation_inputs_per_template_length": 4,
+  "test_inputs_per_group_length": 8
+}
