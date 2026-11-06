@@ -25,7 +25,9 @@ and [loss-window statistics](pilot-a3a5d1ce-loss-p90-9000-20000.json) preserve
 the later, descriptive analysis.
 The [25,000-step summary](pilot-a3a5d1ce-25000-summary.json) records the first
 common passing observation; the prior observation did not pass, so the pilot
-has not yet selected a formal budget.
+did not then select a formal budget. The [30,000-step summary](pilot-a3a5d1ce-30000-summary.json)
+records the next observation, which the cloud gate reported as the second
+consecutive common pass; the team's formal freeze is a separate decision.
 
 ## Earlier State-only pilot
 
