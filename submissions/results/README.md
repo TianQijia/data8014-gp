@@ -20,7 +20,9 @@ cloud handoff's numeric precision; its gate and matched-cell results are
 separate from that summary.
 The [20,000-step summary](pilot-a3a5d1ce-20000-summary.json) likewise records
 the three-condition evaluations; its gate and matched-cell values are cloud
-handoff reports documented in the ledger.
+handoff reports documented in the ledger. The [10k/20k diagnostics](pilot-a3a5d1ce-20000-diagnostics.json)
+and [loss-window statistics](pilot-a3a5d1ce-loss-p90-9000-20000.json) preserve
+the later, descriptive analysis.
 
 ## Earlier State-only pilot
 
