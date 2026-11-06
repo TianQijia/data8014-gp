@@ -494,6 +494,17 @@
 - **持久记录/分析绑定（S02/S15）：**原Terra已推冻结记录 `7f61937`，冻结时audit/runtime为pending。每格test seen/held-out必须使用seen gate报告绑定的同一checkpoint；analysis显式使用配对训练seeds11/23/37。仓库analysis.example.json中的17/18/19是旧示例，不是正式seeds；其中bootstrap_seed8014是另一类重采样RNG种子示例，不能与训练seeds混同，实际analysis配置应明确记录所用值。
 - **统计范围：**10000次分层配对bootstrap区间只描述给定函数、数据和这3个拟合配对seed的测试输入不确定性，不把九模型当九独立重复。当前冻结/准备不产生narrow-context或intervention实验结论，尚未提供此类运行证据。
 
+### E62｜F0云部署与同版隔离审计通过｜seed11首批提交中，实际训练待核
+
+- **来源 / 部署（S03直接交接）：**正式冻结source已自动分片传至云端独立checkout，HEAD为F0 7a5、工作区clean，源码指纹383723...、正式配置文件/去seed语义两种hash及旧数据anchor均校验；旧pilot checkout未改。消息未给精确部署和提交时刻，不用收件时间冒充执行时间。
+- **前置失败与重试：**首次safe.directory前置检查报错退出，尚未运行审计，不记录成数据审计失败；随后采用进程级配置重试成功。
+- **同版审计结果：**冻结F0源码对复用数据执行隔离审计exit0、passed=true；旧test进入training/validation计数、train/test、train/validation、validation/test交叠均0，missing_shared_validation_ids=0。report SHA `21e45a25a7c6ba6790ddbba598df5d894a22d9148bc4dde6f3585210b35cd93d`，原报告由云端保留，本机未独立复算；数据无需重生成。
+- **runtime分阶段：**零GPU既有镜像中Python3.12.3、torch2.8.0a0+5228986c39.nv25.06、CUDA build12.9、NumPy1.26.4检查通过。这是CPU准备阶段软件证据，不等于正式GPU/driver逐run已验收；每个ACP内部仍核H100及driver/软件。
+- **提交/资源真实状态：**Direct/State/Filler seed11首批ACP正在提交；个人当前可用第四卡尚未确认，先按3张独立卡路线、完成后动态补位。不能把3份提交计划写成已分配3卡，也不能把冻结/审计通过写成九模型已启动。
+- **后续边界：**正式训练创建/运行、逐任务GPU runtime检查和准备CCI释放仍待新报告。当前尚不能提前test；E61既有九格seen门槛后的统一test/analysis授权与本次准备状态分开，不新增用户确认或修改F0。
+
+后续三组 seed 11 的实际训练状态以[实验台账](experiment-ledger.md)的最新快照为准。
+
 ## 保留下来的结果与工件
 
 以下只列团队复核最常用的指针；每份metrics / predictions / data / source哈希见对应完整精度JSON。原始权重、预测、数据和完整日志继续保留私有AFS；共享摘要不是这些文件的副本。
