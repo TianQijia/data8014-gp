@@ -16,6 +16,10 @@ Create directories as they become necessary:
 
 Keep datasets, model weights, local runs and scratch work outside version control.
 
+## Experiment records
+
+[Experiment archive](submissions/experiments/README.md): results separated by local/cloud execution, provenance and downloadable weights/raw records. The [experience README](submissions/experiments/experience/README.md) collects GPU, cloud execution and file-transfer lessons.
+
 ## Development
 
 ```sh

@@ -1,0 +1,160 @@
+{
+  "limitations": [
+    "Reconstructed parameters have no surviving original step0 benchmark in scanned scope.",
+    "CPU construction does not re-run CUDA device movement, original GPU checks or training.",
+    "No historical image digest was independently captured."
+  ],
+  "results": [
+    {
+      "bytes": 3274500,
+      "condition": "direct",
+      "file": "7a5ec458-direct-seed11.pt",
+      "file_sha256": "2663b0ed2e497ad416d48077527b40784f26afc473f5eb654682cfe11112ae27",
+      "parameter_sha256_v1": "919274fb0826c685995c1c423f9a3a8507e659ce41811d442a8144cb9c3710f5",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 11,
+      "status": "created",
+      "tag": "7a5ec458-direct-seed11"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "direct",
+      "file": "7a5ec458-direct-seed23.pt",
+      "file_sha256": "42d4ee20e29b506be263cac9385b7032e7a7db05ce20dd9973b64a456396da14",
+      "parameter_sha256_v1": "6e4b6dec4add3dbb92c6c1e4621490111988b380765cdafc57727443b6a7cec9",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 23,
+      "status": "created",
+      "tag": "7a5ec458-direct-seed23"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "direct",
+      "file": "7a5ec458-direct-seed37.pt",
+      "file_sha256": "dbdd38c59748a7a7bd022165b65d190f348b48d51b7e1ba1c0c41fd972903a09",
+      "parameter_sha256_v1": "011a280915ae6ab72252e3cb3e05ac24df9c818a6faada23e9b7c7c87e39f844",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 37,
+      "status": "created",
+      "tag": "7a5ec458-direct-seed37"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "filler",
+      "file": "7a5ec458-filler-seed11.pt",
+      "file_sha256": "94f4c01c4359165d158147f20f90eff12cf745dc217cb86b5774b7ab8e0da3eb",
+      "parameter_sha256_v1": "919274fb0826c685995c1c423f9a3a8507e659ce41811d442a8144cb9c3710f5",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 11,
+      "status": "created",
+      "tag": "7a5ec458-filler-seed11"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "filler",
+      "file": "7a5ec458-filler-seed23.pt",
+      "file_sha256": "92fd8f5209e5e34bb35b0c4970222cc9b24cdcf696ded88ee687c897c084d1de",
+      "parameter_sha256_v1": "6e4b6dec4add3dbb92c6c1e4621490111988b380765cdafc57727443b6a7cec9",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 23,
+      "status": "created",
+      "tag": "7a5ec458-filler-seed23"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "filler",
+      "file": "7a5ec458-filler-seed37.pt",
+      "file_sha256": "450c5d504109b73b7562d7f089b7cd867202f5491458a0e16b72a90ef1788735",
+      "parameter_sha256_v1": "011a280915ae6ab72252e3cb3e05ac24df9c818a6faada23e9b7c7c87e39f844",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 37,
+      "status": "created",
+      "tag": "7a5ec458-filler-seed37"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "state",
+      "file": "7a5ec458-state-seed11.pt",
+      "file_sha256": "0a46335832b6790b2434400e76ab12ceb25973644b26703fe632fd3543e2a6d6",
+      "parameter_sha256_v1": "919274fb0826c685995c1c423f9a3a8507e659ce41811d442a8144cb9c3710f5",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 11,
+      "status": "created",
+      "tag": "7a5ec458-state-seed11"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "state",
+      "file": "7a5ec458-state-seed23.pt",
+      "file_sha256": "0e73e15c7062d616ee136dbb611b0096c1b6ab1040bde2371c9d27e0e98aa94c",
+      "parameter_sha256_v1": "6e4b6dec4add3dbb92c6c1e4621490111988b380765cdafc57727443b6a7cec9",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 23,
+      "status": "created",
+      "tag": "7a5ec458-state-seed23"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "state",
+      "file": "7a5ec458-state-seed37.pt",
+      "file_sha256": "8b073ec1f68aaaccf311fdf62c6defb5947c05b4d6d71aae679e7dc26d2dc262",
+      "parameter_sha256_v1": "011a280915ae6ab72252e3cb3e05ac24df9c818a6faada23e9b7c7c87e39f844",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 37,
+      "status": "created",
+      "tag": "7a5ec458-state-seed37"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "state",
+      "file": "a1de053e-state-seed17.pt",
+      "file_sha256": "54ed9577b895a538c6ff1faec28f54675f10a05f243fb2590648a2206f47b1c9",
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a1de053e5daf97c6c6f993ad860cd53e1ba40206",
+      "seed": 17,
+      "status": "created",
+      "tag": "a1de053e-state-seed17"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "direct",
+      "file": "a3a5d1ce-direct-seed17.pt",
+      "file_sha256": "6b8ecbf62d8703121fb2fc03edc43b48ff7b659952c071fda46180219277e94d",
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+      "seed": 17,
+      "status": "created",
+      "tag": "a3a5d1ce-direct-seed17"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "filler",
+      "file": "a3a5d1ce-filler-seed17.pt",
+      "file_sha256": "ea81cd495fadf429b6d86e5fe24098dca55c39f3098c7aec189203578b7a2e81",
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+      "seed": 17,
+      "status": "created",
+      "tag": "a3a5d1ce-filler-seed17"
+    },
+    {
+      "bytes": 3274500,
+      "condition": "state",
+      "file": "a3a5d1ce-state-seed17.pt",
+      "file_sha256": "071304af500507df31c6c540e090304036f359d2fb59aaa53ff4ba7b741bb2ef",
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+      "seed": 17,
+      "status": "created",
+      "tag": "a3a5d1ce-state-seed17"
+    }
+  ],
+  "same_revision_seed_parameter_hash_unique_counts": {
+    "7a5ec458-seed11": 1,
+    "7a5ec458-seed23": 1,
+    "7a5ec458-seed37": 1,
+    "a1de053e-seed17": 1,
+    "a3a5d1ce-seed17": 1
+  },
+  "scope": "13 original run metadata; zero training; CPU parameter construction; archive step0 checked"
+}

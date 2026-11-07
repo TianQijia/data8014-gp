@@ -1,0 +1,235 @@
+{
+  "study_id": "legacy-local-pilot-20261023",
+  "execution_backend": "local",
+  "record_kind": "derived summary of historical experiment records",
+  "historical_run_date": "2026-10-23",
+  "archival_verification_date": "2026-11-07",
+  "not_comparable_with": [
+    "cloud-formal-F0"
+  ],
+  "aggregation": "Equal weight over the nine (split_seed, train_seed) runs per condition; sample SD ddof=1; values are fractions",
+  "completed_runs": 27,
+  "parameters": 810752,
+  "source_sha256": "c45753a4b4374d975e826017cca5f8e2d3f6e1f0a7a2df617867d8c1b6809994",
+  "condition_statistics": {
+    "direct": {
+      "runs": 9,
+      "single_accuracy": {
+        "mean": 0.9986666666666667,
+        "sample_sd": 0.001581138830084191
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9984920634920635,
+        "sample_sd": 0.0015646951700112955
+      },
+      "holdout_accuracy": {
+        "mean": 0.18155555555555555,
+        "sample_sd": 0.1401913375038241
+      },
+      "peak_gpu_allocated_bytes": 319280128,
+      "total_elapsed_seconds": 376.78457713127136
+    },
+    "scratchpad": {
+      "runs": 9,
+      "single_accuracy": {
+        "mean": 0.9993333333333333,
+        "sample_sd": 0.0007071067811865482
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9984126984126984,
+        "sample_sd": 0.0008204790923863198
+      },
+      "holdout_accuracy": {
+        "mean": 0.39092592592592595,
+        "sample_sd": 0.0764658198474212
+      },
+      "peak_gpu_allocated_bytes": 434762752,
+      "total_elapsed_seconds": 962.8601939678192
+    },
+    "filler": {
+      "runs": 9,
+      "single_accuracy": {
+        "mean": 0.9975555555555555,
+        "sample_sd": 0.004558264777059119
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9985714285714286,
+        "sample_sd": 0.0015871775745206302
+      },
+      "holdout_accuracy": {
+        "mean": 0.21585185185185185,
+        "sample_sd": 0.14119225575937142
+      },
+      "peak_gpu_allocated_bytes": 434762752,
+      "total_elapsed_seconds": 962.854569196701
+    }
+  },
+  "split_statistics": [
+    {
+      "condition": "direct",
+      "split_seed": 0,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.999,
+        "sample_sd": 0.0
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9974999999999999,
+        "sample_sd": 0.0012876968840942588
+      },
+      "holdout_accuracy": {
+        "mean": 0.32422222222222224,
+        "sample_sd": 0.003906310184721533
+      }
+    },
+    {
+      "condition": "direct",
+      "split_seed": 1,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9996666666666667,
+        "sample_sd": 0.0005773502691896262
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9995238095238095,
+        "sample_sd": 0.0008247860988423324
+      },
+      "holdout_accuracy": {
+        "mean": 0.018555555555555554,
+        "sample_sd": 0.0034694433324435545
+      }
+    },
+    {
+      "condition": "direct",
+      "split_seed": 2,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9973333333333333,
+        "sample_sd": 0.002309401076758505
+      },
+      "id_pair_accuracy": {
+        "mean": 0.998452380952381,
+        "sample_sd": 0.00209266617038653
+      },
+      "holdout_accuracy": {
+        "mean": 0.2018888888888889,
+        "sample_sd": 0.08707935929262925
+      }
+    },
+    {
+      "condition": "scratchpad",
+      "split_seed": 0,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9996666666666667,
+        "sample_sd": 0.0005773502691896262
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9983333333333333,
+        "sample_sd": 0.0010309826235528996
+      },
+      "holdout_accuracy": {
+        "mean": 0.4121111111111111,
+        "sample_sd": 0.0758714800269606
+      }
+    },
+    {
+      "condition": "scratchpad",
+      "split_seed": 1,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9993333333333333,
+        "sample_sd": 0.0005773502691896262
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9986904761904762,
+        "sample_sd": 0.0007434521426664715
+      },
+      "holdout_accuracy": {
+        "mean": 0.39511111111111114,
+        "sample_sd": 0.11938096504390815
+      }
+    },
+    {
+      "condition": "scratchpad",
+      "split_seed": 2,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.999,
+        "sample_sd": 0.0010000000000000009
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9982142857142857,
+        "sample_sd": 0.0009449111825230689
+      },
+      "holdout_accuracy": {
+        "mean": 0.3655555555555556,
+        "sample_sd": 0.041410322563520494
+      }
+    },
+    {
+      "condition": "filler",
+      "split_seed": 0,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9956666666666667,
+        "sample_sd": 0.007505553499465142
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9988095238095238,
+        "sample_sd": 0.0008247860988423324
+      },
+      "holdout_accuracy": {
+        "mean": 0.3347777777777778,
+        "sample_sd": 0.00394874569864819
+      }
+    },
+    {
+      "condition": "filler",
+      "split_seed": 1,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9993333333333333,
+        "sample_sd": 0.0005773502691896262
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9995238095238095,
+        "sample_sd": 0.0008247860988423324
+      },
+      "holdout_accuracy": {
+        "mean": 0.03388888888888889,
+        "sample_sd": 0.04673843687460548
+      }
+    },
+    {
+      "condition": "filler",
+      "split_seed": 2,
+      "runs": 3,
+      "single_accuracy": {
+        "mean": 0.9976666666666667,
+        "sample_sd": 0.004041451884327384
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9973809523809524,
+        "sample_sd": 0.002268161771816366
+      },
+      "holdout_accuracy": {
+        "mean": 0.2788888888888889,
+        "sample_sd": 0.026449812713752664
+      }
+    }
+  ],
+  "total_elapsed_seconds": 2302.4993402957916,
+  "elapsed_range_seconds": [
+    30.727344036102295,
+    157.4168200492859
+  ],
+  "archival_verification": {
+    "passed": true,
+    "main_prediction_records": 183600,
+    "validation_records": 120,
+    "intervention_records": 9000,
+    "paired_test_sets": 9,
+    "scope": "Read persisted predictions and interventions; recompute task targets and recorded correctness/counts/summary. Verify validation counts, stopping threshold, source digest and paired inputs. No model training, generation, checkpoint loading or historical audit-script execution."
+  }
+}

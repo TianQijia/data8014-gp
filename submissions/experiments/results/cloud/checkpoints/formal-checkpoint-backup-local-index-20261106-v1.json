@@ -1,0 +1,67 @@
+{
+  "archive_name": "formal-checkpoint-backup-7a5ec458-20261106-v1.tar",
+  "archive_bytes": 88606720,
+  "archive_sha256_cloud": "76540687e2b5d3b4f8fa4f56c03dcca9142a0149927d7e02ce14bc4fbe2057a7",
+  "archive_downloaded_locally": false,
+  "archive_hash_recomputed_locally": false,
+  "archive_verification": "Cloud: nine original checkpoint members read back and hashes matched gate and complete markers.",
+  "original_checkpoints_retained_in_cloud": true,
+  "checkpoint_size_basis": "Cloud du byte counts, same per seed across the three conditions.",
+  "gate_shareable_sha256_local": "16d639f0c488ee347549f51524a58e18f7c1ba8633bdfe56334c28a76d179c23",
+  "checkpoints": [
+    {
+      "condition": "direct",
+      "seed": 11,
+      "bytes_cloud": 9837651,
+      "sha256_gate": "4b87aa78e4806d9d9f27fa3b483287a77c33a8a8f54c174acfb37239d4248788"
+    },
+    {
+      "condition": "direct",
+      "seed": 23,
+      "bytes_cloud": 9837011,
+      "sha256_gate": "10a62efa4cae4b53bbe10b1e9507d486ec9eabadd8adc04789e6a53edf71d1cc"
+    },
+    {
+      "condition": "direct",
+      "seed": 37,
+      "bytes_cloud": 9837139,
+      "sha256_gate": "4525aae0fe00c581237bdf7d9c26d87230080fb48352013b4e0fe7ec6964af87"
+    },
+    {
+      "condition": "state",
+      "seed": 11,
+      "bytes_cloud": 9837651,
+      "sha256_gate": "bce73b90ba00c60621a036a180bed1aeb9260a0ac70c7a2510728b53c76df5b8"
+    },
+    {
+      "condition": "state",
+      "seed": 23,
+      "bytes_cloud": 9837011,
+      "sha256_gate": "aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d"
+    },
+    {
+      "condition": "state",
+      "seed": 37,
+      "bytes_cloud": 9837139,
+      "sha256_gate": "f466ab3b149396812a9674074651ad941225f31c512c65b4a4ecf51fab18cd1c"
+    },
+    {
+      "condition": "filler",
+      "seed": 11,
+      "bytes_cloud": 9837651,
+      "sha256_gate": "a641c184be0204025846022c22ad232b494d3788325a9260e331a726beab1d19"
+    },
+    {
+      "condition": "filler",
+      "seed": 23,
+      "bytes_cloud": 9837011,
+      "sha256_gate": "84c3c3d3df16fe25e2382db631973a252bc6576e530764234b6e187fb468244b"
+    },
+    {
+      "condition": "filler",
+      "seed": 37,
+      "bytes_cloud": 9837139,
+      "sha256_gate": "1349be59c8c6b0d83762e864f07d9c6f4558a513c4102ac56639fd488a0afdb1"
+    }
+  ]
+}

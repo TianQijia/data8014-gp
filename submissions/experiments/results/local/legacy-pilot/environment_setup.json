@@ -1,0 +1,6 @@
+{
+  "initial_check": "2026-10-23T15:51:02.289253+08:00",
+  "first_success_record_created": "2026-10-23T16:09:20.6780509+08:00",
+  "first_success_elapsed_minutes": 18.31130084833333,
+  "installation": "Official torch 2.7.1+cu128 wheel; SHA256 verified; pip in local venv after uv cache rename error"
+}

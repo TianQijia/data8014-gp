@@ -1,0 +1,63 @@
+{
+  "schema": "team-experiment-assets-v1",
+  "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/experiments-20261107",
+  "tag": "experiments-20261107",
+  "visibility": "private",
+  "record_date": "2026-11-07",
+  "timezone": "Asia/Shanghai",
+  "assets": [
+    {
+      "name": "cloud-scientific-records-20261107.zip",
+      "bytes": 99446035,
+      "sha256": "5a6ec1cf315043a1c377523bb3f3b74880a244cc40f3c1a890fab0da0361d3fc",
+      "zip_members": 571,
+      "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/experiments-20261107/cloud-scientific-records-20261107.zip",
+      "execution_origin": "cloud",
+      "scope": "570 source records: 15 data, 420 run, 135 evaluation files; includes F0 18 saved prediction files and Posthoc B 24 cells",
+      "status": "uploaded-verified"
+    },
+    {
+      "name": "cloud-weights-20261106.zip",
+      "bytes": 264421912,
+      "sha256": "5185028aaf060670bae6c162d649ef05e77023be5e28aeaf9cb61892ab9ef263",
+      "zip_members": 43,
+      "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/experiments-20261107/cloud-weights-20261106.zip",
+      "execution_origin": "cloud",
+      "scope": "25 original trained checkpoints (P0/P1/F0), 13 labeled CPU-reconstructed initializations, mapping and member hashes",
+      "status": "uploaded-verified"
+    },
+    {
+      "name": "experiment-sources-20261107.zip",
+      "bytes": 608212,
+      "sha256": "b980018603fbdc408895e86a1c264db689ed3253a37a57b8658ca50e51221851",
+      "zip_members": 245,
+      "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/experiments-20261107/experiment-sources-20261107.zip",
+      "execution_origin": "local-and-cloud",
+      "scope": "Versioned P0/P1/F0 and Posthoc A/B snapshots, legacy sources, record preparation, and memory probe",
+      "status": "uploaded-verified"
+    },
+    {
+      "name": "legacy-local-pilot-20261023.zip",
+      "bytes": 246590254,
+      "sha256": "2b2b67d903df3bdf8108a5b0b0a884eec5e0d229c502a089b538d4837ffe6e85",
+      "zip_members": 204,
+      "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/experiments-20261107/legacy-local-pilot-20261023.zip",
+      "execution_origin": "local",
+      "scope": "27 legacy runs: 27 checkpoints, 183600 primary predictions, 9000 interventions, validation, configs, logs, historical sources",
+      "status": "uploaded-verified"
+    }
+  ],
+  "checkpoint_counts": {
+    "cloud_original": 25,
+    "cloud_reconstructed": 13,
+    "local_original": 27
+  },
+  "verification": "Each GitHub-reported asset size and SHA-256 matched the independently hashed local ZIP.",
+  "limitations": [
+    "Checkpoints were byte-verified and inspected without deserialization or model execution.",
+    "CPU-reconstructed initialization is not a recovered historical step-zero checkpoint.",
+    "The old P0 step-100 checkpoint was overwritten historically and cannot be recovered from the available archives.",
+    "The cloud records cover the project scientific data/runs/evaluations trees. Platform-only logs, caches, credentials, private connection files, and duplicate weight bundles are outside this dataset.",
+    "Archive verification is not a new training run or a cross-environment reproduction."
+  ]
+}

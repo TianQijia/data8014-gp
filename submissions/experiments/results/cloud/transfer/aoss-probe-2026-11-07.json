@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-07",
+  "timezone": "Asia/Shanghai",
+  "status": "verified_small_files",
+  "region": "cn-sh-01g",
+  "bucket_acl": "private",
+  "anonymous_object_head_status": 403,
+  "windows_roundtrip": {
+    "bytes": 1048576,
+    "source_sha256": "1f1f40ef195bdf583307f76f48eb772f5816a579b24d9d3496ac2940498bbd01",
+    "download_sha256": "1f1f40ef195bdf583307f76f48eb772f5816a579b24d9d3496ac2940498bbd01",
+    "operations": [
+      {
+        "stage": "upload",
+        "exit_code": 0,
+        "seconds": 0.313
+      },
+      {
+        "stage": "download",
+        "exit_code": 0,
+        "seconds": 0.312
+      }
+    ],
+    "status": "verified"
+  },
+  "afs_to_aoss_to_windows": {
+    "bytes": 1048576,
+    "cloud_http_status": 200,
+    "cloud_upload_seconds": 0.064,
+    "download_seconds": 0.343,
+    "download_exit_code": 0,
+    "cloud_sha256_observed": "606e96c4725cd7fca01834520164820d92ad138bf494cffff07374983e6518ab",
+    "download_sha256": "606e96c4725cd7fca01834520164820d92ad138bf494cffff07374983e6518ab",
+    "status": "verified"
+  },
+  "cleanup": {
+    "test_cci_stopped_observed": true,
+    "ready_replicas": 0,
+    "gpu": 0,
+    "dnat_created": false,
+    "eip_created": false,
+    "test_objects_retained": true
+  },
+  "credentials": {
+    "persistent_keys_stored_only_in_local_private_files": true,
+    "cloud_auth": "600-second single-object PUT URL with signed Content-Length",
+    "cloud_rclone_installed": false
+  },
+  "billing_verified": false,
+  "large_file_throughput_verified": false
+}

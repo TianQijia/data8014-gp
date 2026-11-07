@@ -1,0 +1,163 @@
+{
+  "budget": 30000,
+  "budget_freeze_status": "not_verified",
+  "environment_status": "not_verified",
+  "formal_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+  "inputs_valid": true,
+  "isolation_report_sha256": "21e45a25a7c6ba6790ddbba598df5d894a22d9148bc4dde6f3585210b35cd93d",
+  "limitations": [
+    "Initial invocation is trusted evidence, not cryptographic proof of fresh weights.",
+    "Check GPU, software, image and driver for every run and attempt separately.",
+    "Runs are compared with the supplied config; separately verify formal_config_sha256 against the previously frozen record. This tool does not establish prior approval of that configuration.",
+    "Threshold metrics use the trusted evaluator's recorded answer_correct values. Hashes check provenance and predictions, but this tool does not regenerate outputs or rescore tokens; hashes are not signed attestation.",
+    "This tool does not run test evaluation."
+  ],
+  "manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "metric_gate_pass": true,
+  "original_report_bytes": 7685,
+  "original_report_sha256": "1c5aa71228d50e81e7287d20e9c512e8307dbaff26a5e14bca1fc7b4e1874c9f",
+  "protocol_sha256": "a57cbd7480d60c8527355289baaa04f088ebe99b1d7ddbb500e1faa8d8e59831",
+  "runs": [
+    {
+      "checkpoint_sha256": "4b87aa78e4806d9d9f27fa3b483287a77c33a8a8f54c174acfb37239d4248788",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "direct",
+      "environment_status": "not_verified",
+      "seed": 11,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "10a62efa4cae4b53bbe10b1e9507d486ec9eabadd8adc04789e6a53edf71d1cc",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "direct",
+      "environment_status": "not_verified",
+      "seed": 23,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "4525aae0fe00c581237bdf7d9c26d87230080fb48352013b4e0fe7ec6964af87",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "direct",
+      "environment_status": "not_verified",
+      "seed": 37,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "bce73b90ba00c60621a036a180bed1aeb9260a0ac70c7a2510728b53c76df5b8",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "state",
+      "environment_status": "not_verified",
+      "seed": 11,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "state",
+      "environment_status": "not_verified",
+      "seed": 23,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "f466ab3b149396812a9674074651ad941225f31c512c65b4a4ecf51fab18cd1c",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "state",
+      "environment_status": "not_verified",
+      "seed": 37,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "a641c184be0204025846022c22ad232b494d3788325a9260e331a726beab1d19",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "filler",
+      "environment_status": "not_verified",
+      "seed": 11,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "84c3c3d3df16fe25e2382db631973a252bc6576e530764234b6e187fb468244b",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "filler",
+      "environment_status": "not_verified",
+      "seed": 23,
+      "status": "pass"
+    },
+    {
+      "checkpoint_sha256": "1349be59c8c6b0d83762e864f07d9c6f4558a513c4102ac56639fd488a0afdb1",
+      "checks": {
+        "broad_seen_overall": true,
+        "each_broad_program_length": true,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "condition": "filler",
+      "environment_status": "not_verified",
+      "seed": 37,
+      "status": "pass"
+    }
+  ],
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "technical_ready": null,
+  "technical_ready_scope": "Unknown after metric pass until environment and budget freeze are separately verified.",
+  "this_tool_performed_test_evaluation": false,
+  "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401"
+}

@@ -1,0 +1,52 @@
+{
+  "original_bytes": 1576,
+  "original_sha256": "96f7281e4c9203a981d0b5562c52f47ebae386e4b93aec0de99d0c4deabca3e8",
+  "sample": {
+    "condition": "state",
+    "cpu_quota_vcpu": 4,
+    "gpu_model": "NVIDIA H100 80GB HBM3",
+    "gpu_samples": [
+      {
+        "cgroup_memory_current_bytes": 1202724864,
+        "gpu_util_percent": 0,
+        "memory_total_mib": 81559,
+        "memory_used_mib": 1159,
+        "power_watts": 119.84,
+        "process_cpu_percent_lifetime": 40.3,
+        "step": 12000,
+        "step_updated_at": "2026-11-06T20:07:47.194122+08:00",
+        "time": "2026-11-06T20:07:52+08:00"
+      },
+      {
+        "cgroup_cpu_usage_usec": 263674787,
+        "cgroup_memory_current_bytes": 1203077120,
+        "gpu_util_percent": 6,
+        "memory_total_mib": 81559,
+        "memory_used_mib": 1159,
+        "power_watts": 132.9,
+        "step": 12620,
+        "time": "2026-11-06T20:08:11+08:00"
+      },
+      {
+        "cgroup_cpu_usage_usec": 279416069,
+        "cgroup_memory_current_bytes": 1202868224,
+        "gpu_util_percent": 22,
+        "memory_total_mib": 81559,
+        "memory_used_mib": 1159,
+        "power_watts": 136.37,
+        "step": 13420,
+        "time": "2026-11-06T20:08:56+08:00"
+      }
+    ],
+    "memory_limit_bytes": 68719476736,
+    "notes": [
+      "nvidia-smi instantaneous GPU readings, not a time average",
+      "GPU sample timestamps second precision; status step is last reported and may lag",
+      "process CPU percent is ps lifetime average with 100 percent per core",
+      "cgroup CPU counters are cumulative microseconds; delta 15741282 over approximately 45 seconds equals 0.350 CPU cores or 8.7 percent of 4-vCPU quota"
+    ],
+    "phase": "training",
+    "seed": 23,
+    "timezone": "Asia/Shanghai"
+  }
+}

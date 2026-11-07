@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "original_bytes": 2795,
+  "original_sha256": "ef982eabeb9b4d590000a723e7b858c7514804f2d16d4c63394acf181bbca03d",
+  "published_file": "result.json",
+  "published_bytes": 2841,
+  "published_sha256": "346f59306f6deaec6afceac71c17652871c6c87f9df7f491efeffdf47b2dc293",
+  "transformation": "Recorded command replaced by portable equivalent; study/backend labels and path note added; measurements unchanged",
+  "source_script": {
+    "asset": "experiment-sources-20261107.zip",
+    "member": "tmp/results-review-20261107/probe_memory.py",
+    "sha256": "3eaac523e4ce1e8bc1b34da66edc819cf06785fa441d48062ded15974617499b"
+  }
+}

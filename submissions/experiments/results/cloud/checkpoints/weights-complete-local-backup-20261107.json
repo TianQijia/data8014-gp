@@ -1,0 +1,30 @@
+{
+  "status": "verified",
+  "recorded_at": "2026-11-07T00:15:08+08:00",
+  "download_completed_at": "2026-11-07T00:02:21+08:00",
+  "verified_at": "2026-11-07T00:02:38+08:00",
+  "archive_path": "artifacts/weights-20261106-v1/ssh/data8014-all-weights-original-and-reconstructed-20261106-v1.tar",
+  "archive_bytes": 288583680,
+  "archive_sha256": "0648c009a0a90d3822211cafd9eaf276ecb06aa122b2733998febf108ce22264",
+  "verification_report_path": "artifacts/weights-20261106-v1/verified-20261107/local-verification.json",
+  "extraction_directory": "artifacts/weights-20261106-v1/verified-20261107",
+  "archive_member_count": 41,
+  "original_weight_count": 25,
+  "reconstructed_initialization_count": 13,
+  "weight_members_checked_against_cloud_manifest": 38,
+  "formal_gate_checkpoint_count": 9,
+  "checkpoint_deserialization_performed": false,
+  "cleanup_observed_after_transfer": {
+    "cci_status": "stopped",
+    "cci_ready_replicas": 0,
+    "cci_desired_replicas": 1,
+    "temporary_dnat_status": "unbound",
+    "existing_eip_retained": true,
+    "afs_originals_retained": true,
+    "whitelist_modified_by_this_session": false
+  },
+  "limitations": [
+    "Reconstructed initialization is not a recovered historical step0 checkpoint.",
+    "Object-storage and IAP alternatives were researched but not validated end to end in this account."
+  ]
+}
