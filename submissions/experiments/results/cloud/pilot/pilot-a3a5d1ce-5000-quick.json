@@ -1,0 +1,187 @@
+{
+  "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+  "seed": 17,
+  "step": 5000,
+  "manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "precision_note": "EM, EOS and format figures rounded to six decimal places from saved metrics.json; one pilot seed, no held-out model evaluation.",
+  "gate": {
+    "selected_step": null,
+    "all_conditions_passed": false,
+    "gate_result_sha256": "8ddb68473e64d2695e2639fd9f529a5c585bedda5acd636339b73433b3df5bc1"
+  },
+  "conditions": {
+    "direct": {
+      "checkpoint_sha256": "28ae6dc2a63fcc8505da121314446749b5c4912b7628a5e6bc2bf19b8b4450f1",
+      "loss": [
+        0.009929,
+        0.009929,
+        0.0
+      ],
+      "train": {
+        "em": 0.904419,
+        "depth": [
+          0.887073,
+          0.929875,
+          0.925506,
+          0.875
+        ],
+        "eos": 1.0,
+        "format": 0.998779
+      },
+      "seen": {
+        "em": 0.8665,
+        "depth": [
+          0.896991,
+          0.906829,
+          0.87037,
+          0.791811
+        ],
+        "eos": 1.0,
+        "format": 0.998879,
+        "single": 0.896991,
+        "R_T_C": [
+          0.958333,
+          0.909722,
+          0.822917
+        ],
+        "C_active_inactive": [
+          0.721088,
+          0.929078
+        ]
+      },
+      "broad": {
+        "em": 0.847932,
+        "depth": [
+          0.896991,
+          0.890625,
+          0.847553,
+          0.756559
+        ],
+        "eos": 1.0,
+        "format": 0.998965
+      },
+      "matched_train": 0.9044189453125,
+      "matched_broad_reweighted": 0.8677291870117188
+    },
+    "state": {
+      "checkpoint_sha256": "19968670864862dbbd4ade63b3477c96a364e5c7036764beac33297ce21e27d3",
+      "loss": [
+        0.031476,
+        0.018955,
+        0.012521
+      ],
+      "train": {
+        "em": 0.81189,
+        "depth": [
+          0.952452,
+          0.861191,
+          0.790824,
+          0.645349
+        ],
+        "eos": 0.987671,
+        "format": 0.925293
+      },
+      "seen": {
+        "em": 0.765987,
+        "depth": [
+          0.924769,
+          0.854745,
+          0.711806,
+          0.572627
+        ],
+        "eos": 0.985171,
+        "format": 0.916956,
+        "single": 0.924769,
+        "R_T_C": [
+          0.864583,
+          0.954861,
+          0.954861
+        ],
+        "C_active_inactive": [
+          0.965986,
+          0.943262
+        ]
+      },
+      "broad": {
+        "em": 0.762989,
+        "depth": [
+          0.924769,
+          0.849392,
+          0.719411,
+          0.558385
+        ],
+        "eos": 0.982778,
+        "format": 0.906784
+      },
+      "matched_train": 0.8118896484375,
+      "matched_broad_reweighted": 0.7703094482421875
+    },
+    "filler": {
+      "checkpoint_sha256": "158ba008205524213e315082499266e66ea42ccd71a3df6e382ec20eb90c7d94",
+      "loss": [
+        0.014484,
+        0.014458,
+        2.7e-05
+      ],
+      "train": {
+        "em": 0.907837,
+        "depth": [
+          0.959386,
+          0.941883,
+          0.888505,
+          0.842054
+        ],
+        "eos": 1.0,
+        "format": 0.998291
+      },
+      "seen": {
+        "em": 0.827944,
+        "depth": [
+          0.928241,
+          0.872685,
+          0.80787,
+          0.70298
+        ],
+        "eos": 1.0,
+        "format": 0.997613,
+        "single": 0.928241,
+        "R_T_C": [
+          0.923611,
+          0.940972,
+          0.920139
+        ],
+        "C_active_inactive": [
+          0.897959,
+          0.943262
+        ]
+      },
+      "broad": {
+        "em": 0.8216,
+        "depth": [
+          0.928241,
+          0.883247,
+          0.795966,
+          0.678948
+        ],
+        "eos": 0.999984,
+        "format": 0.996405
+      },
+      "matched_train": 0.9078369140625,
+      "matched_broad_reweighted": 0.8464279174804688
+    }
+  },
+  "loss_order": [
+    "total",
+    "answer",
+    "auxiliary"
+  ],
+  "counts": {
+    "train": 8192,
+    "seen": 12960,
+    "broad": 24768
+  },
+  "matched_scope": "Descriptive seen diagnostic; 710/710 train cells and 8192/8192 train examples covered.",
+  "formal_runs_started": false,
+  "provided_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+  "provided_config_sha256_note": "Previously supplied configuration hash; its derivation was not independently verified in this extraction and must not be confused with training_config_sha256 in evaluation metadata."
+}

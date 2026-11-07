@@ -1,0 +1,21 @@
+{
+  "condition": "state",
+  "seed": 23,
+  "platform_status": "success",
+  "platform_updated_at": "2026-11-06T20:23:15+08:00",
+  "max_steps": 30000,
+  "checkpoint_sha256": "aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d",
+  "complete_sha256": "bf038f0192e3f7b01601020fba6e6d425d51f1bb0b636b58541153ee83173f5f",
+  "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "data_manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_memory_mib": 81559,
+  "driver": "580.95.05",
+  "answer_exact_match": {
+    "train_broad": 1.0,
+    "validation_seen": 0.9998914930555555,
+    "validation_broad": 0.9984493266828337
+  },
+  "checks": "Each evaluation metrics and predictions hash matched complete.json; evaluation checkpoint, code revision and data manifest matched. MILESTONE_COMPLETE and PILOT_OK observed.",
+  "limitation": "One completed condition and seed; formal aggregate gate and test evaluation not performed."
+}

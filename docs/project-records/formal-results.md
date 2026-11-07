@@ -49,4 +49,8 @@ held-out对24函数、函数内模板及输入长度均匀加权；seen按held-o
 
 ## 来源与核验范围
 
-[完整精度分析摘要](../../submissions/results/formal-analysis-shareable-20261106-v1.json)及[资格摘要](../../submissions/results/formal-gate-shareable-20261106-v1.json)已在本机核字节SHA和九格/六项估计的代数关系；Astra已审阅结论。云端报告18/18测试输入验收。原始大预测未在本机，**没有本机重跑bootstrap或重算原始EM**；权重已完成本地备份和逐项哈希核验，详见[备份索引](checkpoint-backup.md)。全部过程与来源更正在[实验历史](experiment-history.md)，本页不重复流水账。
+初次交接核对了本机摘要字节和九格结果的代数关系，云端另报告 18 份测试输入均通过验收。云端报告的原始分析 `results.json` SHA-256 为 `070f24607e47e2a0e69768a19640e2c2485f543acb9e0c6f4176034005094925`。归档分析摘要 SHA-256 为 `4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48`。云端原始 gate 报告 SHA-256 为 `1c5aa71228d50e81e7287d20e9c512e8307dbaff26a5e14bca1fc7b4e1874c9f`，归档 gate 摘要 SHA-256 为 `16d639f0c488ee347549f51524a58e18f7c1ba8633bdfe56334c28a76d179c23`。[完整精度分析摘要](../../submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json)、[资格摘要](../../submissions/experiments/results/cloud/formal/formal-gate-shareable-20261106-v1.json)
+
+后续归档取得 18 份正式预测，共 357,696 行。按保存的生成结果重判最终答案后，正确性标记与原记录一致，重算的 18 个加权 EM 也与原摘要一致。bootstrap 区间沿用原分析。九个正式 checkpoint 已完成本地逐项哈希核验。[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)、[备份索引](checkpoint-backup.md)、[实验历史](experiment-history.md)
+
+State seed 23 的早期单格交接保留原始字节 SHA-256 `0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1`。旧路径下经过 Git 换行转换的 blob SHA-256 为 `b32e984401841cdf008b5802d2c7b75175de0c17f264e95aefbdf3fa52639122`。[单格交接摘要](../../submissions/experiments/results/cloud/formal/formal-state-seed23-handoff.json)

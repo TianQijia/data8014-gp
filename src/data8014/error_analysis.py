@@ -20,6 +20,8 @@ from .evaluate import score_output
 from .task import audit_templates, intervention_stratum
 
 ROOT = Path(__file__).resolve().parents[2]
+FORMAL_GATE_PATH = "submissions/experiments/results/cloud/formal/formal-gate-shareable-20261106-v1.json"
+FORMAL_ANALYSIS_PATH = "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json"
 SEEDS = (11, 23, 37)
 CHECK_NAMES = {"seen_overall", "broad_seen_overall", "each_program_length",
                "each_broad_program_length", "single_step_overall", "each_single_primitive"}
@@ -40,9 +42,9 @@ def _formal_inputs(config, base):
     gate, reference = _read_json(gate_path), _read_json(ref_path)
     # Object equality permits platform line-ending conversion but rejects a
     # substitute or truncated gate / analysis with conveniently matching cells.
-    if gate != _read_json(ROOT / "submissions/results/formal-gate-shareable-20261106-v1.json"):
+    if gate != _read_json(ROOT / FORMAL_GATE_PATH):
         raise ValueError("Gate differs from the committed formal gate summary")
-    if reference != _read_json(ROOT / "submissions/results/formal-analysis-shareable-20261106-v1.json"):
+    if reference != _read_json(ROOT / FORMAL_ANALYSIS_PATH):
         raise ValueError("Reference differs from the committed formal analysis summary")
     freeze = _read_json(ROOT / "docs/project-records/formal-freeze.json")
     if (freeze.get("status") != "frozen" or gate.get("metric_gate_pass") is not True
@@ -355,8 +357,7 @@ def posthoc_provenance():
     import hashlib
     files = ("src/data8014/error_analysis.py", "scripts/analyze_errors.py", "src/data8014/analysis.py",
              "src/data8014/evaluate.py", "src/data8014/formatting.py", "src/data8014/task.py", "src/data8014/data.py",
-             "docs/project-records/formal-freeze.json", "submissions/results/formal-gate-shareable-20261106-v1.json",
-             "submissions/results/formal-analysis-shareable-20261106-v1.json")
+             "docs/project-records/formal-freeze.json", FORMAL_GATE_PATH, FORMAL_ANALYSIS_PATH)
     sources = {name: sha256(ROOT / name) for name in files if (ROOT / name).is_file()}
     try:
         revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()

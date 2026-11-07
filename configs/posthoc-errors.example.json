@@ -1,7 +1,7 @@
 {
   "manifest": "data/formal/manifest.json",
-  "gate": "submissions/results/formal-gate-shareable-20261106-v1.json",
-  "reference_analysis": "submissions/results/formal-analysis-shareable-20261106-v1.json",
+  "gate": "submissions/experiments/results/cloud/formal/formal-gate-shareable-20261106-v1.json",
+  "reference_analysis": "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json",
   "runs": [
     {
       "condition": "direct",

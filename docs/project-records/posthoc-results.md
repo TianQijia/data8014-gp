@@ -4,15 +4,15 @@
 
 ## A：已有预测的误差分解
 
-云端使用 18 份原有 test seen／held-out 预测，保留原评估权重，按种子、程序长度、函数和 C 答案相关性分组；不按模型成败选择样本。[脱敏结果与分母](../../submissions/results/posthoc-a-shareable-summary-20261107-v1.json)包含所有分组、三条件联合正确性掩码及贡献。
+云端使用 18 份原有 test seen／held-out 预测，保留原评估权重，按种子、程序长度、函数和 C 答案相关性分组；不按模型成败选择样本。[脱敏结果与分母](../../submissions/experiments/results/cloud/posthoc/posthoc-a-shareable-summary-v1.json)包含所有分组、三条件联合正确性掩码及贡献。
 
 Held-out 上，seed 23 相对 seed 11 的 **State−Direct 差异变化为 +54.4006 个百分点**；长度 2、3、4 的加权贡献依次为 **−0.0482、+7.7185、+46.7303 个百分点**，三者相加还原总变化。相对 Filler 的差异变化为 **+58.3840 个百分点**，长度 2、3、4 的贡献依次为 **+0.3954、+8.5286、+49.4599 个百分点**。长度 4 占原 held-out 权重的 77.78%，因此贡献较大也受到预定权重影响。这是固定模型和数据上的描述，不能确定种子差异的原因，也不能推断跨训练种子的稳定性。
 
-本机对摘要哈希、18 个 split×seed×condition 的加权 EM、各分组贡献及 116 个分组 seed 差值做了代数核对；从联合正确性掩码重建的 EM 与正式摘要最大差异约 8.31×10⁻¹⁴。两份云端完整报告已回收，逐字段仅创建时间、完成时间及耗时不同。原始大预测未在本机重算；分组不是新的置信区间。
+初次交接核对了摘要哈希、18 个 split×seed×condition 的加权 EM、各分组贡献及 116 个分组 seed 差值。从联合正确性掩码重建的 EM 与正式摘要最大差异约 8.31×10⁻¹⁴。两份云端完整报告的差异仅为创建时间、完成时间及耗时。后续归档从保存的正式预测复算了这 18 个 EM。A 的分组和贡献仍沿用原报告。[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)
 
 ## B：正确中间状态前缀诊断
 
-固定面板覆盖三个 State 模型种子、seen／held-out 两个 split 与 k=0、1、2、3 四个前缀长度，共 24 项。k 是给定的正确中间状态数量，随后模型自由续写；只对原程序长度大于 k 的样本评估。六组 k=0 摘要中的自然重放不匹配数均为零；本机已核对摘要与聚合一致，但未取得原始预测逐条重放。[脱敏聚合结果](../../submissions/results/posthoc-b-aggregate-20261107-v1.json)记录各单元和分母。
+固定面板覆盖三个 State 模型种子、seen／held-out 两个 split 与 k=0、1、2、3 四个前缀长度，共 24 项。k 是给定的正确中间状态数量，随后模型自由续写；只对原程序长度大于 k 的样本评估。云端六组 k=0 自然重放的 mismatch 为零。后续本机归档按原面板权重复算了 49,824 条保存记录的 EM，24 个单元均与原摘要一致。复算基于保存输出，重放结果沿用云端记录。[脱敏聚合结果](../../submissions/experiments/results/cloud/posthoc/posthoc-b-aggregate-09aa685-v1.json)、[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)
 
 下表为 held-out 中正确前缀续写相对同一合格样本的自然生成，加权 answer exact match 的变化，单位为百分点；三列依次对应种子 11、23、37。
 

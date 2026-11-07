@@ -15,6 +15,10 @@ HKU · Fall 2026. Research code and course submissions for topic 4.6b: whether i
 
 Keep datasets, model weights, local runs and scratch work outside version control.
 
+## Experiment records
+
+The [experiment archive](submissions/experiments/README.md) separates local and cloud runs and links the Release downloads. See the [experience README](submissions/experiments/experience/README.md) for practical GPU, cloud and transfer lessons, and [study records](docs/project-records/README.md) for protocol decisions and experiment history.
+
 ## Local CPU smoke run
 
 The pilot foundation generates synthetic data and trains a small decoder in
@@ -49,6 +53,8 @@ Run the test suite on Windows with:
 ```powershell
 .venv/Scripts/python.exe -m pytest -q
 ```
+
+Check the shared archive separately with `python submissions/experiments/tools/verify_archive.py`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for team handoff, cloud storage,
 checkpoints and resumption.

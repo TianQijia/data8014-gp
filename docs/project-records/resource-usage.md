@@ -2,7 +2,7 @@
 
 正式训练已有三份云端资源采样记录，其中三份脱敏副本报告了cgroup CPU短窗口均值。以下按云端交接值列示，已交接正式观测截至2026-11-06约20:14:34（北京时间）；原始JSON仍在云端；三份脱敏小副本已回传，完整命令及范围仍待核对。它们可供后续选资源参考，不能当整轮训练均值、运行峰值或显卡浪费比例。
 
-本页是资源证据入口。运行/中断/恢复等过程见[事件历史](experiment-history.md)，最新任务状态见[实验台账](experiment-ledger.md)，正式身份见[冻结记录](formal-freeze.md)。摘要目标为 `docs/project-records/`，小原始采样经核对后视共享范围归档 `submissions/results/`；不为采样阻塞实验，不改训练、不另开GPU、不追加共卡benchmark。
+本页记录资源采样的口径和来源。核对过的小型采样副本保存在云端实验归档。运行、中断和恢复按当时的记录追溯。[云端实验归档](../../submissions/experiments/results/cloud/README.md)、[事件历史](experiment-history.md)、[实验台账](experiment-ledger.md)、[冻结记录](formal-freeze.md)
 
 ## 运行背景与观测粒度
 
@@ -25,7 +25,7 @@ GPU util的0是实际读数，不是缺失，也不能仅凭一个0推断作业�
 | Filler37，训练 | 20:08:30、20:09:31 | 0%、22%；2点 | 1159 / 81559（交接值，逐点明细待原件） | 134.90、137.02 |
 | Direct23，训练 | 20:09:10、20:10:28 | 0%、0%；2点 | 969 / 81559 | 124.56、124.54 |
 
-这些作业的条件、seed、采样窗口和工作负载不同，不能把六个GPU点平均成“正式训练GPU利用率”，也不能据此排列三种条件的计算效率。已给显存读数不是全运行显存峰值；功率点读不足以积分总耗电。
+这些作业的条件、seed、采样窗口和工作负载不同。点读只描述各自采样时刻，无法代表正式训练的整体 GPU 利用率、全程显存峰值或总耗电，也不足以比较三种条件的计算效率。
 
 ## 正式训练的cgroup CPU窗口均值
 
@@ -47,7 +47,7 @@ GPU util的0是实际读数，不是缺失，也不能仅凭一个0推断作业�
 
 平台pilot历史分钟曲线另有粗读：State约19:00/19:01/19:02为GPU26%/19%/39%、功率约135/140/180W，逐点训练/评估相位未核；Filler训练期约15–23%（时段、点数未给）；Direct训练期19:01悬浮值17%、19:02为0%。这些不是原始高频序列；图中显存百分比有疑问，不转成精确MiB、不报告全程平均或峰值。
 
-旧P0 State seed17、2000步兼容性pilot的PyTorch峰值allocated348195840字节、reserved413138944字节，来源为[旧pilot摘要](../../submissions/results/pilot-a1de053-seed17-summary.json)。它是旧run框架分配器口径，不能代替本次正式任务的峰值或设备总占用；P1三run已有invocation/metrics/run/status未见该峰值字段。设备memory.used与PyTorch allocated/reserved是不同量。
+旧P0 State seed17、2000步兼容性pilot的PyTorch峰值allocated348195840字节、reserved413138944字节，来源为[旧pilot摘要](../../submissions/experiments/results/cloud/pilot/pilot-a1de053-seed17-summary.json)。它是旧run框架分配器口径，不能代替本次正式任务的峰值或设备总占用；P1三run已有invocation/metrics/run/status未见该峰值字段。设备memory.used与PyTorch allocated/reserved是不同量。
 
 ## 指标解释与分母
 
@@ -70,7 +70,7 @@ GPU util的0是实际读数，不是缺失，也不能仅凭一个0推断作业�
 
 ### 已回传脱敏副本
 
-[State23](../../submissions/results/state23-resource-shareable-20261106-v1.json) 的本机 SHA-256 为 `7708055968b1c14d290fd33c73746fc216b22fcedffbf58377c32908e5a58139`；[Filler37](../../submissions/results/filler37-resource-shareable-20261106-v1.json) 为 `fdf57191face3d9d36cdb792227b88a3b78bccc07308cd1b2aacfcea8178e806`；[Direct23 combined](../../submissions/results/direct23-resource-shareable-20261106-v1.json) 为 `439cc25fcd4fde2d4078b43fa9d30dcc6f60e8bce381cd64edd6018971f29481`。三份均是云端脱敏副本，本机字节哈希与云端副本一致；原云文件没有在本机复算。
+[State23](../../submissions/experiments/results/cloud/resources/state23-resource-shareable-20261106-v1.json) 的本机 SHA-256 为 `7708055968b1c14d290fd33c73746fc216b22fcedffbf58377c32908e5a58139`；[Filler37](../../submissions/experiments/results/cloud/resources/filler37-resource-shareable-20261106-v1.json) 为 `fdf57191face3d9d36cdb792227b88a3b78bccc07308cd1b2aacfcea8178e806`；[Direct23 combined](../../submissions/experiments/results/cloud/resources/direct23-resource-shareable-20261106-v1.json) 为 `439cc25fcd4fde2d4078b43fa9d30dcc6f60e8bce381cd64edd6018971f29481`。三份均是云端脱敏副本，本机字节哈希与云端副本一致；原云文件没有在本机复算。
 
 云端确认 Direct23 单次采样原件 `9be26561366ed8046feeca73d3ac406a5683f9cc29838b69ab7ecd64ff7abaac` 与 combined 原件 `051511dd4bc5a5f0a67077c3a51af68f8d2011c047667f100184431fa2df81df` 是两份独立文件；后者包含第二个 GPU 点和 197 秒 CPU 窗口，回传副本对应后者。云原件哈希与脱敏副本哈希各自记录，不表示字节相同。
 

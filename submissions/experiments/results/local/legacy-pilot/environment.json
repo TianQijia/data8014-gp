@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-23T16:26:40.460559+08:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "<local Python executable; original path redacted>",
+  "os": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "cpu_count": 20,
+  "torch_version": "2.7.1+cu128",
+  "torch_cuda_version": "12.8",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "capability": [
+    12,
+    0
+  ],
+  "gpu_total_bytes": 8546484224,
+  "gpu_free_bytes_before_check": 7372537856,
+  "matmul_shape": [
+    1024,
+    1024
+  ],
+  "matmul_finite": true,
+  "bf16_supported": true,
+  "check_passed": true,
+  "nvidia_smi": "NVIDIA GeForce RTX 5060, 595.95, 8151 MiB",
+  "check_seconds": 1.4600906008854508
+}

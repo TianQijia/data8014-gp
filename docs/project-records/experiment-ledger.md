@@ -1,6 +1,6 @@
 # 实验运行台账
 
-最后核对：2026-11-07 约 00:11（Asia/Shanghai）。这是收到的云端状态快照，后续状态和资源释放情况需要云端负责人更新；没有云端权限的同学可以通过本文件了解已做和待做的事。详细产物保留在私有存储，本仓库只保存适合共享的汇总、版本和校验值。影响实验设计的理由和判据另见[实验决策与证据](study-decisions.md)。
+原台账最后核对时间为 2026-11-07 约 00:11（Asia/Shanghai）。以下记录保留各次交接当时的完成状态、证据范围和实验决策。后续归档补回了云端数据、逐行预测和运行日志。组员可以从实验归档下载原始记录并核对 SHA-256。[实验归档](../../submissions/experiments/README.md)、[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)、[实验决策与证据](study-decisions.md)
 
 2026-11-06 18:17:12（北京时间），在决策者收到或读取 20,000 步结果前，团队决定追加 25,000 步共同观测点；完整缘由、协议副本及其哈希见[协议修订记录](../../submissions/study-protocol-amendment-20261106.md)。云端报告外部修订副本 SHA-256 与仓库副本一致，仅观测点列表不同，冻结 checkout 未改。其余节点、门槛和 30,000 步上限不变；当时是否继续至 25,000 步须另行决定，后续已另行授权并完成。
 
@@ -9,7 +9,7 @@
 - 已完成 State 条件、训练种子 17、2,000 步；使用 1 张 NVIDIA H100 80GB，原任务成功，资源已停止。代码版本 `a1de053e5daf97c6c6f993ad860cd53e1ba40206`。这是旧 shell wrapper 的运行，不是新 runner 的完整验证。
 - `validation_seen` 加权 answer exact match 为 **51.10%**；按程序长度 1、2、3、4 分别为 82.41%、69.91%、36.34%、15.74%。最终 answer loss 0.1210，auxiliary loss 0.0652；训练累计计时约 48.56 秒。
 - 最终 checkpoint SHA-256 为 `be0cae6da991679b670af07574ba0f916f417309bcf54c74c1fd2164743102c5`。100 步暂停有日志，但该 checkpoint 已被覆盖，没有保留当时的哈希。
-- [机器可读记录](../../submissions/results/pilot-a1de053-seed17-summary.json) 包含训练命令、数据与配置哈希、环境和其他指标。云端镜像与项目 CPU 锁定环境不同；这是单条件、单种子、seen 验证，不能证明条件优势或 held-out 泛化。除非有明确新问题，不需要重复这次兼容性运行。
+- [机器可读记录](../../submissions/experiments/results/cloud/pilot/pilot-a1de053-seed17-summary.json) 包含训练命令、数据与配置哈希、环境和其他指标。云端镜像与项目 CPU 锁定环境不同；这是单条件、单种子、seen 验证，不能证明条件优势或 held-out 泛化。除非有明确新问题，不需要重复这次兼容性运行。
 
 ## 已到首个观测点：三条件 5,000 步 pilot
 
@@ -18,7 +18,7 @@
 - 扩展数据 manifest SHA-256：`6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07`；8,192 行 `train_broad` SHA-256：`5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a`。扩展种子 8015，隔离审计已通过。
 - 预声明总预算为 30,000 步，5,000 步是第一个共同观测点。云端严格 gate 报告三条件均未满足六项预设检查的全部要求，该阶段尚未选择正式步数；协议要求连续两个共同观测点通过才能选择预算。
 - 匹配 cell 比较覆盖全部 710 个训练 cell；按训练数据频率重加权的 broad-seen answer exact match：Direct **86.77%**、State **77.03%**、Filler **84.64%**。这不是 held-out 泛化结果，也不是按每次更新的实际暴露次数加权。
-- [完整精度摘要](../../submissions/results/pilot-a3a5d1ce-5000-summary.json) 保存三条件三套评估、各深度、单步指标、loss、时间和 checkpoint/评估数据哈希；[快速摘要](../../submissions/results/pilot-a3a5d1ce-5000-quick.json) 另含 gate 与匹配 cell 结果，部分指标按六位小数记录。两份来自云端人工提取交接：版本、数据与配置一致，EM、深度、格式和 EOS 的舍入值已相互核对；评估中的源码指纹也与冻结代码重新计算的指纹一致。原始 checkpoint、预测、日志和 gate 输出仍在私有云端，文件哈希来自云端交接，未在本机对原始文件重新计算；这不是签名证明。
+- [完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-5000-summary.json) 保存三条件三套评估、各深度、单步指标、loss、时间和 checkpoint/评估数据哈希；[快速摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-5000-quick.json) 另含 gate 与匹配 cell 结果，部分指标按六位小数记录。两份来自云端人工提取交接：版本、数据与配置一致，EM、深度、格式和 EOS 的舍入值已相互核对；评估中的源码指纹也与冻结代码重新计算的指纹一致。原始 checkpoint、预测、日志和 gate 输出仍在私有云端，文件哈希来自云端交接，未在本机对原始文件重新计算；这不是签名证明。
 - 云端提取时逐项核对了 checkpoint 和预测哈希；传输后的原始摘要（去掉本机补充的 `notes`，将 `provided_config_sha256` 改回 `training_config_sha256`，以 Python `json.dumps(..., sort_keys=True, separators=(',', ':'), allow_nan=False)` 编码为 UTF-8）SHA-256 为 `21551eb6fbd8b22e9d0edd5e964ae0b17018bb9882f584eff08fb23fd8ef8a65`，已复算一致。字段改名是为区分配置文件与评估元数据中的配置哈希，数值未改。
 - 以下为云端摘要的四舍五入展示值，完整精度见上述 JSON：
 
@@ -33,7 +33,7 @@
 
 ## 已到第二观测点：10,000 步 pilot
 
-- 云端负责人报告三组均已从各自 5,000 步快照恢复至 **10,000 步**，完成三套评估并暂停，平台任务显示成功。下列是四舍五入值，[完整精度摘要](../../submissions/results/pilot-a3a5d1ce-10000-summary.json)已归档；后续任务状态见下方。
+- 云端负责人报告三组均已从各自 5,000 步快照恢复至 **10,000 步**，完成三套评估并暂停，平台任务显示成功。下列是四舍五入值，[完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-10000-summary.json)已归档；后续任务状态见下方。
 
   | 条件 | train 加权 EM | shared-seen 加权 EM | broad-seen 加权 EM | 按训练 cell 频率重加权的 broad-seen EM |
   | --- | ---: | ---: | ---: | ---: |
@@ -50,7 +50,7 @@
 ## 已到第三观测点：20,000 步 pilot
 
 - 云端正式 gate 按修订协议核对 5,000、10,000、20,000 步：截至该阶段没有共同通过的观测点，未选择正式训练步数。20,000 步 Direct 六项均通过；State 的单步总体和 broad 各长度两项未通过；Filler 六项均未通过。团队后来另行授权继续至 25,000 步。
-- 以下为四舍五入的 answer EM；[完整精度摘要](../../submissions/results/pilot-a3a5d1ce-20000-summary.json)已归档：
+- 以下为四舍五入的 answer EM；[完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-20000-summary.json)已归档：
 
   | 条件 | train EM | shared-seen EM | broad-seen EM |
   | --- | ---: | ---: | ---: |
@@ -60,15 +60,15 @@
 
 - 云端报告匹配 cell 覆盖全部 710 个训练 cell；按训练数据频率重加权的 broad-seen EM，Direct **99.04%**、State **96.19%**、Filler **91.26%**。完整 gate 报告的云端 SHA-256 为 `03a5a418c37c42f096071d1b2dab00f32a9cd4d140d35578f8cdbe36e1288d5f`；完整 gate 与 matched 原报告未复制到本机，上述结果为云端交接，不是本机重新计算。
 - 完整精度摘要按 `json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()` 规范化的传输 SHA-256 为 `5d6f31e848dc85d39df818e46787444b5b2377dfcfe76f6c3cacf79b551786e0`，已在本机复算并与云端传输值一致；其九套评估的源码指纹和去 seed 配置哈希也与冻结版一致。云端提取时核验 checkpoint 和预测文件，本机未读取原始工件。
-- [10,000／20,000 步对照诊断](../../submissions/results/pilot-a3a5d1ce-20000-diagnostics.json)汇总了相同条件的指标和匹配结果；对照字段与已归档两份完整摘要核对一致。文件中的摘要 SHA 是本机交接文件字节哈希，Git 换行规范化后不一定等于检出文件字节哈希；matched 原报告未在本机独立复算。
-- [State／Filler 损失窗口统计](../../submissions/results/pilot-a3a5d1ce-loss-p90-9000-20000.json)仅来自训练 batch 日志，包含 9,001–10,000、19,001–20,000 和中间窗口的中位数、P90、最大值及样本数。两条件 answer 和 auxiliary 的端点中位数、P90 均下降，末段最大值有反弹；不能单凭这些采样损失确定准确率下降原因。源日志哈希与 20,000 步摘要一致，交接文件 SHA-256 `955d8a3447b0d313c1d7f030464c0de85625855308c9a889358d0f540f4807b0` 已在本机核对；原始日志未复制进仓库。
+- [10,000／20,000 步对照诊断](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-20000-diagnostics.json)汇总了相同条件的指标和匹配结果；对照字段与已归档两份完整摘要核对一致。文件中的摘要 SHA 是本机交接文件字节哈希，Git 换行规范化后不一定等于检出文件字节哈希；matched 原报告未在本机独立复算。
+- [State／Filler 损失窗口统计](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-loss-p90-9000-20000.json)仅来自训练 batch 日志，包含 9,001–10,000、19,001–20,000 和中间窗口的中位数、P90、最大值及样本数。两条件 answer 和 auxiliary 的端点中位数、P90 均下降，末段最大值有反弹；不能单凭这些采样损失确定准确率下降原因。源日志哈希与 20,000 步摘要一致，交接文件 SHA-256 `955d8a3447b0d313c1d7f030464c0de85625855308c9a889358d0f540f4807b0` 已在本机核对；原始日志未复制进仓库。
 - 这些是单种子 seen 诊断，不能作为 held-out 结果或正式条件优势。云端最近一次核查时本项目 GPU 运行、启动和排队均为 0，损失统计所用零 GPU 诊断容器已停止；这是后续续训授权之前的快照，不是实时状态。
 - 负责人在查看损失窗口后已授权三条件保持原配置从 20,000 步共同续到 25,000 步，并在三套评估及完整历史 gate 后暂停；这是新增授权，不是原先协议修订的自动续训。云端报告三条件 25,000 步任务均已成功并暂停，未继续到 30,000 步。正式九模型尚未开始。
 
 ## 已到第四观测点：25,000 步 pilot
 
 - 云端完整历史 gate 报告：25,000 步三条件六项检查全部通过，是首次共同通过；20,000 步未共同通过，因此该阶段仍不满足连续两个共同观测点通过的要求，尚未选定正式训练步数。团队后来另行授权继续至 30,000 步。
-- 以下为四舍五入的 answer EM；[完整精度摘要](../../submissions/results/pilot-a3a5d1ce-25000-summary.json)已归档：
+- 以下为四舍五入的 answer EM；[完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-25000-summary.json)已归档：
 
   | 条件 | train EM | shared-seen EM | broad-seen EM |
   | --- | ---: | ---: | ---: |
@@ -83,7 +83,7 @@
 
 ## 已到终点：30,000 步 pilot
 
-- train／shared-seen／broad-seen answer EM 分别为 Direct **100.00%／99.02%／98.00%**、State **99.77%／99.22%／98.88%**、Filler **100.00%／98.52%／97.41%**，均为四舍五入值；[完整精度摘要](../../submissions/results/pilot-a3a5d1ce-30000-summary.json)已归档。
+- train／shared-seen／broad-seen answer EM 分别为 Direct **100.00%／99.02%／98.00%**、State **99.77%／99.22%／98.88%**、Filler **100.00%／98.52%／97.41%**，均为四舍五入值；[完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-30000-summary.json)已归档。
 - 云端报告按训练 cell 频率重加权的 broad-seen EM 为 Direct **99.06%**、State **99.16%**、Filler **98.64%**，覆盖全部 710 个训练 cell。完整 gate 报告 SHA-256 为 `06d82166617673cb7b57bdc42091f5ccaa0a31b2e17ec208e9c86f79d08b13a2`；gate 与 matched 原报告留在云端，数值及哈希是云端交接，不是本机复算。
 - 完整精度摘要按 `json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()` 规范化的传输 SHA-256 为 `452e7e69bcdc5c12d81839cb8a5b71e2db60e195119cfb164d0a11d03a7c2764`，已在本机复算并与云端传输值一致；三条件九项评估的源码指纹、去 seed 配置和数据哈希与冻结版一致。云端提取时核验 checkpoint 和预测哈希，本机未读取原始工件。
 - 云端 gate 推荐 30,000 步；负责人已于 2026-11-06 11:23:20 UTC 冻结预算、源码、配置与数据身份，见[正式实验冻结记录](formal-freeze.md)。云端独立冻结 checkout 已部署、同版本数据隔离审计已通过；正式任务状态见下表。现有 Direct 评估阶段单次 GPU 快照不能代表整段训练或精确卡时；三组 PyTorch allocated／reserved 峰值未在现有运行记录中找到。三项 pilot GPU 平台任务已成功结束，零 GPU 核验容器停止终态以云端后续确认记录为准。
@@ -120,14 +120,14 @@
 
 约 20:30，Direct seed 23 也完成 30,000 步及三套验证，平台成功，正式模型完成数为 2/9。State seed 23 的三套验证文件云端核验结果：训练集 EM 100%、seen EM 约 99.989%、broad EM 约 99.845%；这是单格 seen 类指标，不能替代九格 gate 或 held-out 结论。Filler seed 23／37 的平台任务均显示成功，完成标记仍在核查，暂不计入完成数。两组 seed 11 续跑已开始，具体是哪两组仍待核验。
 
-云端后续确认三组 seed 11 均从核验过的检查点恢复；其中 Filler 从 22,233 步继续。约 20:42，云端核对 6/9 已写入完成状态及完成标记，仍需结合平台终态统一核验；其余 Direct 11、Direct 37、State 37 均在运行，最近分别约 29,970、24,400、13,680 步。完成标记数量不等于已通过九格正式 gate。 约 20:44 更新：云端报告 7/9 已写完成标记，其后云端已补齐 Filler seed 11 的平台成功终态核对，7 格均已确认成功；剩余 Direct seed 37 和 State seed 37 正在训练。约 21:00，云端确认九组正式训练均显示成功，最后一组 30,000 步检查点已找到；正式 gate 已执行，九格指标门槛显示通过；云端随后报告各次运行环境核验通过，九组 test 任务开始提交，各格分别评估 test seen 和 held-out 并绑定对应检查点。云端后续核实 Direct 三个种子的测试任务平台成功，六份 test seen／held-out 产物的检查点哈希与 gate 对应，预测文件哈希与指标记录一致；其后九组测试任务均已创建并确认平台成功；云端已核验 Direct 和 State 共 12 份 test 输出的身份及相关哈希。云端随后确认 18 份 test seen／held-out 输出均已通过统一验收，包括与九个 gate 检查点的绑定、冻结身份及文件哈希；正式统计分析已完成，脱敏摘要已回传并经本机校验；逐种子表、配对区间和解释边界见[正式结果解读](formal-results.md)。原核验用 CPU 容器以退出码 137 退出，原因未知；云端已恢复核验通道继续执行，GPU 测试任务不依赖该容器。九个测试 GPU 作业均成功结束，本轮三个 CPU 辅助实例均已停止。九个完整检查点的云端归档已校验，本地尚未下载或复算；包及逐格哈希见[备份索引](checkpoint-backup.md)。State seed 23 的[小型完整精度摘要](../../submissions/results/formal-state-seed23-handoff.json)和[资源使用记录](resource-usage.md)已归档；原 metrics、预测、checkpoint 及资源采样仍在云端，本机未复算其字节哈希。
+云端后续确认三组 seed 11 均从核验过的检查点恢复；其中 Filler 从 22,233 步继续。约 20:42，云端核对 6/9 已写入完成状态及完成标记，仍需结合平台终态统一核验；其余 Direct 11、Direct 37、State 37 均在运行，最近分别约 29,970、24,400、13,680 步。完成标记数量不等于已通过九格正式 gate。 约 20:44 更新：云端报告 7/9 已写完成标记，其后云端已补齐 Filler seed 11 的平台成功终态核对，7 格均已确认成功；剩余 Direct seed 37 和 State seed 37 正在训练。约 21:00，云端确认九组正式训练均显示成功，最后一组 30,000 步检查点已找到；正式 gate 已执行，九格指标门槛显示通过；云端随后报告各次运行环境核验通过，九组 test 任务开始提交，各格分别评估 test seen 和 held-out 并绑定对应检查点。云端后续核实 Direct 三个种子的测试任务平台成功，六份 test seen／held-out 产物的检查点哈希与 gate 对应，预测文件哈希与指标记录一致；其后九组测试任务均已创建并确认平台成功；云端已核验 Direct 和 State 共 12 份 test 输出的身份及相关哈希。云端随后确认 18 份 test seen／held-out 输出均已通过统一验收，包括与九个 gate 检查点的绑定、冻结身份及文件哈希；正式统计分析已完成，脱敏摘要已回传并经本机校验；逐种子表、配对区间和解释边界见[正式结果解读](formal-results.md)。原核验用 CPU 容器以退出码 137 退出，原因未知；云端已恢复核验通道继续执行，GPU 测试任务不依赖该容器。九个测试 GPU 作业均成功结束，本轮三个 CPU 辅助实例均已停止。九个完整检查点的云端归档已校验，本地尚未下载或复算；包及逐格哈希见[备份索引](checkpoint-backup.md)。State seed 23 的[小型完整精度摘要](../../submissions/experiments/results/cloud/formal/formal-state-seed23-handoff.json)和[资源使用记录](resource-usage.md)已归档；原 metrics、预测、checkpoint 及资源采样仍在云端，本机未复算其字节哈希。
 
 ## Posthoc 诊断与权重交接
 
 用户授权在现有九模型上继续逐种子错误分析与正确前缀诊断，明确不重训。执行口径见[诊断规格](posthoc-diagnostics-v1-spec.md)：A 使用现有 18 份正式预测并保持原权重，B 使用固定面板及 State 模型，仅提供最终答案之前的中间状态，重新自由生成余下内容。自然重放须先与原预测一致；所有结果为探索性分析，不改写正式主结果。已验收结果和分母见[事后诊断结果](posthoc-results.md)。
 
-- A 误差分解实现提交为 `37281b56df931faa81567fc6b2b70365754e07d6`。云端源码身份和输入清单检查通过。第一次运行的准备终端退出码为 137，一度误以为未完成；后续检查持久输出发现第一次和独立作业两次均已写出完整文件，文件哈希不同；云端报告两次统计结果一致，差异来自运行时间元数据。两份完整报告与[脱敏摘要](../../submissions/results/posthoc-a-shareable-summary-20261107-v1.json)已取回。本机逐字段比对两份完整报告，仅创建时间、完成时间和耗时不同；从摘要复算 18 个正式加权 EM、各组贡献及 116 个分组 seed 差值均通过。原始大预测未在本机重算；不要重复运行。
-- B 前缀诊断实现及独立配置提交为 `09aa685eb23cd5a2da7c8afc1503d3d01d74837b`；固定面板上的 24 项结果已取回，原始摘要记录六组自然重放不匹配数均为零；本机核对了摘要与[脱敏聚合](../../submissions/results/posthoc-b-aggregate-20261107-v1.json)一致、各格分母及救回／伤害恒等式。原始预测未回传，本机没有逐条重放；均为探索性诊断。文档 CPU 环境完整测试截至重建工具提交时为 233 passed、4 skipped，这不是云端诊断结果或 GPU 验证。
+- A 误差分解实现提交为 `37281b56df931faa81567fc6b2b70365754e07d6`。云端源码身份和输入清单检查通过。第一次运行的准备终端退出码为 137，一度误以为未完成；后续检查持久输出发现第一次和独立作业两次均已写出完整文件，文件哈希不同；云端报告两次统计结果一致，差异来自运行时间元数据。两份完整报告与[脱敏摘要](../../submissions/experiments/results/cloud/posthoc/posthoc-a-shareable-summary-v1.json)已取回。本机逐字段比对两份完整报告，仅创建时间、完成时间和耗时不同；从摘要复算 18 个正式加权 EM、各组贡献及 116 个分组 seed 差值均通过。原始大预测未在本机重算；不要重复运行。
+- B 前缀诊断实现及独立配置提交为 `09aa685eb23cd5a2da7c8afc1503d3d01d74837b`。初次交接取得固定面板上的 24 项摘要，当时逐行预测尚未回传。本机核对了摘要与聚合的一致性、各格分母及救回／伤害恒等式，原摘要记录六组自然重放不匹配数均为零。后续归档补回 24 个单元的 49,824 条预测，按原权重复算的自然与正确前缀 EM 均与原摘要一致。该诊断为探索性分析。重建工具提交时，文档所列 CPU 环境的完整测试为 233 passed、4 skipped。[脱敏聚合](../../submissions/experiments/results/cloud/posthoc/posthoc-b-aggregate-09aa685-v1.json)、[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)
 - 云端库存报告 37 个权重路径、按 SHA 去重 25 份，总 245,937,115 字节；尚未找到可信的原始 step 0 快照。另生成 13 份 CPU 零训练初始化重建权重：它们是重建结果，运行设备与历史 GPU 不同，历史原始参数哈希未验证，不能冒充原始 step 0。
 - 云端备有含 25 份去重原权重、13 份重建权重和 3 份元数据的完整归档，并报告逐项回读通过。本机现已下载，核验包大小和 SHA-256、安全解包并逐项复算全部 41 个成员，九个正式检查点与 gate 哈希一致；未反序列化检查点。逐项记录及重建限制见[备份索引](checkpoint-backup.md)。云端原始文件和归档仍保留，不要为取回权重重新训练模型。SSH 临时传输实例曾意外退出；完成回收后云端确认已解绑临时规则并停止实例，原白名单保持不变。
 

@@ -1,0 +1,1274 @@
+{
+  "schema_version": 1,
+  "path_base": "this directory",
+  "archive_generator": {
+    "file": "../archive_records.py",
+    "sha256": "2c51fd6c81d7bebdcb71dcc8e60f43a1a66f3071e0faec3c9cd6403bdd774db1"
+  },
+  "hash_semantics": "original_sha256 hashes original bytes; published_sha256 hashes the saved artifact after any stated transformation. Training source_sha256 is the historical algorithm over sorted top-level Python filenames and bytes, not a Git revision.",
+  "release_member_note": "source_asset/member locates the corresponding historical record. original_sha256 describes private original bytes before any Release sanitization; consult the Release manifest for the released member hash when metadata is redacted.",
+  "entries": [
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/check_env.py",
+      "original_bytes": 2804,
+      "original_sha256": "2e7c0bf079260ad9b6109bcb02eb74d78462c49cb5d5df0f534a04722dfd9a10",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/data.py",
+      "original_bytes": 7245,
+      "original_sha256": "c6d7774ae8d9f682c320a9f3fc39c0b29c873ab9a9136202bceaf622cf05bcc9",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/download_torch.py",
+      "original_bytes": 3130,
+      "original_sha256": "b0cd97b696fd68278ff17fe8d25c18b1f3d01cacd9d7fbbb7eb6558435f0ac26",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/eval.py",
+      "original_bytes": 8874,
+      "original_sha256": "4892f474a97a5149400688bfcd64d9f146e3c1ac7f8db26f5909f848e661b783",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/model.py",
+      "original_bytes": 3715,
+      "original_sha256": "bab18a60fb1f9405471e26fc322f470b3c917d4a4b2b93a58a895cc4bbf25cbe",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/report.py",
+      "original_bytes": 14327,
+      "original_sha256": "0f9eb9734e1980b1fb9fd25581cb9ac7e4fe1136e13d80ad72cfe725d9a405c0",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/run_all.py",
+      "original_bytes": 7983,
+      "original_sha256": "d85cc148440a07273bedf3ed750601ea1cfddbc0a8110ac7826967235b7697c5",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/test_data.py",
+      "original_bytes": 4758,
+      "original_sha256": "250b860797a3095486a79f1fde4310c44d881d17cc41a453a11c2c6f843d5690",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/test_model_eval.py",
+      "original_bytes": 2946,
+      "original_sha256": "64940dff44fb29ed3722c73374b7c49de3e71c21aae02d13111992e093e5b7c3",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/test_training.py",
+      "original_bytes": 2484,
+      "original_sha256": "6adb3a0776d7579b938f6e3b90cf20a3d3775b1cf590f9381ffb16b0a74f5057",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/train.py",
+      "original_bytes": 13666,
+      "original_sha256": "897783f9b31ec2d488ee536eed8a8f24d9fea6fe9c74cc2319ba4f56b3d4fb8f",
+      "transformation": "source retained in Release; not copied into this small record archive"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed0/result.json",
+      "original_bytes": 2302,
+      "original_sha256": "82e5540cff97f692d488472f1d31e21d06b55652bb12fd6504c21df5ce53a825",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split0_seed0/result.json",
+      "published_bytes": 2302,
+      "published_sha256": "82e5540cff97f692d488472f1d31e21d06b55652bb12fd6504c21df5ce53a825"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed0/config.json",
+      "original_bytes": 2858,
+      "original_sha256": "b5b0d9aee2a51f1635b9de0fa1cb4522afa5883680165af7d0378e1b75ba6304",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split0_seed0/config.json",
+      "published_bytes": 2858,
+      "published_sha256": "b5b0d9aee2a51f1635b9de0fa1cb4522afa5883680165af7d0378e1b75ba6304"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed0/validation.jsonl",
+      "original_bytes": 3438,
+      "original_sha256": "aa554a22b4fc2eded6002c207c9811d270bb41af9d92c06531a7cc000958bd27",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split0_seed0/validation.json",
+      "published_bytes": 6044,
+      "published_sha256": "62a777e34d508ab8b9d652a9c94f000bc139a71a8d6950ac0f48dedfe3988b97"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed0/predictions.jsonl",
+      "original_bytes": 2083814,
+      "original_sha256": "fb08f23b65253d39d9b0bba34885482fdb7ca7b464ef399788bfa14a2087c084",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed1/result.json",
+      "original_bytes": 2300,
+      "original_sha256": "c79c598a4e016cc3124c7d4e4f4f5579d5b76e8737283ca44c9607cffa96173b",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split0_seed1/result.json",
+      "published_bytes": 2300,
+      "published_sha256": "c79c598a4e016cc3124c7d4e4f4f5579d5b76e8737283ca44c9607cffa96173b"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed1/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "ef45cb209d8cc5a83bd50dfd97595d257601feea4c21207a27da32b680f94575",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split0_seed1/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "ef45cb209d8cc5a83bd50dfd97595d257601feea4c21207a27da32b680f94575"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed1/validation.jsonl",
+      "original_bytes": 3431,
+      "original_sha256": "6829d40440ff93f98e9b8b0e96d9c6ebc5fabd8d6f69fcd7fc9a3bb8d279dfda",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split0_seed1/validation.json",
+      "published_bytes": 6037,
+      "published_sha256": "a7cf1daa0f0bb71fece7262edbf9b00a47219ab9574bf7bbc865074cab4f6cb3"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed1/predictions.jsonl",
+      "original_bytes": 2083919,
+      "original_sha256": "6b19539a5331da227b136de87571fcd583163684c0c114d8789471d1d44eb84c",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed2/result.json",
+      "original_bytes": 2299,
+      "original_sha256": "ba18d51323b0988f9d8e78fc88416ad5752d5ebfb723e9ea01390a23c98e3205",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split0_seed2/result.json",
+      "published_bytes": 2299,
+      "published_sha256": "ba18d51323b0988f9d8e78fc88416ad5752d5ebfb723e9ea01390a23c98e3205"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed2/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "9c1fba933c14206f274f9c7d1496562d8d941f583466fea937fb306ec2ca15e9",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split0_seed2/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "9c1fba933c14206f274f9c7d1496562d8d941f583466fea937fb306ec2ca15e9"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed2/validation.jsonl",
+      "original_bytes": 3432,
+      "original_sha256": "c0aa4c43a0eb3a26c56cfcb19d9681efeece53079940ab8e92636a9ae93b105f",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split0_seed2/validation.json",
+      "published_bytes": 6038,
+      "published_sha256": "1915f412c4fb72e1cb641d7ebdd2669164a6d9d768ae6b11a3a53e7721d18639"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split0_seed2/predictions.jsonl",
+      "original_bytes": 2083742,
+      "original_sha256": "7ed3d5e8dd43482a435495709b29ae30c1341abed740a79923b19b1e4d9299ce",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed0/result.json",
+      "original_bytes": 2237,
+      "original_sha256": "ffd9cb33f2320d7b777c09e15b51276d1167a7cb531946c58762c0fc70024923",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split1_seed0/result.json",
+      "published_bytes": 2237,
+      "published_sha256": "ffd9cb33f2320d7b777c09e15b51276d1167a7cb531946c58762c0fc70024923"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed0/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "92cef2616cdbe89a5e14cb26682cae57e74ee91eb459c449bea0509a2fbc5dd4",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split1_seed0/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "92cef2616cdbe89a5e14cb26682cae57e74ee91eb459c449bea0509a2fbc5dd4"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed0/validation.jsonl",
+      "original_bytes": 4512,
+      "original_sha256": "caff6aa2698dcfe859cecc148c288a37a29fad6def35ca684cf1c26167ac31fa",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split1_seed0/validation.json",
+      "published_bytes": 7985,
+      "published_sha256": "6fd615da71d2e2d2d860967d757a21160e06ac734148c9836e39d3c76a23e3be"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed0/predictions.jsonl",
+      "original_bytes": 2085790,
+      "original_sha256": "45e292f36e1c7e5ee3c5cd46ac206e6d728c79a1195d926b746081a80f1b62a6",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed1/result.json",
+      "original_bytes": 2243,
+      "original_sha256": "54b3d19e958a44e022f57cd9dfbc04db5ede9c6c0b784aa7c39e536b09e0f822",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split1_seed1/result.json",
+      "published_bytes": 2243,
+      "published_sha256": "54b3d19e958a44e022f57cd9dfbc04db5ede9c6c0b784aa7c39e536b09e0f822"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed1/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "ee5461c1b8b516ffa2bc19384e341f1c40d5eebfb184d3182d688c06150dba7c",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split1_seed1/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "ee5461c1b8b516ffa2bc19384e341f1c40d5eebfb184d3182d688c06150dba7c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed1/validation.jsonl",
+      "original_bytes": 2238,
+      "original_sha256": "a486fdaae771e1b6d5dfd50fc0f6cbc668b09cd52803ab97651219d18dba7353",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split1_seed1/validation.json",
+      "published_bytes": 3977,
+      "published_sha256": "045770cb16bcd6cdef7ed2965c09e0e5c16cda849d8e0918e78b7e70b0e47dfd"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed1/predictions.jsonl",
+      "original_bytes": 2085835,
+      "original_sha256": "7387fbaf565eabc8214369a661ec60511de52f2b1d1c79125b617c06bc334151",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed2/result.json",
+      "original_bytes": 2299,
+      "original_sha256": "004ea9a4c0e49cae34c8b1ae2d4058a6fdd77bfe72874d13d1660c64606d546d",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split1_seed2/result.json",
+      "published_bytes": 2299,
+      "published_sha256": "004ea9a4c0e49cae34c8b1ae2d4058a6fdd77bfe72874d13d1660c64606d546d"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed2/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "ce9a584d4202bf35b75dabc77e78832df233cb800c1ece1a7279aa5fa394003e",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split1_seed2/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "ce9a584d4202bf35b75dabc77e78832df233cb800c1ece1a7279aa5fa394003e"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed2/validation.jsonl",
+      "original_bytes": 2280,
+      "original_sha256": "b77ffed3904a5e22cab15f14ed88e7e634a472248cd7875e1107380145bb2a0d",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split1_seed2/validation.json",
+      "published_bytes": 4019,
+      "published_sha256": "5171aa528d9643cbbec929f5775acbd7baa513750ada089db1ecd9a1f6638399"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split1_seed2/predictions.jsonl",
+      "original_bytes": 2086005,
+      "original_sha256": "5f9358f41781bc06dddf9a502795495c2bd55563f0bdc8307db96db869b67393",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed0/result.json",
+      "original_bytes": 2297,
+      "original_sha256": "58ddbe2d3c9fa96e5313cf9cfea8e85523fb4ecdfa70553c7f006a03cd4943bf",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split2_seed0/result.json",
+      "published_bytes": 2297,
+      "published_sha256": "58ddbe2d3c9fa96e5313cf9cfea8e85523fb4ecdfa70553c7f006a03cd4943bf"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed0/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "df44035908ebe3f78b77324a6d69554214892dea5982deea5a79533703489752",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split2_seed0/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "df44035908ebe3f78b77324a6d69554214892dea5982deea5a79533703489752"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed0/validation.jsonl",
+      "original_bytes": 2285,
+      "original_sha256": "ec83fdd27520cc53ab23015a283b788f976c022e932a1b2cf86b3a8cf359e380",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split2_seed0/validation.json",
+      "published_bytes": 4024,
+      "published_sha256": "017683091d71e20516a559c7a0ba9a0544ff2771b4a2c8cef1ca52fd13a0a504"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed0/predictions.jsonl",
+      "original_bytes": 2085217,
+      "original_sha256": "5834579b0fa7027517863b0cfadcd788b0594cbbd1bfdf6753b1cedb8c15fb8c",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed1/result.json",
+      "original_bytes": 2261,
+      "original_sha256": "133c496bb846d0036e376bbe340eb41f457d675c5c8040a2fcca3907b57a811c",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split2_seed1/result.json",
+      "published_bytes": 2261,
+      "published_sha256": "133c496bb846d0036e376bbe340eb41f457d675c5c8040a2fcca3907b57a811c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed1/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "88593e1fd42c1d646b0d9b46dd54709d993d76f76a76d290a3c3ca61eec4b053",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split2_seed1/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "88593e1fd42c1d646b0d9b46dd54709d993d76f76a76d290a3c3ca61eec4b053"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed1/validation.jsonl",
+      "original_bytes": 3422,
+      "original_sha256": "c6a4bf773bf47e6ff81abf502c6219df3e8dd79b3a3f60af0cef978ef2c56729",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split2_seed1/validation.json",
+      "published_bytes": 6028,
+      "published_sha256": "f033d43c45c14658a37f8e90c23873bbcce10cca62b949dc5dde227f8c9700c4"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed1/predictions.jsonl",
+      "original_bytes": 2082331,
+      "original_sha256": "6f6f1c7c629b64ec03ef5a11c7833cbbe8b3bbcb41b5051367d9ad2794f63289",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed2/result.json",
+      "original_bytes": 2294,
+      "original_sha256": "a420f13b327fcc3096c3d509db735ed988dae17f5327defa6c3a6c1f0a968c97",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split2_seed2/result.json",
+      "published_bytes": 2294,
+      "published_sha256": "a420f13b327fcc3096c3d509db735ed988dae17f5327defa6c3a6c1f0a968c97"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed2/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "541017933e35656d1395a65ee38855ef5c3062ee298beb3f5d199e998aa54ca3",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/direct_split2_seed2/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "541017933e35656d1395a65ee38855ef5c3062ee298beb3f5d199e998aa54ca3"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed2/validation.jsonl",
+      "original_bytes": 3434,
+      "original_sha256": "17a5eac7ee14032ee6d299489c057e26daa6500ecbd16bed85eb909c6c436937",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/direct_split2_seed2/validation.json",
+      "published_bytes": 6040,
+      "published_sha256": "e3d58270029ba4108bd5306ea3b65a78c37b5c13f1968bc7f7c35b459c504846"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/direct_split2_seed2/predictions.jsonl",
+      "original_bytes": 2083958,
+      "original_sha256": "e29425e14a5be74ec4737cfdd9b78ca21caede4638402d5cf79f7033afc6db1c",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed0/result.json",
+      "original_bytes": 2287,
+      "original_sha256": "4478635a3e49565aca8c0eabf1f56da9eb31ea1b2d4499c3cdb0cfe58982c5ef",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split0_seed0/result.json",
+      "published_bytes": 2287,
+      "published_sha256": "4478635a3e49565aca8c0eabf1f56da9eb31ea1b2d4499c3cdb0cfe58982c5ef"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed0/config.json",
+      "original_bytes": 2858,
+      "original_sha256": "0e5e72a748d056a0af667ec2324f2bc469d0d38b7666e5d6638fff5eb75e26b0",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split0_seed0/config.json",
+      "published_bytes": 2858,
+      "published_sha256": "0e5e72a748d056a0af667ec2324f2bc469d0d38b7666e5d6638fff5eb75e26b0"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed0/validation.jsonl",
+      "original_bytes": 8033,
+      "original_sha256": "73d19c66e7017ea04b84502d523a654d5d243b8bbe4b527ca5f971f020c71f93",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split0_seed0/validation.json",
+      "published_bytes": 14107,
+      "published_sha256": "c40cdc05ee2721670622e4ba2bd5efacec1873918c4b5979b0efe449b67e1a2c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed0/predictions.jsonl",
+      "original_bytes": 2175234,
+      "original_sha256": "cd0156a6118abca0fccdc19b145fb6903976b77a572215027d905a2a2ca3dd90",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed1/result.json",
+      "original_bytes": 2291,
+      "original_sha256": "4d17034afff8be27cfad96b0556e794bcbcfde7864cbe29078e6e98a4d0edc50",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split0_seed1/result.json",
+      "published_bytes": 2291,
+      "published_sha256": "4d17034afff8be27cfad96b0556e794bcbcfde7864cbe29078e6e98a4d0edc50"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed1/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "e4d35a2037fb398b71b68e3a27d2feb037b01eb4a23268830926da8acf07965d",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split0_seed1/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "e4d35a2037fb398b71b68e3a27d2feb037b01eb4a23268830926da8acf07965d"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed1/validation.jsonl",
+      "original_bytes": 6876,
+      "original_sha256": "68c230567d133026e5897667e98c6ebf332cabf6eea7f1f3a89223e04d4599e9",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split0_seed1/validation.json",
+      "published_bytes": 12083,
+      "published_sha256": "e2b244a4d45778ad93f62b611393503f53b17fb415205e15e1b0339b61bb9b69"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed1/predictions.jsonl",
+      "original_bytes": 2182266,
+      "original_sha256": "9f66b3c0233855d50c03ccf9fc049718e3d597b392cb961ea30129b173649d41",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed2/result.json",
+      "original_bytes": 2300,
+      "original_sha256": "97b7f8bc45782c17f0be00604a2913e4f74a4ed402b28b74a3a3a96fe248e85a",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split0_seed2/result.json",
+      "published_bytes": 2300,
+      "published_sha256": "97b7f8bc45782c17f0be00604a2913e4f74a4ed402b28b74a3a3a96fe248e85a"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed2/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "472d988d86beaf4f6f0ea634ea445f39ec1c70230764be24adc1db2974697844",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split0_seed2/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "472d988d86beaf4f6f0ea634ea445f39ec1c70230764be24adc1db2974697844"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed2/validation.jsonl",
+      "original_bytes": 5694,
+      "original_sha256": "6da11b5317ee351cb01f2316e614b08b37f2dbc51c06a2cf5565dba3090cb288",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split0_seed2/validation.json",
+      "published_bytes": 10034,
+      "published_sha256": "1dae57142d22c2e765b3a16c475b43b14fe29e459bac2aed0a590c1828b967cc"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split0_seed2/predictions.jsonl",
+      "original_bytes": 2175102,
+      "original_sha256": "c1bfdf57285585eaa6401472759925f974b9373ff60c94b97960e25cc57328c6",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed0/result.json",
+      "original_bytes": 2290,
+      "original_sha256": "eb54606aa5dd931bf1520b330efbafd418b856953395da629d6650e88f9b573c",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split1_seed0/result.json",
+      "published_bytes": 2290,
+      "published_sha256": "eb54606aa5dd931bf1520b330efbafd418b856953395da629d6650e88f9b573c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed0/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "ecf27934cd302957e0cad3cd8ee6a9357a50c27f67373df2b82dc13af92b9094",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split1_seed0/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "ecf27934cd302957e0cad3cd8ee6a9357a50c27f67373df2b82dc13af92b9094"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed0/validation.jsonl",
+      "original_bytes": 3398,
+      "original_sha256": "a58dc802da5cf4abb29e6c3bf2f439809c68e837c299ca7b611c5b9fbdfbffdd",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split1_seed0/validation.json",
+      "published_bytes": 6004,
+      "published_sha256": "4fe849e9426035aa15f2a9ace1cc85fa3955a61985e3bcb4a5bb6c7d3f37036b"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed0/predictions.jsonl",
+      "original_bytes": 2184532,
+      "original_sha256": "1ecc961ec3becb53669f1557036e780101cb035bc7474a401337e7528bc45df1",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed1/result.json",
+      "original_bytes": 2256,
+      "original_sha256": "b42f10fb7154b1da2ad177cbabbf9d79a57c1de4b088434547517f3e5338e1f0",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split1_seed1/result.json",
+      "published_bytes": 2256,
+      "published_sha256": "b42f10fb7154b1da2ad177cbabbf9d79a57c1de4b088434547517f3e5338e1f0"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed1/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "34cdc9b3082f2e1c71718badc3d764ff0380a47d64e4d847b2d1f6fbe747cd07",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split1_seed1/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "34cdc9b3082f2e1c71718badc3d764ff0380a47d64e4d847b2d1f6fbe747cd07"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed1/validation.jsonl",
+      "original_bytes": 3397,
+      "original_sha256": "d950c876cb91425ddca8e80705490f4f76b2e2e582ab9e9e053f31b4ebe8ace4",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split1_seed1/validation.json",
+      "published_bytes": 6003,
+      "published_sha256": "90ea9f8cc951ca9276e7f60d44af0e8d4f3ac852ee6b83cfcf04e05522e9f79a"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed1/predictions.jsonl",
+      "original_bytes": 2184076,
+      "original_sha256": "90536f4900e3cd461a288142d79f079f47d46d7096e309e3e7725edfe1a2e105",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed2/result.json",
+      "original_bytes": 2261,
+      "original_sha256": "56fb35fb40b1bc3ebd690ff811aac39bb17bf2d7b7c3fa6011385353da454274",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split1_seed2/result.json",
+      "published_bytes": 2261,
+      "published_sha256": "56fb35fb40b1bc3ebd690ff811aac39bb17bf2d7b7c3fa6011385353da454274"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed2/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "c9fc1653c859d83c2497b3c479b976db5651c029863899a1fc693be98d3522b8",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split1_seed2/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "c9fc1653c859d83c2497b3c479b976db5651c029863899a1fc693be98d3522b8"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed2/validation.jsonl",
+      "original_bytes": 3412,
+      "original_sha256": "730afe9da42f3c894fe6366c77b09ad64fd6171801bb98eb0899773c65987530",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split1_seed2/validation.json",
+      "published_bytes": 6018,
+      "published_sha256": "6995b1ad98b8473b2770a5bb837767e3dd378e779dc1fe0782081fe28fda555e"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split1_seed2/predictions.jsonl",
+      "original_bytes": 2184955,
+      "original_sha256": "2e083a48c2bfb3b603b2150c1be0f630e75e4345ed620c8d2633471099ea2279",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed0/result.json",
+      "original_bytes": 2284,
+      "original_sha256": "07af4a448dcbec2ea0d430f67bd5f63788818202bf48d26fedef59366ed43916",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split2_seed0/result.json",
+      "published_bytes": 2284,
+      "published_sha256": "07af4a448dcbec2ea0d430f67bd5f63788818202bf48d26fedef59366ed43916"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed0/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "24d4383cdbe01bf16b56eaf31107b6d38f7778380fe5a439e278d2220437c595",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split2_seed0/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "24d4383cdbe01bf16b56eaf31107b6d38f7778380fe5a439e278d2220437c595"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed0/validation.jsonl",
+      "original_bytes": 7973,
+      "original_sha256": "2a3ef73d234621965a2459584a058e62b99727108dc4d22baa36e35ea264f9b5",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split2_seed0/validation.json",
+      "published_bytes": 14047,
+      "published_sha256": "62b16ac09037c0a7335354c41cc958c50fbad4bb3ec5a8d233cca449937c389f"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed0/predictions.jsonl",
+      "original_bytes": 2178118,
+      "original_sha256": "efaa98b3e161ad12ac4a0b2b9cf9763ac68ca79dcc68c884f8424d3cb1592d9e",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed1/result.json",
+      "original_bytes": 2278,
+      "original_sha256": "129b3e82a9d6904ac7a741c6fe6e4ea7c485ad9abf0d8a2e9c6fd527fb000664",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split2_seed1/result.json",
+      "published_bytes": 2278,
+      "published_sha256": "129b3e82a9d6904ac7a741c6fe6e4ea7c485ad9abf0d8a2e9c6fd527fb000664"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed1/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "1c0bf7c34d0ddc91e0ac337b7521020b74fc7c5d4aaa7e9999e7ad0b74948753",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split2_seed1/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "1c0bf7c34d0ddc91e0ac337b7521020b74fc7c5d4aaa7e9999e7ad0b74948753"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed1/validation.jsonl",
+      "original_bytes": 6835,
+      "original_sha256": "ecbbf610c079241975702cd676435b05d922c82a0c0494a29b797eb70419f670",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split2_seed1/validation.json",
+      "published_bytes": 12042,
+      "published_sha256": "c1a9b4864fad48f5357b4bb4474b9c91fe53c6e83e089a3cd6efbbde291ae4a0"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed1/predictions.jsonl",
+      "original_bytes": 2182437,
+      "original_sha256": "761189339eea369f12b08af3318d3ffc36a34110ef7d9884694e3305f8726d6c",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed2/result.json",
+      "original_bytes": 2227,
+      "original_sha256": "8ff8bf0a394fa21999684bb49c1f438cfe533743d00878c2720802882dd65e39",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split2_seed2/result.json",
+      "published_bytes": 2227,
+      "published_sha256": "8ff8bf0a394fa21999684bb49c1f438cfe533743d00878c2720802882dd65e39"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed2/config.json",
+      "original_bytes": 2860,
+      "original_sha256": "542940260f843743d0c302c8539d241145aa8806dce1eabae0a37579a2e8db7c",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/filler_split2_seed2/config.json",
+      "published_bytes": 2860,
+      "published_sha256": "542940260f843743d0c302c8539d241145aa8806dce1eabae0a37579a2e8db7c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed2/validation.jsonl",
+      "original_bytes": 7985,
+      "original_sha256": "93cda7356831a8f600d319a7e898a9407001a62d19e2bbf62f2eb9e04d54ae6c",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/filler_split2_seed2/validation.json",
+      "published_bytes": 14059,
+      "published_sha256": "a7bf6ab42d7b55dd9dc363700740949d6c2e54f9525b909994a8aca5162aacc0"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/filler_split2_seed2/predictions.jsonl",
+      "original_bytes": 2182810,
+      "original_sha256": "6f9d672fa2cda9a224e1190198622f04ad3af7ba77d1aa28d7841eb2016a7920",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed0/intervention_id.jsonl",
+      "original_bytes": 117273,
+      "original_sha256": "685261f0204c9b63bc0ebfcef42892641f1f7e9068b0bb66fc009488c79d1ea2",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed0/intervention_holdout.jsonl",
+      "original_bytes": 117122,
+      "original_sha256": "69aac1f45ebb6fbdefb88c754a58bb5988a232229af6454ac74bcfe6dc2f25e0",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed0/result.json",
+      "original_bytes": 3237,
+      "original_sha256": "67ef850ffb58a3e4c5b6830a3442bffb917883f9806b26b2b3a34eb114b823ee",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split0_seed0/result.json",
+      "published_bytes": 3237,
+      "published_sha256": "67ef850ffb58a3e4c5b6830a3442bffb917883f9806b26b2b3a34eb114b823ee"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed0/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "acc50936cc8f1c6bf7e12d684f4922931ee29f33e5e28c7bb8114e22b163a268",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split0_seed0/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "acc50936cc8f1c6bf7e12d684f4922931ee29f33e5e28c7bb8114e22b163a268"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed0/validation.jsonl",
+      "original_bytes": 5700,
+      "original_sha256": "e93c6cace506921efad61ed3875ec37d3d9699ed266bc950c6d0685d735904a4",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split0_seed0/validation.json",
+      "published_bytes": 10040,
+      "published_sha256": "4ab77622d27cd65206c4a2530067ca82f306d29c6cdcfed96a3993b988525e0d"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed0/predictions.jsonl",
+      "original_bytes": 2183094,
+      "original_sha256": "d5f7e83a6b351c78a360b8232fa7ac5b18dfbf34cdf4fd031ff1f6e043e3f6db",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed1/intervention_id.jsonl",
+      "original_bytes": 117365,
+      "original_sha256": "077341519993c8026d15afc8e50ff876235a08baf1a92b2592028c863be86dc2",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed1/intervention_holdout.jsonl",
+      "original_bytes": 117376,
+      "original_sha256": "a5f5f50650c93574cd6db0b7327093b0e97dfddcc503166633bd2d7ff6b4fc87",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed1/result.json",
+      "original_bytes": 3231,
+      "original_sha256": "f580841dfa8941f87ef075d1d41283369dc5bf44fc0cea63e7886e71b7accaf8",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split0_seed1/result.json",
+      "published_bytes": 3231,
+      "published_sha256": "f580841dfa8941f87ef075d1d41283369dc5bf44fc0cea63e7886e71b7accaf8"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed1/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "6dd0561c490cfaac0d271f9f2a41665aed1e987812183397d1694ddf2d26536c",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split0_seed1/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "6dd0561c490cfaac0d271f9f2a41665aed1e987812183397d1694ddf2d26536c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed1/validation.jsonl",
+      "original_bytes": 9153,
+      "original_sha256": "7c3faf7131a45b912f6a6084a9023a00f3fddc9d5b6430e30c971bfc2b9c6d77",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split0_seed1/validation.json",
+      "published_bytes": 16094,
+      "published_sha256": "805d73d0d2679e2f29e4ed530670ba74cb81a3af593feb2d38f4204fa241c9a7"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed1/predictions.jsonl",
+      "original_bytes": 2181796,
+      "original_sha256": "4ce4959def785ba83a0d55b5cdd010bf0fd34043910646a8365c4ea8f50f6070",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed2/intervention_id.jsonl",
+      "original_bytes": 117304,
+      "original_sha256": "26e461a95df7d9d04768dca376bf7848eb3ae8c9c398d8cd946c9fa7566d3b3a",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed2/intervention_holdout.jsonl",
+      "original_bytes": 117070,
+      "original_sha256": "b804d58d37a83c359ee056a0e81ef5f2feaa9951cb13d0869ab0aaf889ae590c",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed2/result.json",
+      "original_bytes": 3220,
+      "original_sha256": "24cca7e0f7336d615ae28dbd5d7289f871583649769e52567583bd23da2d35d2",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split0_seed2/result.json",
+      "published_bytes": 3220,
+      "published_sha256": "24cca7e0f7336d615ae28dbd5d7289f871583649769e52567583bd23da2d35d2"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed2/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "842b29c9fa253800bed364aefa223ff754caa834110f36927950c469b98aa797",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split0_seed2/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "842b29c9fa253800bed364aefa223ff754caa834110f36927950c469b98aa797"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed2/validation.jsonl",
+      "original_bytes": 6838,
+      "original_sha256": "3efe48f62b82d600ab4dff5a34f5ff37331b334cebd742de1e82fbcdf3fd86d5",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split0_seed2/validation.json",
+      "published_bytes": 12045,
+      "published_sha256": "3363c3950078f8a9c3cc0951378d53bab19ee828bce735215f208426719321f1"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split0_seed2/predictions.jsonl",
+      "original_bytes": 2182005,
+      "original_sha256": "f7c99988defd5f7414c944b389ed034ef7c7c4f816e55505980d005f56bc2bc4",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed0/intervention_id.jsonl",
+      "original_bytes": 117330,
+      "original_sha256": "bc16675cdb965d51ef14a88161f7b47ba1e00b2ea883377a8ccb3536e00c20d5",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed0/intervention_holdout.jsonl",
+      "original_bytes": 116816,
+      "original_sha256": "9aaf4ee34ab154087df91d219cbeaa1cd93fd9aad9f3b075a3f5e3dbe4a17731",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed0/result.json",
+      "original_bytes": 3255,
+      "original_sha256": "5115939b6b94a245ef57972a7fdb099438c40153de6e8982eb2e873135d1f441",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split1_seed0/result.json",
+      "published_bytes": 3255,
+      "published_sha256": "5115939b6b94a245ef57972a7fdb099438c40153de6e8982eb2e873135d1f441"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed0/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "81c8cff038896449e42da9ec8d0a9c16ef2c2f554d7db34f6166261411a2d576",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split1_seed0/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "81c8cff038896449e42da9ec8d0a9c16ef2c2f554d7db34f6166261411a2d576"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed0/validation.jsonl",
+      "original_bytes": 4561,
+      "original_sha256": "9df94ff2512ef35ac5fc379c634f0690d5ebf4b6c29d72b8a06cfecf4d8565b5",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split1_seed0/validation.json",
+      "published_bytes": 8034,
+      "published_sha256": "04dee7a55dc13ccfb6c47bbfcc6f487b9384bebe4e993a79163d7c9282d4c23c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed0/predictions.jsonl",
+      "original_bytes": 2183476,
+      "original_sha256": "f90d43c2803eab14cf3cf470b9fb51cda085da168cf20946b09c31f573054121",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed1/intervention_id.jsonl",
+      "original_bytes": 117283,
+      "original_sha256": "da58adb39cf9d13343c3c9c4b5c62a1f941dc30dd4931a3ecab729ad7d708b49",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed1/intervention_holdout.jsonl",
+      "original_bytes": 117479,
+      "original_sha256": "f493507c8a2e7342e07cea99685cae4f00c965ab3ede2bb75c790e05f36e8fc1",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed1/result.json",
+      "original_bytes": 3226,
+      "original_sha256": "04414fcefbac7db2b78dd2afe74e026d9baa6812b46733c2353aac5dcc6cfc54",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split1_seed1/result.json",
+      "published_bytes": 3226,
+      "published_sha256": "04414fcefbac7db2b78dd2afe74e026d9baa6812b46733c2353aac5dcc6cfc54"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed1/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "877725f92c7d63336ce64a956966ccd65aa382130a69daaa3250cf711b6736b0",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split1_seed1/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "877725f92c7d63336ce64a956966ccd65aa382130a69daaa3250cf711b6736b0"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed1/validation.jsonl",
+      "original_bytes": 5719,
+      "original_sha256": "be548e9caa63469914f55e08b0be74bf2dc4f84c5819818a1cabe70d79ba643a",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split1_seed1/validation.json",
+      "published_bytes": 10059,
+      "published_sha256": "38e2d18771d1fb780255ab1a8f310afb30b6a5490fe4c3b68607898aa1fd177e"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed1/predictions.jsonl",
+      "original_bytes": 2181819,
+      "original_sha256": "6889bbe0af917577983f400f6745a9184206826b5d4dbbff28de3f0508bd8db7",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed2/intervention_id.jsonl",
+      "original_bytes": 117149,
+      "original_sha256": "c99c58e4085f743af99a55de3c00f92cbc4c3ba5c5bfecaa36b90e7426d6e33a",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed2/intervention_holdout.jsonl",
+      "original_bytes": 117227,
+      "original_sha256": "51f10caa200a572fec1994b409f50fe621b24ac00e858fab7cc44c568536dd75",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed2/result.json",
+      "original_bytes": 3269,
+      "original_sha256": "d53ac549c3db5c57dad81358cc70a1bd24458c43947f97a29d50fbec04083b84",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split1_seed2/result.json",
+      "published_bytes": 3269,
+      "published_sha256": "d53ac549c3db5c57dad81358cc70a1bd24458c43947f97a29d50fbec04083b84"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed2/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "4399751b93f1dbe4cd589b673fc6d28b807fe89130dcf5c1bd142eb223d3e8d8",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split1_seed2/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "4399751b93f1dbe4cd589b673fc6d28b807fe89130dcf5c1bd142eb223d3e8d8"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed2/validation.jsonl",
+      "original_bytes": 6849,
+      "original_sha256": "a1b043471b38eebdad4c35ce794b804d804d5fbac1e8cf8922411b4c497ace76",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split1_seed2/validation.json",
+      "published_bytes": 12056,
+      "published_sha256": "796e4177a4da38289c0b1d1c5340d61de387c40c3da8b621abf3574b01879df7"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split1_seed2/predictions.jsonl",
+      "original_bytes": 2181772,
+      "original_sha256": "7107934951313f55b7f6448c4081e9b57f15cddddc912fb3e94512c118cb9174",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed0/intervention_id.jsonl",
+      "original_bytes": 117412,
+      "original_sha256": "f1937231d88d78930784b2abe954af311febbfc2fa743bdc86ba3061c25cb148",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed0/intervention_holdout.jsonl",
+      "original_bytes": 117390,
+      "original_sha256": "850097403cef00b7ecfae099abd1ae56972c6fb4f4f90c1f7b563d16243d6a5c",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed0/result.json",
+      "original_bytes": 3227,
+      "original_sha256": "ff7cdb594eb3f933f2f82ac8952acf8f3d08cb4cb75a29dd7fb82d8ddb07d805",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split2_seed0/result.json",
+      "published_bytes": 3227,
+      "published_sha256": "ff7cdb594eb3f933f2f82ac8952acf8f3d08cb4cb75a29dd7fb82d8ddb07d805"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed0/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "b771e0d1e47bfb62d993a00d78e8e358942e407aa5a1e79979f8062d7f2b1f74",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split2_seed0/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "b771e0d1e47bfb62d993a00d78e8e358942e407aa5a1e79979f8062d7f2b1f74"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed0/validation.jsonl",
+      "original_bytes": 6769,
+      "original_sha256": "c6adfb494b8bff668da92a82b9e9dd76f230493cced8a707f14dc0fd1ca1d9ca",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split2_seed0/validation.json",
+      "published_bytes": 11976,
+      "published_sha256": "6b511ca473600e29e084723bef885a2265d754893146a492f5bd929ad2b7281c"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed0/predictions.jsonl",
+      "original_bytes": 2176133,
+      "original_sha256": "252d4e168016b0024609a876118016f01365f0b360a0a1f3e3556c64b9024b11",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed1/intervention_id.jsonl",
+      "original_bytes": 117237,
+      "original_sha256": "46ff64e1823942e92074171733f0c7cebce7d9b54c96a9d1438402c6b971e006",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed1/intervention_holdout.jsonl",
+      "original_bytes": 117159,
+      "original_sha256": "a9931673426d6d5f767660bd0ccffca86341147bed240e8ca178792226075743",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed1/result.json",
+      "original_bytes": 3227,
+      "original_sha256": "c59834fa90a406f2985dc3cab73178329c9ca1d83f752d2d9fc2faf86a56be30",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split2_seed1/result.json",
+      "published_bytes": 3227,
+      "published_sha256": "c59834fa90a406f2985dc3cab73178329c9ca1d83f752d2d9fc2faf86a56be30"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed1/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "869515b2d6c44334703e2c3b77da2aa6870c859fe9768bca6ec8bce3c6133637",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split2_seed1/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "869515b2d6c44334703e2c3b77da2aa6870c859fe9768bca6ec8bce3c6133637"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed1/validation.jsonl",
+      "original_bytes": 5702,
+      "original_sha256": "5a05d8382c04db9cd91da00d183f57b54ff3702bb474528c2f83c9c1d1e05614",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split2_seed1/validation.json",
+      "published_bytes": 10042,
+      "published_sha256": "82cb81a23e3a47291554745f475d2f7ededba5be723cb44680ce5a52019cf1f4"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed1/predictions.jsonl",
+      "original_bytes": 2182246,
+      "original_sha256": "85734993723e2e3dc464cb0775683388e5e20ae8c6a9925eb7fabc166e5385a1",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed2/intervention_id.jsonl",
+      "original_bytes": 117331,
+      "original_sha256": "8ad82e01a12ae9e304c1ded6cdfe128caa05e5654b464f9a40030f0af0bf50a2",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed2/intervention_holdout.jsonl",
+      "original_bytes": 117276,
+      "original_sha256": "a0e20d35a581bfc3b2e678157f4b8b8fb0884bc16e3f13d0c671a96a5f519113",
+      "transformation": "raw intervention records retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed2/result.json",
+      "original_bytes": 3241,
+      "original_sha256": "ba26cf39fa3dd429616cb1c82121b6313502f05414b36f48d18b62988cf302c0",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split2_seed2/result.json",
+      "published_bytes": 3241,
+      "published_sha256": "ba26cf39fa3dd429616cb1c82121b6313502f05414b36f48d18b62988cf302c0"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed2/config.json",
+      "original_bytes": 2868,
+      "original_sha256": "07c018cd3e0312592237d796aa54fadf709bdaee00947ff17c5b5323465695b1",
+      "transformation": "byte-identical copy",
+      "published_file": "runs/scratchpad_split2_seed2/config.json",
+      "published_bytes": 2868,
+      "published_sha256": "07c018cd3e0312592237d796aa54fadf709bdaee00947ff17c5b5323465695b1"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed2/validation.jsonl",
+      "original_bytes": 3423,
+      "original_sha256": "012a5eea76811d4465859837023b1ce1d6e10c1bb9f5af8b7cfac52cfc9f4c5d",
+      "transformation": "JSONL records converted in order to one JSON array; no values changed",
+      "published_file": "runs/scratchpad_split2_seed2/validation.json",
+      "published_bytes": 6029,
+      "published_sha256": "17a8a6404347f2a4535eab741f77d5143642782b4f0bf12bf82d501c08d47c7b"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/runs/scratchpad_split2_seed2/predictions.jsonl",
+      "original_bytes": 2182048,
+      "original_sha256": "4550d5387ad0f2421a50a23e6bc9e4b6769e25fdf168adfdc56989df4ced46e9",
+      "transformation": "raw predictions retained only in Release"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/audit_results.json",
+      "original_bytes": 1426,
+      "original_sha256": "cb23a878a6abedfb3c7406388f967c653f4516337f227a02b22c54883ff75ba3",
+      "transformation": "byte-identical copy",
+      "published_file": "audit-historical.json",
+      "published_bytes": 1426,
+      "published_sha256": "cb23a878a6abedfb3c7406388f967c653f4516337f227a02b22c54883ff75ba3"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/state.json",
+      "original_bytes": 836,
+      "original_sha256": "240b221b7deca045c1c5d721bf54cd149e314b7fddb24cc0fff8be48b45c3b2f",
+      "transformation": "byte-identical copy",
+      "published_file": "state.json",
+      "published_bytes": 836,
+      "published_sha256": "240b221b7deca045c1c5d721bf54cd149e314b7fddb24cc0fff8be48b45c3b2f"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/environment.json",
+      "original_bytes": 875,
+      "original_sha256": "fe13f868e3eeb67fb413e5d77606e2665b301a0a42ab56b54b092d5ab29745aa",
+      "transformation": "JSON normalized; local executable and traceback paths redacted when present; original hash retained",
+      "published_file": "environment.json",
+      "published_bytes": 844,
+      "published_sha256": "61d5435f0cbb0acc34d656c6eefd17cfc7a5d239af427922d89044e3e3516cec"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/environment_initial.json",
+      "original_bytes": 673,
+      "original_sha256": "85dfaa5e68f866356215e977360229a2030c1a7e7bcc19eb96aa86c02c005911",
+      "transformation": "JSON normalized; local executable and traceback paths redacted when present; original hash retained",
+      "published_file": "environment_initial.json",
+      "published_bytes": 491,
+      "published_sha256": "8e3690a14edd53fae6c3e1850cc34af708d259c83bf06f2536bd2ed3f4966219"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/environment_setup.json",
+      "original_bytes": 307,
+      "original_sha256": "e9c07bf1a9f137a276684f8bb426be3ca16366b9b941336602eb91d4f3b965c6",
+      "transformation": "JSON normalized; local executable and traceback paths redacted when present; original hash retained",
+      "published_file": "environment_setup.json",
+      "published_bytes": 307,
+      "published_sha256": "e9c07bf1a9f137a276684f8bb426be3ca16366b9b941336602eb91d4f3b965c6"
+    },
+    {
+      "source_asset": "legacy-local-pilot-20261023.zip",
+      "source_member": "pilot_46b/requirements-lock.txt",
+      "original_bytes": 384,
+      "original_sha256": "52eb7c252ffba99806cf2b2d13d74d12b28a08fa392dbbad5024e2db44bdcfe2",
+      "transformation": "pip freeze parsed into name/version JSON; machine-specific local wheel URL replaced by portable filename and original wheel SHA",
+      "published_file": "dependencies-historical.json",
+      "published_bytes": 826,
+      "published_sha256": "3a243249d73dd994d6e39d2eb4700b369cf96a849cc4873d126a58d991097c95"
+    }
+  ]
+}

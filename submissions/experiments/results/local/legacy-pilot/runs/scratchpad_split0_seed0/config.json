@@ -1,0 +1,203 @@
+{
+  "training": {
+    "batch_size": 256,
+    "max_steps": 20000,
+    "learning_rate": 0.0003,
+    "warmup_steps": 500,
+    "validation_every": 1000,
+    "validation_per_task": 200,
+    "early_stop_accuracy": 0.98,
+    "weight_decay": 0.01,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_eps": 1e-08,
+    "precision": "float32; TF32 disabled; no autocast",
+    "run_time_limit_seconds": 900
+  },
+  "split": {
+    "seed": 0,
+    "heldout_unordered": [
+      [
+        "L",
+        "M"
+      ],
+      [
+        "I",
+        "M"
+      ],
+      [
+        "R",
+        "L"
+      ]
+    ],
+    "train_pairs": [
+      [
+        "R",
+        "S"
+      ],
+      [
+        "R",
+        "I"
+      ],
+      [
+        "R",
+        "M"
+      ],
+      [
+        "L",
+        "S"
+      ],
+      [
+        "L",
+        "I"
+      ],
+      [
+        "S",
+        "R"
+      ],
+      [
+        "S",
+        "L"
+      ],
+      [
+        "S",
+        "I"
+      ],
+      [
+        "S",
+        "M"
+      ],
+      [
+        "I",
+        "R"
+      ],
+      [
+        "I",
+        "L"
+      ],
+      [
+        "I",
+        "S"
+      ],
+      [
+        "M",
+        "R"
+      ],
+      [
+        "M",
+        "S"
+      ]
+    ],
+    "holdout_pairs": [
+      [
+        "R",
+        "L"
+      ],
+      [
+        "L",
+        "R"
+      ],
+      [
+        "L",
+        "M"
+      ],
+      [
+        "I",
+        "M"
+      ],
+      [
+        "M",
+        "L"
+      ],
+      [
+        "M",
+        "I"
+      ]
+    ],
+    "train_tasks": [
+      [
+        "R"
+      ],
+      [
+        "L"
+      ],
+      [
+        "S"
+      ],
+      [
+        "I"
+      ],
+      [
+        "M"
+      ],
+      [
+        "R",
+        "S"
+      ],
+      [
+        "R",
+        "I"
+      ],
+      [
+        "R",
+        "M"
+      ],
+      [
+        "L",
+        "S"
+      ],
+      [
+        "L",
+        "I"
+      ],
+      [
+        "S",
+        "R"
+      ],
+      [
+        "S",
+        "L"
+      ],
+      [
+        "S",
+        "I"
+      ],
+      [
+        "S",
+        "M"
+      ],
+      [
+        "I",
+        "R"
+      ],
+      [
+        "I",
+        "L"
+      ],
+      [
+        "I",
+        "S"
+      ],
+      [
+        "M",
+        "R"
+      ],
+      [
+        "M",
+        "S"
+      ]
+    ]
+  },
+  "run": {
+    "run_id": "scratchpad_split0_seed0",
+    "condition": "scratchpad",
+    "split_seed": 0,
+    "train_seed": 0,
+    "status": "running",
+    "steps": 0,
+    "heldout_unordered": "[[\"L\", \"M\"], [\"I\", \"M\"], [\"R\", \"L\"]]",
+    "source_sha256": "c45753a4b4374d975e826017cca5f8e2d3f6e1f0a7a2df617867d8c1b6809994"
+  },
+  "start_epoch": 1792744051.2218564,
+  "deadline_epoch": 1792744951.2218564
+}

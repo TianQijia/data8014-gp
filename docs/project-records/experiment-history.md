@@ -16,17 +16,17 @@
 | S02 | 原 Terra 的当时审阅 / Git 交接；提交 `a1de053`、`a4389fd`、`0d5b672`、`a3a5d1c`、`6bbd466`、`ffd7060`、`570eb17` | 测试计数按其对应版本或回合记录，不能混成最终全量回归 |
 | S03 | 云 Terra 的当时执行记录及本地云端预检原记录 | 本机没有原始 checkpoint / predictions；云端现场核验与本机摘要校验分开 |
 | S04 | 快速 Terra 的只读审阅、5k 决策复核和草稿交接 | 未重跑实验、未访问私有云工件；静态审阅不替代运行验收 |
-| S05 | [旧 pilot 完整摘要](../../submissions/results/pilot-a1de053-seed17-summary.json) | 包含旧实际命令、环境、时间和来源哈希 |
-| S06 | [5k 完整精度摘要](../../submissions/results/pilot-a3a5d1ce-5000-summary.json)、[5k 快速摘要](../../submissions/results/pilot-a3a5d1ce-5000-quick.json) | 快速摘要部分数值六位小数，gate / matched 为云端交接 |
-| S07 | [10k 完整精度摘要](../../submissions/results/pilot-a3a5d1ce-10000-summary.json) | 九项评估完整精度；本文件不含完整 gate / matched 报告，相关数值另引 S03 |
+| S05 | [旧 pilot 完整摘要](../../submissions/experiments/results/cloud/pilot/pilot-a1de053-seed17-summary.json) | 包含旧实际命令、环境、时间和来源哈希 |
+| S06 | [5k 完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-5000-summary.json)、[5k 快速摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-5000-quick.json) | 快速摘要部分数值六位小数，gate / matched 为云端交接 |
+| S07 | [10k 完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-10000-summary.json) | 九项评估完整精度；本文件不含完整 gate / matched 报告，相关数值另引 S03 |
 | S08 | [主 PR #12](https://github.com/TianQijia/data8014-gp/pull/12)及各不可变提交 | PR head 会变化；云端训练冻结 revision 是独立身份 |
-| S09 | [20k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-20000-summary.json) | 20k九项评估已本机归档；完整gate/matched另引S03，不声称本机复算云原始工件 |
-| S12 | [State/Filler损失分位数证据](../../submissions/results/pilot-a3a5d1ce-loss-p90-9000-20000.json) | 两端1000步窗口各100条日志，另有每2000步窗口；本机核对摘要字节与来源字段，未从原始JSONL重算分位数 |
-| S13 | [25k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-25000-summary.json) | 云端已核验九套评估及checkpoint/来源，本机保存摘要；gate/matched另引S03，不能据摘要声称重算原报告 |
-| S14 | [30k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-30000-summary.json) | 云端核验九套评估/工件来源，本机核对摘要元数据与数值；gate/matched原报告仍另引S03 |
+| S09 | [20k完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-20000-summary.json) | 20k九项评估已本机归档；完整gate/matched另引S03，不声称本机复算云原始工件 |
+| S12 | [State/Filler损失分位数证据](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-loss-p90-9000-20000.json) | 两端1000步窗口各100条日志，另有每2000步窗口；本机核对摘要字节与来源字段，未从原始JSONL重算分位数 |
+| S13 | [25k完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-25000-summary.json) | 云端已核验九套评估及checkpoint/来源，本机保存摘要；gate/matched另引S03，不能据摘要声称重算原报告 |
+| S14 | [30k完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-30000-summary.json) | 云端核验九套评估/工件来源，本机核对摘要元数据与数值；gate/matched原报告仍另引S03 |
 | S15 | [正式冻结记录](formal-freeze.md)及[机器可读身份](formal-freeze.json)，Git7f61937 | root19:23:20实际冻结budget/source/config/data；冻结时同版audit/runtime验收为pending，冻结记录本身不启动训练 |
 | S16 | [GPU/CPU资源占用汇总](resource-usage.md) | 现有pilot/正式采样摘录、时间窗/单位/分母及云交接/更正后的哈希；原件待回收核验，摘录不冒充raw |
-| S17 | [正式State seed23完成交接](../../submissions/results/formal-state-seed23-handoff.json) | 本机可读的去标识小摘要；EM/source/config预期值/manifest/环境及云核验说明，不是原metrics、predictions或checkpoint副本；云端原件未在本机复算 |
+| S17 | [正式State seed23完成交接](../../submissions/experiments/results/cloud/formal/formal-state-seed23-handoff.json) | 本机可读的去标识小摘要；EM/source/config预期值/manifest/环境及云核验说明，不是原metrics、predictions或checkpoint副本；云端原件未在本机复算 |
 | S18 | [后续研究路线](next-steps-roadmap.md) | 用户新增交付、Astra只读研究复核与原始论文；区分本轮已授权工作、建议与未批准的新实验批次 |
 
 ### 运行身份

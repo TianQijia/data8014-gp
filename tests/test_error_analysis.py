@@ -147,13 +147,13 @@ def fixture_root(tmp_path_factory):
                 run[label] = str(out)
             config["runs"].append(run)
     _write_json(root / "docs/project-records/formal-freeze.json", freeze)
-    _write_json(root / "submissions/results/formal-gate-shareable-20261106-v1.json", gate)
-    _write_json(root / "submissions/results/formal-analysis-shareable-20261106-v1.json", reference)
+    _write_json(root / errors.FORMAL_GATE_PATH, gate)
+    _write_json(root / errors.FORMAL_ANALYSIS_PATH, reference)
     for name in ("analysis.py", "task.py"):
         (root / "src/data8014").mkdir(parents=True, exist_ok=True)
         (root / "src/data8014" / name).write_text("fixture", encoding="utf-8")
-    config["gate"] = str(root / "submissions/results/formal-gate-shareable-20261106-v1.json")
-    config["reference_analysis"] = str(root / "submissions/results/formal-analysis-shareable-20261106-v1.json")
+    config["gate"] = str(root / errors.FORMAL_GATE_PATH)
+    config["reference_analysis"] = str(root / errors.FORMAL_ANALYSIS_PATH)
     return root, config
 
 

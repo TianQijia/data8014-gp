@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-10-23T15:51:02.289253+08:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "<local Python executable; original path redacted>",
+  "os": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "cpu_count": 20,
+  "check_passed": false,
+  "error": "ModuleNotFoundError: No module named 'torch'",
+  "check_seconds": 0.003992300480604172
+}

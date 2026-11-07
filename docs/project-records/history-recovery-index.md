@@ -33,12 +33,12 @@
 | S09 | `pilot-a3a5d1ce-20000-summary.json` | 20k九项完整精度及checkpoint/metadata哈希 | 云端现场核验、本机摘要核验分开；gate/matched原报告不在该JSON |
 | S10 | 本地handoff草稿 `study-decisions.md` / `study-decisions-reviewed.md` | 快速Terra初稿与原Terra核对版 | 两份旧草稿保留；它们不是新共享文书目录下的重复正文 |
 | S11 | 本地 `data8014-preflight-20261106.md`（亦属S03执行证据） | CPU预检至后续观测的原始时序记录，含失败/修复及资源收尾 | 原文件不修改；精确时间未知留未知，不用mtime冒充事件时间 |
-| S12 | [P90分位数证据](../../submissions/results/pilot-a3a5d1ce-loss-p90-9000-20000.json) | 两端1000步各100条、每2000步各200条训练batch损失统计 | 原交接/Git字节SHA分别核对、JSON解析等值，源字段匹配；本机无原JSONL，未重算统计量 |
-| S13 | [25k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-25000-summary.json) | 25k九套评估及checkpoint/metadata，首次共同gate通过另来自S03 | 本机已有JSON，原始工件在云端核对；完整gate/matched不在摘要 |
-| S14 | [30k完整精度摘要](../../submissions/results/pilot-a3a5d1ce-30000-summary.json) | 30k九套评估、checkpoint及来源，连续过线另来自S03 gate | 本机摘要字段核对通过，原始云工件未在本机复算 |
+| S12 | [P90分位数证据](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-loss-p90-9000-20000.json) | 两端1000步各100条、每2000步各200条训练batch损失统计 | 原交接/Git字节SHA分别核对、JSON解析等值，源字段匹配；本机无原JSONL，未重算统计量 |
+| S13 | [25k完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-25000-summary.json) | 25k九套评估及checkpoint/metadata，首次共同gate通过另来自S03 | 本机已有JSON，原始工件在云端核对；完整gate/matched不在摘要 |
+| S14 | [30k完整精度摘要](../../submissions/experiments/results/cloud/pilot/pilot-a3a5d1ce-30000-summary.json) | 30k九套评估、checkpoint及来源，连续过线另来自S03 gate | 本机摘要字段核对通过，原始云工件未在本机复算 |
 | S15 | [正式冻结说明](formal-freeze.md)/[身份JSON](formal-freeze.json)，Git7f61937 | 19:23:20 root实际冻结F0预算/source/config/data | 冻结时audit/runtime为pending，正式运行尚未开始；逐格同checkpoint与三配对seed统计范围须保留 |
 | S16 | [GPU/CPU实际占用](resource-usage.md) | 三份正式云采样摘录、两CPU窗口均值、旧pilot参考与官方定义 | 云原JSON待本机回收；仅覆盖已标窗口/阶段，均值/峰值不推到全程 |
-| S17 | [正式State23完成小摘要](../../submissions/results/formal-state-seed23-handoff.json) | 本机可读的去标识EM/身份/环境交接及云核验说明 | 不是原metrics/预测/checkpoint，后者哈希核验为云转述；配置字段为expected值，待统一归档 |
+| S17 | [正式State23完成小摘要](../../submissions/experiments/results/cloud/formal/formal-state-seed23-handoff.json) | 本机可读的去标识EM/身份/环境交接及云核验说明 | 不是原metrics/预测/checkpoint，后者哈希核验为云转述；配置字段为expected值，待统一归档 |
 | S18 | [后续研究路线](next-steps-roadmap.md) | Astra研究简报与原始论文，按问题/最小实验/工作量/启动条件排序 | 先完成本轮；新诊断/训练/共卡短基准均为建议，未启动，不预写held-out结论 |
 
 ## 第一批恢复缺口
@@ -58,7 +58,7 @@
 
 前61事件/25决策已入b74b1e1，现补至74事件/30项决策，正式结果、资源副本与云备份索引已归档。普通step汇总，完成/真实中断/恢复队列/资源、事实更正和交付要求按关键节点记。历史快照不当作最新状态；不增加第二次用户审批。
 
-所有后续历史/决策稿相对链接按 `docs/project-records/` 编写；结果JSON仍指向 `../../submissions/results/`，协议指向 `../../submissions/`。尚未入库的稿件由原Terra统一整合PR #12；不在旧结果目录另生重复共享正文。先保事件完整，再整理报告和PPT，各事件保目的、时间/出处、命令及身份、状态/错误/修复/结果、资源与工件和接手边界。
+历史与决策正文集中在 `docs/project-records/`。云端结果 JSON 现集中在实验归档，研究协议仍位于 `submissions/`。历史事件中的旧目录名称反映当时的记录位置。各事件继续保留目的、时间和出处、命令及运行身份、状态与结果、资源和工件。[云端实验归档](../../submissions/experiments/results/cloud/README.md)
 
 后续按完成、真实中断/恢复、资源变动、指标/结论或明确决策等有意义节点追加；普通step快照按run/阶段汇总，不逐次新增事件，也不要求执行线程为了文书频繁停工或额外取样。无云权限同学所需关键事实、来源与缺口仍完整保留。
 

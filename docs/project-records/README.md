@@ -11,4 +11,4 @@
 - [历史恢复索引](history-recovery-index.md)：来源、已恢复内容和待核实事项。
 - [正式实验冻结记录](formal-freeze.md)：已冻结的版本、配置、九格执行与检查模板。
 
-机器可读结果在 [submissions/results](../../submissions/results/README.md)；[研究协议](../../submissions/study-protocol.md)及 [25,000 步修订](../../submissions/study-protocol-amendment-20261106.md)保留在原处。
+机器可读结果在 [实验归档](../../submissions/experiments/README.md)；[研究协议](../../submissions/study-protocol.md)及 [25,000 步修订](../../submissions/study-protocol-amendment-20261106.md)保留在原处。
