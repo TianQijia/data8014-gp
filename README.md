@@ -4,21 +4,120 @@ HKU · Fall 2026. Research code and course submissions for topic 4.6b: whether i
 
 ## Structure
 
-Create directories as they become necessary:
-
 | Path | Contents |
 | --- | --- |
 | `src/` | Reusable implementation |
 | `scripts/` | Experiment and evaluation entry points |
 | `tests/` | Automated checks and small fixtures |
 | `configs/` | Reproducible experiment configurations |
+| `docs/project-records/` | Shared experiment and decision records |
 | `submissions/` | Bidding, proposal and final deliverables, including their sources |
 
 Keep datasets, model weights, local runs and scratch work outside version control.
 
 ## Experiment records
 
-[Experiment archive](submissions/experiments/README.md): results separated by local/cloud execution, provenance and downloadable weights/raw records. The [experience README](submissions/experiments/experience/README.md) collects GPU, cloud execution and file-transfer lessons.
+The [experiment archive](submissions/experiments/README.md) separates local and cloud runs and links the Release downloads. See the [experience README](submissions/experiments/experience/README.md) for practical GPU, cloud and transfer lessons, and [study records](docs/project-records/README.md) for protocol decisions and experiment history.
+
+## Local CPU smoke run
+
+The pilot foundation generates synthetic data and trains a small decoder in
+Direct, State or Filler mode. It is not the complete proposal evaluation.
+The following setup was exercised on Windows with Python 3.12 and `uv`:
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv/Scripts/python.exe numpy==2.2.6 tqdm==4.67.1 pytest==8.4.2
+```
+
+From the repository root, generate pilot data and run a short CPU check:
+
+```powershell
+.venv/Scripts/python.exe scripts/generate_data.py --config configs/data-pilot.json --output data/pilot
+.venv/Scripts/python.exe scripts/train.py --config configs/smoke.json --data data/pilot/train_broad.jsonl --condition state --output runs/smoke-state --device cpu
+.venv/Scripts/python.exe scripts/evaluate.py --checkpoint runs/smoke-state/last.pt --data data/pilot/validation_seen.jsonl --output runs/smoke-state/validation --device cpu --batch-size 64
+```
+
+The generator verifies the manifest and file hashes if the output already
+exists; use a new dataset directory when changing the generator. The trainer
+requires a new run directory; use a different output path
+for another run. `configs/pilot.json` requests bfloat16 and a compatible CUDA
+device; it is not the CPU smoke configuration. The checked-in `uv.lock`
+resolves dependencies for multiple platforms, but the Windows CPU environment
+above is not a locked sync and Linux CUDA compatibility must be verified on
+the target machine.
+
+Run the test suite on Windows with:
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q
+```
+
+Check the shared archive separately with `python submissions/experiments/tools/verify_archive.py`.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for team handoff, cloud storage,
+checkpoints and resumption.
+
+## Paired analysis
+
+After completing the three conditions for the same three seeds, evaluate each
+checkpoint on both `test_heldout.jsonl` and `test_seen.jsonl` using this version
+of `scripts/evaluate.py`. Copy [the example configuration](configs/analysis.example.json)
+and set its manifest and nine pairs of evaluation directories. Paths are
+relative to the repository root (absolute paths also work). Each directory must
+contain `metrics.json` and `predictions.jsonl`. Run, for example:
+
+```powershell
+.venv/Scripts/python.exe scripts/analyze.py --config configs/analysis.example.json --output runs/analysis/results.json
+```
+
+The example paths are placeholders; replace them before running. The CLI was
+checked with synthetic test fixtures, not completed research runs. It requires
+the data manifest, complete matching predictions and the training provenance
+recorded by this version of the evaluator. Evaluations from PR #10's original
+evaluator must be rerun using the saved trusted checkpoints. The output reports
+10,000 paired bootstrap replicates by default, per-seed effects and percentile
+intervals; intervals describe test-input uncertainty conditional on the
+programs and fitted models. The primary gains compare State with Direct and
+Filler on held-out functions; seen gains and gap reductions are secondary.
+An advantage requires both held-out interval lower bounds and each seed's two
+held-out gains to be positive. The analysis does not perform interventions.
+Each input stratum must contain at least two distinct strings. Verify the
+training environment for each run using its `run.json`; the analysis checks
+training configuration and source hashes, not the training runtime versions.
+
+## Posthoc error analysis
+
+The exploratory error breakdown consumes the nine existing seen/held-out
+prediction pairs and checks them against the formal gate and analysis summaries.
+Start from [the example configuration](configs/posthoc-errors.example.json),
+replace its placeholder paths, and inspect the available arguments with:
+
+```powershell
+.venv/Scripts/python.exe scripts/analyze_errors.py --help
+```
+
+Results use the original evaluation weights; the tool does not retrain models.
+The [diagnostic specification](docs/project-records/posthoc-diagnostics-v1-spec.md)
+describes grouping and interpretation. The fixed-panel State prefix diagnostic
+uses [its versioned settings](configs/posthoc-prefix-v1.json), creates independent
+attempts and never retrains. Inspect its commands with:
+
+```powershell
+.venv/Scripts/python.exe scripts/evaluate_prefixes.py --help
+```
+
+## Initial model reconstruction
+
+Where historical step-zero weights are unavailable, a separate helper can
+reconstruct model parameters without training after verifying the original
+source, data and runtime. A reconstruction is not the historical checkpoint.
+Inspect its required arguments with:
+
+```powershell
+.venv/Scripts/python.exe scripts/rebuild_initial_model.py --help
+```
 
 ## Development
 
@@ -34,8 +133,6 @@ For each subsequent task, start from the latest `origin/main` using `git fetch o
 - Open a PR against `main`; include the change, verification and any remaining limitations.
 - Peer review is recommended for changes to shared interfaces, dependencies or experiment logic; approval is not required for every PR. Resolve any review conversations, then squash merge. Use a new branch for the next task.
 - Fetch and merge `origin/main` into an active branch when needed; do not force-push shared history.
-
-The first implementation PR must add the dependency specification and working setup, run and test commands. No shared runtime or test suite is configured yet.
 
 Repository instructions for Codex are in [AGENTS.md](AGENTS.md).
 

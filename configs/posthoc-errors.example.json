@@ -1,0 +1,61 @@
+{
+  "manifest": "data/formal/manifest.json",
+  "gate": "submissions/experiments/results/cloud/formal/formal-gate-shareable-20261106-v1.json",
+  "reference_analysis": "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json",
+  "runs": [
+    {
+      "condition": "direct",
+      "seed": 11,
+      "seen": "runs/formal-tests/direct-11/seen",
+      "heldout": "runs/formal-tests/direct-11/heldout"
+    },
+    {
+      "condition": "state",
+      "seed": 11,
+      "seen": "runs/formal-tests/state-11/seen",
+      "heldout": "runs/formal-tests/state-11/heldout"
+    },
+    {
+      "condition": "filler",
+      "seed": 11,
+      "seen": "runs/formal-tests/filler-11/seen",
+      "heldout": "runs/formal-tests/filler-11/heldout"
+    },
+    {
+      "condition": "direct",
+      "seed": 23,
+      "seen": "runs/formal-tests/direct-23/seen",
+      "heldout": "runs/formal-tests/direct-23/heldout"
+    },
+    {
+      "condition": "state",
+      "seed": 23,
+      "seen": "runs/formal-tests/state-23/seen",
+      "heldout": "runs/formal-tests/state-23/heldout"
+    },
+    {
+      "condition": "filler",
+      "seed": 23,
+      "seen": "runs/formal-tests/filler-23/seen",
+      "heldout": "runs/formal-tests/filler-23/heldout"
+    },
+    {
+      "condition": "direct",
+      "seed": 37,
+      "seen": "runs/formal-tests/direct-37/seen",
+      "heldout": "runs/formal-tests/direct-37/heldout"
+    },
+    {
+      "condition": "state",
+      "seed": 37,
+      "seen": "runs/formal-tests/state-37/seen",
+      "heldout": "runs/formal-tests/state-37/heldout"
+    },
+    {
+      "condition": "filler",
+      "seed": 37,
+      "seen": "runs/formal-tests/filler-37/seen",
+      "heldout": "runs/formal-tests/filler-37/heldout"
+    }
+  ]
+}

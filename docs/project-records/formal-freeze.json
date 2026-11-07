@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "frozen_at_utc": "2026-11-06T11:23:20Z",
+  "budget_steps": 30000,
+  "source": {
+    "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+    "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+  },
+  "configuration": {
+    "path": "configs/formal-30000-candidate.json",
+    "file_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+    "seedless_canonical_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+    "default_seed": 17,
+    "seed_override_required": true
+  },
+  "data": {
+    "manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+    "train_broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "parent_manifest_sha256": "19ac489a423ed7a9496aa5514f04589cca91d436f4c71f1370c5c88eb7b43165",
+    "same_source_isolation_audit_at_freeze": "pending"
+  },
+  "pilot_evidence": {
+    "passing_common_steps": [
+      25000,
+      30000
+    ],
+    "selected_step": 30000,
+    "gate_report_sha256": "06d82166617673cb7b57bdc42091f5ccaa0a31b2e17ec208e9c86f79d08b13a2",
+    "gate_observations_sha256": "97da6dc81efde5f554b603089537c39cf358e036347e964bfcfb90be56d924e4",
+    "raw_gate_report_locally_rehashed": false
+  },
+  "formal_runs": {
+    "conditions": [
+      "direct",
+      "state",
+      "filler"
+    ],
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "fresh_run_required": true,
+    "pilot_weights_reuse": false,
+    "resume_only_same_formal_run": true,
+    "terminal_only": true
+  },
+  "expected_runtime": {
+    "reference": "previous pilot environment; each formal run and retry must be verified",
+    "image": "registry.cn-sh-01g.sensecore.cn/lepton-trainingjob/ngc-pytorch:25.06-cu12.9-py3.12-ubuntu24.04",
+    "gpu": "NVIDIA H100 80GB",
+    "python": "3.12.3",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "cuda_build": "12.9",
+    "numpy": "1.26.4",
+    "tqdm": "4.67.1",
+    "formal_runtime_verification_at_freeze": "pending"
+  },
+  "test_policy": {
+    "all_nine_models_pass_all_six_seen_checks": true,
+    "metric_gate_alone_verifies_runtime": false,
+    "test_checkpoint_must_match_seen_gate": true,
+    "test_not_executed_by_gate": true
+  },
+  "analysis": {
+    "replicates_minimum": 10000,
+    "paired_seeds": [
+      11,
+      23,
+      37
+    ],
+    "uncertainty_scope": "test-input uncertainty conditional on functions, data and the three fitted paired seeds; nine models are not nine independent replicates",
+    "narrow_or_intervention_claims_from_this_analysis": false
+  },
+  "limitations": [
+    "Fresh initialization is supported by trusted run records, not cryptographic attestation.",
+    "Raw pilot gate, checkpoints and predictions were verified in cloud and were not independently rehashed locally.",
+    "This record does not itself run training or test evaluation."
+  ]
+}

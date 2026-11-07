@@ -1,0 +1,16 @@
+{
+  "manifest": "data/pilot/manifest.json",
+  "bootstrap_seed": 8014,
+  "replicates": 10000,
+  "runs": [
+    {"condition": "direct", "seed": 17, "heldout": "runs/direct-17/heldout", "seen": "runs/direct-17/seen"},
+    {"condition": "state", "seed": 17, "heldout": "runs/state-17/heldout", "seen": "runs/state-17/seen"},
+    {"condition": "filler", "seed": 17, "heldout": "runs/filler-17/heldout", "seen": "runs/filler-17/seen"},
+    {"condition": "direct", "seed": 18, "heldout": "runs/direct-18/heldout", "seen": "runs/direct-18/seen"},
+    {"condition": "state", "seed": 18, "heldout": "runs/state-18/heldout", "seen": "runs/state-18/seen"},
+    {"condition": "filler", "seed": 18, "heldout": "runs/filler-18/heldout", "seen": "runs/filler-18/seen"},
+    {"condition": "direct", "seed": 19, "heldout": "runs/direct-19/heldout", "seen": "runs/direct-19/seen"},
+    {"condition": "state", "seed": 19, "heldout": "runs/state-19/heldout", "seen": "runs/state-19/seen"},
+    {"condition": "filler", "seed": 19, "heldout": "runs/filler-19/heldout", "seen": "runs/filler-19/seen"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "observations": [
+    {
+      "step": 5000,
+      "runs": {
+        "direct": {"train_broad": "runs/direct/milestones/step-005000/train_broad-ATTEMPT", "validation_seen": "runs/direct/milestones/step-005000/validation_seen-ATTEMPT", "validation_broad": "runs/direct/milestones/step-005000/validation_broad-ATTEMPT"},
+        "state": {"train_broad": "runs/state/milestones/step-005000/train_broad-ATTEMPT", "validation_seen": "runs/state/milestones/step-005000/validation_seen-ATTEMPT", "validation_broad": "runs/state/milestones/step-005000/validation_broad-ATTEMPT"},
+        "filler": {"train_broad": "runs/filler/milestones/step-005000/train_broad-ATTEMPT", "validation_seen": "runs/filler/milestones/step-005000/validation_seen-ATTEMPT", "validation_broad": "runs/filler/milestones/step-005000/validation_broad-ATTEMPT"}
+      }
+    },
+    {
+      "step": 10000,
+      "runs": {
+        "direct": {"train_broad": "runs/direct/milestones/step-010000/train_broad-ATTEMPT", "validation_seen": "runs/direct/milestones/step-010000/validation_seen-ATTEMPT", "validation_broad": "runs/direct/milestones/step-010000/validation_broad-ATTEMPT"},
+        "state": {"train_broad": "runs/state/milestones/step-010000/train_broad-ATTEMPT", "validation_seen": "runs/state/milestones/step-010000/validation_seen-ATTEMPT", "validation_broad": "runs/state/milestones/step-010000/validation_broad-ATTEMPT"},
+        "filler": {"train_broad": "runs/filler/milestones/step-010000/train_broad-ATTEMPT", "validation_seen": "runs/filler/milestones/step-010000/validation_seen-ATTEMPT", "validation_broad": "runs/filler/milestones/step-010000/validation_broad-ATTEMPT"}
+      }
+    }
+  ]
+}

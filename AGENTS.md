@@ -27,4 +27,5 @@
 - Run checks appropriate to the change; for logic changes, cover the affected behavior. Do not add tests that only mirror the implementation.
 - For documentation/configuration-only changes, inspect the diff, links and applicable configuration behavior. Do not claim model tests or experiments ran.
 - Before handing off, check `git diff --check` and the staged file list. Report what changed, what was verified and any unresolved limitation in the PR or response, rather than creating a status file.
-- There is currently no model test command. For changes to the shared experiment archive, run `python submissions/experiments/tools/verify_archive.py` from the repository root. Update this file when project setup or model test commands are introduced.
+- On Windows with the documented CPU environment, run the test suite with `.venv/Scripts/python.exe -m pytest -q`. See README for setup and the CPU smoke run; do not treat that run as GPU or full experiment validation.
+- For changes to the shared experiment archive, also run `python submissions/experiments/tools/verify_archive.py` from the repository root.

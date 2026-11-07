@@ -1,0 +1,14 @@
+# 项目运行与决策记录
+
+- [实验运行台账](experiment-ledger.md)：当前状态、结果索引和下一步。
+- [实验过程历史](experiment-history.md)：按事件记录操作、故障和证据。
+- [实验决策与证据](study-decisions.md)：研究选择、依据和解释边界。
+- [正式结果解读](formal-results.md)：逐种子结果、配对区间和结论范围。
+- [检查点备份索引](checkpoint-backup.md)：云端哈希与本地备份状态。
+- [Posthoc 诊断规格](posthoc-diagnostics-v1-spec.md)：误差分解及正确前缀面板的固定口径。
+- [后续研究路线](next-steps-roadmap.md)：按优先级整理的问题、最小实验与启动条件。
+- [GPU 与 CPU 资源记录](resource-usage.md)：有限采样、口径及原始证据缺口。
+- [历史恢复索引](history-recovery-index.md)：来源、已恢复内容和待核实事项。
+- [正式实验冻结记录](formal-freeze.md)：已冻结的版本、配置、九格执行与检查模板。
+
+机器可读结果在 [实验归档](../../submissions/experiments/README.md)；[研究协议](../../submissions/study-protocol.md)及 [25,000 步修订](../../submissions/study-protocol-amendment-20261106.md)保留在原处。
