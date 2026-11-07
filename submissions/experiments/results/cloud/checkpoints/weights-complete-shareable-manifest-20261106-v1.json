@@ -1,0 +1,557 @@
+{
+  "archive_scope": "25 unique original trained checkpoint files and 13 CPU reconstructed initialization artifacts",
+  "limitations": [
+    "Original step0 was not found within scanned regular checkpoint files and tar/zip members.",
+    "Reconstructed is not a recovered historical serialized checkpoint.",
+    "Reconstruction used CPU; historical H100 driver/device equivalence was not newly measured."
+  ],
+  "original_files_count": 25,
+  "originals_retained_in_afs": true,
+  "reconstructed_files_count": 13,
+  "reconstructed_original_parameter_hash_verified": false,
+  "weights": [
+    {
+      "archive_path": "original/10a62efa4cae4b53bbe10b1e9507d486ec9eabadd8adc04789e6a53edf71d1cc.pt",
+      "bytes": 9837011,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 23
+      },
+      "sha256": "10a62efa4cae4b53bbe10b1e9507d486ec9eabadd8adc04789e6a53edf71d1cc"
+    },
+    {
+      "archive_path": "original/1349be59c8c6b0d83762e864f07d9c6f4558a513c4102ac56639fd488a0afdb1.pt",
+      "bytes": 9837139,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 37
+      },
+      "sha256": "1349be59c8c6b0d83762e864f07d9c6f4558a513c4102ac56639fd488a0afdb1"
+    },
+    {
+      "archive_path": "original/158ba008205524213e315082499266e66ea42ccd71a3df6e382ec20eb90c7d94.pt",
+      "bytes": 9837139,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 5000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "158ba008205524213e315082499266e66ea42ccd71a3df6e382ec20eb90c7d94"
+    },
+    {
+      "archive_path": "original/187537db1a40475fa8717fd8cd20b2836b1feffaf5bd4a400b55b6a58667a48d.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 10000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "187537db1a40475fa8717fd8cd20b2836b1feffaf5bd4a400b55b6a58667a48d"
+    },
+    {
+      "archive_path": "original/19968670864862dbbd4ade63b3477c96a364e5c7036764beac33297ce21e27d3.pt",
+      "bytes": 9837139,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 5000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "19968670864862dbbd4ade63b3477c96a364e5c7036764beac33297ce21e27d3"
+    },
+    {
+      "archive_path": "original/28ae6dc2a63fcc8505da121314446749b5c4912b7628a5e6bc2bf19b8b4450f1.pt",
+      "bytes": 9837139,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 5000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "28ae6dc2a63fcc8505da121314446749b5c4912b7628a5e6bc2bf19b8b4450f1"
+    },
+    {
+      "archive_path": "original/4525aae0fe00c581237bdf7d9c26d87230080fb48352013b4e0fe7ec6964af87.pt",
+      "bytes": 9837139,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 37
+      },
+      "sha256": "4525aae0fe00c581237bdf7d9c26d87230080fb48352013b4e0fe7ec6964af87"
+    },
+    {
+      "archive_path": "original/4b87aa78e4806d9d9f27fa3b483287a77c33a8a8f54c174acfb37239d4248788.pt",
+      "bytes": 9837651,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 11
+      },
+      "sha256": "4b87aa78e4806d9d9f27fa3b483287a77c33a8a8f54c174acfb37239d4248788"
+    },
+    {
+      "archive_path": "original/6d785639bde638133637ec2bed5283252a77f54dfbb0cf0ecfa49060c67f9fac.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 10000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "6d785639bde638133637ec2bed5283252a77f54dfbb0cf0ecfa49060c67f9fac"
+    },
+    {
+      "archive_path": "original/84c3c3d3df16fe25e2382db631973a252bc6576e530764234b6e187fb468244b.pt",
+      "bytes": 9837011,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 23
+      },
+      "sha256": "84c3c3d3df16fe25e2382db631973a252bc6576e530764234b6e187fb468244b"
+    },
+    {
+      "archive_path": "original/892865c34d3867e699fddf03c7b7f671e21799b491168f6a321cfe42e7ad677e.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 25000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "892865c34d3867e699fddf03c7b7f671e21799b491168f6a321cfe42e7ad677e"
+    },
+    {
+      "archive_path": "original/a641c184be0204025846022c22ad232b494d3788325a9260e331a726beab1d19.pt",
+      "bytes": 9837651,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 11
+      },
+      "sha256": "a641c184be0204025846022c22ad232b494d3788325a9260e331a726beab1d19"
+    },
+    {
+      "archive_path": "original/a675fac34817250cc3fd94dc6e5b34e7004188c5d28e95fb5e89c99daa5f0317.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 20000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "a675fac34817250cc3fd94dc6e5b34e7004188c5d28e95fb5e89c99daa5f0317"
+    },
+    {
+      "archive_path": "original/a79374d00c79448c8fd4001fc0891cb5667e700a7e26efec251440ddb6b563f5.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 25000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "a79374d00c79448c8fd4001fc0891cb5667e700a7e26efec251440ddb6b563f5"
+    },
+    {
+      "archive_path": "original/adfae244d8115f60a06292ddf0d0ededc8ad1772eec560dc73b893942ea86eb3.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "adfae244d8115f60a06292ddf0d0ededc8ad1772eec560dc73b893942ea86eb3"
+    },
+    {
+      "archive_path": "original/aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d.pt",
+      "bytes": 9837011,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 23
+      },
+      "sha256": "aff59eea866cb6c25e69db74751eb231df447ebb273edc4b4fed51f7f12a038d"
+    },
+    {
+      "archive_path": "original/b07109202567b23f222a4bcce7010922cf2d502bf549108a2cce4a7e55b931d8.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 10000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "b07109202567b23f222a4bcce7010922cf2d502bf549108a2cce4a7e55b931d8"
+    },
+    {
+      "archive_path": "original/b50ce44c4f24fe83c6d4c171f5545482fa0688e23e1a0b3cace0b3e64dc9e70d.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "b50ce44c4f24fe83c6d4c171f5545482fa0688e23e1a0b3cace0b3e64dc9e70d"
+    },
+    {
+      "archive_path": "original/bce73b90ba00c60621a036a180bed1aeb9260a0ac70c7a2510728b53c76df5b8.pt",
+      "bytes": 9837651,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 11
+      },
+      "sha256": "bce73b90ba00c60621a036a180bed1aeb9260a0ac70c7a2510728b53c76df5b8"
+    },
+    {
+      "archive_path": "original/be0cae6da991679b670af07574ba0f916f417309bcf54c74c1fd2164743102c5.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "25bb445ba6bac22839a75610c0ddc5ac3631070a79f20559bd335b6d5d98a7bb",
+        "step": 2000,
+        "training_max_steps": 2000,
+        "training_seed": 17
+      },
+      "sha256": "be0cae6da991679b670af07574ba0f916f417309bcf54c74c1fd2164743102c5"
+    },
+    {
+      "archive_path": "original/c5eafc42777d6386f0892df1ececf8fd2a673958762b677adf842141f041cecc.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 20000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "c5eafc42777d6386f0892df1ececf8fd2a673958762b677adf842141f041cecc"
+    },
+    {
+      "archive_path": "original/cf45e91dfed9f14fcb3a3fe37f61cd19df6a223b113337b67c879a0204fe107c.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "cf45e91dfed9f14fcb3a3fe37f61cd19df6a223b113337b67c879a0204fe107c"
+    },
+    {
+      "archive_path": "original/da02546013be2b4d3ba749f8482c14cdf4f1f41ecb21657c19e57f1aed4f9e2e.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "filler",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 20000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "da02546013be2b4d3ba749f8482c14cdf4f1f41ecb21657c19e57f1aed4f9e2e"
+    },
+    {
+      "archive_path": "original/f466ab3b149396812a9674074651ad941225f31c512c65b4a4ecf51fab18cd1c.pt",
+      "bytes": 9837139,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "state",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+        "step": 30000,
+        "training_max_steps": 30000,
+        "training_seed": 37
+      },
+      "sha256": "f466ab3b149396812a9674074651ad941225f31c512c65b4a4ecf51fab18cd1c"
+    },
+    {
+      "archive_path": "original/fba5c26bce8d06242bdb63c177f9b65aff67c287cd1960b51d240eac898399e3.pt",
+      "bytes": 9837715,
+      "kind": "original_trained_checkpoint",
+      "metadata": {
+        "condition": "direct",
+        "device_type": "cuda",
+        "has_model": true,
+        "has_optimizer": true,
+        "source_sha256": "3368d410242410f1c21b7811c193b69c7df0d3e1791083be403f16eab597eb6d",
+        "step": 25000,
+        "training_max_steps": 30000,
+        "training_seed": 17
+      },
+      "sha256": "fba5c26bce8d06242bdb63c177f9b65aff67c287cd1960b51d240eac898399e3"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-direct-seed11.pt",
+      "bytes": 3274500,
+      "condition": "direct",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "919274fb0826c685995c1c423f9a3a8507e659ce41811d442a8144cb9c3710f5",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 11,
+      "sha256": "2663b0ed2e497ad416d48077527b40784f26afc473f5eb654682cfe11112ae27"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-direct-seed23.pt",
+      "bytes": 3274500,
+      "condition": "direct",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "6e4b6dec4add3dbb92c6c1e4621490111988b380765cdafc57727443b6a7cec9",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 23,
+      "sha256": "42d4ee20e29b506be263cac9385b7032e7a7db05ce20dd9973b64a456396da14"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-direct-seed37.pt",
+      "bytes": 3274500,
+      "condition": "direct",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "011a280915ae6ab72252e3cb3e05ac24df9c818a6faada23e9b7c7c87e39f844",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 37,
+      "sha256": "dbdd38c59748a7a7bd022165b65d190f348b48d51b7e1ba1c0c41fd972903a09"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-filler-seed11.pt",
+      "bytes": 3274500,
+      "condition": "filler",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "919274fb0826c685995c1c423f9a3a8507e659ce41811d442a8144cb9c3710f5",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 11,
+      "sha256": "94f4c01c4359165d158147f20f90eff12cf745dc217cb86b5774b7ab8e0da3eb"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-filler-seed23.pt",
+      "bytes": 3274500,
+      "condition": "filler",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "6e4b6dec4add3dbb92c6c1e4621490111988b380765cdafc57727443b6a7cec9",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 23,
+      "sha256": "92fd8f5209e5e34bb35b0c4970222cc9b24cdcf696ded88ee687c897c084d1de"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-filler-seed37.pt",
+      "bytes": 3274500,
+      "condition": "filler",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "011a280915ae6ab72252e3cb3e05ac24df9c818a6faada23e9b7c7c87e39f844",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 37,
+      "sha256": "450c5d504109b73b7562d7f089b7cd867202f5491458a0e16b72a90ef1788735"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-state-seed11.pt",
+      "bytes": 3274500,
+      "condition": "state",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "919274fb0826c685995c1c423f9a3a8507e659ce41811d442a8144cb9c3710f5",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 11,
+      "sha256": "0a46335832b6790b2434400e76ab12ceb25973644b26703fe632fd3543e2a6d6"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-state-seed23.pt",
+      "bytes": 3274500,
+      "condition": "state",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "6e4b6dec4add3dbb92c6c1e4621490111988b380765cdafc57727443b6a7cec9",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 23,
+      "sha256": "0e73e15c7062d616ee136dbb611b0096c1b6ab1040bde2371c9d27e0e98aa94c"
+    },
+    {
+      "archive_path": "reconstructed/7a5ec458-state-seed37.pt",
+      "bytes": 3274500,
+      "condition": "state",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "011a280915ae6ab72252e3cb3e05ac24df9c818a6faada23e9b7c7c87e39f844",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 37,
+      "sha256": "8b073ec1f68aaaccf311fdf62c6defb5947c05b4d6d71aae679e7dc26d2dc262"
+    },
+    {
+      "archive_path": "reconstructed/a1de053e-state-seed17.pt",
+      "bytes": 3274500,
+      "condition": "state",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a1de053e5daf97c6c6f993ad860cd53e1ba40206",
+      "seed": 17,
+      "sha256": "54ed9577b895a538c6ff1faec28f54675f10a05f243fb2590648a2206f47b1c9"
+    },
+    {
+      "archive_path": "reconstructed/a3a5d1ce-direct-seed17.pt",
+      "bytes": 3274500,
+      "condition": "direct",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+      "seed": 17,
+      "sha256": "6b8ecbf62d8703121fb2fc03edc43b48ff7b659952c071fda46180219277e94d"
+    },
+    {
+      "archive_path": "reconstructed/a3a5d1ce-filler-seed17.pt",
+      "bytes": 3274500,
+      "condition": "filler",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+      "seed": 17,
+      "sha256": "ea81cd495fadf429b6d86e5fe24098dca55c39f3098c7aec189203578b7a2e81"
+    },
+    {
+      "archive_path": "reconstructed/a3a5d1ce-state-seed17.pt",
+      "bytes": 3274500,
+      "condition": "state",
+      "kind": "reconstructed_initial_model",
+      "original_parameter_hash_verified": false,
+      "parameter_sha256_v1": "e67a5dfc26d44b305b0cca5098eb4d036bdc1aa39769d1b17ca73af6838a0437",
+      "revision": "a3a5d1ce0cf05274369c5e5bb562ed6ec9f36b2e",
+      "seed": 17,
+      "sha256": "071304af500507df31c6c540e090304036f359d2fb59aaa53ff4ba7b741bb2ef"
+    }
+  ]
+}

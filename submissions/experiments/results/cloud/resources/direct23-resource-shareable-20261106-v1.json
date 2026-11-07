@@ -1,0 +1,42 @@
+{
+  "original_bytes": 977,
+  "original_sha256": "051511dd4bc5a5f0a67077c3a51af68f8d2011c047667f100184431fa2df81df",
+  "sample": {
+    "condition": "direct",
+    "cpu_cgroup_interval": {
+      "delta_usec": 73411524,
+      "elapsed_seconds_approx": 197,
+      "end_usage_usec": 267721311,
+      "end_utc": "2026-11-06T12:14:34Z",
+      "mean_cores_approx": 0.3726473299492386,
+      "quota_percent_approx": 9.316183248730965,
+      "quota_vcpu": 4,
+      "start_usage_usec": 194309787,
+      "start_utc": "2026-11-06T12:11:17Z",
+      "step_end_approx": 13660,
+      "step_start_approx": 9670,
+      "timestamp_precision": "one second"
+    },
+    "gpu_samples": [
+      {
+        "memory_total_mib": 81559,
+        "memory_used_mib": 969,
+        "power_w": 124.56,
+        "status_step": 7120,
+        "time_utc": "2026-11-06T12:09:10Z",
+        "util_percent": 0
+      },
+      {
+        "memory_total_mib": 81559,
+        "memory_used_mib": 969,
+        "power_w": 124.54,
+        "status_step": 8950,
+        "time_utc": "2026-11-06T12:10:28Z",
+        "util_percent": 0
+      }
+    ],
+    "gpu_samples_are_instant_not_average": true,
+    "phase": "train",
+    "seed": 23
+  }
+}

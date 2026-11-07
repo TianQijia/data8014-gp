@@ -1,0 +1,34 @@
+{
+  "schema": "posthoc-attempt-index-v1",
+  "scope": "Existing grouped reports; no new model evaluation or independent seed.",
+  "canonical_report": "error-breakdown-official-v1.json",
+  "attempts": [
+    {
+      "source_locator": "cloud-handoff/artifacts/posthoc-a-20261107/error-breakdown-official-v1.json",
+      "role": "canonical successful official-v1",
+      "bytes": 3375230,
+      "sha256": "441e4e36579a39a95457a2e46fa94661d206a6c3f9fa2881553ba49a9ea7a822",
+      "posthoc_revision": "37281b56df931faa81567fc6b2b70365754e07d6",
+      "created_at_utc": "2026-11-06T15:43:40.166858+00:00",
+      "completed_at_utc": "2026-11-06T15:44:12.486262+00:00",
+      "elapsed_seconds": 32.80168309062719,
+      "scientific_payload_canonical_sha256": "d0eb73fca74641b8dcf6017e86a74e7a3127be0d4a04e1840a86d9a98c187a9a",
+      "included_in_git": false,
+      "availability": "available in private local archive; compact canonical summary is included here"
+    },
+    {
+      "source_locator": "cloud-handoff/artifacts/posthoc-a-20261107/error-breakdown-acp-v2.json",
+      "role": "repeat execution; not another training seed",
+      "bytes": 3375231,
+      "sha256": "863d0060e939759b1b9033e204da98662af1969137dab7190011ef90ac88ece6",
+      "posthoc_revision": "37281b56df931faa81567fc6b2b70365754e07d6",
+      "created_at_utc": "2026-11-06T15:51:06.882140+00:00",
+      "completed_at_utc": "2026-11-06T15:51:38.506014+00:00",
+      "elapsed_seconds": 31.980829559266567,
+      "scientific_payload_canonical_sha256": "d0eb73fca74641b8dcf6017e86a74e7a3127be0d4a04e1840a86d9a98c187a9a",
+      "included_in_git": false,
+      "availability": "available in private local archive; compact canonical summary is included here"
+    }
+  ],
+  "same_scientific_payload": true
+}

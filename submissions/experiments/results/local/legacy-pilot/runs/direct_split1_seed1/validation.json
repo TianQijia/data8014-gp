@@ -1,0 +1,212 @@
+[
+  {
+    "event": "validation",
+    "step": 1000,
+    "elapsed_seconds": 16.288820028305054,
+    "single_min": 0.985,
+    "pair_min": 0.89,
+    "overall": 0.991578947368421,
+    "by_task": {
+      "R": {
+        "n": 200,
+        "correct": 197,
+        "accuracy": 0.985
+      },
+      "L": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "S": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "I": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "M": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "RL": {
+        "n": 200,
+        "correct": 178,
+        "accuracy": 0.89
+      },
+      "RM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "LR": {
+        "n": 200,
+        "correct": 198,
+        "accuracy": 0.99
+      },
+      "LI": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "LM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "SI": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "SM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "IL": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "IS": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "IM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "MR": {
+        "n": 200,
+        "correct": 199,
+        "accuracy": 0.995
+      },
+      "ML": {
+        "n": 200,
+        "correct": 198,
+        "accuracy": 0.99
+      },
+      "MS": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "MI": {
+        "n": 200,
+        "correct": 198,
+        "accuracy": 0.99
+      }
+    }
+  },
+  {
+    "event": "validation",
+    "step": 2000,
+    "elapsed_seconds": 29.92215585708618,
+    "single_min": 1.0,
+    "pair_min": 1.0,
+    "overall": 1.0,
+    "by_task": {
+      "R": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "L": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "S": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "I": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "M": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "RL": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "RM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "LR": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "LI": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "LM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "SI": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "SM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "IL": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "IS": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "IM": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "MR": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "ML": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "MS": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      },
+      "MI": {
+        "n": 200,
+        "correct": 200,
+        "accuracy": 1.0
+      }
+    }
+  }
+]

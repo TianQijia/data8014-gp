@@ -1,0 +1,128 @@
+{
+  "accuracy_per_seed": {
+    "heldout": {
+      "11": {
+        "direct": 0.5384958526234558,
+        "filler": 0.5566285686728388,
+        "state": 0.3388792438271608
+      },
+      "23": {
+        "direct": 0.4538242669753082,
+        "filler": 0.43212287808641936,
+        "state": 0.7982132523148144
+      },
+      "37": {
+        "direct": 0.4092761381172835,
+        "filler": 0.5667317708333326,
+        "state": 0.4187403549382715
+      }
+    },
+    "seen": {
+      "11": {
+        "direct": 0.9814392843364241,
+        "filler": 0.9613373681841599,
+        "state": 0.9958767361111155
+      },
+      "23": {
+        "direct": 0.9598263085133782,
+        "filler": 0.9457003118569994,
+        "state": 0.9997749485596753
+      },
+      "37": {
+        "direct": 0.9815397537294283,
+        "filler": 0.971902729552473,
+        "state": 0.9966603973765475
+      }
+    }
+  },
+  "assumptions": [
+    "Broad training data and training configurations are checked using evaluator-recorded checkpoint metadata; training environment consistency requires separate run.json review.",
+    "Intervals represent test-input uncertainty conditional on these functions and fitted models; seeds are not resampled."
+  ],
+  "bootstrap_seed": 8014,
+  "estimates": {
+    "gap_reduction_vs_direct": {
+      "ci_95_percentile": [
+        0.02149983054162397,
+        0.035088617353609346
+      ],
+      "per_seed": {
+        "11": -0.21405406057098636,
+        "23": 0.3044403452932092,
+        "37": -0.005656426826131267
+      },
+      "seed_mean": 0.02824328596536385
+    },
+    "gap_reduction_vs_filler": {
+      "ci_95_percentile": [
+        -0.0445535542052474,
+        -0.03079648115998001
+      ],
+      "per_seed": {
+        "11": -0.2522886927726336,
+        "23": 0.3120157375257192,
+        "37": -0.1727490837191356
+      },
+      "seed_mean": -0.037674012988683336
+    },
+    "heldout_gain_vs_direct": {
+      "ci_95_percentile": [
+        0.04478915493184195,
+        0.05807562934027808
+      ],
+      "per_seed": {
+        "11": -0.199616608796295,
+        "23": 0.34438898533950624,
+        "37": 0.009464216820988025
+      },
+      "seed_mean": 0.05141219778806642
+    },
+    "heldout_gain_vs_filler": {
+      "ci_95_percentile": [
+        -0.006397890946501444,
+        0.00678379388503106
+      ],
+      "per_seed": {
+        "11": -0.21774932484567805,
+        "23": 0.3660903742283951,
+        "37": -0.1479914158950611
+      },
+      "seed_mean": 0.0001165444958853105
+    },
+    "seen_gain_vs_direct": {
+      "ci_95_percentile": [
+        0.021665169672711086,
+        0.02469608008616278
+      ],
+      "per_seed": {
+        "11": 0.014437451774691357,
+        "23": 0.03994864004629706,
+        "37": 0.015120643647119292
+      },
+      "seed_mean": 0.02316891182270257
+    },
+    "seen_gain_vs_filler": {
+      "ci_95_percentile": [
+        0.03582937818822955,
+        0.039744352280521984
+      ],
+      "per_seed": {
+        "11": 0.034539367926955555,
+        "23": 0.05407463670267587,
+        "37": 0.024757667824074514
+      },
+      "seed_mean": 0.037790557484568645
+    }
+  },
+  "heldout_advantage": false,
+  "replicates": 10000,
+  "sample_counts_per_evaluation": {
+    "heldout": 15552,
+    "seen": 24192
+  },
+  "seeds": [
+    11,
+    23,
+    37
+  ]
+}

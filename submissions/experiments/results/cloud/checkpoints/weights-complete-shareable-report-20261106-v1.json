@@ -1,0 +1,22 @@
+{
+  "all_members_readback_sha256_verified": true,
+  "archive_bytes": 288583680,
+  "archive_downloaded_locally": false,
+  "archive_name": "data8014-all-weights-original-and-reconstructed-20261106-v1.tar",
+  "archive_sha256": "0648c009a0a90d3822211cafd9eaf276ecb06aa122b2733998febf108ce22264",
+  "manifest_sha256": "88ac435731e9f47a9072f32cdf17432cb1b92de447bcc4d6205938e134ebb0a6",
+  "member_count": 41,
+  "original_count": 25,
+  "reconstructed_count": 13,
+  "versions": [
+    [
+      "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+      "2.8.0a0+5228986c39.nv25.06",
+      "12.9",
+      "1.26.4",
+      "4.67.1",
+      "cpu",
+      "NVIDIA H100 80GB HBM3"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "synthetic_memory_smoke_check",
+  "limitations": [
+    "Two optimizer steps from fresh initialization on random token IDs, not project training or evaluation.",
+    "Full max sequence length was used; this measures training tensors, not full evaluation/checkpoint workflow.",
+    "Torch allocated/reserved exclude desktop, CUDA context and other processes.",
+    "No project data or checkpoint was loaded, changed or saved."
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.7.1+cu128",
+  "torch_cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "gpu_capability": [
+    12,
+    0
+  ],
+  "nvidia_smi": "NVIDIA GeForce RTX 5060, 595.95, 8151 MiB, 2298 MiB",
+  "archive_sha256": "0ef38f4f6c0631cf9f7c6874b26c18b5ee3a5e9bb26f7004cc91e33ae5b923c1",
+  "script_sha256": "3eaac523e4ce1e8bc1b34da66edc819cf06785fa441d48062ded15974617499b",
+  "module_sha256": {
+    "src/data8014/formatting.py": "1bdb89eeebe2f555951df96e527a69ab8f2a61538cfa35362005bd01683b9bb9",
+    "src/data8014/model.py": "410dd04f19fb621703113e38461e63b06f0fbd54b42980c1c7d8e9feda9114ff"
+  },
+  "measurements": [
+    {
+      "model": {
+        "width": 128,
+        "heads": 4,
+        "layers": 4,
+        "max_seq_len": 128,
+        "dropout": 0.0
+      },
+      "parameters": 813312,
+      "batch_size": 128,
+      "sequence_length": 128,
+      "precision": "bfloat16 autocast; float32 parameters",
+      "synthetic_seed": 8014,
+      "optimizer_steps": 2,
+      "peak_torch_allocated_mib": 362.00732421875,
+      "peak_torch_reserved_mib": 410.0,
+      "device_free_before_mib": 7031.0,
+      "device_total_mib": 8150.5625,
+      "finite_loss_gradients_parameters": true
+    },
+    {
+      "model": {
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "max_seq_len": 128,
+        "dropout": 0.0
+      },
+      "parameters": 3199488,
+      "batch_size": 128,
+      "sequence_length": 128,
+      "precision": "bfloat16 autocast; float32 parameters",
+      "synthetic_seed": 8014,
+      "optimizer_steps": 2,
+      "peak_torch_allocated_mib": 716.69775390625,
+      "peak_torch_reserved_mib": 794.0,
+      "device_free_before_mib": 6949.0,
+      "device_total_mib": 8150.5625,
+      "finite_loss_gradients_parameters": true
+    }
+  ],
+  "command": [
+    "python",
+    "probe_memory.py",
+    "--archive",
+    "formal-7a5ec458-source-v1.tar.gz",
+    "--output",
+    "memory-probe.json"
+  ],
+  "command_path_note": "Portable equivalent of recorded command; original local absolute executable/archive paths removed. Exact script and archive hashes remain unchanged.",
+  "study_id": "formal-model-local-memory-smoke-20261107",
+  "execution_backend": "local"
+}

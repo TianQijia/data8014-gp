@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "runs": 27,
+  "main_prediction_records_checked": 183600,
+  "intervention_records_checked": 9000,
+  "paired_test_sets_checked": 9,
+  "source_sha256": "c45753a4b4374d975e826017cca5f8e2d3f6e1f0a7a2df617867d8c1b6809994",
+  "condition_statistics": {
+    "direct": {
+      "single_accuracy": {
+        "mean": 0.9986666666666667,
+        "sample_sd": 0.001581138830084191
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9984920634920635,
+        "sample_sd": 0.0015646951700112955
+      },
+      "holdout_accuracy": {
+        "mean": 0.18155555555555555,
+        "sample_sd": 0.1401913375038241
+      }
+    },
+    "scratchpad": {
+      "single_accuracy": {
+        "mean": 0.9993333333333333,
+        "sample_sd": 0.0007071067811865482
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9984126984126984,
+        "sample_sd": 0.0008204790923863198
+      },
+      "holdout_accuracy": {
+        "mean": 0.39092592592592595,
+        "sample_sd": 0.0764658198474212
+      }
+    },
+    "filler": {
+      "single_accuracy": {
+        "mean": 0.9975555555555555,
+        "sample_sd": 0.004558264777059119
+      },
+      "id_pair_accuracy": {
+        "mean": 0.9985714285714286,
+        "sample_sd": 0.0015871775745206302
+      },
+      "holdout_accuracy": {
+        "mean": 0.21585185185185185,
+        "sample_sd": 0.14119225575937142
+      }
+    }
+  }
+}

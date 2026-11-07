@@ -1,0 +1,880 @@
+{
+  "schema": "cloud-evidence-archive-v1",
+  "prepared_at_date": "2026-11-07",
+  "timezone": "Asia/Shanghai",
+  "execution_origin": "cloud",
+  "archive_role": "Small scientific summaries and infrastructure evidence; locally received cloud results remain classified by cloud execution.",
+  "source_locator_note": "Semantic source locators identify received private handoff files without exposing machine or cloud paths. source_original_sha256 hashes received source bytes, not an upstream raw report unless the source is itself that report. Payload upstream hashes retain their original meaning.",
+  "review": "All JSON parsed; string fields and sensitive-key patterns reviewed. Public image tags and relative archive member names preserved; private job identifier removed and transfer source/destination locators replaced. Scientific numbers, hashes, seeds and version identities retained.",
+  "files": [
+    {
+      "path": "resources/direct23-resource-shareable-20261106-v1.json",
+      "category": "resources",
+      "source_locator": "cloud-handoff/direct23-resource-shareable-20261106-v1.json",
+      "source_bytes": 1181,
+      "source_original_sha256": "439cc25fcd4fde2d4078b43fa9d30dcc6f60e8bce381cd64edd6018971f29481",
+      "archived_bytes": 1181,
+      "archived_sha256": "439cc25fcd4fde2d4078b43fa9d30dcc6f60e8bce381cd64edd6018971f29481",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "resources/filler37-resource-shareable-20261106-v1.json",
+      "category": "resources",
+      "source_locator": "cloud-handoff/filler37-resource-shareable-20261106-v1.json",
+      "source_bytes": 1290,
+      "source_original_sha256": "fdf57191face3d9d36cdb792227b88a3b78bccc07308cd1b2aacfcea8178e806",
+      "archived_bytes": 1290,
+      "archived_sha256": "fdf57191face3d9d36cdb792227b88a3b78bccc07308cd1b2aacfcea8178e806",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "formal/formal-analysis-shareable-20261106-v1.json",
+      "category": "formal",
+      "source_locator": "cloud-handoff/formal-analysis-shareable-20261106-v1.json",
+      "source_bytes": 3278,
+      "source_original_sha256": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+      "archived_bytes": 3278,
+      "archived_sha256": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/formal-checkpoint-backup-local-index-20261106-v1.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/formal-checkpoint-backup-local-index-20261106-v1.json",
+      "source_bytes": 2273,
+      "source_original_sha256": "7ab7f76eda16062dfbda15a5430d4a52ae8125c3f6d5a9234f8c2d5be345f78b",
+      "archived_bytes": 2273,
+      "archived_sha256": "7ab7f76eda16062dfbda15a5430d4a52ae8125c3f6d5a9234f8c2d5be345f78b",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "formal/formal-gate-shareable-20261106-v1.json",
+      "category": "formal",
+      "source_locator": "cloud-handoff/formal-gate-shareable-20261106-v1.json",
+      "source_bytes": 5996,
+      "source_original_sha256": "16d639f0c488ee347549f51524a58e18f7c1ba8633bdfe56334c28a76d179c23",
+      "archived_bytes": 5996,
+      "archived_sha256": "16d639f0c488ee347549f51524a58e18f7c1ba8633bdfe56334c28a76d179c23",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "formal/formal-state-seed23-handoff.json",
+      "category": "formal",
+      "source_locator": "cloud-handoff/formal-state-seed23-handoff.json",
+      "source_bytes": 988,
+      "source_original_sha256": "0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1",
+      "archived_bytes": 988,
+      "archived_sha256": "0f4cd4a7698709a1d016b797bb33b9fde61a0995d2338d80b5d11ed0f9d2f1e1",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "formal/formal-state-seed23-summary.json",
+      "category": "formal",
+      "source_locator": "cloud-handoff/formal-state-seed23-summary.json",
+      "source_bytes": 1017,
+      "source_original_sha256": "fe3e09db248a530b5f16d333fad750afd3906714943ae7b4af6602c31f0251ad",
+      "archived_bytes": 1007,
+      "archived_sha256": "cfe8af429296355f5dbb1779f308f324e2407dec35a3dc4935dca3e76cfe8425",
+      "byte_identical": false,
+      "sanitization": [
+        {
+          "path": "/job_id",
+          "action": "removed private platform job identifier"
+        }
+      ]
+    },
+    {
+      "path": "pilot/pilot-a1de053-seed17-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a1de053-seed17-summary.json",
+      "source_bytes": 5299,
+      "source_original_sha256": "da36354855455c43d25067066e819a1ed136866694576cdf73d8dddfc6a07655",
+      "archived_bytes": 5299,
+      "archived_sha256": "da36354855455c43d25067066e819a1ed136866694576cdf73d8dddfc6a07655",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-10000-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-10000-summary.json",
+      "source_bytes": 61136,
+      "source_original_sha256": "9490224bff31829dd7ef343265459ec075588186f7365698cb630bc4c708a132",
+      "archived_bytes": 61136,
+      "archived_sha256": "9490224bff31829dd7ef343265459ec075588186f7365698cb630bc4c708a132",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-20000-diagnostics.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-20000-diagnostics.json",
+      "source_bytes": 39310,
+      "source_original_sha256": "3dba659e80ce882df04c5d9e4be342cf7b32c4eac37d4a93291d80d06390cedd",
+      "archived_bytes": 39310,
+      "archived_sha256": "3dba659e80ce882df04c5d9e4be342cf7b32c4eac37d4a93291d80d06390cedd",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-20000-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-20000-summary.json",
+      "source_bytes": 60743,
+      "source_original_sha256": "1dee9e0e37ec3252cc10dc321327e8f55ff59a5e0f1bee817c9eef30ceb8209e",
+      "archived_bytes": 60743,
+      "archived_sha256": "1dee9e0e37ec3252cc10dc321327e8f55ff59a5e0f1bee817c9eef30ceb8209e",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-25000-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-25000-summary.json",
+      "source_bytes": 59918,
+      "source_original_sha256": "fc5ed27c69b560ec2d5f3145172343ab820f44bcf28a102d90b0bfa202fcdd69",
+      "archived_bytes": 59918,
+      "archived_sha256": "fc5ed27c69b560ec2d5f3145172343ab820f44bcf28a102d90b0bfa202fcdd69",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-30000-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-30000-summary.json",
+      "source_bytes": 60563,
+      "source_original_sha256": "ca9ad1a2a50e4b7935ca797d0b262ce5dd43b771e88b0470d19ae4457e0b0b11",
+      "archived_bytes": 60563,
+      "archived_sha256": "ca9ad1a2a50e4b7935ca797d0b262ce5dd43b771e88b0470d19ae4457e0b0b11",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-5000-quick.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-5000-quick.json",
+      "source_bytes": 4624,
+      "source_original_sha256": "6efbe032e2074d61e476ed95ee86ae2eb1cc9dc713e8a1c937a922f1ff6e200b",
+      "archived_bytes": 4624,
+      "archived_sha256": "6efbe032e2074d61e476ed95ee86ae2eb1cc9dc713e8a1c937a922f1ff6e200b",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-5000-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-5000-summary.json",
+      "source_bytes": 18738,
+      "source_original_sha256": "0e032d7d82ba43ae71a1977c3a581992ec316937fe1001d0853057407de65878",
+      "archived_bytes": 18738,
+      "archived_sha256": "0e032d7d82ba43ae71a1977c3a581992ec316937fe1001d0853057407de65878",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-loss-10000-20000-summary.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-loss-10000-20000-summary.json",
+      "source_bytes": 22877,
+      "source_original_sha256": "8212e927f9017acc311859481d67f308bbd5ade963b483762406301fac9967d9",
+      "archived_bytes": 22877,
+      "archived_sha256": "8212e927f9017acc311859481d67f308bbd5ade963b483762406301fac9967d9",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "pilot/pilot-a3a5d1ce-loss-p90-9000-20000.json",
+      "category": "pilot",
+      "source_locator": "cloud-handoff/pilot-a3a5d1ce-loss-p90-9000-20000.json",
+      "source_bytes": 9861,
+      "source_original_sha256": "955d8a3447b0d313c1d7f030464c0de85625855308c9a889358d0f540f4807b0",
+      "archived_bytes": 9861,
+      "archived_sha256": "955d8a3447b0d313c1d7f030464c0de85625855308c9a889358d0f540f4807b0",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "resources/state23-resource-shareable-20261106-v1.json",
+      "category": "resources",
+      "source_locator": "cloud-handoff/state23-resource-shareable-20261106-v1.json",
+      "source_bytes": 1774,
+      "source_original_sha256": "7708055968b1c14d290fd33c73746fc216b22fcedffbf58377c32908e5a58139",
+      "archived_bytes": 1774,
+      "archived_sha256": "7708055968b1c14d290fd33c73746fc216b22fcedffbf58377c32908e5a58139",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/weights-complete-local-backup-20261107.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/weights-complete-local-backup-20261107.json",
+      "source_bytes": 1344,
+      "source_original_sha256": "75b95ffab8326a537fb860f7dce6ed971d589f501dc074fd7c388e0ac5a1555c",
+      "archived_bytes": 1344,
+      "archived_sha256": "75b95ffab8326a537fb860f7dce6ed971d589f501dc074fd7c388e0ac5a1555c",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/weights-complete-shareable-manifest-20261106-v1.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/weights-complete-shareable-manifest-20261106-v1.json",
+      "source_bytes": 21797,
+      "source_original_sha256": "63b9819a2dda9e3cc224f4c7485fc3e1479181af548aadb8c2bbfd9a832982fb",
+      "archived_bytes": 21797,
+      "archived_sha256": "63b9819a2dda9e3cc224f4c7485fc3e1479181af548aadb8c2bbfd9a832982fb",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/weights-complete-shareable-report-20261106-v1.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/weights-complete-shareable-report-20261106-v1.json",
+      "source_bytes": 674,
+      "source_original_sha256": "7b551187ec933d53d385273dea0e52db06dde2a2247d0d89d38d2d3333393f23",
+      "archived_bytes": 674,
+      "archived_sha256": "7b551187ec933d53d385273dea0e52db06dde2a2247d0d89d38d2d3333393f23",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "posthoc/posthoc-a-shareable-summary-v1.json",
+      "category": "posthoc",
+      "source_locator": "cloud-handoff/artifacts/posthoc-a-20261107/posthoc-a-shareable-summary-v1.json",
+      "source_bytes": 214102,
+      "source_original_sha256": "427357c7cdf065f7fadec710e5e6147fcb661068ebbe6df8ab5378ce0bfe60b1",
+      "archived_bytes": 214102,
+      "archived_sha256": "427357c7cdf065f7fadec710e5e6147fcb661068ebbe6df8ab5378ce0bfe60b1",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "posthoc/posthoc-b-aggregate-09aa685-v1.json",
+      "category": "posthoc",
+      "source_locator": "cloud-handoff/artifacts/posthoc-a-20261107/posthoc-b-aggregate-09aa685-v1.json",
+      "source_bytes": 181778,
+      "source_original_sha256": "3a3264ec9e42bde8cbdbeccf7057ca8a9471d03caa41cb0eddd91e0543cf4d8c",
+      "archived_bytes": 181778,
+      "archived_sha256": "3a3264ec9e42bde8cbdbeccf7057ca8a9471d03caa41cb0eddd91e0543cf4d8c",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/local-verification.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/artifacts/weights-20261106-v1/verified-20261107/local-verification.json",
+      "source_bytes": 8045,
+      "source_original_sha256": "fb59653f73458e3b09581c0ee2b45fc56bfb365f98122b80f0e9737c28065ede",
+      "archived_bytes": 8045,
+      "archived_sha256": "fb59653f73458e3b09581c0ee2b45fc56bfb365f98122b80f0e9737c28065ede",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/independent-verification-v1.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/artifacts/weights-20261106-v1/verified-20261107/metadata/independent-verification-v1.json",
+      "source_bytes": 4057,
+      "source_original_sha256": "5e3203c1dad2759781b2666e7c3069ebc3f877838cf83ad77ba2b2d712f4bb84",
+      "archived_bytes": 4057,
+      "archived_sha256": "5e3203c1dad2759781b2666e7c3069ebc3f877838cf83ad77ba2b2d712f4bb84",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "checkpoints/reconstruction-summary.json",
+      "category": "checkpoints",
+      "source_locator": "cloud-handoff/artifacts/weights-20261106-v1/verified-20261107/metadata/reconstruction-summary.json",
+      "source_bytes": 6294,
+      "source_original_sha256": "9c637e6a516f6e8781a46957171ddc76974a2259ec4c07a72292be8e46cdd26a",
+      "archived_bytes": 6294,
+      "archived_sha256": "9c637e6a516f6e8781a46957171ddc76974a2259ec4c07a72292be8e46cdd26a",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "transfer/aoss-probe-2026-11-07.json",
+      "category": "transfer",
+      "source_locator": "platform-references/aoss-probe-2026-11-07.json",
+      "source_bytes": 1564,
+      "source_original_sha256": "645d3f46ba8e87897b1dc0717fbeec0e4110a1dd93ac28da8d79fbb64228523b",
+      "archived_bytes": 1564,
+      "archived_sha256": "645d3f46ba8e87897b1dc0717fbeec0e4110a1dd93ac28da8d79fbb64228523b",
+      "byte_identical": true,
+      "sanitization": []
+    },
+    {
+      "path": "transfer/aoss-large-file-benchmark-2026-11-07.json",
+      "category": "transfer",
+      "source_locator": "platform-references/aoss-large-file-benchmark-2026-11-07.json",
+      "source_bytes": 94062,
+      "source_original_sha256": "b82d721d7629bc70e3ceb1ec922ca6abcc5a20c4e713219bddefc5a3376b8215",
+      "archived_bytes": 85127,
+      "archived_sha256": "318ca5a51cadc4e871980b90ee75b22006bc2dc207c1752539ac7bc472a09cce",
+      "byte_identical": false,
+      "sanitization": [
+        {
+          "path": "/downloads/runs/0/stats/0/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/0/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/1/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/1/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/2/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/2/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/3/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/3/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/4/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/4/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/5/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/5/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/6/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/6/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/7/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/7/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/8/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/8/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/9/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/9/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/10/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/10/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/11/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/11/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/12/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/12/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/13/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/13/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/14/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/14/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/15/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/15/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/16/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/16/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/17/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/17/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/18/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/18/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/19/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/0/stats/19/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/0/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/0/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/1/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/1/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/2/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/2/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/3/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/3/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/4/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/4/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/5/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/5/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/6/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/6/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/7/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/7/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/8/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/8/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/9/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/9/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/10/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/10/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/11/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/11/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/12/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/12/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/13/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/13/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/14/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/14/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/15/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/15/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/16/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/16/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/17/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/17/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/18/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/18/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/19/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/1/stats/19/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/0/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/0/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/1/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/1/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/2/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/2/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/3/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/3/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/4/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/4/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/5/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/5/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/6/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/6/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/7/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/7/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/8/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/8/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/9/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/9/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/10/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/10/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/11/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/11/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/12/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/12/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/13/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/13/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/14/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/14/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/15/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/15/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/16/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/16/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/17/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/17/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/18/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/18/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/19/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/19/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/20/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/20/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/21/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/21/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/22/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/22/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/23/transferring/0/dstFs",
+          "action": "replaced private storage locator with role placeholder"
+        },
+        {
+          "path": "/downloads/runs/2/stats/23/transferring/0/srcFs",
+          "action": "replaced private storage locator with role placeholder"
+        }
+      ]
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "posthoc/attempt-index.json",
+      "derivation": "Hashes and execution metadata from two existing full A reports; canonical scientific sections compared without model execution.",
+      "sources": [
+        "cloud-handoff/artifacts/posthoc-a-20261107/error-breakdown-official-v1.json",
+        "cloud-handoff/artifacts/posthoc-a-20261107/error-breakdown-acp-v2.json"
+      ]
+    }
+  ],
+  "not_in_git": [
+    {
+      "source_locator": "cloud-handoff/artifacts/posthoc-a-20261107/error-breakdown-official-v1.json",
+      "role": "canonical successful official-v1",
+      "bytes": 3375230,
+      "sha256": "441e4e36579a39a95457a2e46fa94661d206a6c3f9fa2881553ba49a9ea7a822",
+      "posthoc_revision": "37281b56df931faa81567fc6b2b70365754e07d6",
+      "created_at_utc": "2026-11-06T15:43:40.166858+00:00",
+      "completed_at_utc": "2026-11-06T15:44:12.486262+00:00",
+      "elapsed_seconds": 32.80168309062719,
+      "scientific_payload_canonical_sha256": "d0eb73fca74641b8dcf6017e86a74e7a3127be0d4a04e1840a86d9a98c187a9a",
+      "included_in_git": false,
+      "availability": "available in private local archive; compact canonical summary is included here"
+    },
+    {
+      "source_locator": "cloud-handoff/artifacts/posthoc-a-20261107/error-breakdown-acp-v2.json",
+      "role": "repeat execution; not another training seed",
+      "bytes": 3375231,
+      "sha256": "863d0060e939759b1b9033e204da98662af1969137dab7190011ef90ac88ece6",
+      "posthoc_revision": "37281b56df931faa81567fc6b2b70365754e07d6",
+      "created_at_utc": "2026-11-06T15:51:06.882140+00:00",
+      "completed_at_utc": "2026-11-06T15:51:38.506014+00:00",
+      "elapsed_seconds": 31.980829559266567,
+      "scientific_payload_canonical_sha256": "d0eb73fca74641b8dcf6017e86a74e7a3127be0d4a04e1840a86d9a98c187a9a",
+      "included_in_git": false,
+      "availability": "available in private local archive; compact canonical summary is included here"
+    }
+  ],
+  "coverage_limits": [
+    "Raw training/evaluation predictions and full logs remain in private cloud storage; not independently rescored here.",
+    "Weights and bulk output are distributed separately; reconstructed CPU initializations are not historical step0 originals.",
+    "Earlier snapshots retain historical statuses. Later transfer verification does not rewrite an earlier false/not_verified flag."
+  ]
+}
