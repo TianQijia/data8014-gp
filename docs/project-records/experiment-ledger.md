@@ -2,7 +2,7 @@
 
 ## 2026-11-09 新增 State 种子批次
 
-用户已授权在 research10 从头训练 State seed 41/53/67，沿用 F0 模型、数据样本和 30,000 更新；只使用一张持续空闲 GPU，并按短基准决定串行或最多两个自有进程并发。协议、跨硬件/发布 manifest 的解释边界及实时交接见[本批次记录](state-seed-sensitivity-20261109.md)。原 F0 和已完成 Posthoc A/B 结果不变；当前新增批次处于预检，不代表三个新模型已经完成。
+用户已授权在 research10 从头训练 State seed 41/53/67，沿用 F0 模型、数据样本和 30,000 更新。原 F0 的 212 项测试及新工具 29 项 Linux 测试通过；等工作量短基准支持 GPU 2 单卡串行，seed 41 约于 19:44（北京时间）开始训练，53/67 按顺序等待。协议、跨硬件/发布 manifest 的解释边界及后续交接见[本批次记录](state-seed-sensitivity-20261109.md)。原 F0 和已完成 Posthoc A/B 结果不变；尚无新增测试成绩。
 
 原台账最后核对时间为 2026-11-07 约 00:11（Asia/Shanghai）。以下记录保留各次交接当时的完成状态、证据范围和实验决策。后续归档补回了云端数据、逐行预测和运行日志。组员可以从实验归档下载原始记录并核对 SHA-256。[实验归档](../../submissions/experiments/README.md)、[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)、[实验决策与证据](study-decisions.md)
 
