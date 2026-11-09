@@ -19,3 +19,13 @@ python submissions/experiments/tools/verify_archive.py --asset-dir downloaded-as
 `downloaded-assets` 可以是仓库外的下载目录；不要把大资产提交到 Git。`--root` 可以指定另一份 `submissions/experiments` 副本。
 
 输出的 `remote_availability_checked=false` 表示没有请求 GitHub；`--asset-dir` 只证明本机文件与清单一致，不能验收远端权限或当前下载可用性。工具也不从原始预测重新计算加权 EM 或 bootstrap，不检查所有文字推断，更不能代替训练复现。历史原始记录的逐行核对范围见[本地结果](../results/local/README.md)，其他科学限制见[云端结果](../results/cloud/README.md)。
+
+## State 三种子扩展
+
+研究设计和运行进展见[批次记录](../../../docs/project-records/state-seed-sensitivity-20261109.md)。以下工具在原 F0 干净 checkout 外运行，避免改变训练源码指纹；配置中的实际位置仅保留在私有运行目录。
+
+- `check_published_data.py --repo F0_CHECKOUT --data-root PUBLISHED_DATA --output NEW_AUDIT.json`：核对发布 manifest、数据字节、输入隔离和覆盖。为适配私有路径脱敏，仅在临时审计副本中规范化父 manifest 指针，不改训练数据。
+- `research10_state_runner.py --root BATCH_ROOT --gpu-index 1`：在 Linux 上等待指定 GPU 持续空闲，限制 CPU 亲和性和优先级，以相同总工作量比较串行/双进程短基准，再执行固定三个 State 模型、终点评估及结果验收。监控遇到其他计算进程时退出自己的作业；不更改 GPU 全局设置。它需要事先准备独立环境、原 F0 checkout、发布数据、审计、历史摘要和工具；本次实际启动参数保存在运行记录。
+- `state_seed_report.py --help`：对 State 41/53/67 验收六项 seen 门槛和测试工件，分别汇总历史三个、新三个及六个 seed 的描述统计。`--phase seen` 不读取测试输出；`--phase test` 再次核对 checkpoint 与全部身份。只有显式 `--allow-nonpassing-seen` 才允许完整但指标不达标的模型进入探索性测试汇总；它不放行缺失、未完成或身份不符的工件。
+
+控制器不会自动改变训练超参数或替换种子；中断后使用同一模型自身 checkpoint 恢复。它不是机器级预约或调度器，约 5 秒的检测间隔只能限制发现竞争后的重叠时间，不能提供硬件独占保证。当前只监测选定 GPU 与自身输出文件系统，CPU 以亲和性和低优先级限制。
