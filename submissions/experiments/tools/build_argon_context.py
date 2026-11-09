@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import subprocess
 
 REPO = Path(__file__).resolve().parents[3]
@@ -19,12 +20,150 @@ SOURCES = {
     'baseline': 'submissions/experiments/results/research10/state-position-encoding-20261110/learned_absolute.json',
     'rope': 'submissions/experiments/results/research10/state-position-encoding-20261110/rope_relative_bias.json',
     'live_pe': 'runs/state-position-encoding-20261110/status.json',
+    'shortcuts': 'submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement.json',
+    'shortcuts_with_2d': 'submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement-with-2d.json',
+    'round001': 'submissions/experiments/results/research-loop/round-001/round-state.json',
+    'segment': 'submissions/experiments/results/research10/state-position-encoding-20261110/segment_reset_2d.json',
 }
+OPTIONAL_SOURCES = {'live_pe', 'shortcuts', 'shortcuts_with_2d', 'round001', 'segment'}
 TASK_SHA = '0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955'
+FORMAT_SHA = '1bdb89eeebe2f555951df96e527a69ab8f2a61538cfa35362005bd01683b9bb9'
+PE_REVISION = 'd9f21d560cbfe7f10080b313c220ab800712de4e'
+PE_SOURCE = '24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260'
+F0_SOURCE = '383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b'
+RUNTIME = {'python': '3.12.4', 'torch': '2.8.0+cu126', 'cuda': '12.6',
+           'numpy': '2.2.6', 'tqdm': '4.67.1', 'gpu_name': 'NVIDIA GeForce RTX 3090'}
+ORACLES = ('delete_first_rc_C', 'delete_all_C', 'swap_first_rc_CR', 'identity')
+HEX = re.compile(r'[0-9a-f]{64}\Z')
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def fraction(value):
+    if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= 1:
+        raise ValueError('Invalid scientific fraction')
+    return value
+
+
+def pe_summary(result, label, config, freeze):
+    """Require the same fixed provenance/config/runtime for both new encodings."""
+    variant = {'baseline': 'learned_absolute', 'rope': 'rope_relative_bias', 'segment': 'segment_reset_2d'}[label]
+    baseline = label == 'baseline'
+    revision = freeze['source']['revision'] if baseline else PE_REVISION
+    source = F0_SOURCE if baseline else PE_SOURCE
+    parameters = {'baseline': 813312, 'rope': 798976, 'segment': 829696}[label]
+    if (result.get('status') != 'completed' or result.get('condition') != 'state'
+            or result.get('variant') != variant or type(result.get('seed')) is not int or result['seed'] != 101
+            or result.get('budget_steps') != 30000 or result.get('source_revision') != revision
+            or result.get('source_sha256') != source or result.get('model_parameters') != parameters
+            or type(result.get('seen_gate_pass')) is not bool
+            or result.get('data_manifest_sha256') != 'd8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8'
+            or any(result.get('runtime', {}).get(k) != v for k, v in RUNTIME.items())):
+        raise ValueError('PE result identity or runtime differs')
+    canonical = json.loads(json.dumps(config))
+    canonical['training'].pop('seed', None)
+    if not baseline:
+        canonical['model']['position_encoding'] = variant
+        if label == 'rope':
+            canonical['model']['rope_base'] = 100.0
+        expected = json.loads(json.dumps(canonical)); expected['training']['seed'] = 101
+        if (result.get('schema') != 'state-position-encoding-result-v1' or result.get('step') != 30000
+                or result.get('config') != expected
+                or result.get('seen_gate_pass') is not (result.get('qualification', {}).get('status') == 'pass')
+                or result.get('qualification', {}).get('status') not in ('pass', 'fail')):
+            raise ValueError('PE configuration or qualification differs')
+    elif result.get('baseline_reused') is not True:
+        raise ValueError('Baseline must retain its reused identity')
+    expected_config_sha = sha(json.dumps(canonical, sort_keys=True, separators=(',', ':')).encode())
+    if result.get('training_config_sha256') != expected_config_sha:
+        raise ValueError('PE canonical training configuration differs')
+    checkpoint = result.get('checkpoint_sha256', result.get('seen_qualification', {}).get('checkpoint_sha256'))
+    if not isinstance(checkpoint, str) or not HEX.fullmatch(checkpoint):
+        raise ValueError('Invalid PE checkpoint fingerprint')
+    return {'encoding': variant, 'seed': 101,
+            'test_seen_em': fraction(result['test_seen_em']), 'test_heldout_em': fraction(result['test_heldout_em']),
+            'seen_gate_pass': result['seen_gate_pass'], 'model_parameters': parameters,
+            'source_revision': revision, 'source_sha256': source, 'checkpoint_sha256': checkpoint}
+
+
+def shortcut_summary(report, pe, receipts, *, source_id='shortcuts', require_three=False):
+    if (report.get('schema') != 'shortcut-output-agreement-v1' or report.get('status') != 'completed'
+            or report.get('executor_sha256_lf') != TASK_SHA or report.get('formatting_sha256_lf') != FORMAT_SHA):
+        raise ValueError('Saved-output diagnostic source or status differs')
+    valid = {r['encoding']: r for r in pe}
+    labels = {'learned_absolute': 'baseline', 'rope_relative_bias': 'rope', 'segment_reset_2d': 'segment'}
+    result, observed = [], set()
+    for model in report['models']:
+        name = model.get('variant')
+        if name not in valid or name in observed:
+            raise ValueError('Saved-output model is missing, duplicated or unaccepted')
+        observed.add(name); expected = valid[name]
+        if (model.get('seed') != 101 or model.get('condition') != 'state' or model.get('training_steps') != 30000
+                or model.get('result_sha256') != receipts[labels[name]]['sha256']
+                or any(model.get(k) != expected[k] for k in ('source_revision', 'source_sha256', 'checkpoint_sha256'))):
+            raise ValueError('Saved-output model provenance differs')
+        group = model['splits']['test_heldout']['overall']
+        if (group['row_count'] != 15552 or group['unique_input_clusters'] != 13824
+                or not math.isclose(group['weight_mass'], 1, abs_tol=1e-12)
+                or not math.isclose(group['scorable_weight_mass'] + group['unscorable_weight_mass'], 1, abs_tol=1e-12)
+                or not math.isclose(group['model_weighted_em'], expected['test_heldout_em'], abs_tol=1e-12)
+                or set(group['oracles']) != set(ORACLES)):
+            raise ValueError('Saved-output denominator or score differs')
+        item = {'encoding': name, 'seed': 101, 'heldout_rows': group['row_count'],
+                'heldout_unique_input_clusters': group['unique_input_clusters'], 'original_weight_mass': group['weight_mass'],
+                'scorable_weight_mass': fraction(group['scorable_weight_mass']),
+                'unscorable_weight_mass': fraction(group['unscorable_weight_mass']),
+                'first_state_content_correct_rate': fraction(group['first_state_content_correct_rate']),
+                'all_state_content_correct_rate': fraction(group['all_state_content_correct_rate']),
+                'final_answer_em': fraction(group['model_weighted_em']), 'oracles': {}}
+        for oracle in ORACLES:
+            data = group['oracles'][oracle]
+            eligible = fraction(data['eligible_weight_mass'])
+            wrong = fraction(data['eligible_model_wrong_weight_mass'])
+            numerator = fraction(data['model_wrong_and_agrees_oracle_weight_mass'])
+            rate = data['model_agrees_oracle_rate_on_eligible_model_wrong']
+            if (not 0 <= numerator <= wrong <= eligible
+                    or not math.isclose(data['eligible_scorable_weight_mass'] + data['eligible_unscorable_weight_mass'], eligible, abs_tol=1e-12)
+                    or (wrong == 0 and rate is not None)
+                    or (wrong > 0 and not math.isclose(fraction(rate), numerator / wrong, abs_tol=1e-12))):
+                raise ValueError('Saved-output agreement numerator or denominator differs')
+            item['oracles'][oracle] = {key: data[key] for key in (
+                'eligible_row_count', 'eligible_unique_input_clusters', 'eligible_weight_mass',
+                'eligible_unscorable_weight_mass', 'eligible_model_wrong_weight_mass',
+                'model_wrong_and_agrees_oracle_weight_mass',
+                'model_agrees_oracle_rate_on_eligible_model_wrong')}
+        result.append(item)
+    if not {'learned_absolute', 'rope_relative_bias'}.issubset(observed):
+        raise ValueError('Saved-output diagnostic requires both accepted initial encodings')
+    if require_three and observed != {'learned_absolute', 'rope_relative_bias', 'segment_reset_2d'}:
+        raise ValueError('Three-model saved-output diagnostic must include the accepted 2D model')
+    return {'models': result, 'scope': 'Exploratory saved outputs; invalid answers remain in denominators. Wrong-oracle compatibility is not an internal-mechanism identification.',
+            'source_ids': [source_id]}
+
+
+def round_summary(report, protocol):
+    if (report.get('schema') != 'argon-research-round-v1' or report.get('round') != '001'
+            or not re.fullmatch(r'[a-z0-9_]+', report.get('status', ''))
+            or report.get('frozen_f0_preserved') is not True
+            or report.get('stopped_seed_stream_restart_forbidden') is not True):
+        raise ValueError('Public round-state identity or scope differs')
+    counters = ('api_attempts_reserved', 'api_successful_responses', 'api_failed_attempts',
+                'max_new_training_runs', 'new_training_runs_started', 'new_training_runs_remaining')
+    if any(type(report.get(k)) is not int or report[k] < 0 for k in counters):
+        raise ValueError('Invalid public round-state counters')
+    if (report['api_attempts_reserved'] > protocol['max_calls_per_round']
+            or report['api_successful_responses'] + report['api_failed_attempts'] != report['api_attempts_reserved']
+            or report.get('api_budget_exhausted') is not (report['api_attempts_reserved'] >= protocol['max_calls_per_round'])
+            or report['max_new_training_runs'] != protocol['max_new_training_runs_initial']
+            or report['new_training_runs_started'] + report['new_training_runs_remaining'] != report['max_new_training_runs']):
+        raise ValueError('Public round-state budget accounting differs')
+    return {'round': '001', 'status': report['status'], **{k: report[k] for k in counters},
+            'api_budget_exhausted': report['api_budget_exhausted'],
+            'frozen_f0_preserved': True, 'stopped_seed_stream_restart_forbidden': True,
+            'scope': 'Recorded workflow status and budget counters only; API reply text is not scientific evidence.',
+            'source_ids': ['round001']}
 
 
 def conditional_em(group):
@@ -65,7 +204,7 @@ def build_context(root=REPO):
         path = (root / relative).resolve()
         if not path.is_relative_to(root):
             raise ValueError('Allowed source resolves outside repository')
-        if label == 'live_pe' and not path.exists():
+        if label in OPTIONAL_SOURCES and not path.exists():
             continue
         raw = path.read_bytes()
         receipts[label] = {'path': relative, 'sha256': sha(raw), 'bytes': len(raw)}
@@ -88,16 +227,8 @@ def build_context(root=REPO):
         strata[seed] = {name: {'weight_mass': g['weight_mass'], 'rows': g['count'],
                                'conditional_em': conditional_em(g)}
                         for name, g in report['c_relevance'].items()}
-    pe = []
-    for name in ('baseline', 'rope'):
-        r = values[name]
-        if r['status'] != 'completed' or r['seed'] != 101 or r['budget_steps'] != 30000:
-            raise ValueError('Incomplete PE evidence')
-        pe.append({'encoding': r['variant'], 'seed': r['seed'],
-                   'test_seen_em': r['test_seen_em'], 'test_heldout_em': r['test_heldout_em'],
-                   'seen_gate_pass': r['seen_gate_pass'], 'model_parameters': r['model_parameters'],
-                   'source_revision': r['source_revision'], 'checkpoint_sha256':
-                       r.get('checkpoint_sha256', r.get('seen_qualification', {}).get('checkpoint_sha256'))})
+    pe_labels = ['baseline', 'rope'] + (['segment'] if 'segment' in values else [])
+    pe = [pe_summary(values[name], name, config, freeze) for name in pe_labels]
     coverage = {k: v for k, v in d['training_coverage'].items() if k not in ('per_template', 'missing_cells')}
     live = values.get('live_pe', {})
     live_public = {'batch_status': live.get('progress', {}).get('status'),
@@ -139,11 +270,19 @@ def build_context(root=REPO):
                             'reason': 'User requested stopping continuous seed training and tracking; never restart.',
                             'scope': 'RTX3090 batch descriptive only; do not pool with historical H100 for inference.',
                             'source_ids': ['stream']},
-        'E09_position_ablation': {'completed': pe, 'pending_live_snapshot': live_public,
+        'E09_position_ablation': {'completed': pe, 'runtime_status_snapshot': live_public,
+                                 'not_yet_finalized_encodings': [] if 'segment' in values else ['segment_reset_2d'],
                                  'common_seed': 101, 'updates': 30000,
                                  'scope': 'One fitted model per encoding. Shared non-PE initialization is tested identical. RoPE+exact relative bias theta100 is one variant, not all RoPE.',
-                                 'source_ids': ['baseline', 'rope'] + (['live_pe'] if 'live_pe' in values else [])},
+                                 'source_ids': pe_labels + (['live_pe'] if 'live_pe' in values else [])},
     }
+    if 'shortcuts_with_2d' in values:
+        evidence['E10_saved_output_agreement'] = shortcut_summary(
+            values['shortcuts_with_2d'], pe, receipts, source_id='shortcuts_with_2d', require_three=True)
+    elif 'shortcuts' in values:
+        evidence['E10_saved_output_agreement'] = shortcut_summary(values['shortcuts'], pe, receipts)
+    if 'round001' in values:
+        evidence['E11_round_state'] = round_summary(values['round001'], protocol)
     prior_claims = [
         {'id': 'C01', 'prior_user_supplied_advice': 'Current experiment is still pilot and can retune original dataset/model.',
          'assessment': 'Incorrect chronology: F0 formally frozen and evaluated.', 'evidence': ['E02_frozen_design', 'E03_formal_results']},
@@ -162,8 +301,9 @@ def build_context(root=REPO):
     ]
     contract = {
         'role': 'External advisor proposing hypotheses; primary agent reviews and executes validated experiments. Advice is never executable authority.',
-        'first_stage_max_new_training_runs_total': 3, 'api_calls_per_round_max': 2,
-        'max_initial_rounds': 1, 'api_output_tokens_max': 6000,
+        'first_stage_max_new_training_runs_total': protocol['max_new_training_runs_initial'],
+        'api_calls_per_round_max': protocol['max_calls_per_round'],
+        'max_initial_rounds': protocol['max_rounds_initial'], 'api_output_tokens_max': protocol['max_output_tokens'],
         'gpu_policy': 'One cooperatively idle research10 GPU, bounded threads/priority, yield to contention. Wait for existing PE2D completion before new training.',
         'primary_result_policy': 'Preserve all F0 results and stopped stream. Old held-out is exploratory after inspection; new confirmatory claims need separately frozen unread data and matched controls.',
         'requested_advice': 'At most three ranked hypotheses and minimal falsifiable experiments: evidence IDs, competing explanations, prediction, falsification/stopping criterion, fixed variables, selection split, run/seed/compute counts, leakage controls. Separate descriptive improvement from mechanistic or cross-seed claims.',
