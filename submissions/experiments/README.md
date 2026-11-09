@@ -1,6 +1,6 @@
 # 实验归档与组内查阅
 
-归档日期：2026-11-07（Asia/Shanghai）。按**实际执行地点**区分 local/cloud，下载、备份和恢复尝试不增加实验次数。旧本地 pilot 与云端正式 F0 使用不同任务和协议，分别汇总。
+初次归档日期：2026-11-07（Asia/Shanghai）；2026-11-09 新增 research10 State 三种子结果。按**实际执行地点**区分 local/cloud/research10，下载、备份和恢复尝试不增加实验次数。旧本地 pilot 与云端正式 F0 使用不同任务和协议，分别汇总。
 
 ## 从这里开始
 
@@ -20,6 +20,7 @@
 | P0 兼容性运行 | 云端 H100 | State / seed 17，2,000 步 | 摘要、恢复证据及最终权重；历史第 100 步 checkpoint 已被覆盖 |
 | P1 学习曲线 | 云端 H100 | 三条件 / seed 17，3 条连续训练轨迹 | 5k/10k/20k/25k/30k 观测；这些观测不是 15 次独立训练 |
 | F0 正式对照 | 云端 H100 | 三条件 × seed 11/23/37，共 9 个模型，各 30,000 更新 | gate、预定加权测试、checkpoint 身份与输入 bootstrap 摘要 |
+| State 种子敏感性扩展（2026-11-09） | research10 RTX 3090 | State × seed 41/53/67，3 个新模型，各 30,000 更新 | [完整精度结果](results/research10/state-seeds-20261109.json)、[资源与验收](results/research10/state-seed-resources-20261109.json)、[研究记录](../../docs/project-records/state-seed-sensitivity-20261109.md)；原始工件私有备份 |
 | Posthoc A / B | 云端，对固定 F0 模型诊断 | 无新增训练 | 函数/深度误差分解、24 个正确前缀面板单元；重复执行不增加训练 seed |
 | 正式架构与加宽显存检查 | 本地 RTX 5060 | 两个随机初始化尺寸，各两步合成更新 | 显存可行性证据；不是项目数据训练或泛化结果 |
 | AOSS / SFTP 验收 | 云端到本地 | 基础设施测试 | 大小/SHA、耗时、资源和故障边界；不计入科学实验 |
@@ -29,6 +30,8 @@
 F0 的 test held-out 加权 EM 三 seed 均值为 Direct **46.720%**、State **51.861%**、Filler **51.849%**。按预声明判据计算，`heldout_advantage=false`：State 相对 Filler 平均仅 +0.012 个百分点，逐 seed 方向也不一致。State 的 test_seen 均值为 99.744%，因此不能将结果概括为“所有任务都没学会”，也不能仅凭这一轮归因于模型参数太少。
 
 Posthoc A/B 已完成。深度 4 对种子间对照增益摆幅贡献最大；给定 gold 前缀可改善固定面板续算，但不能替代自然生成成绩或证明内部算法。输入 bootstrap 条件于已有模型，不重抽训练 seed。完整数值、分母和限制见[云端结果](results/cloud/README.md)。
+
+新增 State 三 seed 在 research10 的 held-out 为 83.142%、49.836%、64.409%，均值 65.795%，样本 SD 16.696 pp，极差 33.306 pp；test_seen 均超过 99%，组合泛化仍有较大 seed 间波动。三者均通过六项 seen 资格，119,232 条保存 test 输出独立重判一致。此批与历史 H100 环境不同，合计六 seed 仅作描述，不重写上述 F0 条件优势判据。原始权重与预测保存在私有备份，未上传新 Release。[本批次完整记录](../../docs/project-records/state-seed-sensitivity-20261109.md)
 
 ![F0 各训练 seed 的留出集表现；横线为三 seed 均值](assets/formal-heldout-by-seed.png)
 

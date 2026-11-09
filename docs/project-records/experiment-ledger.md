@@ -2,7 +2,7 @@
 
 ## 2026-11-09 新增 State 种子批次
 
-用户已授权在 research10 从头训练 State seed 41/53/67，沿用 F0 模型、数据样本和 30,000 更新。原 F0 的 212 项测试及新工具 29 项 Linux 测试通过；等工作量短基准支持 GPU 2 单卡串行。41/53 已完成训练及终点验证，67 正在从头训练；独立 test 尚未执行。协议、跨硬件/发布 manifest 的解释边界及后续交接见[本批次记录](state-seed-sensitivity-20261109.md)。原 F0 和已完成 Posthoc A/B 结果不变。
+用户授权的 research10 State seed 41/53/67 均已完成从头训练（各 30,000 更新）、六项 seen 检查和两套 test。held-out 加权 EM 为 **83.142% / 49.836% / 64.409%**，均值 **65.795%**，样本 SD **16.696 pp**，极差 **33.306 pp**；同批 test_seen 均超过 99%。原 F0 的 212 项测试及新工具 29 项 Linux 测试通过；私有备份 159 成员及 119,232 条 test 重判均验收通过。实测选择 GPU 2 单卡串行，GPU 已释放，原始模型与预测保留。协议、环境差异、完整结果和资源记录见[本批次记录](state-seed-sensitivity-20261109.md)。原 F0 与 Posthoc A/B 结果不变，六 seed 合并只作跨环境描述。
 
 原台账最后核对时间为 2026-11-07 约 00:11（Asia/Shanghai）。以下记录保留各次交接当时的完成状态、证据范围和实验决策。后续归档补回了云端数据、逐行预测和运行日志。组员可以从实验归档下载原始记录并核对 SHA-256。[实验归档](../../submissions/experiments/README.md)、[逐行记录验收](../../submissions/experiments/results/cloud/raw-records.json)、[实验决策与证据](study-decisions.md)
 
