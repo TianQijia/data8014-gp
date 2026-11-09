@@ -35,3 +35,10 @@ python submissions/experiments/tools/verify_archive.py --asset-dir downloaded-as
 `state_seed_stream.py --root BATCH_ROOT` 在 Linux 上持续执行独立的单模型状态机。先部署原 F0 checkout、发布数据、隔离环境及验证过的 helper，再将[固定协议](../../../configs/state-seed-stream-20261109.json)复制到批次 `control/protocol.json`。脚本等待连续空闲的一个 GPU，按 101 起的固定顺序逐 seed 完成训练、seen 资格、两套 test、重判及私有归档，再开始下一个。持久 `control/STOP` 会保留恢复点并阻止再启动；磁盘不足等待，身份错误或重复无进展错误阻断，不按测试成绩跳过 seed。[设计和停止方法](../../../docs/project-records/state-seed-stream-20261109.md)
 
 本机 `sync_state_seed_stream.py --host SSH_ALIAS --remote-root PRIVATE_BATCH_ROOT --backup-dir PRIVATE_LOCAL_BACKUPS` 只读获取已完成、SHA 绑定的结果与私有归档，默认写入 repo 中忽略 Git 的 `runs/state-seed-stream/`，生成 CSV、状态及易读结果表；下载件验收大小、包 SHA 和逐成员 SHA。它不提交远端训练、不删除任何文件、不覆盖固定论文图。
+
+
+## State 位置编码对照
+
+[固定方案与运行记录](../../../docs/project-records/state-position-encoding-20261110.md)定义 seed 101 的 State 三编码对照。`run_position_encoding_batch.py --root PRIVATE_BATCH_ROOT --revision EXPERIMENT_COMMIT` 在独立 clean checkout 上串行训练两个新编码，复用已验收的原始绝对位置基线；沿用持续空闲 GPU 检查、4 核亲和性、低优先级、持久 STOP 和自身进程清理。`position_encoding_report.py --help` 验收同一 checkpoint 的三套终点和两套测试，保留原 seen 门槛，不将新架构伪装为 F0。新实验不改变旧持续批次或固定 seed 论文图。
+
+只读同步命令：`python submissions/experiments/tools/sync_position_encoding_batch.py --host SSH_ALIAS --remote-root PRIVATE_BATCH_ROOT --backup-dir PRIVATE_LOCAL_BACKUPS`。默认将已验收结果、CSV 和状态保存到 `runs/state-position-encoding-20261110/`，完整校验私有归档 SHA 与成员 SHA；不改变训练或图。三编码齐全后，使用[独立绘图脚本](../../figures/state-position-encoding/README.md)导出新图。

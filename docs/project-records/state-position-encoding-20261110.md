@@ -25,3 +25,15 @@
 实现已加入可选模型配置；默认路径与冻结 F0 的 state dict、RNG 和 logits 逐位一致。RoPE 与 2D 方案分别为 798,976 和 829,696 个参数，原模型为 813,312。因果性、前缀坐标一致性、RoPE 数学性质、梯度、BF16 与 checkpoint 兼容性已覆盖。服务器实训结果待验收，训练完成前不填入模拟分数或预判哪个方案更好。
 
 旧 posthoc-prefix 工具严格绑定 F0 推理源码，在本实验 checkout 会拒绝运行；原保护 hash 与验证器不变。要复现原诊断需继续使用冻结 F0 checkout，新位置编码实验使用独立验收工具。Windows 完整测试首次遇到 D 盘 repo 向 C 盘临时目录 hardlink 失败，后续将临时目录放在 D 盘重跑。
+
+
+### 部署与已执行检查
+
+- 实验代码提交 `d9f21d560cbfe7f10080b313c220ab800712de4e`，服务器 clean checkout 的 source SHA 为 `24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260`；固定协议 SHA 为 `0be99d7c7a4a020aebabc2ff47bab0e84e5182a9a8b665b5d98859698ebbd78e`。后续绘图及同步工具不修改该实训 checkout。
+- 本机完整测试（同 D 盘临时目录）329 passed、6 skipped、3 subtests passed；归档一致性检查通过。research10 相同隔离环境专项测试 84 passed。
+- 于北京时间 2026-11-10 01:23 启动 tmux `data8014-state-pe`，运行根目录 `/var/tmp/ysfeng-data8014-pe-20261110`。连续七次空闲检查后选择 GPU 5，CPU 亲和性为 40/58/61/62；首次训练采样无其他计算 PID。后续阶段会重新检查并可等待其他空闲卡，不共用占用卡。
+- 原始基线 seed 101：test seen 99.70843782150206%，held-out 63.75626929012346%；checkpoint SHA `1765be2547b0997430dbef554d537a88aac70cbcaaea10f60afbe0b9c70220fb`。基线归档 SHA 与成员 SHA 已通过复核。训练 token 数固定应为 192,385,846，图数据额外核对所有模型相同。
+- 新方案仍在训练时不产生最终图或声称改善；结果齐全后在独立图目录导出并执行视觉 QA。
+
+- 已手动验证只读同步工具：成功同步并逐成员复核基线归档；新增同步器 11 项测试通过。实况目录为 `runs/state-position-encoding-20261110/`，私有本地备份为 `D:/tmp/data8014-pe-20261110`。首轮同步时 RoPE 已完成 6,200/30,000 更新，尚无新模型测试结果。
+- 已将有限 PE 批次接入现有每 30 分钟后台跟进；仅在三编码结果/归档均验收后出图、检查 PNG/PDF、更新文档并报告一次结果。正常训练静默；交付状态记录于 PE 自身 monitor-state.json。此跟进不自动提交 Git，服务器训练不依赖 SSH。
