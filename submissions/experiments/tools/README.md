@@ -29,3 +29,9 @@ python submissions/experiments/tools/verify_archive.py --asset-dir downloaded-as
 - `state_seed_report.py --help`：对 State 41/53/67 验收六项 seen 门槛和测试工件，分别汇总历史三个、新三个及六个 seed 的描述统计。`--phase seen` 不读取测试输出；`--phase test` 再次核对 checkpoint 与全部身份。只有显式 `--allow-nonpassing-seen` 才允许完整但指标不达标的模型进入探索性测试汇总；它不放行缺失、未完成或身份不符的工件。
 
 控制器不会自动改变训练超参数或替换种子；中断后使用同一模型自身 checkpoint 恢复。它不是机器级预约或调度器，约 5 秒的检测间隔只能限制发现竞争后的重叠时间，不能提供硬件独占保证。当前只监测选定 GPU 与自身输出文件系统，CPU 以亲和性和低优先级限制。
+
+## 持续种子批次
+
+`state_seed_stream.py --root BATCH_ROOT` 在 Linux 上持续执行独立的单模型状态机。先部署原 F0 checkout、发布数据、隔离环境及验证过的 helper，再将[固定协议](../../../configs/state-seed-stream-20261109.json)复制到批次 `control/protocol.json`。脚本等待连续空闲的一个 GPU，按 101 起的固定顺序逐 seed 完成训练、seen 资格、两套 test、重判及私有归档，再开始下一个。持久 `control/STOP` 会保留恢复点并阻止再启动；磁盘不足等待，身份错误或重复无进展错误阻断，不按测试成绩跳过 seed。[设计和停止方法](../../../docs/project-records/state-seed-stream-20261109.md)
+
+本机 `sync_state_seed_stream.py --host SSH_ALIAS --remote-root PRIVATE_BATCH_ROOT --backup-dir PRIVATE_LOCAL_BACKUPS` 只读获取已完成、SHA 绑定的结果与私有归档，默认写入 repo 中忽略 Git 的 `runs/state-seed-stream/`，生成 CSV、状态及易读结果表；下载件验收大小、包 SHA 和逐成员 SHA。它不提交远端训练、不删除任何文件、不覆盖固定论文图。

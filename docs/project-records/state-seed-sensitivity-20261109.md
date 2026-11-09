@@ -4,6 +4,8 @@
 
 2026-11-09，research10 上三个 State 模型均从头完成 30,000 更新、六项 seen 资格检查及同一终点 checkpoint 的两套测试。没有替换 seed、补训或按测试挑 checkpoint。[完整精度结果](../../submissions/experiments/results/research10/state-seeds-20261109.json)、[资源与备份验收](../../submissions/experiments/results/research10/state-seed-resources-20261109.json)
 
+原 F0 与本批共六个 State 模型已整理为[论文图、源数据及中英文图注](../../submissions/figures/state-seed-sensitivity/README.md)。这张固定快照按运行环境分面，后续[持续 seed 批次](state-seed-stream-20261109.md)另行积累，不覆盖论文快照。
+
 | 新 seed | Test seen EM | Test held-out EM | seen−held-out 差距 |
 | --- | ---: | ---: | ---: |
 | 41 | 99.952% | 83.142% | 16.810 pp |

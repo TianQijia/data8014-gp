@@ -1,0 +1,46 @@
+{
+  "schema": "state-seed-stream-protocol-v1",
+  "study_id": "state-seed-stream-research10-20261109",
+  "condition": "state",
+  "start_seed": 101,
+  "seed_stride": 1,
+  "excluded_seeds": [
+    0,
+    1,
+    2,
+    11,
+    17,
+    23,
+    37,
+    41,
+    53,
+    67
+  ],
+  "max_steps": 30000,
+  "training_budget_seconds": 21600,
+  "concurrency": 1,
+  "allow_nonpassing_seen": true,
+  "stop_on_test_scores": false,
+  "maximum_stage_failures": 3,
+  "minimum_free_before_seed_bytes": 4294967296,
+  "minimum_free_active_bytes": 2147483648,
+  "minimum_free_inodes": 10000,
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+  "helper_sha256": {
+    "research10_state_runner.py": "9919f40f25dfc161639dc98b6457b567757bf86f3b6743fdef339cb253f2bcfe",
+    "state_seed_report.py": "0ea4625332d9e0127842f89e4adf6d041e50c40224329a77f658827e58b40e82"
+  },
+  "expected_runtime": {
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "numpy": "2.2.6",
+    "tqdm": "4.67.1",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "driver_version": "550.54.15"
+  },
+  "analysis_scope": "Open-ended descriptive seed sensitivity; stopping is user/resource driven, never score driven. Preserve all attempted seeds and keep runtime batches separate."
+}
