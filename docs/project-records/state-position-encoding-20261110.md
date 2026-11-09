@@ -1,0 +1,27 @@
+# State 位置编码对照（seed 101）
+
+## 固定方案
+
+用户于 2026-11-10 确认只比较 State 的三种位置编码，训练在 research10 进行，绘图沿用 Python。固定 seed **101**（持续批次事前分配的首个 seed），原 F0 数据、30,000 更新、batch 128、模型宽度 128、4 层、4 头、学习率、损失和两套测试不变。该试验是单 seed 探索性架构消融，不修改原 F0 条件比较，也不根据测试分数搜索 seed 或位置超参数。
+
+1. **Learned absolute**：原始可学习绝对位置编码。复用持续批次已经完成、归档逐成员验收的 seed 101；同一 RTX 3090 软件环境。复用基线会明确标注，不声称本轮重新训练了它。
+2. **RoPE + relative bias**：不加绝对位置 embedding；每层 Q/K 使用完整 head 维的 RoPE，预先固定 theta=100；每层、每头学习距离 0–127 的因果相对偏置，初始为零。theta=100 是针对短序列的设计选择，未做调优，效果须由本次测试判断。
+3. **Segment-reset 2D**：token embedding 加“段内位置 embedding + 段编号 embedding”。仅从已经出现的 BOS、PROGRAM、TARGET 和 `|` 推导边界；边界 token 的段内位置为 0，后续字符从 1 开始。程序、输入及各状态段可沿局部坐标对齐；不读取真值长度、未来分隔符、答案起点或 loss 标签。
+
+公共 token、attention、FFN、norm 和输出层保持同 seed 初始参数逐元素相等；新参数不改变公共层的随机初始化。参数量和实际训练吞吐单独报告，新增参数量不强行伪装成等量。主结果比较同一 checkpoint 的 test_seen/test_heldout EM 以及相对基线的百分点差异，不画 n=1 的误差条。
+
+参考：[RoFormer](https://arxiv.org/abs/2104.09864)、[T5](https://arxiv.org/abs/1910.10683)。本实现是预先固定的组合方案，不宣称复现论文的完整模型或已证明最优。
+
+## 执行与验收
+
+- 独立运行根目录放在 research10 的私有 `/var/tmp`，避免继续占用紧张的 `/home`。冻结代码 checkout、数据 hash、配置、协议、运行环境与命令；权重、预测和大日志不入 Git。
+- 只在连续七次确认无其他计算进程、低显存占用且空闲的 RTX 3090 上串行训练两个新方案；4 个空闲物理 CPU 核、nice 10、低 I/O 优先级。持续 seed 实验保持独立；发现同卡其他进程立即让出自己的任务，不操作他人进程或设备全局设置。
+- 每模型完成训练与 train_broad/validation_seen/validation_broad 三套终点评估，应用原六项 seen 门槛（未达标仍测试并标注），再测试 test_seen/test_heldout。原始输出独立重判、完整覆盖检查、checkpoint/config/source/data/runtime 校验通过后才接收结果。
+- 两方案顺序和预算固定，不由测试分数驱动。中断恢复同一方案、同一 seed；重复无进展失败或身份变化阻断。持久 `control/STOP` 禁止自动恢复。
+- 图另存为 `submissions/figures/state-position-encoding/`，保存 Python 脚本、完整精度 CSV、SVG/PDF/PNG/TIFF 和中英文图注；既有 seed 敏感性论文图保持不变。
+
+## 验证与结果
+
+实现已加入可选模型配置；默认路径与冻结 F0 的 state dict、RNG 和 logits 逐位一致。RoPE 与 2D 方案分别为 798,976 和 829,696 个参数，原模型为 813,312。因果性、前缀坐标一致性、RoPE 数学性质、梯度、BF16 与 checkpoint 兼容性已覆盖。服务器实训结果待验收，训练完成前不填入模拟分数或预判哪个方案更好。
+
+旧 posthoc-prefix 工具严格绑定 F0 推理源码，在本实验 checkout 会拒绝运行；原保护 hash 与验证器不变。要复现原诊断需继续使用冻结 F0 checkout，新位置编码实验使用独立验收工具。Windows 完整测试首次遇到 D 盘 repo 向 C 盘临时目录 hardlink 失败，后续将临时目录放在 D 盘重跑。
