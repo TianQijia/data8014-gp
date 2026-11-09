@@ -181,3 +181,32 @@ def test_benchmark_has_equal_worker_counts_and_declared_work_without_real_jobs(c
         assert row["total_steps"] == 600
         assert sum(worker["steps"] for worker in row["workers"]) == 600
         assert sum(worker["warmup_steps"] for worker in row["workers"]) == 100
+
+
+@pytest.mark.parametrize("sequential_seconds,parallel_seconds,sequential_wall,parallel_wall,expected", (
+    # Actual observed failure mode: overlapping startup hides slower steady work.
+    ((10.43, 10.54), (22.60, 22.40), 33.0, 31.0, 1),
+    # Both equal-work steady throughput and full short-job wall time improve.
+    ((10.0, 10.0), (16.0, 15.0), 33.0, 31.0, 2),
+    # A steady improvement alone cannot override a full-wall regression.
+    ((10.0, 10.0), (16.0, 15.0), 33.0, 35.0, 1),
+))
+def test_concurrency_decision_requires_steady_gain_and_no_wall_regression(
+        controller, monkeypatch, sequential_seconds, parallel_seconds, sequential_wall, parallel_wall, expected):
+    (controller.control / "environment.json").write_text("{}", encoding="utf-8")
+    def fake_spawn(command, label, slot=0):
+        path = Path(command[command.index("--benchmark-worker") + 1])
+        worker_index = int(path.stem.rsplit("-", 1)[1])
+        seconds = (sequential_seconds if "-c1-" in path.stem else parallel_seconds)[worker_index]
+        path.write_text(json.dumps({"steps": 300, "warmup_steps": 50, "seconds": seconds}), encoding="utf-8")
+    monkeypatch.setattr(controller, "spawn", fake_spawn)
+    monkeypatch.setattr(controller, "wait", lambda: None)
+    # Four bounded windows: sequential and concurrent for each of two repeats.
+    timestamps = iter((0., sequential_wall, 100., 100. + parallel_wall,
+                       200., 200. + sequential_wall, 300., 300. + parallel_wall))
+    monkeypatch.setattr(runner.time, "monotonic", lambda: next(timestamps))
+    assert controller.benchmark() == expected
+    summary = json.loads((controller.control / "benchmark-summary.json").read_text(encoding="utf-8"))
+    assert summary["steady_work_speedup"] == pytest.approx(sum(sequential_seconds) / max(parallel_seconds))
+    assert summary["speedup"] == pytest.approx(sequential_wall / parallel_wall)
+    assert summary["selected_concurrency"] == expected

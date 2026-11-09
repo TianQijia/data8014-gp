@@ -274,11 +274,18 @@ class Controller:
                                          workers=[json.loads(p.read_text()) for p in paths]))
         sequential = sum(r["total_wall_seconds"] for r in observations if r["concurrency"] == 1)
         concurrent = sum(r["total_wall_seconds"] for r in observations if r["concurrency"] == 2)
-        selected = 2 if concurrent < sequential * .95 else 1
+        # Startup overlap can make short jobs look faster while slowing 30k-step training.
+        # Compare equal 600-step steady work as well as the complete short-job wall time.
+        steady_sequential = sum(sum(w["seconds"] for w in r["workers"]) for r in observations if r["concurrency"] == 1)
+        steady_concurrent = sum(max(w["seconds"] for w in r["workers"]) for r in observations if r["concurrency"] == 2)
+        steady_speedup = steady_sequential / steady_concurrent
+        selected = 2 if steady_speedup > 1.05 and concurrent <= sequential else 1
         save(saved, dict(gpu_uuid=self.gpu, selected_concurrency=selected, speedup=sequential / concurrent,
+                         steady_work_speedup=steady_speedup,
+                         decision="Two processes require >5% equal-work steady-throughput gain and no full-wall regression.",
                          identity=identity, cpu_groups=self.cpus,
                          scope="Synthetic State-format training windows; equal total work, not end-to-end scientific-run speedup.", observations=observations))
-        self.log("benchmark_complete", concurrency=selected, speedup=sequential / concurrent)
+        self.log("benchmark_complete", concurrency=selected, speedup=sequential / concurrent, steady_work_speedup=steady_speedup)
         return selected
 
     def execute(self):
