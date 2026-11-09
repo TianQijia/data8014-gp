@@ -4,6 +4,7 @@
 - [实验过程历史](experiment-history.md)：按事件记录操作、故障和证据。
 - [实验决策与证据](study-decisions.md)：研究选择、依据和解释边界。
 - [正式结果解读](formal-results.md)：逐种子结果、配对区间和结论范围。
+- [State 新增三种子敏感性实验](state-seed-sensitivity-20261109.md)：research10 上固定 seed 41/53/67 的独立探索性批次及资源安排。
 - [检查点备份索引](checkpoint-backup.md)：云端哈希与本地备份状态。
 - [Posthoc 诊断规格](posthoc-diagnostics-v1-spec.md)：误差分解及正确前缀面板的固定口径。
 - [后续研究路线](next-steps-roadmap.md)：按优先级整理的问题、最小实验与启动条件。
