@@ -1,0 +1,165 @@
+{
+  "schema": "state-seed-stopped-figure-v1",
+  "inputs_sha256": {
+    "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+    "submissions/experiments/results/research10/state-seeds-20261109.json": "9ee2d94d4d72db277c6c14b1b2f918d5e35643844418cc8f3095939837c359a4",
+    "configs/state-seed-stream-20261109.json": "49acc74d007b9a7551345d881adcd1f4131df4979ab3e366646449c23b68a3ea",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/status.json": "99f0be5877b466b1974d2563b4c9b3a6291c87c9dd85174f22e7b1f1a5c94239",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/snapshot.json": "3a0bff16b0042cc3cd0408cb85b6cc3072dfa4053644ec7c907f7487b4806548",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/source_data.csv": "636347e49c6c05010cc1513d66f7f24cfc9c719bc1432ae3472a82f4eaca44da",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/README.md": "a2adb046ec1150dbf2692fc69306231cef809cc18839b80b2c3704a69d6d89e3",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-101.json": "82f8247422105356ae6ea3206f4bf90b25d7cf28e26628971e241c704d2a92dd",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-101.complete.json": "dc4fbd7e6c9f62c5355f711d6a65080d5eff1cf9351f16087ad9d52195d6105c",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-102.json": "3eca75eee585d3def45afeb00e8592f43ea9e65ffa302db87292f098c9316fb7",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-102.complete.json": "24a1baa27719a8fc69962dc3851ebd7a84d5b150ca938efa375ed61cec0b4ba9",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-103.json": "b6bda5ebccbd08eea9902bb422241280f3c88b12eda667cf8058e5e9a6e6a1bb",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-103.complete.json": "cc3c6c25cc4683e6378c4d86dab8ac27f9ba390ff5cc579e4f0906fabe97e6a7",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-104.json": "2cc93ab12b444d53fd48297da9ad08b6a5f33bf28c3c40fdca1576f305dabcd9",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-104.complete.json": "741f82a575c45b2a1065605c1da1af21bfc528e08c2c5dceb7e576ea975aa9fa",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-105.json": "9d23471bd78924fb838c5b731b5eda0c506be4c8c52f9f89becd9ba5c7237ce0",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-105.complete.json": "7a4440b3b9e86b5671186b19f3ac2079c36d04c71c0183fe4f9aae391eee2895",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-106.json": "5769ddaeb61146163446bd3a31cb4a364307a11d13da8c3bbcd373f851d561be",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-106.complete.json": "d63781c0a2d9a12ad01970dc3311321dd52c2edc2281e6aa2095423223caccc5",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-107.json": "ef25caf4a420a0a11c2c5225f8329a50f64986cf77edfecca455a1a00cb139cf",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-107.complete.json": "e8ef164e57c482d89edc1a4923ce805848461108bee9bc5b5a1c2565552d30ec",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-108.json": "1e7ad4009f6da31622faa4d4854fbb429deb2ad829919511a5413e4e159832b2",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-108.complete.json": "a2162ff43a39b32c0ff1b61eb926e16ac3a8cad02a08bb7f3a295ad91c16860c",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-109.json": "efd196ffaacf5423accb786c6310106cd2250a82f4290dcaa85194d0fffd80ac",
+    "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/results/seed-109.complete.json": "1de8781d935a06c5dc54e9a79408e80b2498dfbbca9edfd4cfc43f1d8fdc221b"
+  },
+  "script_sha256": "d1821003eca432722843bfe7093980de17f38b99db28848924c6f0f072080a3c",
+  "csv_sha256": "1fb9618f37174ba24055d2a3ea028b11be03562b69eae55f01f691b46e9a615d",
+  "models_plotted": 21,
+  "condition_counts": {
+    "direct": 3,
+    "state": 15,
+    "filler": 3
+  },
+  "backend": "Python/matplotlib Agg",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "font_family_requested": "Arial",
+  "font_family_resolved": "Arial",
+  "width_mm": 183,
+  "height_mm": 135,
+  "raster_dpi": 600,
+  "raster_size_pixels": [
+    4322,
+    3188
+  ],
+  "tiff_compression": "tiff_lzw",
+  "svg_editable_text": true,
+  "pdf_fonttype": 42,
+  "text_bounds_check": "passed",
+  "statistics": {
+    "historical_f0": {
+      "direct": {
+        "n": 3,
+        "heldout_mean_percent": 46.71987525720158,
+        "heldout_sample_sd_pp": 6.563986062596852,
+        "heldout_min_percent": 40.92761381172835,
+        "heldout_max_percent": 53.84958526234558,
+        "heldout_range_pp": 12.921971450617228
+      },
+      "state": {
+        "n": 3,
+        "heldout_mean_percent": 51.86109503600822,
+        "heldout_sample_sd_pp": 24.541298806453625,
+        "heldout_min_percent": 33.88792438271608,
+        "heldout_max_percent": 79.82132523148144,
+        "heldout_range_pp": 45.93340084876536
+      },
+      "filler": {
+        "n": 3,
+        "heldout_mean_percent": 51.849440586419696,
+        "heldout_sample_sd_pp": 7.4970322671537835,
+        "heldout_min_percent": 43.21228780864194,
+        "heldout_max_percent": 56.67317708333326,
+        "heldout_range_pp": 13.460889274691318
+      }
+    },
+    "initial_research10": {
+      "state": {
+        "n": 3,
+        "heldout_mean_percent": 65.79539609053498,
+        "heldout_sample_sd_pp": 16.696059021959627,
+        "heldout_min_percent": 49.83603395061728,
+        "heldout_max_percent": 83.14163773148148,
+        "heldout_range_pp": 33.3056037808642
+      }
+    },
+    "continuous_research10": {
+      "state": {
+        "n": 9,
+        "heldout_mean_percent": 49.91908864883401,
+        "heldout_sample_sd_pp": 16.232934020022615,
+        "heldout_min_percent": 22.881703317901234,
+        "heldout_max_percent": 75.21219135802468,
+        "heldout_range_pp": 52.33048804012345
+      }
+    }
+  },
+  "stopping_audit": {
+    "accepted_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "accepted_count": 9,
+    "attempted_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "attempted_count": 10,
+    "uncompleted_attempted_seeds": [
+      110
+    ],
+    "failed_seeds": [],
+    "pending": {
+      "seed": 110,
+      "phase": "train"
+    },
+    "current_seed": 110,
+    "stopped_synced_at": "2026-11-09T17:35:42.767347+00:00",
+    "score_dependent_scheduling": false,
+    "stopping_rule": "user_request_not_prespecified_sample_size",
+    "stop_reason": "User-requested stop; incomplete seeds excluded, not assigned zero scores"
+  },
+  "error_bars": "none; within-model lines connect seen and held-out scores",
+  "cross_batch_pooling": false,
+  "hypothesis_tests": "none",
+  "missing_controls": "Direct/Filler were run only for F0 seeds11/23/37; no imputation",
+  "outputs": {
+    "state_seed_sensitivity_final.svg": {
+      "bytes": 41588,
+      "sha256": "5f1caca4c2d403cd57b146d7b09f42214279feffa1129a33a919c10891da5a8a"
+    },
+    "state_seed_sensitivity_final.pdf": {
+      "bytes": 54792,
+      "sha256": "eaa01ea78050bfab938654d2bd01889284b3f7518521e53a37b53ad14d665342"
+    },
+    "state_seed_sensitivity_final.png": {
+      "bytes": 572046,
+      "sha256": "224b5274529427457b54de7c49cbfaf1aea0f6ffd5fbdd7ff728ab47d669223c"
+    },
+    "state_seed_sensitivity_final.tiff": {
+      "bytes": 984866,
+      "sha256": "c068e656127137af2491a35677cb42a6052ee87c8aa909369eeff9a32edb7f89"
+    }
+  }
+}

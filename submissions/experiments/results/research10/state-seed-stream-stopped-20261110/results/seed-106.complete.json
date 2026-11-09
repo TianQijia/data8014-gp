@@ -1,0 +1,11 @@
+{
+  "archive": {
+    "bytes": 24634259,
+    "name": "seed-106.tar.gz",
+    "sha256": "f1b20022ae85ed9d9501cf2f5f80f144feb5e6c88bcee3ac2dabf335f67b4c6a"
+  },
+  "completed_at": "2026-11-09T16:19:09.591743+00:00",
+  "protocol_sha256": "49acc74d007b9a7551345d881adcd1f4131df4979ab3e366646449c23b68a3ea",
+  "result_sha256": "5769ddaeb61146163446bd3a31cb4a364307a11d13da8c3bbcd373f851d561be",
+  "seed": 106
+}

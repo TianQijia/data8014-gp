@@ -1,0 +1,94 @@
+{
+  "schema": "state-seed-stream-sync-v1",
+  "synced_at": "2026-11-09T17:35:42.767347+00:00",
+  "protocol_sha256": "49acc74d007b9a7551345d881adcd1f4131df4979ab3e366646449c23b68a3ea",
+  "progress": {
+    "schema": "state-seed-stream-progress-v1",
+    "status": "stopped",
+    "issue": "persistent_user_stop_marker",
+    "updated_at": "2026-11-09T17:34:23.135046+00:00",
+    "last_update": "2026-11-09T17:34:23.135046+00:00",
+    "next_seed": 111,
+    "next_seed_candidate": 111,
+    "current_seed": 110,
+    "pending_phase": "train",
+    "attempts_count": 29,
+    "attempted_count": 10,
+    "completed_count": 9,
+    "failed_count": 0,
+    "attempted": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "completed": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "failed": [],
+    "completed_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "failed_seeds": [],
+    "pending": {
+      "seed": 110,
+      "phase": "train"
+    }
+  },
+  "session_running": false,
+  "stop_requested": true,
+  "completed_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "newly_synced_seeds": [],
+  "archives_verified_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "backup_errors": {},
+  "heldout_descriptive": {
+    "n": 9,
+    "mean": 0.49919088648834015,
+    "sample_sd": 0.16232934020022616,
+    "min": 0.22881703317901234,
+    "max": 0.7521219135802468
+  },
+  "scope": "Open-ended stream, descriptive statistics only; separate from historical runtime batches. The fixed paper figure is never overwritten."
+}
