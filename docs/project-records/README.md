@@ -15,3 +15,5 @@
 - [正式实验冻结记录](formal-freeze.md)：已冻结的版本、配置、九格执行与检查模板。
 
 机器可读结果在 [实验归档](../../submissions/experiments/README.md)；[研究协议](../../submissions/study-protocol.md)及 [25,000 步修订](../../submissions/study-protocol-amendment-20261106.md)保留在原处。
+
+- [Argon 研究评议与验证环](argon-loop-20261110.md)：有来源的上下文、外部建议核对、有限 API/训练预算、已执行 CPU 验证及图注。

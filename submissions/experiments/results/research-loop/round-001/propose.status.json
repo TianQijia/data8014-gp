@@ -1,0 +1,12 @@
+{
+  "charge_status": "unknown_reservation_retained",
+  "completed_at": "2026-11-09T18:52:37.772148+00:00",
+  "credential_source": "file",
+  "error_class": "APITimeoutError",
+  "http_status": null,
+  "number": 1,
+  "phase": "propose",
+  "request_sha256": "5550dcb6faec278e22f6fea9ca82e850dd83276b2e8b1c7309df322948ecf0ff",
+  "reserved_at": "2026-11-09T18:49:32.923170+00:00",
+  "status": "request_failed"
+}

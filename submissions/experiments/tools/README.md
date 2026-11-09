@@ -42,3 +42,10 @@ python submissions/experiments/tools/verify_archive.py --asset-dir downloaded-as
 [固定方案与运行记录](../../../docs/project-records/state-position-encoding-20261110.md)定义 seed 101 的 State 三编码对照。`run_position_encoding_batch.py --root PRIVATE_BATCH_ROOT --revision EXPERIMENT_COMMIT` 在独立 clean checkout 上串行训练两个新编码，复用已验收的原始绝对位置基线；沿用持续空闲 GPU 检查、4 核亲和性、低优先级、持久 STOP 和自身进程清理。`position_encoding_report.py --help` 验收同一 checkpoint 的三套终点和两套测试，保留原 seen 门槛，不将新架构伪装为 F0。新实验不改变旧持续批次或固定 seed 论文图。
 
 只读同步命令：`python submissions/experiments/tools/sync_position_encoding_batch.py --host SSH_ALIAS --remote-root PRIVATE_BATCH_ROOT --backup-dir PRIVATE_LOCAL_BACKUPS`。默认将已验收结果、CSV 和状态保存到 `runs/state-position-encoding-20261110/`，完整校验私有归档 SHA 与成员 SHA；不改变训练或图。三编码齐全后，使用[独立绘图脚本](../../figures/state-position-encoding/README.md)导出新图。
+
+
+## Argon 研究评议与验证环
+
+[研究记录](../../../docs/project-records/argon-loop-20261110.md)定义上下文、提议—检验—复盘顺序及有限预算。`build_argon_context.py --output CONTEXT.md` 只从来源白名单生成上下文及 SHA 清单；`consult_argon.py --context CONTEXT.md --round 001 --phase propose --dry-run` 可无密钥检查请求。实际咨询读取本机密钥，固定用户指定模型/端点，无自动重试；每轮最多两次，不执行建议中的命令。`--phase critique --feedback FEEDBACK.md` 记录实际检验后的反馈。独立依赖见 `requirements-argon.txt`，不修改冻结训练环境。
+
+`audit_argon_hypotheses.py --train ORIGINAL_TRAIN --heldout ORIGINAL_HELDOUT --output AUDIT.json` 核验原始数据后计算覆盖和精确反事实 oracle。`analyze_shortcut_agreement.py --archive PRIVATE_ARCHIVE --results ACCEPTED_RESULT --output AUDIT.json` 可重复成对传入归档/结果，逐成员验收并重判保存输出；不解压、不加载权重、不运行模型。已有测试集的分析仅作探索，不能当独立确认。
