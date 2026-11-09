@@ -1,20 +1,22 @@
-# State performance across training seeds
+# Direct、State、Filler 在不同 seed 下的表现
 
 ## 图的结论和用途
 
-这张图用于论文中的 seed 敏感性/稳健性结果：**State 在熟悉程序上接近满分，但对未见组合的泛化成绩随训练 seed 明显波动。** 图按两批运行环境分面展示，不能把两批之间的差别全部归因于 seed。
+这张图用于论文中的条件比较与 seed 敏感性结果：**三种条件在熟悉程序上的成绩普遍较高，而未见组合成绩随条件和训练 seed 变化，State 尤其有较大波动。** 图按运行环境分面，不能把跨批差别全部归因于 seed。
 
-图形契约：Python/matplotlib；`quantitative grid` 双分面；183 × 92 mm；两个面板使用相同的 0–100% 刻度。主要证据是六个模型的 held-out 原始点，seen 原始点作为拟合充分的对照。每点对应一个从头训练、30,000 更新的模型，每批 n=3；不做跨批合并、显著性检验或 seed 置信区间。竖线只连接同一模型的两种测试成绩，不是误差条，也不表示不同 seed 的顺序趋势。
+图形契约：Python/matplotlib；`quantitative grid` 双分面；183 × 101 mm；两面板共享 0–100% 刻度。左图是 F0 的三个配对 seed × 三条件，共九个模型；右图是三个新增 State 模型，共绘制 12 个实际模型。每个点对应从头训练 30,000 更新的模型，各批次/条件 n=3。不做跨批合并、显著性检验或 seed 置信区间。竖线只连接同一模型的两种测试成绩，不是误差条，也不表示跨 seed 趋势。
 
 ## 简要中文图注
 
-**不同训练 seed 下 State 的表现。** 灰色方块表示熟悉程序的测试准确率，蓝色圆点表示未见组合的测试准确率（均为预定加权的最终答案 exact match）。每个点对应一个独立训练的 State 模型，训练预算均为 30,000 次更新；竖线表示同一模型的 seen 与 held-out 差距。虽然各模型在 seen 上都接近 100%，held-out 的成绩却差异明显。左图是原 H100 批次，右图是 research10 RTX 3090 新批次，各有三个 seed。两批硬件及软件环境不同，因此分别展示；图中的标准差只描述各批三个 seed 的波动，不是置信区间。
+**不同 seed 下三种监督条件的测试表现。** 灰色三角形为 Direct，蓝色圆点为 State，棕色菱形为 Filler；空心表示熟悉程序的 test seen 成绩，实心表示未见组合的 held-out 成绩，均为原预定加权的最终答案 exact match。竖线连接同一模型的两种成绩，表示泛化差距，不是误差条。左图在相同三个 seed 下比较三种条件；右图展示另外三个 State seed。右图没有运行 Direct/Filler，不补画缺失对照。两批硬件及软件环境不同，分别展示。
 
-读图时先看每个面板三个蓝点的高低差，再看对应灰色方块是否仍接近顶部。seed 的编号是类别，不是训练时间或难度顺序。
+读图时，在左图同一 seed 位置比较三种颜色的实心点，再看同一种颜色跨 seed 的波动。seed 编号是类别，不是训练时间或难度顺序。Filler seed 23 的 test seen 为 94.570%，是独立测试成绩，不是此前的 validation 资格检查。
 
 ## English manuscript legend
 
-**State generalization varies across training seeds despite near-ceiling seen performance.** Weighted final-answer exact match is shown for test-seen programs (grey squares) and held-out compositions (blue circles) after 30,000 updates. Each marker represents one independently trained State model; vertical segments connect the two test scores of the same model and are not error bars. Blue labels give held-out exact match (%). Panels show (a) historical F0 seeds 11, 23 and 37 on H100 and (b) seeds 41, 53 and 67 on research10 RTX 3090. The held-out mean and sample standard deviation across three training seeds are reported separately for each batch. Evaluation uses the original function/template/input-length weighting, with 24,192 test-seen and 15,552 held-out prediction rows per model. Hardware and software differ between the batches, so their differences and any six-seed pooling cannot identify a pure seed effect. No hypothesis test, confidence interval, or cross-batch pooled statistic is shown. Seed changes both parameter initialization and training-example order.
+**Performance across seeds and supervision conditions.** Weighted final-answer exact match is shown after 30,000 updates for Direct (grey triangles), State (blue circles), and Filler (brown diamonds). Open markers denote test-seen programs and filled markers denote held-out compositions; labels give held-out exact match (%). Vertical segments connect the two scores of the same model and are not error bars. (a) The original F0 comparison contains three paired seeds (11, 23, 37) for each condition, nine models in total. Horizontal offsets within each seed separate conditions and are not a continuous covariate. (b) Three additional State models (41, 53, 67) were trained on research10; Direct and Filler were not run at these seeds and no controls are imputed. Evaluation uses the original function/template/input-length weighting, with 24,192 test-seen and 15,552 held-out rows per model. Hardware and software differ between panels, so cross-panel differences cannot identify a pure seed or supervision effect. No hypothesis test or confidence interval is shown. Seed changes initialization and training-example order; the original F0 advantage decision is unchanged.
+
+Held-out 描述统计（均值 / 跨 seed 样本 SD，ddof=1）：F0 Direct **46.720% / 6.564 pp**，State **51.861% / 24.541 pp**，Filler **51.849% / 7.497 pp**；research10 State **65.795% / 16.696 pp**。每组 n=3，SD 不是输入 bootstrap 区间，不将新增 State 与旧基线做不平衡显著性检验。
 
 ## 文件和复用
 
@@ -24,11 +26,11 @@
 | [state_seed_sensitivity.pdf](state_seed_sensitivity.pdf) | 矢量 PDF，嵌入 TrueType 字体，适合 LaTeX |
 | [state_seed_sensitivity.png](state_seed_sensitivity.png) | 600 dpi 预览/插图 |
 | [state_seed_sensitivity.tiff](state_seed_sensitivity.tiff) | 600 dpi、LZW 压缩 TIFF |
-| [source_data.csv](source_data.csv) | 原始完整精度 EM（0–1）及 gap（百分点） |
+| [source_data.csv](source_data.csv) | 12 模型的条件、批次、完整精度 EM（0–1）及 gap（百分点） |
 | [plot_state_seeds.py](plot_state_seeds.py) | Python 绘图及导出源码 |
-| [provenance.json](provenance.json) | 输入、脚本、CSV、导出件 SHA-256，字体、环境、统计和尺寸 |
+| [provenance.json](provenance.json) | 两个输入、脚本、CSV、导出件 SHA-256，字体、环境、统计和尺寸 |
 
-输入来自[已验收的六 seed 汇总](../../experiments/results/research10/state-seeds-20261109.json)，保留历史/新批次的身份。CSV 的 EM 列单位是 0–1；图轴及数值标签换算为百分数。该图是此次六模型的固定快照，不会被后台新 seed 结果自动覆盖；后续论文更新应另存版本并保留对应源数据。
+输入来自[原 F0 三条件摘要](../../experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json)和[新增 State 验收摘要](../../experiments/results/research10/state-seeds-20261109.json)，脚本逐项核对两个来源的历史 State 数值一致。CSV 的 EM 单位是 0–1；图轴与标签换算为百分数。这是 12 模型的固定快照，不会被后台结果覆盖；缺少的 Direct/Filler seed 不用零值、旧环境基线或插值代替。
 
 在仓库根目录执行：
 
@@ -36,13 +38,13 @@
 python submissions/figures/state-seed-sensitivity/plot_state_seeds.py
 ```
 
-脚本通过自身位置寻找 repo 和输入，亦可从其他目录运行其完整路径；`--input` 和 `--output-dir` 可显式指定输入及输出。已使用 Python 3.11.9、matplotlib 3.9.2、NumPy 1.26.4、Pillow 10.2.0 检查；这些是作图环境，与模型训练环境分开记录。绘图全程只使用 Python；不运行模型或重算训练。
+脚本通过自身位置寻找 repo 和输入，亦可从其他目录运行完整路径；`--input` 指定新增 State 摘要，`--formal-input` 指定 F0 摘要，`--output-dir` 指定输出。已用 Python 3.11.9、matplotlib 3.9.2、NumPy 1.26.4、Pillow 10.2.0 检查，作图与训练环境分别记录；不运行模型或重算训练。
 
 ## QA 与解释范围
 
-- 图的尺寸固定为 183 × 92 mm，所有分面共享纵轴；每个 seed 都保留，没有依据成绩删点。
+- 图的尺寸为 183 × 101 mm，两面板共享纵轴；保留全部模型，没有依据成绩删点。条件用颜色和形状双重编码，测试类型用空心/实心编码。
 - SVG 包含可编辑的 `<text>` 元素；PDF 使用 `pdf.fonttype=42`。字体实际解析为 Arial。
-- 实际 PDF 文本提取通过，页面尺寸为 518.740 × 260.787 pt（183 × 92 mm）。由 Python 渲染的 PDF 预览与 PNG 视觉检查一致。
+- 实际 PDF 文本提取与 Python 渲染预览通过；页面尺寸为 183 × 101 mm，PNG/PDF 检查无重叠或裁切。
 - 脚本检查所有可见文字位于导出画布内，PNG/TIFF 为 600 dpi；TIFF 使用 LZW 压缩。
 - 从另一工作目录重新生成时，CSV、SVG、PDF、PNG、TIFF 均逐字节相同；SVG 的 ID 哈希盐固定，PDF 创建时间未写入导出件。
 - CSV、SVG 和 provenance JSON 以 UTF-8/LF 保存，SVG 仅做行尾空白规范化；哈希在规范化后计算，因此与 Git 保留的文件字节一致。规范化前后 PNG、PDF、TIFF 逐字节相同，SVG 的图形与文字未变。

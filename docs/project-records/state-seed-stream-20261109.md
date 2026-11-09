@@ -22,7 +22,7 @@
 
 | 内容 | 位置/含义 |
 | --- | --- |
-| 当前六模型论文图、源数据及中英文图注 | [固定图资产](../../submissions/figures/state-seed-sensitivity/README.md)；该快照不被后续结果覆盖 |
+| 当前三条件及新增 State 论文图、源数据及中英文图注 | [固定图资产](../../submissions/figures/state-seed-sensitivity/README.md)；12 模型快照不被后续结果覆盖 |
 | 持续批次的小型已完成结果与 CSV | 本地 repo 的 `runs/state-seed-stream/`，属于忽略 Git 的运行工作副本 |
 | 实时状态与尝试/完成/失败/待处理分母 | 工作副本的 `status.json` 和 `README.md`；与固定论文快照分开 |
 | 已验收模型/预测归档 | 服务器私有 `archives/`，以及 repo 外的私有本地备份目录 |

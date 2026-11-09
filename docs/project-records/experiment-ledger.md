@@ -2,7 +2,7 @@
 
 ## 2026-11-09 持续 State seed 批次
 
-用户新增授权从 seed 101 起逐个持续训练 State，以积累 seed 敏感性数据。固定原 F0 30,000 更新与模型/数据，不据 test 选 seed 或停止；仅使用连续空闲的一张卡，并保留全部尝试及同 seed 恢复状态。后台执行器与每 30 分钟只读同步已部署，初次观察正在等待空闲 GPU。固定六模型[论文图与简明图注](../../submissions/figures/state-seed-sensitivity/README.md)已保存，后续结果在独立运行工作副本中积累，不覆盖这张快照。[持续协议、停止方式及实时结果位置](state-seed-stream-20261109.md)
+用户新增授权从 seed 101 起逐个持续训练 State，以积累 seed 敏感性数据。固定原 F0 30,000 更新与模型/数据，不据 test 选 seed 或停止；仅使用连续空闲的一张卡，并保留全部尝试及同 seed 恢复状态。后台执行器与每 30 分钟只读同步已部署，初次观察正在等待空闲 GPU。含 F0 三条件九模型及新增 State 三模型的[论文图与简明图注](../../submissions/figures/state-seed-sensitivity/README.md)已保存，后续结果另行积累，不覆盖这张快照；本次图表补充不改变持续 State 训练策略。[持续协议、停止方式及实时结果位置](state-seed-stream-20261109.md)
 
 ## 2026-11-09 新增 State 种子批次
 

@@ -1,9 +1,18 @@
 {
-  "schema": "state-seed-figure-v1",
+  "schema": "seed-condition-figure-v2",
   "input_reference": "submissions/experiments/results/research10/state-seeds-20261109.json",
   "input_sha256": "9ee2d94d4d72db277c6c14b1b2f918d5e35643844418cc8f3095939837c359a4",
-  "script_sha256": "e8aa22e7c28a0662c93114f23a575894e6d7509f0f044473659a8fc2f1a8ba8f",
-  "csv_sha256": "80fe60d815d454313034f1d995c6af326e7d578b9a8981a83deb1d4c6836b274",
+  "script_sha256": "75eb2776f81645069e3ae540b0fae3910d8df459555b4feadd36742f9da44a54",
+  "formal_input_reference": "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json",
+  "formal_input_sha256": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+  "models_plotted": 12,
+  "condition_counts": {
+    "direct": 3,
+    "state": 6,
+    "filler": 3
+  },
+  "missing_controls": "Direct and Filler were not trained for seeds 41, 53, 67; no imputation.",
+  "csv_sha256": "cea287654e6a0bd733a272167a7d422c116a5afc29c15ddc991de7caa1372022",
   "backend": "Python/matplotlib Agg",
   "python": "3.11.9",
   "matplotlib": "3.9.2",
@@ -11,11 +20,11 @@
   "font_family_requested": "Arial",
   "font_family_resolved": "Arial",
   "width_mm": 183.0,
-  "height_mm": 92.0,
+  "height_mm": 101.0,
   "raster_dpi": 600,
   "raster_size_pixels": [
     4322,
-    2173
+    2385
   ],
   "tiff_compression": "tiff_lzw",
   "svg_editable_text": true,
@@ -23,36 +32,52 @@
   "text_bounds_check": "passed",
   "statistics": {
     "historical_f0": {
-      "n": 3,
-      "heldout_mean_percent": 51.86109503600822,
-      "heldout_sample_sd_pp": 24.541298806453625,
-      "heldout_range_pp": 45.93340084876536
+      "direct": {
+        "n": 3,
+        "heldout_mean_percent": 46.71987525720158,
+        "heldout_sample_sd_pp": 6.563986062596852,
+        "heldout_range_pp": 12.921971450617228
+      },
+      "state": {
+        "n": 3,
+        "heldout_mean_percent": 51.86109503600822,
+        "heldout_sample_sd_pp": 24.541298806453625,
+        "heldout_range_pp": 45.93340084876536
+      },
+      "filler": {
+        "n": 3,
+        "heldout_mean_percent": 51.849440586419696,
+        "heldout_sample_sd_pp": 7.4970322671537835,
+        "heldout_range_pp": 13.460889274691318
+      }
     },
     "new_research10": {
-      "n": 3,
-      "heldout_mean_percent": 65.79539609053498,
-      "heldout_sample_sd_pp": 16.696059021959627,
-      "heldout_range_pp": 33.3056037808642
+      "state": {
+        "n": 3,
+        "heldout_mean_percent": 65.79539609053498,
+        "heldout_sample_sd_pp": 16.696059021959627,
+        "heldout_range_pp": 33.3056037808642
+      }
     }
   },
   "error_bars": "none; each marker is one independently trained model",
   "cross_batch_pooling": false,
   "outputs": {
     "state_seed_sensitivity.svg": {
-      "bytes": 19631,
-      "sha256": "8f534983cb9585cb8836014c0092a915a205cc6eaf9dce36b304b2f4ce427c21"
+      "bytes": 25677,
+      "sha256": "c171488e0c01b0436350b8be643ddcb011857f62ab4fbb6136f407f41319380d"
     },
     "state_seed_sensitivity.pdf": {
-      "bytes": 46836,
-      "sha256": "06929893d36a6293f5da32db7065be3a974d8bd216813c45b2ed0106c3f520d0"
+      "bytes": 51452,
+      "sha256": "c79a6d1a3ce367617d15462447dbbb069718710efd60f981e90071ab41b4c1cf"
     },
     "state_seed_sensitivity.png": {
-      "bytes": 292344,
-      "sha256": "2f541234cd887fc468d2c54fbcb1df12939ff742d18856df3638a6382cf82704"
+      "bytes": 366415,
+      "sha256": "910a71d662e22fd99f62f223f17c398aff487e73362e3952cf1731f082e455ab"
     },
     "state_seed_sensitivity.tiff": {
-      "bytes": 588684,
-      "sha256": "17cb31f8395625048f4960d0d0fa48e973f51797ffa46add79e42a37611e3978"
+      "bytes": 698204,
+      "sha256": "f113bf66cabd63c4ddfd2118300ea5ac38054a708d02717eb061bca0e144dbd6"
     }
   }
 }
