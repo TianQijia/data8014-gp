@@ -60,3 +60,5 @@ python submissions/figures/state-seed-sensitivity-stopped-20261110/plot_final_se
 - 自动检查画布内文字边界、SVG 可编辑文字、PDF TrueType 字体、600 dpi 栅格、TIFF LZW、输入字节未变，均通过。导出 PNG/TIFF 为 4322×3188 像素。
 - 从另一工作目录重新导出，CSV、SVG、PDF、PNG、TIFF 与 provenance 均逐字节相同；原固定六 seed 图未修改。
 - 没有模拟成绩、按成绩选点、局部图像调整或缺失数据插值。未根据用户停止的动机作推断；算法未实现按测试成绩调度。
+
+快照 README 仅将 CRLF 规范为 LF，内容未变；原始来源字节 hash 与规范化后的文件 hash 均保存在 snapshot.json，保证 Git checkout 后文件索引仍可验证。模型结果、完成标记、CSV 和图形未改变。

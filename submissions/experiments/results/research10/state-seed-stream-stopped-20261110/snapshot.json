@@ -53,8 +53,8 @@
       "sha256": "636347e49c6c05010cc1513d66f7f24cfc9c719bc1432ae3472a82f4eaca44da"
     },
     "README.md": {
-      "bytes": 699,
-      "sha256": "a2adb046ec1150dbf2692fc69306231cef809cc18839b80b2c3704a69d6d89e3"
+      "bytes": 680,
+      "sha256": "f94431d5b1adcd4c78b2bdfd55f39bad281ffa96080652d2c8bcd607d3375857"
     },
     "results/seed-101.json": {
       "bytes": 4525,
@@ -140,5 +140,11 @@
     ],
     "unfinished_checkpoint_retained": true,
     "note": "tmux server may continue hosting the independent position-encoding batch; it was not terminated."
+  },
+  "text_normalization": {
+    "file": "README.md",
+    "operation": "CRLF to LF for Git-portable UTF-8 text; content unchanged",
+    "original_source_bytes": 699,
+    "original_source_sha256": "a2adb046ec1150dbf2692fc69306231cef809cc18839b80b2c3704a69d6d89e3"
   }
 }
