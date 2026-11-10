@@ -173,6 +173,10 @@ def test_cli_legacy_and_default_cached_have_identical_training_states(cli_runs, 
         metadata = json.loads((path / "batching.json").read_text(encoding="utf-8"))
         assert metadata["backend"] == backend
         assert (metadata["cache_bytes"] > 0) is (backend == "cached")
+        assert metadata["requested_placement"] == "auto"
+        assert metadata["effective_placement"] == ("cpu-packed" if backend == "cached" else "legacy")
+        assert metadata["cpu_budget_bytes"] == 512 * 1024 * 1024
+        assert metadata["cuda_budget_bytes"] == 256 * 1024 * 1024
 
 
 @pytest.mark.parametrize("before,after", list(product(("legacy", "cached"), repeat=2)))
@@ -204,3 +208,13 @@ def test_backend_switch_does_not_bypass_changed_training_data_guard(cli_runs):
     result = command(configs["state", "segment_reset_2d"], data, output, "state", "legacy", "--resume")
     assert result.returncode == 1 and "data_sha256 differs from checkpoint" in result.stderr
     assert {name: (output / name).read_bytes() for name in previous} == previous
+
+
+def test_trainer_reports_an_insufficient_cpu_cache_budget(cli_runs):
+    root, data, configs, _ = cli_runs
+    output = root / "budget-rejection"
+    result = command(configs["state", "segment_reset_2d"], data, output, "state", "cached",
+                     "--cache-placement", "cpu", "--cache-cpu-budget-mib", "0")
+    assert result.returncode == 1
+    assert "CPU packed cache exceeds its CPU byte budget" in result.stderr
+    assert json.loads((output / "status.json").read_text())["status"] == "failed"

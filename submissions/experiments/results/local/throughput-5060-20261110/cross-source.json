@@ -1,0 +1,33 @@
+{
+  "schema": "cross-source-checkpoint-comparison-v1",
+  "baseline_source_sha256": "f0d588330d247ed0ecf2d5d08e0045b3e89d80a9b25954b06a2bb7aa807099a2",
+  "generic_source_sha256": "4e59b612f032e1c3116e6b7094bb26fd33a08b69aaf7ac586ef7199f24cf94ac",
+  "expected_mismatched_fields": [
+    "source_sha256"
+  ],
+  "observed_mismatched_fields": [
+    "source_sha256"
+  ],
+  "unexpected_mismatched_fields": [],
+  "state_digests_baseline": {
+    "model": "e946902d0171206867cf53cd8d8dc678a24ae057a57df7b26438296dbe94fc87",
+    "optimizer": "468d8d471b9696b924543df80399da7fc1675d27e15716985026e14c987044e0",
+    "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+    "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+    "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+    "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+  },
+  "state_digests_generic": {
+    "model": "e946902d0171206867cf53cd8d8dc678a24ae057a57df7b26438296dbe94fc87",
+    "optimizer": "468d8d471b9696b924543df80399da7fc1675d27e15716985026e14c987044e0",
+    "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+    "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+    "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+    "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+  },
+  "logged_metrics_digest_baseline": "b344b72f70b24d318cbf9ee5b240d8f7ed9331523b66b52874914eae6540f03e",
+  "logged_metrics_digest_generic": "b344b72f70b24d318cbf9ee5b240d8f7ed9331523b66b52874914eae6540f03e",
+  "logged_rows": 30,
+  "reference_baseline": "repeat-1-legacy",
+  "reference_generic": "repeat-1-cached"
+}

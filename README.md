@@ -51,9 +51,25 @@ the target machine.
 Training defaults to `--batching cached`: integer inputs/labels/segments are
 encoded once and gathered in the original sample order with the original
 minibatch width and layout. `--batching legacy` retains the reference collator.
-The research10 300-step benchmark measured median training time of 15.74 s
+The default `--cache-placement auto` uses a padded CUDA-resident cache when it
+fits its 256 MiB CUDA and 512 MiB CPU staging budgets; otherwise it keeps a
+length-packed CPU cache and transfers each padded batch to the training device.
+Use `--cache-placement cpu` or `cuda` to select a path explicitly, and adjust
+`--cache-cpu-budget-mib` and `--cache-cuda-budget-mib` for the data and device.
+Insufficient cache capacity fails clearly; `batching.json` records the requested
+and effective placement, budgets and tensor bytes. These budgets cover cache
+tensor payloads (and CUDA staging), not Python objects, batch temporaries,
+model state, activations or allocator overhead.
+
+`data8014.token_batching.TokenBatchCache` also accepts pre-encoded per-row
+integer inputs, labels, token-level loss regions and explicit token counts;
+padding values are caller-supplied. It supports fixed or variable length rows
+with equal field lengths, not arbitrary modalities or loss schemas.
+The earlier f38ac12 research10 300-step benchmark measured median training time of 15.74 s
 versus 7.29 s (2.16×); model/AdamW/RNG states matched bitwise, including resume.
 See [measurement and reuse notes](docs/project-records/training-throughput-20261110.md).
+The [local RTX 5060 check](submissions/experiments/results/local/throughput-5060-20261110/README.md)
+compares the earlier cache with the bounded token-cache interface.
 Frozen experiments retain their original checkout; old-source checkpoints
 cannot silently resume with the new source fingerprint.
 
