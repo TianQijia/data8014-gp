@@ -16,7 +16,7 @@ import torch
 from tqdm import tqdm
 
 from .formatting import CONDITIONS, VOCAB, collate
-from .batching import EncodedBatchCache
+from .batching import DEFAULT_CPU_CACHE_BYTES, DEFAULT_CUDA_CACHE_BYTES, EncodedBatchCache
 from .model import Decoder
 from .formatting import segment_loss
 from .runtime import atomic_checkpoint, atomic_json, provenance, run_lock, sha256_file, utc_now
@@ -98,6 +98,8 @@ def train(args):
         cfg["seed"] = args.seed
     if args.stop_after is not None and args.stop_after <= 0:
         raise ValueError("--stop-after must be positive")
+    if args.cache_cpu_budget_mib < 0 or args.cache_cuda_budget_mib < 0:
+        raise ValueError("Cache budgets must be nonnegative")
     output = Path(args.output)
     if not args.resume and output.exists():
         raise FileExistsError(f"Run directory already exists: {output}")
@@ -182,9 +184,18 @@ def train(args):
             status("running")
             if not args.resume:
                 save()  # A recoverable initial state, even if the first batch fails.
-            batches = EncodedBatchCache(records, args.condition, device) if args.batching == "cached" else None
+            cpu_budget = args.cache_cpu_budget_mib * 1024 * 1024
+            cuda_budget = args.cache_cuda_budget_mib * 1024 * 1024
+            batches = (EncodedBatchCache(records, args.condition, device, placement=args.cache_placement,
+                                         cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget)
+                       if args.batching == "cached" else None)
             atomic_json(output / "batching.json", {"backend": args.batching,
                         "cache_bytes": batches.storage_bytes if batches is not None else 0,
+                        "requested_placement": args.cache_placement,
+                        "effective_placement": batches.effective_placement if batches is not None else "legacy",
+                        "cpu_budget_bytes": cpu_budget, "cuda_budget_bytes": cuda_budget,
+                        "padded_bytes": batches.padded_bytes if batches is not None else 0,
+                        "packed_bytes": batches.packed_bytes if batches is not None else 0,
                         "resumed": args.resume, "at": utc_now()})
             order = list(range(len(records)))
             random.Random(cfg["seed"] + epoch).shuffle(order)
@@ -252,6 +263,12 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--batching", choices=("legacy", "cached"), default="cached",
                         help="Cached integer tensors preserve legacy batch order, width, strides and token counts")
+    parser.add_argument("--cache-placement", choices=("auto", "cpu", "cuda"), default="auto",
+                        help="auto uses a padded CUDA cache within budget, otherwise a packed CPU cache")
+    parser.add_argument("--cache-cpu-budget-mib", type=int, default=DEFAULT_CPU_CACHE_BYTES // (1024 * 1024),
+                        help="CPU cache or CUDA staging tensor payload budget in MiB")
+    parser.add_argument("--cache-cuda-budget-mib", type=int, default=DEFAULT_CUDA_CACHE_BYTES // (1024 * 1024),
+                        help="CUDA cache tensor payload budget in MiB")
     parser.add_argument("--stop-after", type=int, help="Pause after this absolute step; retain the original training budget")
     args = parser.parse_args()
     try:
