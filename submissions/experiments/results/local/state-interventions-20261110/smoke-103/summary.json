@@ -1,0 +1,287 @@
+{
+  "batch_size": 32,
+  "checkpoint_sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+  "code_revision": "f38ac120fcec3252d4ebeaf16871cc9fd252e106",
+  "completed_at": "2026-11-10T13:34:15.659747+00:00",
+  "cuda_version": "12.8",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5060",
+  "evaluated_rows": 12,
+  "generation": {
+    "extra_tokens": 4,
+    "method": "greedy",
+    "precision": "float32"
+  },
+  "historical_fresh_comparison": {
+    "reason": "No historical saved token file supplied",
+    "status": "not_available"
+  },
+  "historical_seen_comparison": {
+    "reason": "Original saved seen tokens not supplied",
+    "status": "not_available"
+  },
+  "interventions": {
+    "test_heldout": {
+      "donor": {
+        "categories": {
+          "other": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y_prime": {
+            "fraction_of_distinguishable_weight": 1.0,
+            "rows": 6,
+            "weight": 0.010416666666666666
+          }
+        },
+        "coherent_donor_gold": {
+          "format_valid_weight_fraction": 1.0,
+          "rows": 6,
+          "weight": 0.010416666666666666,
+          "y_prime_weight_fraction": 1.0
+        },
+        "distinguishable_rows": 6,
+        "distinguishable_weight": 0.010416666666666666,
+        "excluded_rows": 0,
+        "excluded_weight": 0.0,
+        "excluded_weight_fraction": 0.0,
+        "independence_components": 3,
+        "input_pairs": 3,
+        "invalid_answer_rows": 0,
+        "next_step_consistent_fraction_of_scorable_weight": 1.0,
+        "next_step_noncopy": {
+          "consistent_weight_fraction": 1.0,
+          "definition": "next operation changes the supplied state and next step is scorable",
+          "rows": 6,
+          "weight": 0.010416666666666666
+        },
+        "next_step_scorable_weight": 0.010416666666666666,
+        "no_copy": {
+          "definition": "distinguishable and y_prime differs from supplied state",
+          "other_weight_fraction": 0.0,
+          "rows": 6,
+          "weight": 0.010416666666666666,
+          "y_prime_weight_fraction": 1.0,
+          "y_weight_fraction": 0.0
+        },
+        "rows": 6,
+        "terminated_weight_fraction": 1.0,
+        "valid_full_format_weight_fraction": 1.0,
+        "weight": 0.010416666666666666
+      },
+      "gold": {
+        "format_valid_weight_fraction": 1.0,
+        "rows": 6,
+        "weight": 0.010416666666666666,
+        "y_weight_fraction": 1.0
+      },
+      "skip": {
+        "categories": {
+          "other": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y_prime": {
+            "fraction_of_distinguishable_weight": 1.0,
+            "rows": 4,
+            "weight": 0.006944444444444444
+          }
+        },
+        "distinguishable_rows": 4,
+        "distinguishable_weight": 0.006944444444444444,
+        "excluded_rows": 2,
+        "excluded_weight": 0.003472222222222222,
+        "excluded_weight_fraction": 0.3333333333333333,
+        "independence_components": 3,
+        "input_pairs": 3,
+        "invalid_answer_rows": 0,
+        "next_step_consistent_fraction_of_scorable_weight": 1.0,
+        "next_step_noncopy": {
+          "consistent_weight_fraction": 1.0,
+          "definition": "next operation changes the supplied state and next step is scorable",
+          "rows": 4,
+          "weight": 0.006944444444444444
+        },
+        "next_step_scorable_weight": 0.006944444444444444,
+        "no_copy": {
+          "definition": "distinguishable and y_prime differs from supplied state",
+          "other_weight_fraction": 0.0,
+          "rows": 4,
+          "weight": 0.006944444444444444,
+          "y_prime_weight_fraction": 1.0,
+          "y_weight_fraction": 0.0
+        },
+        "rows": 6,
+        "terminated_weight_fraction": 1.0,
+        "valid_full_format_weight_fraction": 1.0,
+        "weight": 0.010416666666666666
+      }
+    },
+    "test_seen": {
+      "donor": {
+        "categories": {
+          "other": {
+            "fraction_of_distinguishable_weight": 0.12931034482758622,
+            "rows": 1,
+            "weight": 0.0014467592592592592
+          },
+          "y": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y_prime": {
+            "fraction_of_distinguishable_weight": 0.8706896551724138,
+            "rows": 5,
+            "weight": 0.009741512345679012
+          }
+        },
+        "coherent_donor_gold": {
+          "format_valid_weight_fraction": 1.0,
+          "rows": 6,
+          "weight": 0.011188271604938271,
+          "y_prime_weight_fraction": 1.0
+        },
+        "distinguishable_rows": 6,
+        "distinguishable_weight": 0.011188271604938271,
+        "excluded_rows": 0,
+        "excluded_weight": 0.0,
+        "excluded_weight_fraction": 0.0,
+        "independence_components": 3,
+        "input_pairs": 3,
+        "invalid_answer_rows": 0,
+        "next_step_consistent_fraction_of_scorable_weight": 0.8706896551724138,
+        "next_step_noncopy": {
+          "consistent_weight_fraction": 0.8706896551724138,
+          "definition": "next operation changes the supplied state and next step is scorable",
+          "rows": 6,
+          "weight": 0.011188271604938271
+        },
+        "next_step_scorable_weight": 0.011188271604938271,
+        "no_copy": {
+          "definition": "distinguishable and y_prime differs from supplied state",
+          "other_weight_fraction": 0.0,
+          "rows": 2,
+          "weight": 0.005401234567901234,
+          "y_prime_weight_fraction": 1.0,
+          "y_weight_fraction": 0.0
+        },
+        "rows": 6,
+        "terminated_weight_fraction": 1.0,
+        "valid_full_format_weight_fraction": 1.0,
+        "weight": 0.011188271604938271
+      },
+      "gold": {
+        "format_valid_weight_fraction": 1.0,
+        "rows": 6,
+        "weight": 0.011188271604938271,
+        "y_weight_fraction": 1.0
+      },
+      "skip": {
+        "categories": {
+          "other": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y": {
+            "fraction_of_distinguishable_weight": 0.0,
+            "rows": 0,
+            "weight": 0.0
+          },
+          "y_prime": {
+            "fraction_of_distinguishable_weight": 1.0,
+            "rows": 4,
+            "weight": 0.008294753086419752
+          }
+        },
+        "distinguishable_rows": 4,
+        "distinguishable_weight": 0.008294753086419752,
+        "excluded_rows": 2,
+        "excluded_weight": 0.0028935185185185192,
+        "excluded_weight_fraction": 0.2586206896551725,
+        "independence_components": 3,
+        "input_pairs": 3,
+        "invalid_answer_rows": 0,
+        "next_step_consistent_fraction_of_scorable_weight": 1.0,
+        "next_step_noncopy": {
+          "consistent_weight_fraction": 1.0,
+          "definition": "next operation changes the supplied state and next step is scorable",
+          "rows": 4,
+          "weight": 0.008294753086419752
+        },
+        "next_step_scorable_weight": 0.008294753086419752,
+        "no_copy": {
+          "definition": "distinguishable and y_prime differs from supplied state",
+          "other_weight_fraction": 0.0,
+          "rows": 2,
+          "weight": 0.005401234567901234,
+          "y_prime_weight_fraction": 1.0,
+          "y_weight_fraction": 0.0
+        },
+        "rows": 6,
+        "terminated_weight_fraction": 1.0,
+        "valid_full_format_weight_fraction": 1.0,
+        "weight": 0.011188271604938271
+      }
+    }
+  },
+  "natural_replay": {
+    "test_heldout": {
+      "invalid_prefix": 0,
+      "natural_equals_gold": 6,
+      "rows": 6,
+      "token_mismatches": 0
+    },
+    "test_seen": {
+      "invalid_prefix": 0,
+      "natural_equals_gold": 6,
+      "rows": 6,
+      "token_mismatches": 0
+    }
+  },
+  "output_sha256": {
+    "baseline-comparison.json": "efa4ae5c5eff0f1712e2525d7acbaa7e1f93557aa95d0048603e6d96fc6662af",
+    "interventions.jsonl": "f0e963e2b6b0c5c3cb338590e19f75ddea82db20db1f4103599951209bbaa657",
+    "natural-replay.jsonl": "b8018ecf78991674a553c2f217b69bb369dcfc1e9d5b0141d24117f76d774723",
+    "natural.jsonl": "69c847da4295975844bd04010fb9082c8608beab7c3c399dfda146d4bfe011d5"
+  },
+  "panel_counts": {
+    "test_heldout": {
+      "independent_components": 288,
+      "input_pairs": 288,
+      "rows": 648
+    },
+    "test_seen": {
+      "independent_components": 251,
+      "input_pairs": 252,
+      "rows": 504
+    }
+  },
+  "panel_sha256": "9205dafb293f2cefee2aa9ae1e9404e92d8efeaad87778d230f194ffde5776b2",
+  "protocol_sha256_lf": "927de5c2aa7e54e901771315aebf7843c09ca192dfecd001d562b36fed941097",
+  "python_version": "3.12.10",
+  "schema": "state-intervention-k1-v1",
+  "scope": "Exploratory k=1 intervention; y != y_prime is the primary identifiable denominator. No cross-seed interval.",
+  "seed": 103,
+  "selection_source_sha256_lf": "73148afd64cfc84e28090589580683befa1006682216afe979208ebb501716ac",
+  "smoke_subset": true,
+  "started_at": "2026-11-10T13:34:14.845481+00:00",
+  "status": "completed",
+  "torch_version": "2.8.0+cu128",
+  "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "training_source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+  "training_source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260"
+}
