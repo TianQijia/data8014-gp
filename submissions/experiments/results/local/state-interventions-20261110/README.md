@@ -34,7 +34,11 @@
 
 严格最终答案子集的行数分别为 heldout donor **568**、跳步 **498**，seen donor **468**、跳步 **388**；下一步子集和权重分母见 [逐行重算](full-rescore.json)。所有可辨别行的 EOS 终止率和完整格式合法率均为 100%。自然首状态均可解析，三 seed 各 **1,152/1,152** 重放 token 相同；seed102 有 1,140/1,152 首状态等于 gold，103/104 均为 1,152/1,152。旧 CUDA 逐 token 文件未取得，因此没有进行跨设备 token 复现比较；本机自然输出是配对基线。
 
-`full-*/summary.json` 保留完整面板的输出 hash 和运行元数据；[full-rescore.json](full-rescore.json) 由只读验收器从全部本地逐行 token 和执行器重算，包含正式的严格非复制子集。旧 summary 的 `no_copy` 仅排除复制供给状态，是更宽的描述，不能代替严格子集。`smoke-*` 保存每 seed 预定 12 行的自然、重放和三类强制轨迹及 hash，供审阅和离线重判；完整逐行结果保留在本地 run 目录，不把批量输出或权重加入 Git。
+`full-*/summary.json` 保留完整面板的输出 hash 和运行元数据；[full-rescore.json](full-rescore.json) 由只读验收器从全部本地逐行 token 和执行器重算，包含正式的严格非复制子集。旧 summary 的 `no_copy` 仅排除复制供给状态，是更宽的描述，不能代替严格子集。`smoke-*` 保存每 seed 预定 12 行的自然、重放和三类强制轨迹及 hash，供审阅和离线重判；完整逐行结果和固定 panel 归档在 [本次私有 Release](https://github.com/TianQijia/data8014-gp/releases/tag/local-5060-validation-20261110)，批量输出和权重不加入 Git。
+
+## 完整归档
+
+[完整干预轨迹与面板](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/state-interventions-20261110.zip) 的 SHA-256 为 `6851cd5ee17f4d2dc4e8efd261b71ee1fcf4185c12a65558c437782e30007dbb`；它包含三 seed 的全部自然、重放和干预逐行输出、固定 panel、fresh 数据及离线复核所需的原始数据子集。[源码快照](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/local-validation-sources-20261110.zip) SHA-256 为 `7218c60467806ac9b4984a00ea209d2e55ab0744e0a35b1fec15f1fec2a9aff1`，包含本探针和 CPU 重判器。[逐文件清单](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/manifest-local-5060-validation-20261110.json) SHA-256 为 `7fb1837512341dadacdb97cc5d8678cb3c1dd877c0a57e454f0d75421a2ef1cf`，记录每个归档文件的字节数和哈希。命令元数据中的个人目录已替换，清单同时记录其原始文件哈希；逐行数据、panel 和模型字节未改。Release 说明给出解包后的离线重判命令；三份科学模型仍从既有 Release 下载，未重复上传。
 
 ## 来源和复核
 
