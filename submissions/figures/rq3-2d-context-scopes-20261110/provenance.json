@@ -1,0 +1,15 @@
+{
+  "source_sha256": "c3b608b8a33d410ddd750321cf3394dc3eaed28a5a275dc0d4e4f075edafb428",
+  "script_sha256": "7206a7d1a8d679e6d8fa8b25d79b3f7c18f9da8cd5f307ccd9fabbea4100efc4",
+  "raster_dpi": 600,
+  "outputs_sha256": {
+    "scope_response.pdf": "b2a0b8f2a32447975d2d53865449731308c3c66650bb34adf825d125a4550905",
+    "scope_response.png": "253568bcd5642ca1f78ef6436974f8f95c01cda4ef77238b2ec75acb8133c72f",
+    "scope_response.svg": "b0ff1856c8be2834673948a427d156d67378d0aa652445104c575f381d4f0771",
+    "scope_response.tiff": "7a8b2189a31310dbd1ebf9a740999f5bf5145dd0c25894f02d77f40d685617e2",
+    "next_step_errors.pdf": "2d709783a674dffb257528e8544ded7a027d04907b9e6a1e4c41737f7a4eab3e",
+    "next_step_errors.png": "a2a70eba79f5af87e5f1395cb5cd22182a8fe80eab88d45a0bee8dbe4bb45f12",
+    "next_step_errors.svg": "e0ae0eb8e202caa1fbdddd102d44b334a9e32cbcc0cd915cd78e7d05176096b8",
+    "next_step_errors.tiff": "0536715dda4ba51e2a9f4b58bdc35baf506357ea01362cb78c9c59452fa148a3"
+  }
+}

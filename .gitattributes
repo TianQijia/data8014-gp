@@ -15,3 +15,8 @@ submissions/figures/argon-round002-2d-replication/argon_round002_paired_replicat
 submissions/figures/paired-2d-conditions-20261110/paired_2d_conditions.svg -text whitespace=-blank-at-eol
 submissions/figures/paired-2d-conditions-20261110/source_data.csv -text whitespace=cr-at-eol
 submissions/figures/paired-2d-conditions-20261110/results.md -text whitespace=cr-at-eol
+submissions/figures/paired-2d-c-relevance-20261110/*.svg -text whitespace=-blank-at-eol
+submissions/figures/paired-2d-c-relevance-20261110/*.csv -text whitespace=cr-at-eol
+submissions/figures/rq3-2d-context-scopes-20261110/*.svg -text whitespace=-blank-at-eol
+submissions/experiments/results/research10/rq3-2d-state-intervention-20261110/*.csv -text whitespace=cr-at-eol
+submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/*.csv -text whitespace=cr-at-eol
