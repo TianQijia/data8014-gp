@@ -68,6 +68,8 @@ with equal field lengths, not arbitrary modalities or loss schemas.
 The earlier f38ac12 research10 300-step benchmark measured median training time of 15.74 s
 versus 7.29 s (2.16×); model/AdamW/RNG states matched bitwise, including resume.
 See [measurement and reuse notes](docs/project-records/training-throughput-20261110.md).
+The [local RTX 5060 check](submissions/experiments/results/local/throughput-5060-20261110/README.md)
+compares the earlier cache with the bounded token-cache interface.
 Frozen experiments retain their original checkout; old-source checkpoints
 cannot silently resume with the new source fingerprint.
 
