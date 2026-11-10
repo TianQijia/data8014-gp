@@ -1,0 +1,268 @@
+{
+  "schema": "token-cache-training-validation-v1",
+  "finished_at": "2026-11-10T14:22:10.879150+00:00",
+  "source_sha256": "31419825488c80696e09cb53b660401fdd82fa641a84b22c927a0ccddd1fe55f",
+  "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "data_manifest_sha256": "69403b5e4a82769759c523536d9e3adffbfa5b5450f89ebedda74d02763f0df9",
+  "config_sha256": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+  "device": "cuda",
+  "seed": 88014,
+  "steps": 20,
+  "resume_step": 7,
+  "model": {
+    "width": 128,
+    "heads": 4,
+    "layers": 4,
+    "max_seq_len": 128,
+    "dropout": 0.0,
+    "position_encoding": "segment_reset_2d"
+  },
+  "training": {
+    "seed": 101,
+    "batch_size": 128,
+    "max_steps": 30000,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "auxiliary_weight": 1.0,
+    "gradient_clip": 1.0,
+    "checkpoint_every": 100,
+    "log_every": 10,
+    "threads": 4,
+    "precision": "bfloat16"
+  },
+  "results": [
+    {
+      "name": "legacy",
+      "mismatched_fields": [],
+      "state_digests": {
+        "model": "9a663b6b3f0481278145cbc29f9d1a6c8ea211f1500ff5a29433bb8460ad7bdb",
+        "optimizer": "8f3fa0bb4edb218efbb3c008c72516257f590272e42570edbd9e33432ecfa413",
+        "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+        "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+        "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+        "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+      },
+      "logged_metrics_digest": "ea51269d2a90d206d530173ddf62fdb53b0d373f0aed1d9e64049ed788a0ee45",
+      "logged_rows": 2,
+      "stages": [
+        {
+          "stop_step": 20,
+          "process_wall_seconds": 3.214593299999251,
+          "trainer_elapsed_seconds": 0.8440000000118744,
+          "batching": {
+            "at": "2026-11-10T14:21:47.914810+00:00",
+            "backend": "legacy",
+            "cache_bytes": 0,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "legacy",
+            "packed_bytes": 0,
+            "padded_bytes": 0,
+            "requested_placement": "auto",
+            "resumed": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "auto",
+      "mismatched_fields": [],
+      "state_digests": {
+        "model": "9a663b6b3f0481278145cbc29f9d1a6c8ea211f1500ff5a29433bb8460ad7bdb",
+        "optimizer": "8f3fa0bb4edb218efbb3c008c72516257f590272e42570edbd9e33432ecfa413",
+        "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+        "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+        "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+        "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+      },
+      "logged_metrics_digest": "ea51269d2a90d206d530173ddf62fdb53b0d373f0aed1d9e64049ed788a0ee45",
+      "logged_rows": 2,
+      "stages": [
+        {
+          "stop_step": 20,
+          "process_wall_seconds": 3.124544699996477,
+          "trainer_elapsed_seconds": 0.8119999999908032,
+          "batching": {
+            "at": "2026-11-10T14:21:51.321205+00:00",
+            "backend": "cached",
+            "cache_bytes": 17694720,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "cuda-padded",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "auto",
+            "resumed": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "cpu",
+      "mismatched_fields": [],
+      "state_digests": {
+        "model": "9a663b6b3f0481278145cbc29f9d1a6c8ea211f1500ff5a29433bb8460ad7bdb",
+        "optimizer": "8f3fa0bb4edb218efbb3c008c72516257f590272e42570edbd9e33432ecfa413",
+        "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+        "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+        "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+        "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+      },
+      "logged_metrics_digest": "ea51269d2a90d206d530173ddf62fdb53b0d373f0aed1d9e64049ed788a0ee45",
+      "logged_rows": 2,
+      "stages": [
+        {
+          "stop_step": 20,
+          "process_wall_seconds": 3.1291333999979543,
+          "trainer_elapsed_seconds": 0.8119999999908032,
+          "batching": {
+            "at": "2026-11-10T14:21:54.425235+00:00",
+            "backend": "cached",
+            "cache_bytes": 9653592,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "cpu-packed",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "cpu",
+            "resumed": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "auto-budget-fallback",
+      "mismatched_fields": [],
+      "state_digests": {
+        "model": "9a663b6b3f0481278145cbc29f9d1a6c8ea211f1500ff5a29433bb8460ad7bdb",
+        "optimizer": "8f3fa0bb4edb218efbb3c008c72516257f590272e42570edbd9e33432ecfa413",
+        "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+        "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+        "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+        "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+      },
+      "logged_metrics_digest": "ea51269d2a90d206d530173ddf62fdb53b0d373f0aed1d9e64049ed788a0ee45",
+      "logged_rows": 2,
+      "stages": [
+        {
+          "stop_step": 20,
+          "process_wall_seconds": 3.171480100005283,
+          "trainer_elapsed_seconds": 0.7970000000059372,
+          "batching": {
+            "at": "2026-11-10T14:21:57.611809+00:00",
+            "backend": "cached",
+            "cache_bytes": 9653592,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 0,
+            "effective_placement": "cpu-packed",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "auto",
+            "resumed": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "auto-to-cpu",
+      "mismatched_fields": [],
+      "state_digests": {
+        "model": "9a663b6b3f0481278145cbc29f9d1a6c8ea211f1500ff5a29433bb8460ad7bdb",
+        "optimizer": "8f3fa0bb4edb218efbb3c008c72516257f590272e42570edbd9e33432ecfa413",
+        "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+        "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+        "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+        "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+      },
+      "logged_metrics_digest": "ea51269d2a90d206d530173ddf62fdb53b0d373f0aed1d9e64049ed788a0ee45",
+      "logged_rows": 2,
+      "stages": [
+        {
+          "stop_step": 7,
+          "process_wall_seconds": 2.993674799989094,
+          "trainer_elapsed_seconds": 0.6560000000026776,
+          "batching": {
+            "at": "2026-11-10T14:22:00.785399+00:00",
+            "backend": "cached",
+            "cache_bytes": 17694720,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "cuda-padded",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "auto",
+            "resumed": false
+          }
+        },
+        {
+          "stop_step": 20,
+          "process_wall_seconds": 3.0624378000065917,
+          "trainer_elapsed_seconds": 1.3739999999961583,
+          "batching": {
+            "at": "2026-11-10T14:22:03.723656+00:00",
+            "backend": "cached",
+            "cache_bytes": 9653592,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "cpu-packed",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "cpu",
+            "resumed": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "cpu-to-auto",
+      "mismatched_fields": [],
+      "state_digests": {
+        "model": "9a663b6b3f0481278145cbc29f9d1a6c8ea211f1500ff5a29433bb8460ad7bdb",
+        "optimizer": "8f3fa0bb4edb218efbb3c008c72516257f590272e42570edbd9e33432ecfa413",
+        "python_rng": "64577f610b0cbf73a838eb741c5ebcf66f34fd6d68775a3feb9febfbf54ffd62",
+        "numpy_rng": "316fd4f6cf961e2f02af60d2e80132e1c88f724959324657af72a021402a22dd",
+        "torch_rng": "495c66d482e5719734550577ddf7095ec2b26668c8697dae0cb0ea45af9d8e91",
+        "cuda_rng": "0ab76908187123aa838c5ed88eeff29da930cafc48e9a9f3350fb677140bc99a"
+      },
+      "logged_metrics_digest": "ea51269d2a90d206d530173ddf62fdb53b0d373f0aed1d9e64049ed788a0ee45",
+      "logged_rows": 2,
+      "stages": [
+        {
+          "stop_step": 7,
+          "process_wall_seconds": 2.963735199999064,
+          "trainer_elapsed_seconds": 0.6569999999919673,
+          "batching": {
+            "at": "2026-11-10T14:22:06.814039+00:00",
+            "backend": "cached",
+            "cache_bytes": 9653592,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "cpu-packed",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "cpu",
+            "resumed": false
+          }
+        },
+        {
+          "stop_step": 20,
+          "process_wall_seconds": 3.1023654000018723,
+          "trainer_elapsed_seconds": 1.3589999999967404,
+          "batching": {
+            "at": "2026-11-10T14:22:09.829020+00:00",
+            "backend": "cached",
+            "cache_bytes": 17694720,
+            "cpu_budget_bytes": 536870912,
+            "cuda_budget_bytes": 268435456,
+            "effective_placement": "cuda-padded",
+            "packed_bytes": 9653592,
+            "padded_bytes": 17694720,
+            "requested_placement": "auto",
+            "resumed": true
+          }
+        }
+      ]
+    }
+  ],
+  "all_checked_states_bitwise_equal": true
+}
