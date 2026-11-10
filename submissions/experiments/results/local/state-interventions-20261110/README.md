@@ -40,6 +40,10 @@
 
 [完整干预轨迹与面板](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/state-interventions-20261110.zip) 的 SHA-256 为 `6851cd5ee17f4d2dc4e8efd261b71ee1fcf4185c12a65558c437782e30007dbb`；它包含三 seed 的全部自然、重放和干预逐行输出、固定 panel、fresh 数据及离线复核所需的原始数据子集。[源码快照](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/local-validation-sources-20261110.zip) SHA-256 为 `7218c60467806ac9b4984a00ea209d2e55ab0744e0a35b1fec15f1fec2a9aff1`，包含本探针和 CPU 重判器。[逐文件清单](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/manifest-local-5060-validation-20261110.json) SHA-256 为 `7fb1837512341dadacdb97cc5d8678cb3c1dd877c0a57e454f0d75421a2ef1cf`，记录每个归档文件的字节数和哈希。命令元数据中的个人目录已替换，清单同时记录其原始文件哈希；逐行数据、panel 和模型字节未改。Release 说明给出解包后的离线重判命令；三份科学模型仍从既有 Release 下载，未重复上传。
 
+## 相关实验
+
+[research10 的 2D 状态干预与上下文范围分析](https://github.com/TianQijia/data8014-gp/blob/b7bbb544a41cb8b7309c3c6880e19b1330bf6159/docs/project-records/rq3-2d-state-intervention-20261110.md)使用相同的三个 checkpoint 和 fresh heldout 数据池，但另行选取了 **6,336 对**、覆盖 `t=1,2,3` 的面板，并在 research10 GPU 上运行；本实验使用本机 RTX 5060 上的 **1,152 行** `k=1` 面板。两项工作是相关的探索性分析，未新增独立训练；由于来自同一数据池，也不能把面板当作独立样本。
+
 ## 来源和复核
 
 模型文件来自私有 [paired-2d-conditions-20261110 Release](https://github.com/TianQijia/data8014-gp/releases/tag/paired-2d-conditions-20261110)。seed 102、103、104 checkpoint SHA-256 分别为 `d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc`、`490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd`、`3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539`。checkpoint 的 condition、seed、步数、配置、词表和训练来源均已核对；训练源码为 `d9f21d560cbfe7f10080b313c220ab800712de4e`，训练 source SHA 为 `24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260`。
