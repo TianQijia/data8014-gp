@@ -32,29 +32,26 @@ def decode(ids):
     return "".join(VOCAB[int(index)] for index in ids)
 
 
-def encode_record(record, condition):
-    """Encode a task record as input, label, loss-region and token-count fields."""
-    prompt = prompt_ids(record)
-    target, answer_start = target_ids(record, condition)
-    sequence = prompt + target
-    # Label at position i predicts sequence[i+1]. Never supervise the prompt.
-    regions = [0] * (len(prompt) - 1) + [1] * answer_start + [2] * (len(target) - answer_start)
-    return sequence[:-1], sequence[1:], regions, len(sequence)
-
-
 def collate(records, condition, device="cpu"):
-    encoded = [encode_record(record, condition) for record in records]
-    width = max(len(inputs) for inputs, _, _, _ in encoded)
+    encoded = []
+    for record in records:
+        prompt = prompt_ids(record)
+        target, answer_start = target_ids(record, condition)
+        sequence = prompt + target
+        # Label at position i predicts sequence[i+1]. Never supervise the prompt.
+        regions = [0] * (len(prompt) - 1) + [1] * answer_start + [2] * (len(target) - answer_start)
+        encoded.append((sequence, regions))
+    width = max(len(sequence) - 1 for sequence, _ in encoded)
     inputs = torch.full((len(records), width), PAD, dtype=torch.long, device=device)
     labels = torch.full_like(inputs, PAD)
     segments = torch.zeros_like(inputs)
     token_count = 0
-    for row, (row_inputs, row_labels, regions, count) in enumerate(encoded):
-        size = len(row_inputs)
-        inputs[row, :size] = torch.tensor(row_inputs, device=device)
-        labels[row, :size] = torch.tensor(row_labels, device=device)
+    for row, (sequence, regions) in enumerate(encoded):
+        size = len(sequence) - 1
+        inputs[row, :size] = torch.tensor(sequence[:-1], device=device)
+        labels[row, :size] = torch.tensor(sequence[1:], device=device)
         segments[row, :size] = torch.tensor(regions, device=device)
-        token_count += count  # Nonpadding input-plus-target, including markers/EOS.
+        token_count += len(sequence)  # Nonpadding input-plus-target, including markers/EOS.
     return inputs, labels, segments, token_count
 
 
