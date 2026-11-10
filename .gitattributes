@@ -6,3 +6,17 @@
 *.jpg binary
 *.pptx binary
 *.docx binary
+# Preserve the external advisor's verbatim reply, including source whitespace.
+submissions/experiments/results/research-loop/round-001/critique.response.md whitespace=-blank-at-eol
+submissions/experiments/results/research-loop/round-002/propose.response.md whitespace=-blank-at-eol
+
+# Preserve generated figure exports as hashed by their provenance files.
+submissions/figures/argon-round002-2d-replication/argon_round002_paired_replication.svg -text whitespace=-blank-at-eol
+submissions/figures/paired-2d-conditions-20261110/paired_2d_conditions.svg -text whitespace=-blank-at-eol
+submissions/figures/paired-2d-conditions-20261110/source_data.csv -text whitespace=cr-at-eol
+submissions/figures/paired-2d-conditions-20261110/results.md -text whitespace=cr-at-eol
+submissions/figures/paired-2d-c-relevance-20261110/*.svg -text whitespace=-blank-at-eol
+submissions/figures/paired-2d-c-relevance-20261110/*.csv -text whitespace=cr-at-eol
+submissions/figures/rq3-2d-context-scopes-20261110/*.svg -text whitespace=-blank-at-eol
+submissions/experiments/results/research10/rq3-2d-state-intervention-20261110/*.csv -text whitespace=cr-at-eol
+submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/*.csv -text whitespace=cr-at-eol

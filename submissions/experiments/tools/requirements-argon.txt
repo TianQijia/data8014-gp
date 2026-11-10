@@ -1,0 +1,3 @@
+# Separate reviewer tooling; not part of the frozen model-training environment.
+openai==1.79.0
+httpx==0.27.2

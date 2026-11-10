@@ -1,0 +1,81 @@
+{
+  "schema": "argon-shortcut-agreement-figure-v1",
+  "input": {
+    "reference": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement-with-2d.json",
+    "sha256": "2c62465322231edc12b57692da06fc04f11749a177538f866ac979e2a5f731ec"
+  },
+  "script_sha256": "4ca5da54d6bf9ac5547dbe70bb28df3f1a3298219833cc25e154a592358d7b40",
+  "csv_sha256": "bff9cb2126a0c8ea1fcf4e24131f3cc7f8fc97d0b5bdf09ebb1900043d17920f",
+  "width_mm": 183,
+  "height_mm": 95,
+  "raster_dpi": 600,
+  "raster_size_pixels": [
+    4322,
+    2244
+  ],
+  "svg_editable_text": true,
+  "pdf_fonttype": 42,
+  "tiff_compression": "tiff_lzw",
+  "text_bounds_check": "passed",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "models": [
+    {
+      "variant": "learned_absolute",
+      "seed": 101,
+      "condition": "state",
+      "training_steps": 30000,
+      "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "checkpoint_sha256": "1765be2547b0997430dbef554d537a88aac70cbcaaea10f60afbe0b9c70220fb",
+      "result_sha256": "11da0158d6cd702c4ee3e1e57e5f5eca9af37c02d8c3bc6e2b85c402ca58460b"
+    },
+    {
+      "variant": "rope_relative_bias",
+      "seed": 101,
+      "condition": "state",
+      "training_steps": 30000,
+      "source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+      "source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+      "checkpoint_sha256": "4c0d492c299494a685667b217f685d5a77be44153fa15728db61a1dba721f213",
+      "result_sha256": "1881c2ab0b08c82f2c383dca2dffd1c57e58ed679c9d794450c5a5f34603f6dc"
+    },
+    {
+      "variant": "segment_reset_2d",
+      "seed": 101,
+      "condition": "state",
+      "training_steps": 30000,
+      "source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+      "source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+      "checkpoint_sha256": "742cbf38704072c63413fb2041d0803393d1717cfd958fefbe3354fa84d4f281",
+      "result_sha256": "34f71bae7e46a78f8f8efaee4eae1b819af614705beb9b8fa068d971706cd37d"
+    }
+  ],
+  "statistics": {
+    "models_per_encoding": 1,
+    "error_bars": "none",
+    "tests": "none",
+    "agreement_denominator": "oracle != gold AND model answer wrong; original weights; invalid output retained as nonmatch",
+    "first_state_metric": "Exact first-state content, not conditioned on EOS; endpoint retains original EOS/final-answer scoring."
+  },
+  "scope": "Exploratory saved-output agreement. Compatibility with a specific wrong oracle does not identify an internal mechanism; no all-RoPE or population-seed claim.",
+  "outputs": {
+    "argon_shortcut_agreement.svg": {
+      "bytes": 26279,
+      "sha256": "4693471f6b35c1b04a20e2afb74d296f0cdb030b8f016acea19efbce7cc13595"
+    },
+    "argon_shortcut_agreement.pdf": {
+      "bytes": 55071,
+      "sha256": "f70eaaef0d01c640a396d452df2746d27de1461b5237ca76bf460a7a78ebcaa8"
+    },
+    "argon_shortcut_agreement.png": {
+      "bytes": 468961,
+      "sha256": "f390822e2dec43e6c65ab0e9395ccfeb17db729da4b5d8484e4a8826b447e90d"
+    },
+    "argon_shortcut_agreement.tiff": {
+      "bytes": 749590,
+      "sha256": "7d7d942eb62ca6127bc2eddcc80124cec5b84ef0d331e0773d1c37494f706321"
+    }
+  }
+}

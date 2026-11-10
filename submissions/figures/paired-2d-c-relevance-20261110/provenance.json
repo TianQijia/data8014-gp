@@ -1,0 +1,19 @@
+{
+  "source_sha256": "403830b1c9a38e368021d41e5ca2a1694787ddca69782264072d9b7ac503ad1e",
+  "script_sha256": "9c1842090578a5d1dfd7fa4f62f06e4ef70898d54fcae08a2a00cce256a46c4f",
+  "dimensions_mm": [
+    183,
+    153
+  ],
+  "raster_dpi": 600,
+  "matplotlib_version": "3.9.2",
+  "outputs_sha256": {
+    "strata.csv": "28d675d18fae097b18915f77c19c1491beeab299ec53ecb0bbfd85b83bf2cd29",
+    "oracle_errors.csv": "3572da8552e29cb474436dc69209bf1d4abafc95261d09c08724f88bac87d368",
+    "results.md": "aef9e93bce895499b4975203cbc774b00546d2e41ef26a1a7c447911792d12cb",
+    "c_relevance.svg": "3624c890236db0d3676d79784110f6a289a63cdc626e9ef305fadd9068f8a0d0",
+    "c_relevance.pdf": "00fd55b541dcd5cf8a43f28c3aa8cea04ac93991c9a3953d1b7bcbdf7e137a53",
+    "c_relevance.png": "c62513bc7217312474ce959c221436c4f3ba858722ac08f638eab45ba06a2485",
+    "c_relevance.tiff": "b41e9e231d3a9cc9bfeb0fca0e65fedeeccb1046ebd7e1194cd897be0d883664"
+  }
+}

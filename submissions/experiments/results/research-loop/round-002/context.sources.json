@@ -1,0 +1,90 @@
+{
+  "schema": "argon-context-sources-v1",
+  "git_revision": "7aa8b655b7226c2fc7067a1e68d188c7d46f23cc",
+  "builder_sha256_lf": "98626ac0f4a15d80ce1386432bacc3acb760e19877c637578dfe45080ada681a",
+  "context_sha256": "c15bce815b86b85ca222ef7cba9e529e9b28fab9cb664abe176d6913627e622f",
+  "characters": 29113,
+  "sharing_scope": "Curated, source-bound task specifications, aggregate results, and reviewed minimal code excerpts only; no credentials, server identities, checkpoints, raw datasets, or arbitrary repository traversal.",
+  "sources": {
+    "protocol": {
+      "path": "configs/argon-research-loop.json",
+      "sha256": "bcebd9c25139ae3ca4b18e03777dde45addf09b9d53ccfd59599d7b9734f0e6f",
+      "bytes": 866
+    },
+    "model_config": {
+      "path": "configs/formal-30000-candidate.json",
+      "sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+      "bytes": 333
+    },
+    "freeze": {
+      "path": "docs/project-records/formal-freeze.json",
+      "sha256": "32c7ec23cc1bec7afe5c3956f4eb9c1ac7b015cc919dccb9b0b9f21e0be10622",
+      "bytes": 2915
+    },
+    "formal": {
+      "path": "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json",
+      "sha256": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+      "bytes": 3278
+    },
+    "posthoc_a": {
+      "path": "submissions/experiments/results/cloud/posthoc/posthoc-a-shareable-summary-v1.json",
+      "sha256": "427357c7cdf065f7fadec710e5e6147fcb661068ebbe6df8ab5378ce0bfe60b1",
+      "bytes": 214102
+    },
+    "posthoc_b": {
+      "path": "submissions/experiments/results/cloud/posthoc/posthoc-b-aggregate-09aa685-v1.json",
+      "sha256": "3a3264ec9e42bde8cbdbeccf7057ca8a9471d03caa41cb0eddd91e0543cf4d8c",
+      "bytes": 181778
+    },
+    "diagnostic": {
+      "path": "submissions/experiments/results/research10/argon-loop-20261110-diagnostic.json",
+      "sha256": "af77348c89954ed7969276f2ec3be39a43bcce54d9d5646523cb71166d5f0069",
+      "bytes": 37367
+    },
+    "stream": {
+      "path": "submissions/experiments/results/research10/state-seed-stream-stopped-20261110/status.json",
+      "sha256": "99f0be5877b466b1974d2563b4c9b3a6291c87c9dd85174f22e7b1f1a5c94239",
+      "bytes": 1886
+    },
+    "baseline": {
+      "path": "submissions/experiments/results/research10/state-position-encoding-20261110/learned_absolute.json",
+      "sha256": "11da0158d6cd702c4ee3e1e57e5f5eca9af37c02d8c3bc6e2b85c402ca58460b",
+      "bytes": 4767
+    },
+    "rope": {
+      "path": "submissions/experiments/results/research10/state-position-encoding-20261110/rope_relative_bias.json",
+      "sha256": "1881c2ab0b08c82f2c383dca2dffd1c57e58ed679c9d794450c5a5f34603f6dc",
+      "bytes": 4758
+    },
+    "live_pe": {
+      "path": "runs/state-position-encoding-20261110/status.json",
+      "sha256": "b1bc20b953df6d72566267ea7e0d83790ead25eb63555306d9bb0ba1e2612370",
+      "bytes": 1556
+    },
+    "shortcuts": {
+      "path": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement.json",
+      "sha256": "590444f9df6a86813c562005abb8b412a03592e2d34893b06c5e325097f09d37",
+      "bytes": 138304
+    },
+    "shortcuts_with_2d": {
+      "path": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement-with-2d.json",
+      "sha256": "2c62465322231edc12b57692da06fc04f11749a177538f866ac979e2a5f731ec",
+      "bytes": 202312
+    },
+    "round001": {
+      "path": "submissions/experiments/results/research-loop/round-001/round-state.json",
+      "sha256": "84a35fd6e396bb5e44609ddfe2b349506a793cb7fed9ac80904721fb612f6801",
+      "bytes": 4732
+    },
+    "segment": {
+      "path": "submissions/experiments/results/research10/state-position-encoding-20261110/segment_reset_2d.json",
+      "sha256": "34f71bae7e46a78f8f8efaee4eae1b819af614705beb9b8fa068d971706cd37d",
+      "bytes": 4726
+    },
+    "task": {
+      "path": "src/data8014/task.py",
+      "sha256": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955",
+      "sha256_lf": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955"
+    }
+  }
+}

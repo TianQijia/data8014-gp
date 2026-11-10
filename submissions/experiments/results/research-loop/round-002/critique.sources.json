@@ -1,0 +1,17 @@
+{
+  "schema": "argon-critique-sources-v1",
+  "sources": {
+    "context.md": "c15bce815b86b85ca222ef7cba9e529e9b28fab9cb664abe176d6913627e622f",
+    "feedback.md": "a1fc6322cb36e64a7aad620fd531cf4c9d3e6d8cf528c7e684e568f2672635ab",
+    "propose.response.md": "a60467abba5f0ef874948a9084fbf6b4609ef3a7b5eb4c8c96f900e0ac7a61e0",
+    "generation-audit.json": "16ce5b7ea7bf9ef79cedd3f6f398e6c24f7a8855e3a89af0f885983712560cab",
+    "v2-preflight.ready.json": "4e5ce5ab139cfafa7d5e821320203cf046fba3742256bf42c0960042597e5077",
+    "v2-baseline-token-preflight.json": "bd16e4356021a7cfcc6e441ff232d0e6d331a34d2e3fc8c4e0513878f58eea04",
+    "fresh-panel-manifest.json": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+    "replication-results.json": "6ccabcab03a300ac3c799d23c6bceae326bced904efc89a0f0de58edc744cbdc",
+    "critique.context.md": "1d71d08ffc757a92c3288acbf0c6f2d04ddab7c98909640f2447968ce53010b1",
+    "critique.feedback.md": "b2ce9aed1d9f0a8c7b5a24231a82a4db793772cb524fb7703d0a4e7a43349e1e"
+  },
+  "protocol_sha256": "07dd8e6b45ee0e253e114fade585c7c76136a0dc0156bb277deedf504302f182",
+  "independent_fresh_acceptance_sha256": "1806a5dd1d83d7b84e185460909f0b4c976938676f758a175555e8b9f0890792"
+}

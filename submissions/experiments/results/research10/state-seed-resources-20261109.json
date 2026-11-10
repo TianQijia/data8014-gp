@@ -1,0 +1,221 @@
+{
+  "schema": "state-seed-resources-v1",
+  "execution_platform": "research10",
+  "date": "2026-11-09",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "driver_version": "550.54.15",
+  "gpu_index": 2,
+  "gpu_count_limit": 1,
+  "selected_training_concurrency": 1,
+  "nice_value": 10,
+  "io_priority": "best-effort class 2 level 7",
+  "contention_check_interval_seconds": 5,
+  "contention_policy": "Start after seven consecutive idle observations; stop only owned job trees on foreign compute PID or resource-query failure. Cooperative detection, not reservation.",
+  "benchmark": {
+    "peak_memory_unit": "bytes",
+    "repetitions": 2,
+    "measured_steps_per_worker": 300,
+    "warmup_steps_per_worker": 50,
+    "workers_per_equal_work_comparison": 2,
+    "full_short_job_wall_speedup_two_vs_one": 1.0519021951753567,
+    "equal_steady_work_speedup_two_vs_one": 0.9084972062437636,
+    "decision": "Two processes require >5% equal-work steady-throughput gain and no full-wall regression.",
+    "observations": [
+      {
+        "repeat": 0,
+        "concurrency": 1,
+        "total_steps": 600,
+        "total_wall_seconds": 32.71296058315784,
+        "workers": [
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 10.433283060789108,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          },
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 10.282992804422975,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          }
+        ]
+      },
+      {
+        "repeat": 0,
+        "concurrency": 2,
+        "total_steps": 600,
+        "total_wall_seconds": 31.22970885783434,
+        "workers": [
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 22.952631830237806,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          },
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 22.897151335142553,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "concurrency": 1,
+        "total_steps": 600,
+        "total_wall_seconds": 32.90523443557322,
+        "workers": [
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 10.589805396273732,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          },
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 10.362704039551318,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "concurrency": 2,
+        "total_steps": 600,
+        "total_wall_seconds": 31.150800774805248,
+        "workers": [
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 22.91298560332507,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          },
+          {
+            "steps": 300,
+            "warmup_steps": 50,
+            "seconds": 22.850769178010523,
+            "peak_allocated": 295364096,
+            "peak_reserved": 352321536
+          }
+        ]
+      }
+    ]
+  },
+  "training_runs": [
+    {
+      "seed": 41,
+      "step": 30000,
+      "status": "completed",
+      "training_elapsed_seconds": 1160.7361364196986,
+      "training_window_start_utc": "2026-11-09T11:43:59.643933+00:00",
+      "training_window_end_utc": "2026-11-09T12:03:20.470779+00:00",
+      "device_samples": 220,
+      "sample_mean_gpu_utilization_percent": 18.240909090909092,
+      "sample_min_gpu_utilization_percent": 3,
+      "sample_max_gpu_utilization_percent": 25,
+      "sample_max_device_memory_mib": 671,
+      "foreign_compute_pid_samples": 0,
+      "cpu_affinity_requested": "54,55,56,60",
+      "configured_torch_threads": 4,
+      "run_metadata_sha256": "6c6a24243a6c58490dde288c08190b4b2e0aa9fcec9633b0c86377bb2b1be978",
+      "final_status_sha256": "bee9c04fe332bc172a9ed9839017ec0ed19d16d7c8daa558561499aab247007a"
+    },
+    {
+      "seed": 53,
+      "step": 30000,
+      "status": "completed",
+      "training_elapsed_seconds": 1095.1392735904083,
+      "training_window_start_utc": "2026-11-09T12:04:20.631386+00:00",
+      "training_window_end_utc": "2026-11-09T12:22:35.857594+00:00",
+      "device_samples": 208,
+      "sample_mean_gpu_utilization_percent": 19.71153846153846,
+      "sample_min_gpu_utilization_percent": 11,
+      "sample_max_gpu_utilization_percent": 25,
+      "sample_max_device_memory_mib": 671,
+      "foreign_compute_pid_samples": 0,
+      "cpu_affinity_requested": "54,55,56,60",
+      "configured_torch_threads": 4,
+      "run_metadata_sha256": "10154d5652c1a4cdf284e435602657deec8368bd6e7abaade88fef9407336145",
+      "final_status_sha256": "a2700833d4777a7c71bfc1d393fbca824a6fc1c1b8ffbd85c1e965aa4bc3a89b"
+    },
+    {
+      "seed": 67,
+      "step": 30000,
+      "status": "completed",
+      "training_elapsed_seconds": 1098.4136630892754,
+      "training_window_start_utc": "2026-11-09T12:23:38.420334+00:00",
+      "training_window_end_utc": "2026-11-09T12:41:56.917685+00:00",
+      "device_samples": 208,
+      "sample_mean_gpu_utilization_percent": 19.346153846153847,
+      "sample_min_gpu_utilization_percent": 7,
+      "sample_max_gpu_utilization_percent": 23,
+      "sample_max_device_memory_mib": 671,
+      "foreign_compute_pid_samples": 0,
+      "cpu_affinity_requested": "54,55,56,60",
+      "configured_torch_threads": 4,
+      "run_metadata_sha256": "b752cc52d64ba1c0cde0b2e88957e3b79b9a40fb0480215129eec78160ba32ce",
+      "final_status_sha256": "fdd4f14b13929b80e6eb7e5b24c7a4c2ca09c3a26ff4b73061f138fa39e63cca"
+    }
+  ],
+  "training_elapsed_seconds_sum": 3354.289073099382,
+  "all_controller_device_samples": 784,
+  "foreign_pid_observations": 0,
+  "environment_review": "All three run metadata records checked against frozen source/config/data identity and common software; GPU model/driver checked against captured node inventory, separately from metric-only gate.",
+  "controller_log_sha256": "745ea21281ac078515641488f20bb2b6305fff03844d5ef05e5bd762e5fb70e6",
+  "benchmark_report_sha256": "88f05e9484c9c38b5a5022da1f652920a07a2e8e18290e1cb3cc0e1051acf238",
+  "environment_inventory_sha256": "3328d222a127ab572c115db161113a35318225eb6520be3b2fc322f360392d68",
+  "results_summary_sha256": "9ee2d94d4d72db277c6c14b1b2f918d5e35643844418cc8f3095939837c359a4",
+  "backup_verification": {
+    "archive_sha256": "8e5cdef04b339973589396769575f82412e2cb44a7f19e7756ce17c59389af1b",
+    "archive_bytes": 80841229,
+    "verified_members": 159,
+    "indexed_source_files": 158,
+    "checkpoints_verified": 3,
+    "test_rows_rescored": 119232,
+    "answer_label_mismatches": 0,
+    "scores": {
+      "41_seen": {
+        "rows": 24192,
+        "em": 0.9995197563014403
+      },
+      "41_heldout": {
+        "rows": 15552,
+        "em": 0.8314163773148148
+      },
+      "53_seen": {
+        "rows": 24192,
+        "em": 0.9981835133744856
+      },
+      "53_heldout": {
+        "rows": 15552,
+        "em": 0.4983603395061728
+      },
+      "67_seen": {
+        "rows": 24192,
+        "em": 0.9944139017489712
+      },
+      "67_heldout": {
+        "rows": 15552,
+        "em": 0.6440851658950617
+      }
+    },
+    "scope": "Member bytes and checkpoint identity verified without deserializing weights. Final answers rescored from saved State outputs using original segment-count/EOS/exact-answer rule; no model execution or new training."
+  },
+  "release_uploaded": false,
+  "limitations": [
+    "Device point samples in recorded training windows; sample maximum is not a full-run peak, and sample mean is not FLOP efficiency.",
+    "CPU affinity, threads and priority are execution settings; CPU utilization was not continuously measured.",
+    "Polling cannot guarantee machine-level exclusivity.",
+    "Historical H100 and new RTX3090 environments differ; pooled seed dispersion is descriptive."
+  ]
+}

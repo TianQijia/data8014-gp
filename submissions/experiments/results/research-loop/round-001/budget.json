@@ -1,0 +1,28 @@
+{
+  "calls": [
+    {
+      "charge_status": "unknown_reservation_retained",
+      "completed_at": "2026-11-09T18:52:37.772148+00:00",
+      "credential_source": "file",
+      "error_class": "APITimeoutError",
+      "http_status": null,
+      "number": 1,
+      "phase": "propose",
+      "request_sha256": "5550dcb6faec278e22f6fea9ca82e850dd83276b2e8b1c7309df322948ecf0ff",
+      "reserved_at": "2026-11-09T18:49:32.923170+00:00",
+      "status": "request_failed"
+    },
+    {
+      "charge_status": "provider_response_received",
+      "completed_at": "2026-11-09T18:55:15.083034+00:00",
+      "credential_source": "file",
+      "number": 2,
+      "phase": "critique",
+      "request_sha256": "657f3c1fc8ee5d6c7adb3c1cfd9453776d8ed0d4ef103bea1fd21db54eb747b3",
+      "reserved_at": "2026-11-09T18:54:22.923765+00:00",
+      "status": "completed"
+    }
+  ],
+  "round": "001",
+  "schema": "argon-round-budget-v1"
+}

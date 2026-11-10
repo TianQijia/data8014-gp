@@ -1,0 +1,71 @@
+{
+  "schema": "argon-shortcut-agreement-figure-v1",
+  "input": {
+    "reference": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement.json",
+    "sha256": "590444f9df6a86813c562005abb8b412a03592e2d34893b06c5e325097f09d37"
+  },
+  "script_sha256": "73915b7f02af17825d89ff066b7649d79133b61bd56d140fef309a6f20a6a633",
+  "csv_sha256": "059fa420c314c1a0b782a95bfbe64e04b9ff658119797e45948842ebd5aadc9e",
+  "width_mm": 183,
+  "height_mm": 95,
+  "raster_dpi": 600,
+  "raster_size_pixels": [
+    4322,
+    2244
+  ],
+  "svg_editable_text": true,
+  "pdf_fonttype": 42,
+  "tiff_compression": "tiff_lzw",
+  "text_bounds_check": "passed",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "models": [
+    {
+      "variant": "learned_absolute",
+      "seed": 101,
+      "condition": "state",
+      "training_steps": 30000,
+      "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "checkpoint_sha256": "1765be2547b0997430dbef554d537a88aac70cbcaaea10f60afbe0b9c70220fb",
+      "result_sha256": "11da0158d6cd702c4ee3e1e57e5f5eca9af37c02d8c3bc6e2b85c402ca58460b"
+    },
+    {
+      "variant": "rope_relative_bias",
+      "seed": 101,
+      "condition": "state",
+      "training_steps": 30000,
+      "source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+      "source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+      "checkpoint_sha256": "4c0d492c299494a685667b217f685d5a77be44153fa15728db61a1dba721f213",
+      "result_sha256": "1881c2ab0b08c82f2c383dca2dffd1c57e58ed679c9d794450c5a5f34603f6dc"
+    }
+  ],
+  "statistics": {
+    "models_per_encoding": 1,
+    "error_bars": "none",
+    "tests": "none",
+    "agreement_denominator": "oracle != gold AND model answer wrong; original weights; invalid output retained as nonmatch",
+    "first_state_metric": "Exact first-state content, not conditioned on EOS; endpoint retains original EOS/final-answer scoring."
+  },
+  "scope": "Exploratory saved-output agreement. Compatibility with a specific wrong oracle does not identify an internal mechanism; no all-RoPE or population-seed claim.",
+  "outputs": {
+    "argon_shortcut_agreement.svg": {
+      "bytes": 21729,
+      "sha256": "c5b8ea20e1965e849ac1f82a0a6248d40ec47ba76b2141aec5fd88f26f80e554"
+    },
+    "argon_shortcut_agreement.pdf": {
+      "bytes": 53638,
+      "sha256": "9e73be9aef3d7aeaacf491487d5fdd3fed54409c5d9a55041fb4f24ecfc57990"
+    },
+    "argon_shortcut_agreement.png": {
+      "bytes": 429798,
+      "sha256": "8c508f1bc6688aaf9bc5cd0f17d71d13accc89c637232699831feefab800915b"
+    },
+    "argon_shortcut_agreement.tiff": {
+      "bytes": 703524,
+      "sha256": "405b2c0aa3fe6b8c5e85750cf9f4a9b00df41bbd80dfd1f452be9419704d75dd"
+    }
+  }
+}

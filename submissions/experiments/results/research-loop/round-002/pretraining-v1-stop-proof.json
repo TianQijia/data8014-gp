@@ -1,0 +1,12 @@
+{
+  "schema": "position-replication-pretraining-supersession-v1",
+  "status": "stopped_before_any_training",
+  "stop_present": true,
+  "reserved_seeds": [],
+  "launched_seeds": [],
+  "tmux_alive": false,
+  "checkpoints": [],
+  "progress_status": "stopped",
+  "protocol_sha256": "41d0340fed80a8074399bd8c8e9299385f4c1fb9972d65c9d7a8af7cf41ae1c0",
+  "reason": "Correct token accounting to each fixed seed baseline; old root remains stopped permanently."
+}

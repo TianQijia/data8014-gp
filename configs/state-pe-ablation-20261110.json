@@ -1,0 +1,38 @@
+{
+  "schema": "state-pe-ablation-protocol-v1",
+  "condition": "state",
+  "seed": 101,
+  "seed_selection": "First prespecified seed in the continuous batch; no search over seeds for this ablation.",
+  "max_steps": 30000,
+  "variants": [
+    "rope_relative_bias",
+    "segment_reset_2d"
+  ],
+  "baseline": {
+    "variant": "learned_absolute",
+    "reuse": "Verified completed continuous-batch seed 101, same RTX3090 runtime and F0 training settings",
+    "result_sha256": "82f8247422105356ae6ea3206f4bf90b25d7cf28e26628971e241c704d2a92dd",
+    "archive_sha256": "e8527633f805985f274ab6bd2424e60d53c87e1aa966e946aab62966fc00946d",
+    "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+    "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+  },
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "runtime": {
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "numpy": "2.2.6",
+    "tqdm": "4.67.1",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "driver": "550.54.15"
+  },
+  "concurrency": 1,
+  "training_budget_seconds": 21600,
+  "minimum_free_before_seed_bytes": 4294967296,
+  "minimum_free_active_bytes": 2147483648,
+  "minimum_free_inodes": 10000,
+  "maximum_stage_failures": 3,
+  "allow_nonpassing_seen": true,
+  "stop_on_test_scores": false,
+  "interpretation": "Exploratory single-seed architecture ablation; point differences only, no seed variability inference and no change to F0 conclusions. RoPE theta=100 is a prespecified short-context heuristic, not a tuned optimum."
+}

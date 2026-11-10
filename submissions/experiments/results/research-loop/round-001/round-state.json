@@ -1,0 +1,115 @@
+{
+  "schema": "argon-research-round-v1",
+  "round": "001",
+  "status": "diagnostic_round_reviewed_existing_pe_complete",
+  "iteration_origin": "User-supplied historical Argon advice -> verified CPU tests -> new Argon critique -> local review and saved-output diagnostic",
+  "api_attempts_reserved": 2,
+  "api_successful_responses": 1,
+  "api_failed_attempts": 1,
+  "api_budget_exhausted": true,
+  "first_failure_charge_unknown": true,
+  "requested_model": "[j]gemini-4-argon-high",
+  "provider_reported_model": "gemini-4-argon",
+  "backend_identity_verified": false,
+  "successful_response_usage": {
+    "completion_tokens": 3511,
+    "prompt_tokens": 9359,
+    "total_tokens": 12870
+  },
+  "max_new_training_runs": 3,
+  "new_training_runs_started": 0,
+  "new_training_runs_remaining": 3,
+  "frozen_f0_preserved": true,
+  "stopped_seed_stream_restart_forbidden": true,
+  "experiments": [
+    {
+      "id": "R001-E01",
+      "kind": "offline_exact_data_audit",
+      "status": "completed",
+      "result": "submissions/experiments/results/research10/argon-loop-20261110-diagnostic.json"
+    },
+    {
+      "id": "R001-E02",
+      "kind": "offline_saved_output_agreement",
+      "status": "completed",
+      "result": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement.json",
+      "scope": "Two State models at seed101; no F0 Direct/Filler raw-output audit claimed"
+    },
+    {
+      "id": "R001-E03",
+      "kind": "existing_position_ablation",
+      "status": "completed",
+      "new_training_runs_charged_to_this_loop": 0,
+      "result": "submissions/experiments/results/research10/state-position-encoding-20261110/segment_reset_2d.json",
+      "saved_output_diagnostic": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement-with-2d.json"
+    }
+  ],
+  "next_actions": [
+    "Finite existing-PE follow-up is complete after figure and archive QA; no additional API calls or training were launched.",
+    "Before using up to three optional new trainings, freeze a matched, single-factor follow-up design; current one-seed evidence motivates replication of segment-reset 2D.",
+    "Use an independently frozen unread confirmation set for confirmatory claims; original held-out remains exploratory.",
+    "Never restart the stopped seed stream or rewrite frozen F0 results."
+  ],
+  "files": {
+    "context.md": {
+      "bytes": 19971,
+      "sha256": "e9c22bcd06953f047ca963ca689d73d28dccb8d3cb4946a55717f17bd1647c3a"
+    },
+    "context.sources.json": {
+      "bytes": 3161,
+      "sha256": "79f35d017f1d4e7f591b0105cd6ac9f74b005d5e8032424d9d0566ef206ab891"
+    },
+    "config-at-propose.json": {
+      "bytes": 866,
+      "sha256": "2703807bf5c831b537e1a9101ecb1bfc1a91b2136290af9578eada727167ea5e"
+    },
+    "propose.request.json": {
+      "bytes": 23599,
+      "sha256": "5550dcb6faec278e22f6fea9ca82e850dd83276b2e8b1c7309df322948ecf0ff"
+    },
+    "propose.status.json": {
+      "bytes": 406,
+      "sha256": "fd84f9588f495c4249419b1aa6758de3836fa319b72fd3da864205959681ce20"
+    },
+    "critique.request.json": {
+      "bytes": 28633,
+      "sha256": "657f3c1fc8ee5d6c7adb3c1cfd9453776d8ed0d4ef103bea1fd21db54eb747b3"
+    },
+    "critique.response.json": {
+      "bytes": 13988,
+      "sha256": "e8040a0ceb36fa0b9cd3eaf0f10cdc77a9f67a45ab7fe08e48f4be145d312f04"
+    },
+    "critique.response.md": {
+      "bytes": 13103,
+      "sha256": "65f45f4f483c58d5b4636b73e90648ecb505ec9880807575f6b1341d1d9cba66"
+    },
+    "critique.status.json": {
+      "bytes": 341,
+      "sha256": "574574f2e2ccf7dffe43c5ff7547810fdb2cf830f711456b49d4b5335a858979"
+    },
+    "feedback.md": {
+      "bytes": 4893,
+      "sha256": "670c9ff65b2e163c8a5452ca221d003bdeb1fb5d3374e702d0570939ede2ee8c"
+    },
+    "budget.json": {
+      "bytes": 912,
+      "sha256": "6edcbeaf47f2440ba14d6bc30284053f7c0f071f72fcf5270428b0d9b7c437e1"
+    },
+    "codex-review.md": {
+      "bytes": 5982,
+      "sha256": "0de50f8d7fe69800a3f43c10dc903a940cd8adadc7b2a4a36bfd59eeddc76c49"
+    }
+  },
+  "final_observations": {
+    "segment_reset_2d": {
+      "test_seen_em": 0.9999437371399177,
+      "test_heldout_em": 0.9985532407407407,
+      "heldout_delta_pp": 36.09905478395061,
+      "seen_gate_pass": true,
+      "first_state_content_correct_rate": 0.9996383101851851,
+      "all_state_content_correct_rate": 0.9984085648148148
+    },
+    "saved_outputs_rescored_three_models": 119232,
+    "interpretation": "Strong improvement for the tested implementation at seed101; not proof of seed stability or a specific circuit. Error-conditional oracle denominators differ substantially."
+  }
+}

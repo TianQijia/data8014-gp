@@ -1,0 +1,83 @@
+{
+  "schema": "seed-condition-figure-v2",
+  "input_reference": "submissions/experiments/results/research10/state-seeds-20261109.json",
+  "input_sha256": "9ee2d94d4d72db277c6c14b1b2f918d5e35643844418cc8f3095939837c359a4",
+  "script_sha256": "75eb2776f81645069e3ae540b0fae3910d8df459555b4feadd36742f9da44a54",
+  "formal_input_reference": "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json",
+  "formal_input_sha256": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+  "models_plotted": 12,
+  "condition_counts": {
+    "direct": 3,
+    "state": 6,
+    "filler": 3
+  },
+  "missing_controls": "Direct and Filler were not trained for seeds 41, 53, 67; no imputation.",
+  "csv_sha256": "cea287654e6a0bd733a272167a7d422c116a5afc29c15ddc991de7caa1372022",
+  "backend": "Python/matplotlib Agg",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "font_family_requested": "Arial",
+  "font_family_resolved": "Arial",
+  "width_mm": 183.0,
+  "height_mm": 101.0,
+  "raster_dpi": 600,
+  "raster_size_pixels": [
+    4322,
+    2385
+  ],
+  "tiff_compression": "tiff_lzw",
+  "svg_editable_text": true,
+  "pdf_fonttype": 42,
+  "text_bounds_check": "passed",
+  "statistics": {
+    "historical_f0": {
+      "direct": {
+        "n": 3,
+        "heldout_mean_percent": 46.71987525720158,
+        "heldout_sample_sd_pp": 6.563986062596852,
+        "heldout_range_pp": 12.921971450617228
+      },
+      "state": {
+        "n": 3,
+        "heldout_mean_percent": 51.86109503600822,
+        "heldout_sample_sd_pp": 24.541298806453625,
+        "heldout_range_pp": 45.93340084876536
+      },
+      "filler": {
+        "n": 3,
+        "heldout_mean_percent": 51.849440586419696,
+        "heldout_sample_sd_pp": 7.4970322671537835,
+        "heldout_range_pp": 13.460889274691318
+      }
+    },
+    "new_research10": {
+      "state": {
+        "n": 3,
+        "heldout_mean_percent": 65.79539609053498,
+        "heldout_sample_sd_pp": 16.696059021959627,
+        "heldout_range_pp": 33.3056037808642
+      }
+    }
+  },
+  "error_bars": "none; each marker is one independently trained model",
+  "cross_batch_pooling": false,
+  "outputs": {
+    "state_seed_sensitivity.svg": {
+      "bytes": 25677,
+      "sha256": "c171488e0c01b0436350b8be643ddcb011857f62ab4fbb6136f407f41319380d"
+    },
+    "state_seed_sensitivity.pdf": {
+      "bytes": 51452,
+      "sha256": "c79a6d1a3ce367617d15462447dbbb069718710efd60f981e90071ab41b4c1cf"
+    },
+    "state_seed_sensitivity.png": {
+      "bytes": 366415,
+      "sha256": "910a71d662e22fd99f62f223f17c398aff487e73362e3952cf1731f082e455ab"
+    },
+    "state_seed_sensitivity.tiff": {
+      "bytes": 698204,
+      "sha256": "f113bf66cabd63c4ddfd2118300ea5ac38054a708d02717eb061bca0e144dbd6"
+    }
+  }
+}

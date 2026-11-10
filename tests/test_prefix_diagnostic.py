@@ -271,8 +271,13 @@ def test_pair_summary_uses_same_eligible_weight_and_reports_recovery():
     assert summary["by_program_length"]["2"]["oracle_em"] == 1
 
 
-def test_frozen_inference_sources_are_unchanged():
-    verify_core_code()
+def test_frozen_inference_guard_rejects_experimental_position_encoding_model():
+    # The original model.py SHA-256 remains pinned in CORE_BLOBS to
+    # 410dd04f19fb621703113e38461e63b06f0fbd54b42980c1c7d8e9feda9114ff.
+    # This checkout deliberately adds PE variants; historical prefix diagnostics
+    # must use the frozen checkout, and must refuse this experimental model.
+    with pytest.raises(ValueError, match=r"Frozen inference/scoring source differs: model\.py"):
+        verify_core_code()
 
 
 def test_independent_attempts_reuse_verified_natural_and_never_overwrite(tmp_path):

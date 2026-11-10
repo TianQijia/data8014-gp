@@ -1,0 +1,22 @@
+{
+  "schema": "state-position-resource-amendment-preflight-v1",
+  "recorded_at": "2026-11-10T07:56:04.552006+00:00",
+  "resource_policy_reference": "configs/state-position-replication-resources-20261110.json",
+  "resource_policy_sha256": "7da455398ab94c5c5892b843d81f111aed51ab49453d8e752d7e6c1898e9a8ce",
+  "training_protocol_sha256": "07dd8e6b45ee0e253e114fade585c7c76136a0dc0156bb277deedf504302f182",
+  "helper_sha256": {
+    "run_shared_position_replication.py": "8e68000280b749d42557da067918df0f751d534c5b7493b84d019f19d445248d",
+    "shared_gpu_resources.py": "220de9438d1a21dc05acf96834c4d1a176d95285f91162eabbe2f3fc4fce9923",
+    "handoff_replication_resources.py": "0aa576d1bf1c10df3ae8e0b7e6af7bfea124246e18146d1731f216ebecd5f946"
+  },
+  "remote_telemetry_device_count": 8,
+  "remote_process_sampling_verified": true,
+  "handoff_session_submitted": true,
+  "handoff_boundary_at_submission": "defer_active_training",
+  "old_training_controller_untouched_at_submission": true,
+  "startup_script_sha256": "bf20dcfd176b00f7e7a06a158930cf503ce2b79c8d02f7f0935430a0090e48d8",
+  "scientific_protocol_changed": false,
+  "new_training_or_api_calls_for_resource_change": 0,
+  "activation_status": "pending_natural_waiting_boundary",
+  "scope": "Resource scheduling amendment only; this is not final model/result acceptance."
+}

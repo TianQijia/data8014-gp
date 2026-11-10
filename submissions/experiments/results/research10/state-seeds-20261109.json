@@ -1,0 +1,389 @@
+{
+  "schema": "state-seed-sensitivity-v1",
+  "created_at": "2026-11-09T12:45:33.260077+00:00",
+  "phase": "test",
+  "condition": "state",
+  "new_seeds": [
+    41,
+    53,
+    67
+  ],
+  "budget_steps": 30000,
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "historical_manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "actual_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "manifest_metadata_redacted": true,
+  "data_audit_scope": "New actual-file acceptance and split isolation; not the historical parent-manifest audit.",
+  "input_sha256": {
+    "manifest": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "audit": "3117c13e66f4179aafb73ee0c95cb262dff73f980320b3b0b89bec6dac51bc97",
+    "protocol": "845089bdcde711ea066ae3f8ba50db9a2b229d1f6d2d0d3eb9fb2f5859b3914f",
+    "config": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+    "runs": "8713e339c6f4fe6724677628391177d65f72713714a871cd275ee773b9cfab11"
+  },
+  "tool_sha256": "0ea4625332d9e0127842f89e4adf6d041e50c40224329a77f658827e58b40e82",
+  "metric_gate_pass": true,
+  "artifacts_complete": true,
+  "allow_nonpassing_seen": true,
+  "exploratory_nonpassing_seen": false,
+  "test_summary_allowed": true,
+  "all_three_seen_qualified": true,
+  "seen_qualification": [
+    {
+      "seed": 41,
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "92eed81a447836f35dd064cbf5cc75371d717c1d49c5e686ec910c8bf77f0d2b",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.999927662037037,
+      "validation_broad_em": 0.9983253187463257
+    },
+    {
+      "seed": 53,
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "13706be4d2945bb6d8acbf244a1e73d6dd0627ffaf7101e239ae374ab1586607",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9993489583333333,
+      "validation_broad_em": 0.9968601879409171
+    },
+    {
+      "seed": 67,
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "d00021cb2f7c18e5eec785c39ca1fe8719fe85572c90fa6d98493790a02e4fd2",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9984447337962963,
+      "validation_broad_em": 0.9957033546443269
+    }
+  ],
+  "new_runtime": {
+    "41": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "53": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "67": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    }
+  },
+  "environment_verification": "separate_review_required",
+  "limitations": [
+    "Separate exploratory State-only batch; F0 three-condition comparison is unchanged.",
+    "No paired baseline estimates or revised F0 advantage decision are produced.",
+    "Seed dispersion is descriptive, not a confidence interval or input bootstrap.",
+    "Old/new runtime differences confound seed-only attribution; six-seed pooling is descriptive.",
+    "Published manifest metadata has distinct bytes; historical data-file identity is checked separately.",
+    "Historical values are from the hash-pinned published summary, not raw-prediction rescoring.",
+    "With explicit nonpassing-seen opt-in, every complete fixed-endpoint model is retained; metric failures remain labeled exploratory.",
+    "Seen qualification uses trusted evaluator answer_correct labels; hashes are not attestation."
+  ],
+  "groups": {
+    "historical_f0": {
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "per_seed": {
+        "11": {
+          "seen_em": 0.9958767361111155,
+          "heldout_em": 0.3388792438271608,
+          "gap": 0.6569974922839548
+        },
+        "23": {
+          "seen_em": 0.9997749485596753,
+          "heldout_em": 0.7982132523148144,
+          "gap": 0.20156169624486087
+        },
+        "37": {
+          "seen_em": 0.9966603973765475,
+          "heldout_em": 0.4187403549382715,
+          "gap": 0.577920042438276
+        }
+      },
+      "summary": {
+        "seen_em": {
+          "n": 3,
+          "mean": 0.9974373606824462,
+          "sample_sd": 0.0020619818276505966,
+          "min": 0.9958767361111155,
+          "max": 0.9997749485596753,
+          "range": 0.0038982124485598124
+        },
+        "heldout_em": {
+          "n": 3,
+          "mean": 0.5186109503600822,
+          "sample_sd": 0.24541298806453626,
+          "min": 0.3388792438271608,
+          "max": 0.7982132523148144,
+          "range": 0.45933400848765366
+        },
+        "gap": {
+          "n": 3,
+          "mean": 0.4788264103223639,
+          "sample_sd": 0.2433518071083171,
+          "min": 0.20156169624486087,
+          "max": 0.6569974922839548,
+          "range": 0.4554357960390939
+        }
+      }
+    },
+    "new_research10": {
+      "seeds": [
+        41,
+        53,
+        67
+      ],
+      "per_seed": {
+        "41": {
+          "seen_em": 0.9995197563014403,
+          "heldout_em": 0.8314163773148148,
+          "gap": 0.16810337898662553,
+          "seen_gate_pass": true,
+          "exploratory_due_to_seen_failure": false
+        },
+        "53": {
+          "seen_em": 0.9981835133744856,
+          "heldout_em": 0.4983603395061728,
+          "gap": 0.4998231738683128,
+          "seen_gate_pass": true,
+          "exploratory_due_to_seen_failure": false
+        },
+        "67": {
+          "seen_em": 0.9944139017489712,
+          "heldout_em": 0.6440851658950617,
+          "gap": 0.35032873585390945,
+          "seen_gate_pass": true,
+          "exploratory_due_to_seen_failure": false
+        }
+      },
+      "summary": {
+        "seen_em": {
+          "n": 3,
+          "mean": 0.9973723904749657,
+          "sample_sd": 0.002647806251661307,
+          "min": 0.9944139017489712,
+          "max": 0.9995197563014403,
+          "range": 0.005105854552469147
+        },
+        "heldout_em": {
+          "n": 3,
+          "mean": 0.6579539609053497,
+          "sample_sd": 0.16696059021959622,
+          "min": 0.4983603395061728,
+          "max": 0.8314163773148148,
+          "range": 0.33305603780864196
+        },
+        "gap": {
+          "n": 3,
+          "mean": 0.33941842956961593,
+          "sample_sd": 0.16612881046495215,
+          "min": 0.16810337898662553,
+          "max": 0.4998231738683128,
+          "range": 0.3317197948816873
+        }
+      }
+    },
+    "combined_descriptive_only": {
+      "seeds": [
+        11,
+        23,
+        37,
+        41,
+        53,
+        67
+      ],
+      "per_seed": {
+        "11": {
+          "seen_em": 0.9958767361111155,
+          "heldout_em": 0.3388792438271608,
+          "gap": 0.6569974922839548
+        },
+        "23": {
+          "seen_em": 0.9997749485596753,
+          "heldout_em": 0.7982132523148144,
+          "gap": 0.20156169624486087
+        },
+        "37": {
+          "seen_em": 0.9966603973765475,
+          "heldout_em": 0.4187403549382715,
+          "gap": 0.577920042438276
+        },
+        "41": {
+          "seen_em": 0.9995197563014403,
+          "heldout_em": 0.8314163773148148,
+          "gap": 0.16810337898662553,
+          "seen_gate_pass": true,
+          "exploratory_due_to_seen_failure": false
+        },
+        "53": {
+          "seen_em": 0.9981835133744856,
+          "heldout_em": 0.4983603395061728,
+          "gap": 0.4998231738683128,
+          "seen_gate_pass": true,
+          "exploratory_due_to_seen_failure": false
+        },
+        "67": {
+          "seen_em": 0.9944139017489712,
+          "heldout_em": 0.6440851658950617,
+          "gap": 0.35032873585390945,
+          "seen_gate_pass": true,
+          "exploratory_due_to_seen_failure": false
+        }
+      },
+      "summary": {
+        "seen_em": {
+          "n": 6,
+          "mean": 0.9974048755787059,
+          "sample_sd": 0.0021228106698236685,
+          "min": 0.9944139017489712,
+          "max": 0.9997749485596753,
+          "range": 0.005361046810704151
+        },
+        "heldout_em": {
+          "n": 6,
+          "mean": 0.588282455632716,
+          "sample_sd": 0.20264819697012262,
+          "min": 0.3388792438271608,
+          "max": 0.8314163773148148,
+          "range": 0.492537133487654
+        },
+        "gap": {
+          "n": 6,
+          "mean": 0.4091224199459899,
+          "sample_sd": 0.20138999231595645,
+          "min": 0.16810337898662553,
+          "max": 0.6569974922839548,
+          "range": 0.48889411329732924
+        }
+      }
+    }
+  },
+  "historical_summary_sha256": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48",
+  "test_provenance": {
+    "41_seen": {
+      "metrics_sha256": "f5d4354755e3bf9480842602d27e2ed3e86bc23bf8c492d2a0b634c1b40056cd",
+      "checkpoint_sha256": "92eed81a447836f35dd064cbf5cc75371d717c1d49c5e686ec910c8bf77f0d2b",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "predictions_sha256": "39c7ece9f51c49b63a8d053babd2265f5fc55120a0eb37107bd958e205b3b782",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_step": 30000,
+      "training_max_steps": 30000,
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+    },
+    "41_heldout": {
+      "metrics_sha256": "6524b48ac349fccd0e028a278785f143a1da8eae06b7eaf4978e099402a5c9cf",
+      "checkpoint_sha256": "92eed81a447836f35dd064cbf5cc75371d717c1d49c5e686ec910c8bf77f0d2b",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "predictions_sha256": "49c40569c26aa4e1be632c985aa86a67e65861189e9209229903ae41fcb0394d",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_step": 30000,
+      "training_max_steps": 30000,
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+    },
+    "53_seen": {
+      "metrics_sha256": "217f6957934b448e08ff2eaa5a8c1708e5b487afcdad5c3afa12c3efc711af78",
+      "checkpoint_sha256": "13706be4d2945bb6d8acbf244a1e73d6dd0627ffaf7101e239ae374ab1586607",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "predictions_sha256": "d1ebf7778beb990d5d9c8e5d65c7ca03c55117b28add04802e01de53a00e42d0",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_step": 30000,
+      "training_max_steps": 30000,
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+    },
+    "53_heldout": {
+      "metrics_sha256": "4aad785685e3e14963206b60599e9dc65383c184d3358cb5745f112c20a52adc",
+      "checkpoint_sha256": "13706be4d2945bb6d8acbf244a1e73d6dd0627ffaf7101e239ae374ab1586607",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "predictions_sha256": "75264f53c0af9230edd015811ba76c41690e8457b1408128c80e2be3678c89ed",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_step": 30000,
+      "training_max_steps": 30000,
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+    },
+    "67_seen": {
+      "metrics_sha256": "9f600c88f796beb888f9617f15ca655fc36ad7b19ffcfeb0cc6cc477934de77d",
+      "checkpoint_sha256": "d00021cb2f7c18e5eec785c39ca1fe8719fe85572c90fa6d98493790a02e4fd2",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "predictions_sha256": "f2cfc371836ba3637c300650d2d1336d85c823ee2a0754c6bfce999d57f9db0b",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_step": 30000,
+      "training_max_steps": 30000,
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+    },
+    "67_heldout": {
+      "metrics_sha256": "2612c9fa46a512e2a7c7799cda57fce1c292a1720b5d923e7335fd8b35a455f3",
+      "checkpoint_sha256": "d00021cb2f7c18e5eec785c39ca1fe8719fe85572c90fa6d98493790a02e4fd2",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "predictions_sha256": "130c4a700438725deb425a7417a77738af1b93b6462c25274d9eddd30a4ad241",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_step": 30000,
+      "training_max_steps": 30000,
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b"
+    }
+  },
+  "status": "completed"
+}

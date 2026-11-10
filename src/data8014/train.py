@@ -16,6 +16,7 @@ import torch
 from tqdm import tqdm
 
 from .formatting import CONDITIONS, VOCAB, collate
+from .batching import EncodedBatchCache
 from .model import Decoder
 from .formatting import segment_loss
 from .runtime import atomic_checkpoint, atomic_json, provenance, run_lock, sha256_file, utc_now
@@ -175,11 +176,16 @@ def train(args):
                 "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
                 "torch_rng": torch.get_rng_state(),
                 "cuda_rng": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
+                "batching_backend": args.batching,
             })
         try:
             status("running")
             if not args.resume:
                 save()  # A recoverable initial state, even if the first batch fails.
+            batches = EncodedBatchCache(records, args.condition, device) if args.batching == "cached" else None
+            atomic_json(output / "batching.json", {"backend": args.batching,
+                        "cache_bytes": batches.storage_bytes if batches is not None else 0,
+                        "resumed": args.resume, "at": utc_now()})
             order = list(range(len(records)))
             random.Random(cfg["seed"] + epoch).shuffle(order)
             model.train()
@@ -193,7 +199,8 @@ def train(args):
                         order = list(range(len(records)))
                         random.Random(cfg["seed"] + epoch).shuffle(order)
                     ids = order[offset:offset + cfg["batch_size"]]
-                    inputs, labels, segments, count = collate([records[i] for i in ids], args.condition, device)
+                    inputs, labels, segments, count = (batches.batch(ids) if batches is not None
+                                                       else collate([records[i] for i in ids], args.condition, device))
                     optimizer.zero_grad(set_to_none=True)
                     context = torch.autocast("cuda", dtype=torch.bfloat16) if cfg["precision"] == "bfloat16" else nullcontext()
                     with context:
@@ -243,6 +250,8 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--batching", choices=("legacy", "cached"), default="cached",
+                        help="Cached integer tensors preserve legacy batch order, width, strides and token counts")
     parser.add_argument("--stop-after", type=int, help="Pause after this absolute step; retain the original training budget")
     args = parser.parse_args()
     try:

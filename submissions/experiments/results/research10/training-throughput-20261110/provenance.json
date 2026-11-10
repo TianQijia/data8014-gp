@@ -1,0 +1,21 @@
+{
+  "schema": "training-throughput-provenance-v1",
+  "runtime": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "model_parameters": 829696,
+    "source_sha256": "bcfd6e167ef93ae868571d31973924e20cd6ddc659b0f43bb01042a5eca6d1b1"
+  },
+  "source_snapshot_manifest_sha256": "f7f2eda85ff89b5644593cb0dc2592499a5e39e9f9574d39464c607f353eeae4",
+  "summary_sha256": "804fbb6fed6507abe6a1e333fc29e54c98c2fb8388111d1fc6b1cac5a6afee56",
+  "supervisor_status_sha256": "5998a4b505be49fe55dc268b4539e7c93f9f412cca8ff5ae4b370a61a8c5ddfb",
+  "private_resource_events_sha256": "95261df6c702f55b70c45393cf96258244def9bfdfdddbe89aabaf1117c5aab2",
+  "technical_prefix_runs": 8,
+  "total_technical_optimizer_updates": 2400,
+  "scientific_model_attempts_added": 0,
+  "fresh_or_original_test_evaluations": 0,
+  "active_argon_checkout_modified": false,
+  "gpu_resource_mode": "separate idle GPU, stable seven samples, four CPU cores, nice10, ionice7, cooperative locks, yield on foreign compute"
+}

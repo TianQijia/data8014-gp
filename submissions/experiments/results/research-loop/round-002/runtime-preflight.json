@@ -1,0 +1,43 @@
+{
+  "cores": [
+    45,
+    46,
+    56,
+    60
+  ],
+  "frozen_legacy_code_used": true,
+  "gpu_driver_verified": true,
+  "parent_data_contained_in_batch_root": true,
+  "runtime": {
+    "cuda": "12.6",
+    "numpy": "2.2.6",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "tqdm": "4.67.1"
+  },
+  "status": "completed",
+  "target_runtime_cpu_step_zero": [
+    {
+      "all_legacy_parameters_equal_in_2d": true,
+      "first_batch_indices_equal": true,
+      "post_initialization_rng_equal": true,
+      "seed": 102,
+      "updates": 0
+    },
+    {
+      "all_legacy_parameters_equal_in_2d": true,
+      "first_batch_indices_equal": true,
+      "post_initialization_rng_equal": true,
+      "seed": 103,
+      "updates": 0
+    },
+    {
+      "all_legacy_parameters_equal_in_2d": true,
+      "first_batch_indices_equal": true,
+      "post_initialization_rng_equal": true,
+      "seed": 104,
+      "updates": 0
+    }
+  ],
+  "training_updates": 0
+}

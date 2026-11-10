@@ -1,0 +1,82 @@
+{
+  "schema": "argon-diagnostics-figure-v1",
+  "inputs": {
+    "submissions/experiments/results/research10/argon-loop-20261110-diagnostic.json": "af77348c89954ed7969276f2ec3be39a43bcce54d9d5646523cb71166d5f0069",
+    "submissions/experiments/results/cloud/formal/formal-analysis-shareable-20261106-v1.json": "4eee5009708564f07831ca47357c8f6658f08e605a42134f850158923c24fd48"
+  },
+  "script_sha256": "8dd60a850f700da5590d5eb9df5f676a8002e4dab4f3c576a55a7a579a28469c",
+  "csv_sha256": "8f95d7426199256004df4a7cc7a04952249b36e9eb2cf420038f2ae449f672e0",
+  "width_mm": 183,
+  "height_mm": 105,
+  "raster_dpi": 600,
+  "raster_size_pixels": [
+    4322,
+    2480
+  ],
+  "backend": "Python/matplotlib Agg",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "font": "Arial",
+  "svg_editable_text": true,
+  "pdf_fonttype": 42,
+  "tiff_compression": "tiff_lzw",
+  "text_bounds_check": "passed",
+  "coverage_bin_counts": {
+    "0": 64,
+    "1–4": 299,
+    "5–9": 149,
+    "10–19": 145,
+    "20–49": 92,
+    "50+": 25
+  },
+  "oracle_weighted_em": {
+    "delete_first_rc_C": 0.61328125,
+    "delete_all_C": 0.423828125,
+    "swap_first_rc_CR": 0.4513165509259259,
+    "identity": 0.052155671296296294
+  },
+  "f0_heldout_descriptive": {
+    "direct": {
+      "n": 3,
+      "mean": 0.4671987525720158,
+      "sample_sd": 0.06563986062596854,
+      "min": 0.4092761381172835,
+      "max": 0.5384958526234558
+    },
+    "state": {
+      "n": 3,
+      "mean": 0.5186109503600822,
+      "sample_sd": 0.24541298806453626,
+      "min": 0.3388792438271608,
+      "max": 0.7982132523148144
+    },
+    "filler": {
+      "n": 3,
+      "mean": 0.5184944058641969,
+      "sample_sd": 0.07497032267153786,
+      "min": 0.43212287808641936,
+      "max": 0.5667317708333326
+    }
+  },
+  "uncertainty": "Individual fitted seeds and arithmetic means only; no intervals or error bars.",
+  "interpretation": "Exploratory coverage and output baselines. Sparse coverage and output agreement do not establish a learned mechanism or a cause. Oracles are neither an accuracy floor nor upper bound.",
+  "outputs": {
+    "argon_research_diagnostics.svg": {
+      "sha256": "e276c565effbebaf5b5d2c2a0a7e6494a85e4844b48d3cb5e8376df5f45d88c0",
+      "bytes": 25070
+    },
+    "argon_research_diagnostics.pdf": {
+      "sha256": "5ee0fe3eb41b395ada63374366e8bf3ff84f0b819106483fd24803285ecf78e7",
+      "bytes": 51765
+    },
+    "argon_research_diagnostics.png": {
+      "sha256": "4dd03683fb501db3f169b1dbc4b9343ddd536e859616620017267d6441e36302",
+      "bytes": 508526
+    },
+    "argon_research_diagnostics.tiff": {
+      "sha256": "992dfd23b3fa762247b48b80603f5122b90bc2b0f90f144d7fc2ff508ffbc1ea",
+      "bytes": 888152
+    }
+  }
+}

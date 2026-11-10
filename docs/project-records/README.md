@@ -4,6 +4,9 @@
 - [实验过程历史](experiment-history.md)：按事件记录操作、故障和证据。
 - [实验决策与证据](study-decisions.md)：研究选择、依据和解释边界。
 - [正式结果解读](formal-results.md)：逐种子结果、配对区间和结论范围。
+- [State 新增三种子敏感性实验](state-seed-sensitivity-20261109.md)：research10 上固定 seed 41/53/67 的已完成结果、离散度、资源与备份验收。
+- [持续 State seed 实验](state-seed-stream-20261109.md)：从 seed 101 起的开放式批次；现已按用户要求停止，最终验收 9 个 seed。
+- [State 位置编码对照](state-position-encoding-20261110.md)：固定 seed 101，对比原始绝对位置、RoPE＋相对偏置及分段重置 2D 编码。
 - [检查点备份索引](checkpoint-backup.md)：云端哈希与本地备份状态。
 - [Posthoc 诊断规格](posthoc-diagnostics-v1-spec.md)：误差分解及正确前缀面板的固定口径。
 - [后续研究路线](next-steps-roadmap.md)：按优先级整理的问题、最小实验与启动条件。
@@ -12,3 +15,7 @@
 - [正式实验冻结记录](formal-freeze.md)：已冻结的版本、配置、九格执行与检查模板。
 
 机器可读结果在 [实验归档](../../submissions/experiments/README.md)；[研究协议](../../submissions/study-protocol.md)及 [25,000 步修订](../../submissions/study-protocol-amendment-20261106.md)保留在原处。
+
+- [Argon 研究评议与验证环](argon-loop-20261110.md)：有来源的上下文、外部建议核对、有限 API/训练预算、已执行 CPU 验证及图注。
+- [Argon 第二轮 2D 有限复验](argon-round002-2d-replication-20261110.md)：三模型结果后的生成审计、固定 seed102/103/104 候选复验与跨轮三个训练额度。
+- [训练吞吐优化与等价验证](training-throughput-20261110.md)：缓存组批、research10 短程配对提速、逐位一致与恢复检查，以及后续复用方法。

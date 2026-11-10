@@ -1,0 +1,88 @@
+{
+  "actual_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "archive": {
+    "bytes": 24653762,
+    "name": "seed-104.tar.gz",
+    "sha256": "e1d508331c8aebc2adf61a0e63fd96f9acfbabfb47926e6f987655aff8664d51"
+  },
+  "budget_steps": 30000,
+  "condition": "state",
+  "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "exploratory_due_to_seen_failure": false,
+  "gap": 0.5954017168209877,
+  "heldout_em": 0.3929036458333333,
+  "input_sha256": {
+    "audit": "3117c13e66f4179aafb73ee0c95cb262dff73f980320b3b0b89bec6dac51bc97",
+    "config": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+    "manifest": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "protocol": "845089bdcde711ea066ae3f8ba50db9a2b229d1f6d2d0d3eb9fb2f5859b3914f"
+  },
+  "protocol_sha256": "49acc74d007b9a7551345d881adcd1f4131df4979ab3e366646449c23b68a3ea",
+  "run_metadata_sha256": "c3a5c5b9a206fcecc863842368dc6dd31f57ad8d7ea20fb075920d64561c1dcb",
+  "runtime": {
+    "cuda": "12.6",
+    "driver_version": "550.54.15",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "numpy": "2.2.6",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "tqdm": "4.67.1"
+  },
+  "schema": "state-seed-stream-result-v1",
+  "scope": "Open-ended State-only seed sensitivity; no paired baseline or confirmatory stopping claim.",
+  "seed": 104,
+  "seen_em": 0.988305362654321,
+  "seen_gate_pass": true,
+  "seen_qualification": {
+    "checkpoint_sha256": "a87951c3e4581423d8e47bc41a6af963bf6833b9e31597bbfedba17a49427a5f",
+    "checks": {
+      "broad_seen_overall": true,
+      "each_broad_program_length": true,
+      "each_program_length": true,
+      "each_single_primitive": true,
+      "seen_overall": true,
+      "single_step_overall": true
+    },
+    "environment_status": "not_verified",
+    "fresh_evidence": "initial_invocation_without_resume",
+    "status": "pass",
+    "validation_broad_em": 0.9922449110817166,
+    "validation_seen_em": 0.9956958912037036
+  },
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "status": "completed",
+  "test_provenance": {
+    "heldout": {
+      "checkpoint_sha256": "a87951c3e4581423d8e47bc41a6af963bf6833b9e31597bbfedba17a49427a5f",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "metrics_sha256": "59f8676eb2d43affabdd95821d9d556a6467435b93d6358d5e6c8d3fc79f0c9a",
+      "predictions_sha256": "9a32e9c62c034dfd4321484d4be09ee9bd576f3199eb282ce2d777c5f5dc3f78",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_max_steps": 30000,
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_step": 30000
+    },
+    "seen": {
+      "checkpoint_sha256": "a87951c3e4581423d8e47bc41a6af963bf6833b9e31597bbfedba17a49427a5f",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "evaluation_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "evaluation_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "metrics_sha256": "7d1511c3dc1e34b8331e7746874314c0c1f70f995160a4f1eccd3b822e230130",
+      "predictions_sha256": "3dcf46fc4a01e55f41dcc599e525c25c424fbe06947f071e51543f23cfbe2bc8",
+      "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401",
+      "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "training_max_steps": 30000,
+      "training_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "training_step": 30000
+    }
+  },
+  "test_rows_rescored": 39744,
+  "tool_sha256": "26944fba7aecec19a3f5a23eeed1ece921d9cd1af9c8af1e81e6b7bcd7143313",
+  "training_config_sha256": "89ec3d6a700574833ff33eca228d3a1a68a393d03ca7353dc44eefb3ecd63401"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "rq3-2d-context-scopes-v1",
+  "seeds": [
+    102,
+    103,
+    104
+  ],
+  "base_panel_sha256": "03a587ef484699f1e181c870efee8b24ab5d42838707610d869d80cc8cdc83f7",
+  "panel_sha256": "c26f7fef7e401f50aa2eeb6d343af8056eb5677df23ab2e828d22428a8fda14e",
+  "cases": 6336,
+  "unique_new_prefixes_per_seed": 11808,
+  "scopes": [
+    "last_one",
+    "last_two",
+    "all_states",
+    "consistent"
+  ],
+  "checkpoints": {
+    "102": {
+      "path": "previous/seeds/seed-102/runs/segment_reset_2d/last.pt",
+      "sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc"
+    },
+    "103": {
+      "path": "previous/seeds/seed-103/runs/segment_reset_2d/last.pt",
+      "sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd"
+    },
+    "104": {
+      "path": "previous/seeds/seed-104/runs/segment_reset_2d/last.pt",
+      "sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539"
+    }
+  },
+  "tool_sha256": {
+    "run_2d_state_intervention.py": "c0c6ab25ffd7da694b755f1440b6029eebede847b49a3e93c5320769f6f3cfd2",
+    "supervise_2d_state_intervention.py": "0daf34d1eb25086ed59cbf98569927bca36ffe760d0f09e134d7813645ac8bce"
+  }
+}

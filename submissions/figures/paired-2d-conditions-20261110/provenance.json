@@ -1,0 +1,17 @@
+{
+  "source_sha256": "d5baa898846ad393812f784a8b86a0963c0987b207779b236a9f4f2c00fe232b",
+  "plan_sha256": "b8857bb392f37b25568e4f3bc30fb1623bdab28185da692aa04ae8e03b46f2f7",
+  "figure_dimensions_mm": [
+    183,
+    74
+  ],
+  "raster_dpi": 600,
+  "output_sha256": {
+    "source_data.csv": "4910728e456c2d91ce436bc37b3a7e36a1fed338d688147473325cad4b290682",
+    "results.md": "0af5ad17c8b7490b30f3ee741ac2fbb653d7a86330511453a92b45ad25c6d05f",
+    "paired_2d_conditions.svg": "272f6718f07abb73d6c14c108b812dec00f4ed84aac691592685bb782a62832a",
+    "paired_2d_conditions.pdf": "52f7de11c26a73ecfc4e1089ef1f1c6f62e5962896b2f2e7e4d749bba79ac0cd",
+    "paired_2d_conditions.png": "648ff37907588dbfbe3a513d91f3b757e98409f64179872091bf5eca594530eb",
+    "paired_2d_conditions.tiff": "7ee58545410e171c84881d2d1b1ed97a1487a7368b31ce67884f65234e61489b"
+  }
+}

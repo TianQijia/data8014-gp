@@ -1,0 +1,150 @@
+{
+  "schema": "state-seed-stopped-snapshot-v1",
+  "stopped_by": "user_request",
+  "snapshot_at": "2026-11-09T17:35:42.767347+00:00",
+  "completed_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "attempted_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "unfinished_seed": 110,
+  "unfinished_step": 12225,
+  "unfinished_status": "interrupted",
+  "unfinished_checkpoint_retained_on_server": true,
+  "local_private_backups_verified": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "training_processes_stopped": true,
+  "stop_marker_retained": true,
+  "interpretation": "User-stopped open-ended descriptive batch; no cross-environment or new paired-control inference.",
+  "files": {
+    "status.json": {
+      "bytes": 1886,
+      "sha256": "99f0be5877b466b1974d2563b4c9b3a6291c87c9dd85174f22e7b1f1a5c94239"
+    },
+    "source_data.csv": {
+      "bytes": 1497,
+      "sha256": "636347e49c6c05010cc1513d66f7f24cfc9c719bc1432ae3472a82f4eaca44da"
+    },
+    "README.md": {
+      "bytes": 680,
+      "sha256": "f94431d5b1adcd4c78b2bdfd55f39bad281ffa96080652d2c8bcd607d3375857"
+    },
+    "results/seed-101.json": {
+      "bytes": 4525,
+      "sha256": "82f8247422105356ae6ea3206f4bf90b25d7cf28e26628971e241c704d2a92dd"
+    },
+    "results/seed-101.complete.json": {
+      "bytes": 403,
+      "sha256": "dc4fbd7e6c9f62c5355f711d6a65080d5eff1cf9351f16087ad9d52195d6105c"
+    },
+    "results/seed-102.json": {
+      "bytes": 4525,
+      "sha256": "3eca75eee585d3def45afeb00e8592f43ea9e65ffa302db87292f098c9316fb7"
+    },
+    "results/seed-102.complete.json": {
+      "bytes": 403,
+      "sha256": "24a1baa27719a8fc69962dc3851ebd7a84d5b150ca938efa375ed61cec0b4ba9"
+    },
+    "results/seed-103.json": {
+      "bytes": 4524,
+      "sha256": "b6bda5ebccbd08eea9902bb422241280f3c88b12eda667cf8058e5e9a6e6a1bb"
+    },
+    "results/seed-103.complete.json": {
+      "bytes": 403,
+      "sha256": "cc3c6c25cc4683e6378c4d86dab8ac27f9ba390ff5cc579e4f0906fabe97e6a7"
+    },
+    "results/seed-104.json": {
+      "bytes": 4523,
+      "sha256": "2cc93ab12b444d53fd48297da9ad08b6a5f33bf28c3c40fdca1576f305dabcd9"
+    },
+    "results/seed-104.complete.json": {
+      "bytes": 403,
+      "sha256": "741f82a575c45b2a1065605c1da1af21bfc528e08c2c5dceb7e576ea975aa9fa"
+    },
+    "results/seed-105.json": {
+      "bytes": 4524,
+      "sha256": "9d23471bd78924fb838c5b731b5eda0c506be4c8c52f9f89becd9ba5c7237ce0"
+    },
+    "results/seed-105.complete.json": {
+      "bytes": 403,
+      "sha256": "7a4440b3b9e86b5671186b19f3ac2079c36d04c71c0183fe4f9aae391eee2895"
+    },
+    "results/seed-106.json": {
+      "bytes": 4525,
+      "sha256": "5769ddaeb61146163446bd3a31cb4a364307a11d13da8c3bbcd373f851d561be"
+    },
+    "results/seed-106.complete.json": {
+      "bytes": 403,
+      "sha256": "d63781c0a2d9a12ad01970dc3311321dd52c2edc2281e6aa2095423223caccc5"
+    },
+    "results/seed-107.json": {
+      "bytes": 4524,
+      "sha256": "ef25caf4a420a0a11c2c5225f8329a50f64986cf77edfecca455a1a00cb139cf"
+    },
+    "results/seed-107.complete.json": {
+      "bytes": 403,
+      "sha256": "e8ef164e57c482d89edc1a4923ce805848461108bee9bc5b5a1c2565552d30ec"
+    },
+    "results/seed-108.json": {
+      "bytes": 4524,
+      "sha256": "1e7ad4009f6da31622faa4d4854fbb429deb2ad829919511a5413e4e159832b2"
+    },
+    "results/seed-108.complete.json": {
+      "bytes": 403,
+      "sha256": "a2162ff43a39b32c0ff1b61eb926e16ac3a8cad02a08bb7f3a295ad91c16860c"
+    },
+    "results/seed-109.json": {
+      "bytes": 4525,
+      "sha256": "efd196ffaacf5423accb786c6310106cd2250a82f4290dcaa85194d0fffd80ac"
+    },
+    "results/seed-109.complete.json": {
+      "bytes": 403,
+      "sha256": "1de8781d935a06c5dc54e9a79408e80b2498dfbbca9edfd4cfc43f1d8fdc221b"
+    }
+  },
+  "termination_verification": {
+    "tmux_session_running": false,
+    "active_python_jobs": [],
+    "released_locks": [
+      ".state-seed-stream.lock",
+      "control/controller.lock",
+      "runs/state-seed110/.run.lock",
+      "runs/.state-seed110.pilot-runner.lock"
+    ],
+    "unfinished_checkpoint_retained": true,
+    "note": "tmux server may continue hosting the independent position-encoding batch; it was not terminated."
+  },
+  "text_normalization": {
+    "file": "README.md",
+    "operation": "CRLF to LF for Git-portable UTF-8 text; content unchanged",
+    "original_source_bytes": 699,
+    "original_source_sha256": "a2adb046ec1150dbf2692fc69306231cef809cc18839b80b2c3704a69d6d89e3"
+  }
+}

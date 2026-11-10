@@ -1,0 +1,22 @@
+{
+  "schema": "argon-research-loop-v1",
+  "base_url": "https://a.loping151.net/v1",
+  "model": "[j]gemini-4-argon-high",
+  "timeout_seconds": 600,
+  "max_retries": 0,
+  "max_output_tokens": 6000,
+  "max_calls_per_round": 2,
+  "max_context_chars": 48000,
+  "max_rounds_initial": 2,
+  "max_new_training_runs_initial": 3,
+  "gpu_host": "research10",
+  "gpu_concurrency": 1,
+  "wait_for_position_encoding_batch": true,
+  "restart_stopped_seed_stream": false,
+  "primary_f0_is_frozen": true,
+  "existing_heldout_is_exploratory_only": true,
+  "default_seed": 101,
+  "automatic_execution_of_advisor_text": false,
+  "credential_env": "ARGON_API_KEY",
+  "sharing_scope": "Curated, source-bound task specifications, aggregate results, and reviewed minimal code excerpts only; no credentials, server identities, checkpoints, raw datasets, or arbitrary repository traversal."
+}
