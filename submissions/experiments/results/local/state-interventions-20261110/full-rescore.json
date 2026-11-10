@@ -1,0 +1,516 @@
+{
+  "status": "verified",
+  "smoke_subset": false,
+  "panel_sha256": "9205dafb293f2cefee2aa9ae1e9404e92d8efeaad87778d230f194ffde5776b2",
+  "panel_counts": {
+    "test_heldout": {
+      "rows": 648,
+      "input_pairs": 288,
+      "independent_components": 288
+    },
+    "test_seen": {
+      "rows": 504,
+      "input_pairs": 252,
+      "independent_components": 251
+    }
+  },
+  "seeds": [
+    {
+      "seed": 102,
+      "replay": {
+        "test_heldout": {
+          "rows": 648,
+          "invalid_prefix": 0,
+          "token_mismatches": 0,
+          "natural_equals_gold": 641
+        },
+        "test_seen": {
+          "rows": 504,
+          "invalid_prefix": 0,
+          "token_mismatches": 0,
+          "natural_equals_gold": 499
+        }
+      },
+      "independent_rescore": {
+        "test_heldout": {
+          "natural": {
+            "rows": 648,
+            "weight": 1.0,
+            "y_weight_fraction": 0.9357638888888888,
+            "format_valid_weight_fraction": 1.0
+          },
+          "gold": {
+            "rows": 648,
+            "weight": 1.0,
+            "y_weight_fraction": 0.9418402777777777,
+            "format_valid_weight_fraction": 1.0
+          },
+          "donor": {
+            "eligible_rows": 648,
+            "excluded_weight_fraction": 0.0,
+            "y_yprime_other_weight_fraction": [
+              0.001736111111111111,
+              0.640625,
+              0.3576388888888889
+            ],
+            "no_copy_yprime_weight_fraction": 0.6470028544243578,
+            "next_consistent_weight_fraction": 0.6727430555555555,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 568,
+              "weight": 0.9123263888888888,
+              "y_yprime_other_weight_fraction": [
+                0.0019029495718363464,
+                0.6470028544243578,
+                0.3510941960038059
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 477,
+              "weight": 0.7404513888888888,
+              "consistent_weight_fraction": 0.5603751465416178
+            },
+            "coherent_donor_gold_yprime_weight_fraction": 0.9418402777777777
+          },
+          "skip": {
+            "eligible_rows": 575,
+            "excluded_weight_fraction": 0.11631944444444453,
+            "y_yprime_other_weight_fraction": [
+              0.019318925998690242,
+              0.7508185985592666,
+              0.22986247544204325
+            ],
+            "no_copy_yprime_weight_fraction": 0.7541345093715546,
+            "next_consistent_weight_fraction": 0.7969875573018992,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 498,
+              "weight": 0.7873263888888888,
+              "y_yprime_other_weight_fraction": [
+                0.02094818081587652,
+                0.7541345093715546,
+                0.2249173098125689
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 404,
+              "weight": 0.6203703703703703,
+              "consistent_weight_fraction": 0.710820895522388
+            }
+          }
+        },
+        "test_seen": {
+          "natural": {
+            "rows": 504,
+            "weight": 1.0,
+            "y_weight_fraction": 0.9859182098765431,
+            "format_valid_weight_fraction": 1.0
+          },
+          "gold": {
+            "rows": 504,
+            "weight": 1.0,
+            "y_weight_fraction": 0.9918981481481481,
+            "format_valid_weight_fraction": 1.0
+          },
+          "donor": {
+            "eligible_rows": 504,
+            "excluded_weight_fraction": 0.0,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.5001929012345678,
+              0.49980709876543206
+            ],
+            "no_copy_yprime_weight_fraction": 0.523097273097273,
+            "next_consistent_weight_fraction": 0.5028935185185185,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 468,
+              "weight": 0.9479166666666666,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.523097273097273,
+                0.4769027269027269
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 504,
+              "weight": 1.0,
+              "consistent_weight_fraction": 0.5028935185185185
+            },
+            "coherent_donor_gold_yprime_weight_fraction": 0.9918981481481481
+          },
+          "skip": {
+            "eligible_rows": 419,
+            "excluded_weight_fraction": 0.17312885802469136,
+            "y_yprime_other_weight_fraction": [
+              0.003499358450950659,
+              0.6119211477895719,
+              0.3845794937594774
+            ],
+            "no_copy_yprime_weight_fraction": 0.6303650715342871,
+            "next_consistent_weight_fraction": 0.6119211477895719,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 388,
+              "weight": 0.7820216049382716,
+              "y_yprime_other_weight_fraction": [
+                0.00370004933399112,
+                0.6303650715342871,
+                0.36593487913172174
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 419,
+              "weight": 0.8268711419753086,
+              "consistent_weight_fraction": 0.6119211477895719
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "replay": {
+        "test_heldout": {
+          "rows": 648,
+          "invalid_prefix": 0,
+          "token_mismatches": 0,
+          "natural_equals_gold": 648
+        },
+        "test_seen": {
+          "rows": 504,
+          "invalid_prefix": 0,
+          "token_mismatches": 0,
+          "natural_equals_gold": 504
+        }
+      },
+      "independent_rescore": {
+        "test_heldout": {
+          "natural": {
+            "rows": 648,
+            "weight": 1.0,
+            "y_weight_fraction": 1.0,
+            "format_valid_weight_fraction": 1.0
+          },
+          "gold": {
+            "rows": 648,
+            "weight": 1.0,
+            "y_weight_fraction": 1.0,
+            "format_valid_weight_fraction": 1.0
+          },
+          "donor": {
+            "eligible_rows": 648,
+            "excluded_weight_fraction": 0.0,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.9638310185185185,
+              0.03616898148148148
+            ],
+            "no_copy_yprime_weight_fraction": 0.9613066920393276,
+            "next_consistent_weight_fraction": 0.9655671296296295,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 568,
+              "weight": 0.9123263888888888,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.9613066920393276,
+                0.03869330796067237
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 477,
+              "weight": 0.7404513888888888,
+              "consistent_weight_fraction": 0.9534974599452911
+            },
+            "coherent_donor_gold_yprime_weight_fraction": 1.0
+          },
+          "skip": {
+            "eligible_rows": 575,
+            "excluded_weight_fraction": 0.11631944444444453,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "no_copy_yprime_weight_fraction": 1.0,
+            "next_consistent_weight_fraction": 1.0,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 498,
+              "weight": 0.7873263888888888,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                1.0,
+                0.0
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 404,
+              "weight": 0.6203703703703703,
+              "consistent_weight_fraction": 1.0
+            }
+          }
+        },
+        "test_seen": {
+          "natural": {
+            "rows": 504,
+            "weight": 1.0,
+            "y_weight_fraction": 1.0,
+            "format_valid_weight_fraction": 1.0
+          },
+          "gold": {
+            "rows": 504,
+            "weight": 1.0,
+            "y_weight_fraction": 1.0,
+            "format_valid_weight_fraction": 1.0
+          },
+          "donor": {
+            "eligible_rows": 504,
+            "excluded_weight_fraction": 0.0,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.9398148148148148,
+              0.06018518518518518
+            ],
+            "no_copy_yprime_weight_fraction": 0.9410866910866911,
+            "next_consistent_weight_fraction": 0.945216049382716,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 468,
+              "weight": 0.9479166666666666,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.9410866910866911,
+                0.05891330891330891
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 504,
+              "weight": 1.0,
+              "consistent_weight_fraction": 0.945216049382716
+            },
+            "coherent_donor_gold_yprime_weight_fraction": 1.0
+          },
+          "skip": {
+            "eligible_rows": 419,
+            "excluded_weight_fraction": 0.17312885802469136,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "no_copy_yprime_weight_fraction": 1.0,
+            "next_consistent_weight_fraction": 1.0,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 388,
+              "weight": 0.7820216049382716,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                1.0,
+                0.0
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 419,
+              "weight": 0.8268711419753086,
+              "consistent_weight_fraction": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "replay": {
+        "test_heldout": {
+          "rows": 648,
+          "invalid_prefix": 0,
+          "token_mismatches": 0,
+          "natural_equals_gold": 648
+        },
+        "test_seen": {
+          "rows": 504,
+          "invalid_prefix": 0,
+          "token_mismatches": 0,
+          "natural_equals_gold": 504
+        }
+      },
+      "independent_rescore": {
+        "test_heldout": {
+          "natural": {
+            "rows": 648,
+            "weight": 1.0,
+            "y_weight_fraction": 0.9965277777777777,
+            "format_valid_weight_fraction": 1.0
+          },
+          "gold": {
+            "rows": 648,
+            "weight": 1.0,
+            "y_weight_fraction": 0.9965277777777777,
+            "format_valid_weight_fraction": 1.0
+          },
+          "donor": {
+            "eligible_rows": 648,
+            "excluded_weight_fraction": 0.0,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.7395833333333333,
+              0.26041666666666663
+            ],
+            "no_copy_yprime_weight_fraction": 0.7392959086584205,
+            "next_consistent_weight_fraction": 0.7436342592592592,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 568,
+              "weight": 0.9123263888888888,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.7392959086584205,
+                0.26070409134157946
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 477,
+              "weight": 0.7404513888888888,
+              "consistent_weight_fraction": 0.6686205549042595
+            },
+            "coherent_donor_gold_yprime_weight_fraction": 0.9965277777777777
+          },
+          "skip": {
+            "eligible_rows": 575,
+            "excluded_weight_fraction": 0.11631944444444453,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.9741322855271775,
+              0.025867714472822528
+            ],
+            "no_copy_yprime_weight_fraction": 0.9709665564130835,
+            "next_consistent_weight_fraction": 0.9777341191879502,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 498,
+              "weight": 0.7873263888888888,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.9709665564130835,
+                0.029033443586916573
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 404,
+              "weight": 0.6203703703703703,
+              "consistent_weight_fraction": 0.9738805970149254
+            }
+          }
+        },
+        "test_seen": {
+          "natural": {
+            "rows": 504,
+            "weight": 1.0,
+            "y_weight_fraction": 1.0,
+            "format_valid_weight_fraction": 1.0
+          },
+          "gold": {
+            "rows": 504,
+            "weight": 1.0,
+            "y_weight_fraction": 1.0,
+            "format_valid_weight_fraction": 1.0
+          },
+          "donor": {
+            "eligible_rows": 504,
+            "excluded_weight_fraction": 0.0,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.673804012345679,
+              0.32619598765432095
+            ],
+            "no_copy_yprime_weight_fraction": 0.6818274318274319,
+            "next_consistent_weight_fraction": 0.673804012345679,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 468,
+              "weight": 0.9479166666666666,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.6818274318274319,
+                0.31817256817256817
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 504,
+              "weight": 1.0,
+              "consistent_weight_fraction": 0.673804012345679
+            },
+            "coherent_donor_gold_yprime_weight_fraction": 1.0
+          },
+          "skip": {
+            "eligible_rows": 419,
+            "excluded_weight_fraction": 0.17312885802469136,
+            "y_yprime_other_weight_fraction": [
+              0.0,
+              0.9829697888720401,
+              0.017030211127959875
+            ],
+            "no_copy_yprime_weight_fraction": 0.9819930932412432,
+            "next_consistent_weight_fraction": 0.9829697888720401,
+            "eos_weight_fraction": 1.0,
+            "format_weight_fraction": 1.0,
+            "no_input_or_state_copy": {
+              "definition": "distinguishable and y_prime differs from input and supplied state",
+              "rows": 388,
+              "weight": 0.7820216049382716,
+              "y_yprime_other_weight_fraction": [
+                0.0,
+                0.9819930932412432,
+                0.018006906758756786
+              ]
+            },
+            "next_not_input_or_state_copy": {
+              "definition": "next state is scorable and its oracle differs from input and supplied state",
+              "rows": 419,
+              "weight": 0.8268711419753086,
+              "consistent_weight_fraction": 0.9829697888720401
+            }
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Full-panel CPU rescore of saved local GPU tokens; strict no-input-or-state-copy is an additional input-selected diagnostic.",
+  "verification_source_sha256_lf": "02bb679d57379064acbdf333b414d89ae7804a6205ad0f9778942ad6e02d97e1"
+}

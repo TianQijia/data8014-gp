@@ -1,0 +1,9 @@
+{
+  "schema": "state-intervention-k1-v1",
+  "lengths": [8, 12, 16],
+  "groups": {"test_heldout": 24, "test_seen": 42},
+  "clusters_per_group_length": {"test_heldout": 8, "test_seen": 4},
+  "expected_rows": {"test_heldout": 648, "test_seen": 504},
+  "training_seeds": [102, 103, 104],
+  "extra_tokens": 4
+}
