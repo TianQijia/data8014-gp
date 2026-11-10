@@ -1,0 +1,35 @@
+{
+  "baselines_verified": true,
+  "data_isolation_verified": true,
+  "evidence": {
+    "baseline_audit": {
+      "path": "control/baseline-token-preflight.json",
+      "sha256": "bd16e4356021a7cfcc6e441ff232d0e6d331a34d2e3fc8c4e0513878f58eea04"
+    },
+    "data_isolation_audit": {
+      "path": "control/data-isolation-preflight.json",
+      "sha256": "1463264232f7b8ee846f57beb4bb2017a642a764f2bea491aaee4ce885577397"
+    },
+    "generation_audit": {
+      "path": "control/generation-audit.json",
+      "sha256": "16ce5b7ea7bf9ef79cedd3f6f398e6c24f7a8855e3a89af0f885983712560cab"
+    },
+    "runtime_audit": {
+      "path": "control/runtime-preflight.json",
+      "sha256": "e16d3f702d6cb58d5e125de654b92c1ddf5d647ea041cae23087ab35484d9b51"
+    }
+  },
+  "generation_audit_passed": true,
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "protocol_sha256": "07dd8e6b45ee0e253e114fade585c7c76136a0dc0156bb277deedf504302f182",
+  "runtime_verified": true,
+  "schema": "state-position-replication-preflight-v1",
+  "seeds": [
+    102,
+    103,
+    104
+  ],
+  "source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+  "source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+  "status": "ready"
+}

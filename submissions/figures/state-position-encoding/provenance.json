@@ -1,0 +1,82 @@
+{
+  "schema": "state-position-encoding-figure-v1",
+  "inputs": {
+    "learned_absolute": {
+      "reference": "submissions/experiments/results/research10/state-position-encoding-20261110/learned_absolute.json",
+      "sha256": "11da0158d6cd702c4ee3e1e57e5f5eca9af37c02d8c3bc6e2b85c402ca58460b"
+    },
+    "rope_relative_bias": {
+      "reference": "submissions/experiments/results/research10/state-position-encoding-20261110/rope_relative_bias.json",
+      "sha256": "1881c2ab0b08c82f2c383dca2dffd1c57e58ed679c9d794450c5a5f34603f6dc"
+    },
+    "segment_reset_2d": {
+      "reference": "submissions/experiments/results/research10/state-position-encoding-20261110/segment_reset_2d.json",
+      "sha256": "34f71bae7e46a78f8f8efaee4eae1b819af614705beb9b8fa068d971706cd37d"
+    }
+  },
+  "script_sha256": "47b8d28905cbe45f6a89afa7cd23efef37fd693d008563d140a106ee017e3da0",
+  "csv_sha256": "db8115afeb5eec380de4ad8e628d68d914b4f92ee7733b5bc99b1eeec06d11e8",
+  "backend": "Python/matplotlib Agg",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "font_family_requested": "Arial",
+  "font_family_resolved": "Arial",
+  "width_mm": 183,
+  "height_mm": 90,
+  "raster_dpi": 600,
+  "raster_size_pixels": [
+    4322,
+    2125
+  ],
+  "tiff_compression": "tiff_lzw",
+  "svg_editable_text": true,
+  "pdf_fonttype": 42,
+  "text_bounds_check": "passed",
+  "models_plotted": 3,
+  "seed": 101,
+  "updates_per_model": 30000,
+  "common_training_runtime": {
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "numpy": "2.2.6",
+    "tqdm": "4.67.1",
+    "gpu_name": "NVIDIA GeForce RTX 3090"
+  },
+  "baseline_reused": true,
+  "baseline_source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "variant_source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+  "source_difference": "The verified baseline uses frozen F0 code; both variants use the same modified experimental source.",
+  "statistics": {
+    "n": 1,
+    "n_definition": "one trained State model per encoding at seed 101",
+    "comparison": "variant held-out EM minus absolute baseline EM, in percentage points",
+    "heldout_delta_pp": {
+      "rope_relative_bias": -55.24811921296296,
+      "segment_reset_2d": 36.09905478395061
+    },
+    "error_bars": "none",
+    "hypothesis_tests": "none",
+    "confidence_intervals": "none"
+  },
+  "optional_resource_fields": "Blank CSV cells mean unavailable, never zero-imputed; elapsed seconds are descriptive shared-server measurements.",
+  "outputs": {
+    "state_position_encoding.svg": {
+      "bytes": 21880,
+      "sha256": "cb82756a1d3f75869240eff1546baf8c22e49c0a4f71465bb17097bdfadd3223"
+    },
+    "state_position_encoding.pdf": {
+      "bytes": 50685,
+      "sha256": "8848e9ab2a33349eda7aca0ea38e14c30533ced5bb751dba7b433423300249be"
+    },
+    "state_position_encoding.png": {
+      "bytes": 398003,
+      "sha256": "f20e4cc655abf3518e83875a4a6971901a4f5874a6a1625716756d2ac6153b1c"
+    },
+    "state_position_encoding.tiff": {
+      "bytes": 632076,
+      "sha256": "476c05548144b484b0432464a424c93f977ad25c581050a4b7bac166c1200067"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "state-position-resource-handoff-revision-v1",
+  "recorded_at": "2026-11-10T08:01:40.663951+00:00",
+  "previous_handoff_outcome": "refused_before_intent_controller_not_confirmed_paused",
+  "previous_controller_continued": true,
+  "previous_attempt_ledger_unchanged": true,
+  "previous_handoff_intent_or_receipt_exists": false,
+  "repair": "Wait up to 3 seconds for confirmed stopped state; timeout defers and SIGCONT resumes original.",
+  "remote_helper_name": "handoff_replication_resources_v2.py",
+  "helper_sha256": "e4f1e05066042738cbf82d3ef0874ed7d97a14a6e69dc18ae796a0d6275455fc",
+  "previous_helper_sha256": "0aa576d1bf1c10df3ae8e0b7e6af7bfea124246e18146d1731f216ebecd5f946",
+  "previous_remote_helper_and_log_preserved": true,
+  "resource_policy_sha256": "7da455398ab94c5c5892b843d81f111aed51ab49453d8e752d7e6c1898e9a8ce",
+  "startup_script_sha256": "beb6a75c0e4a876f7e72a92a6be0ff0df2ce2f5152f3d1504511b9861f5805b7",
+  "target_interpreter": "frozen_batch_venv",
+  "boundary_at_submission": "defer_active_training",
+  "handoff_v2_session_submitted": true,
+  "handoff_tests_passed": 24,
+  "activation_status": "pending_natural_waiting_boundary",
+  "new_model_attempts_caused_by_resource_change": 0
+}

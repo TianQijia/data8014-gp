@@ -51,3 +51,17 @@ RoPE＋相对偏置已完成 30,000 更新、原六项 seen 资格及两套测�
 此单 seed 下，熟悉程序成绩仍高，未见组合表现大幅下降。保留负结果，不调整 seed、theta 或训练预算；不能由一个 seed 推断所有 RoPE 变体的效果。新模型训练 token 数 192,385,846，与基线相同；训练耗时 1,323.261 秒，为共享服务器描述性记录，不是严格吞吐基准。归档 SHA `8bae6f6b4baeb7b6f4f9ceb3499af825b4148d8ef20d33aca75d30787f7ce4d8`，checkpoint SHA `4c0d492c299494a685667b217f685d5a77be44153fa15728db61a1dba721f213`。
 
 分段重置 2D 已开始训练；本次同步时为 3,350/30,000 更新。三编码最终图等待最后一个模型测试及归档验收，不用占位分数补齐。两个已完成结果已保存到 `submissions/experiments/results/research10/state-position-encoding-20261110/`。
+
+### 2026-11-10 10:01 后：完整结果与图验收
+
+分段重置 2D 已完成原定 30,000 更新及 192,385,846 个训练 token，原六项资格检查全部通过，测试 seen EM 为 **99.99437371399177%**，held-out EM 为 **99.85532407407408%**。相对复用绝对位置基线，held-out 增加 **36.09905478395061 pp**；RoPE＋偏置下降 **55.24811921296296 pp**。该明显改善仅来自固定 seed 101；编码参数量不同，不能宣称跨 seed 稳定提升或内部机制已被证明。
+
+2D checkpoint SHA `742cbf38704072c63413fb2041d0803393d1717cfd958fefbe3354fa84d4f281`；归档 25,963,277 字节，151 个成员逐一校验通过，归档 SHA `c8b8808e28f1dd0575b71c227cdc7d143496c5ebd966839b600fd2715a65944e`。三份公开结果均为同步结果的逐字节副本。训练累计计时 1,099.437 秒，仅作共享服务器描述性记录。控制器正常完成后 tmux 会话退出；不是异常会话消失。GPU 忙碌期间保留 7,040 步 checkpoint 等待，未共用被占用 GPU，未改变实训 checkout 或协议。
+
+[最终位置编码图、CSV 与中英文图注](../../submissions/figures/state-position-encoding/README.md)已生成。导出时发现坐标轴外自动刻度和低值标签挨横轴的问题，仅修正绘图脚本；PNG 与 Python/PyMuPDF 渲染的 PDF 分别检查，无裁剪/重叠，数值与 CSV 和源 JSON 一致。导出保留 SVG/PDF/600 dpi PNG/TIFF 和 provenance。
+
+同时完成[三模型保存输出诊断](../../submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement-with-2d.json)及[独立图与图注](../../submissions/figures/argon-shortcut-agreement-with-2d-20261110/README.md)：119,232 条输出重判一致，2D 首状态内容正确率 99.96383101851851%，全部状态内容正确率 99.84085648148148%。首 C 删除规则的条件错误匹配率 19.0476%，但其分母仅占总权重 0.00075955，不能直接与原模型的条件错误比例作因果比较。原两模型快照、六 seed 图与 F0 结论未改。
+
+监控期间一次 SSH/同步超时已记录在本地监控台账，随后只读同步恢复；没有重启或重复提交。该有限批次在图、诊断、文档及归档检查全部通过后结束跟进；不自动提交 Git，不恢复随机 seed stream。
+
+最终复核：两个图包的 12 个 CSV/provenance/导出件跨工作目录逐字节复现；三组公开 JSON 与同步原件逐字节一致，PDF 数值与 CSV 一致，UTF-8 无替换字符。`verify_archive.py`（162 个 JSON）及 `git diff --check` 通过。新的离线上下文 SHA 为 `bb29794b388acb36c90119036ac8f55321b97bc619522708c255110821b6a172`，16 个来源，只保存未发送 API。

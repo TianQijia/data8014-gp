@@ -1,0 +1,170 @@
+{
+  "schema": "argon-research-round-v1",
+  "round": "002",
+  "status": "finite_replication_v2_running_seed_103",
+  "api_attempts_reserved": 1,
+  "api_successful_responses": 1,
+  "api_failed_attempts": 0,
+  "api_budget_exhausted": false,
+  "max_new_training_runs_total_across_rounds": 3,
+  "new_training_runs_started_total": 2,
+  "new_training_runs_remaining_total": 1,
+  "candidate_seeds": [
+    102,
+    103,
+    104
+  ],
+  "candidate_encoding": "segment_reset_2d",
+  "stopped_seed_stream_restart_forbidden": true,
+  "protocol_record": "docs/project-records/argon-round002-2d-replication-20261110.md",
+  "files": {
+    "context.md": {
+      "bytes": 29113,
+      "sha256": "c15bce815b86b85ca222ef7cba9e529e9b28fab9cb664abe176d6913627e622f"
+    },
+    "context.sources.json": {
+      "bytes": 4111,
+      "sha256": "cba4d3870fc60608a2cd1192fcbda0974a0e96ab47b1e47403baadb491877e86"
+    },
+    "feedback.md": {
+      "bytes": 3831,
+      "sha256": "a1fc6322cb36e64a7aad620fd531cf4c9d3e6d8cf528c7e684e568f2672635ab"
+    },
+    "propose.request.json": {
+      "bytes": 37280,
+      "sha256": "c185a082da4a88f1013211980b762f038390c47c155baf0f1d7c1f4945555ce2"
+    },
+    "propose.response.md": {
+      "bytes": 10316,
+      "sha256": "a60467abba5f0ef874948a9084fbf6b4609ef3a7b5eb4c8c96f900e0ac7a61e0"
+    },
+    "propose.response.json": {
+      "bytes": 11174,
+      "sha256": "a145bdb549168e1a993ff670f3c54cd3f5fcfa5dd085739fc259e1b580630937"
+    },
+    "propose.status.json": {
+      "bytes": 340,
+      "sha256": "e9614a52348d1a93957e34a15d3c8b6a16a589b6964c22e60fb350167cd5b4d2"
+    },
+    "budget.json": {
+      "bytes": 456,
+      "sha256": "41254dea1e600525b4ef326f4a0936e48463c3e14ecca0b537f45c5e672782b2"
+    },
+    "generation-audit.json": {
+      "bytes": 4760,
+      "sha256": "16ce5b7ea7bf9ef79cedd3f6f398e6c24f7a8855e3a89af0f885983712560cab"
+    },
+    "codex-review.md": {
+      "bytes": 3044,
+      "sha256": "debf0d9a0baaa2b9c6500db4eef58c6ea930074bc4d430df48a7f5473895e111"
+    },
+    "fresh-panel-manifest.json": {
+      "bytes": 3048,
+      "sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844"
+    },
+    "baseline-preflight.json": {
+      "bytes": 2227,
+      "sha256": "5e11a90fd031b1616c8d57f8238196209d6bdb1145ea3712051f9e4bd3a1dc3a"
+    },
+    "runtime-preflight.json": {
+      "bytes": 948,
+      "sha256": "15d4f262b3fef661f1c99bf51f55332c119c0cbe7fbc0b793956bf01315d69f9"
+    },
+    "data-isolation-preflight.json": {
+      "bytes": 442,
+      "sha256": "1463264232f7b8ee846f57beb4bb2017a642a764f2bea491aaee4ce885577397"
+    },
+    "preflight.ready.json": {
+      "bytes": 1263,
+      "sha256": "80b25d77f90658ced5abde4f2de4ab540f8761f48333c19c58ec762cfa162e01"
+    },
+    "pretraining-v1-stop-proof.json": {
+      "bytes": 466,
+      "sha256": "918c66812b92775808f0762ddcaf5657047d9cd4e30ed151f6587cd83a33f279"
+    },
+    "v2-baseline-token-preflight.json": {
+      "bytes": 2492,
+      "sha256": "bd16e4356021a7cfcc6e441ff232d0e6d331a34d2e3fc8c4e0513878f58eea04"
+    },
+    "v2-runtime-preflight.json": {
+      "bytes": 948,
+      "sha256": "e16d3f702d6cb58d5e125de654b92c1ddf5d647ea041cae23087ab35484d9b51"
+    },
+    "v2-data-isolation-preflight.json": {
+      "bytes": 442,
+      "sha256": "1463264232f7b8ee846f57beb4bb2017a642a764f2bea491aaee4ce885577397"
+    },
+    "v2-preflight.ready.json": {
+      "bytes": 1269,
+      "sha256": "4e5ce5ab139cfafa7d5e821320203cf046fba3742256bf42c0960042597e5077"
+    },
+    "resource-amendment-preflight.json": {
+      "bytes": 1349,
+      "sha256": "347a87e0dea64a9a9105cf77df64e15865fcdcd494d76c317acaf67dbd409145"
+    },
+    "resource-handoff-v2-preflight.json": {
+      "bytes": 1242,
+      "sha256": "d8d09c76cdea15978f2239192088d56023a117299a42044d57412897ded7031d"
+    }
+  },
+  "requested_model": "[j]gemini-4-argon-high",
+  "provider_reported_model": "gemini-4-argon",
+  "backend_identity_verified": false,
+  "successful_response_usage": {
+    "completion_tokens": 2753,
+    "prompt_tokens": 13136,
+    "total_tokens": 15889
+  },
+  "continuation_automation_id": "argon",
+  "original_seed_automation_deleted": true,
+  "generation_audit": {
+    "status": "completed",
+    "panel_cases": 54,
+    "panel_unique_input_clusters": 36,
+    "token_identical_cases": 54,
+    "token_mismatches": 0,
+    "training_updates_performed": 0,
+    "tests_passed": 8,
+    "scope": "Bounded CPU metadata-independence test; no CUDA reproduction or seed-stability claim"
+  },
+  "replication_protocol_sha256": "07dd8e6b45ee0e253e114fade585c7c76136a0dc0156bb277deedf504302f182",
+  "replication_preflight_complete": true,
+  "fresh_panel_frozen": true,
+  "training_controller_submitted": true,
+  "v1_stopped_before_training": true,
+  "training_tokens_by_seed": {
+    "102": 192386168,
+    "103": 192387444,
+    "104": 192386774
+  },
+  "replication_protocol_reference": "configs/state-position-replication-20261110-v2.json",
+  "new_training_reserved_seeds": [
+    102,
+    103
+  ],
+  "replication_controller_session_running": true,
+  "replication_current_seed": 103,
+  "implementation_tests": {
+    "passed": 129,
+    "skipped": 1,
+    "skip_reason": "Windows directory symlink privilege"
+  },
+  "resource_amendment": {
+    "policy_reference": "configs/state-position-replication-resources-20261110.json",
+    "policy_sha256": "7da455398ab94c5c5892b843d81f111aed51ab49453d8e752d7e6c1898e9a8ce",
+    "activation_status": "waiting_for_safe_handoff",
+    "handoff_session_submitted": true,
+    "old_helpers_unchanged": true,
+    "handoff_helper_revision": 2,
+    "handoff_helper_sha256": "e4f1e05066042738cbf82d3ef0874ed7d97a14a6e69dc18ae796a0d6275455fc",
+    "handoff_helper_name": "handoff_replication_resources_v2.py",
+    "initial_pause_confirmation_issue_resolved": true,
+    "sync_tool_sha256": "d3b2f5ea17718485a2d2d8b516646189690c089147e1ff665a2c1307e1caefba",
+    "resource_tests_and_regressions_passed": 137
+  },
+  "original_test_archives_verified_seeds": [
+    102
+  ],
+  "independent_fresh_acceptance_complete": false,
+  "last_runtime_observed_at": "2026-11-10T08:04:55.313165+00:00"
+}

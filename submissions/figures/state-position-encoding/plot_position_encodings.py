@@ -177,8 +177,8 @@ def plot(rows):
         left.scatter(i + .12, held, s=34, color=color, edgecolor="white", linewidth=.5, zorder=4)
         left.annotate(f"{seen:.2f}", (i - .12, seen), xytext=(-3, 6), textcoords="offset points",
                       ha="right", va="bottom", fontsize=6.4, color=color)
-        left.annotate(f"{held:.2f}", (i + .12, held), xytext=(3, -8 if held >= 8 else 6),
-                      textcoords="offset points", ha="left", va="top" if held >= 8 else "bottom",
+        left.annotate(f"{held:.2f}", (i + .12, held), xytext=(3, -8 if held >= 20 else 6),
+                      textcoords="offset points", ha="left", va="top" if held >= 20 else "bottom",
                       fontsize=6.4, color=color)
     left.set(xlim=(-.7, 2.7), ylim=(0, 113), xticks=range(3),
              xticklabels=[LABELS[row["variant"]] for row in rows], yticks=[0, 25, 50, 75, 100],
@@ -198,7 +198,8 @@ def plot(rows):
     right.set(xlim=(-bound, bound), ylim=(-.55, 1.65), yticks=[1, 0],
               yticklabels=["RoPE + bias", "Segment reset"], xlabel="Held-out change (percentage points)")
     right.tick_params(axis="y", length=0, pad=5)
-    right.xaxis.set_major_locator(MaxNLocator(nbins=5, steps=[1, 2, 5, 10]))
+    ticks = MaxNLocator(nbins=5, steps=[1, 2, 5, 10]).tick_values(-bound, bound)
+    right.set_xticks([value for value in ticks if -bound <= value <= bound])
     right.spines["left"].set_visible(False)
     for letter, title, ax in zip(("a", "b"), ("Test performance", "Change from absolute baseline"), axes):
         ax.set_title(title, loc="left", pad=13, fontsize=8)

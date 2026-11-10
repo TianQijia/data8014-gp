@@ -17,3 +17,4 @@
 机器可读结果在 [实验归档](../../submissions/experiments/README.md)；[研究协议](../../submissions/study-protocol.md)及 [25,000 步修订](../../submissions/study-protocol-amendment-20261106.md)保留在原处。
 
 - [Argon 研究评议与验证环](argon-loop-20261110.md)：有来源的上下文、外部建议核对、有限 API/训练预算、已执行 CPU 验证及图注。
+- [Argon 第二轮 2D 有限复验](argon-round002-2d-replication-20261110.md)：三模型结果后的生成审计、固定 seed102/103/104 候选复验与跨轮三个训练额度。

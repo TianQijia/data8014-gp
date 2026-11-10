@@ -1,7 +1,7 @@
 {
   "schema": "argon-research-round-v1",
   "round": "001",
-  "status": "diagnostic_round_reviewed_waiting_existing_pe",
+  "status": "diagnostic_round_reviewed_existing_pe_complete",
   "iteration_origin": "User-supplied historical Argon advice -> verified CPU tests -> new Argon critique -> local review and saved-output diagnostic",
   "api_attempts_reserved": 2,
   "api_successful_responses": 1,
@@ -38,15 +38,17 @@
     {
       "id": "R001-E03",
       "kind": "existing_position_ablation",
-      "status": "waiting_for_previously_authorized_segment_reset_2d",
-      "new_training_runs_charged_to_this_loop": 0
+      "status": "completed",
+      "new_training_runs_charged_to_this_loop": 0,
+      "result": "submissions/experiments/results/research10/state-position-encoding-20261110/segment_reset_2d.json",
+      "saved_output_diagnostic": "submissions/experiments/results/research10/argon-loop-20261110-shortcut-agreement-with-2d.json"
     }
   ],
   "next_actions": [
-    "Finish the existing 2D experiment without changing its protocol or competing for occupied GPUs.",
-    "After 2D acceptance,apply the same immutable-output audit to all three encodings and retain a new version.",
-    "Review those diagnostics before allocating any of the three optional new runs; use a single-factor protocol and explicit exploratory/confirmation split.",
-    "No more paid Argon requests in round 001; failure and negative outcomes remain recorded."
+    "Finite existing-PE follow-up is complete after figure and archive QA; no additional API calls or training were launched.",
+    "Before using up to three optional new trainings, freeze a matched, single-factor follow-up design; current one-seed evidence motivates replication of segment-reset 2D.",
+    "Use an independently frozen unread confirmation set for confirmatory claims; original held-out remains exploratory.",
+    "Never restart the stopped seed stream or rewrite frozen F0 results."
   ],
   "files": {
     "context.md": {
@@ -97,5 +99,17 @@
       "bytes": 5982,
       "sha256": "0de50f8d7fe69800a3f43c10dc903a940cd8adadc7b2a4a36bfd59eeddc76c49"
     }
+  },
+  "final_observations": {
+    "segment_reset_2d": {
+      "test_seen_em": 0.9999437371399177,
+      "test_heldout_em": 0.9985532407407407,
+      "heldout_delta_pp": 36.09905478395061,
+      "seen_gate_pass": true,
+      "first_state_content_correct_rate": 0.9996383101851851,
+      "all_state_content_correct_rate": 0.9984085648148148
+    },
+    "saved_outputs_rescored_three_models": 119232,
+    "interpretation": "Strong improvement for the tested implementation at seed101; not proof of seed stability or a specific circuit. Error-conditional oracle denominators differ substantially."
   }
 }

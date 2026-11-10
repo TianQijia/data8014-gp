@@ -49,3 +49,22 @@ python submissions/experiments/tools/verify_archive.py --asset-dir downloaded-as
 [研究记录](../../../docs/project-records/argon-loop-20261110.md)定义上下文、提议—检验—复盘顺序及有限预算。`build_argon_context.py --output CONTEXT.md` 只从来源白名单生成上下文及 SHA 清单；`consult_argon.py --context CONTEXT.md --round 001 --phase propose --dry-run` 可无密钥检查请求。实际咨询读取本机密钥，固定用户指定模型/端点，无自动重试；每轮最多两次，不执行建议中的命令。`--phase critique --feedback FEEDBACK.md` 记录实际检验后的反馈。独立依赖见 `requirements-argon.txt`，不修改冻结训练环境。
 
 `audit_argon_hypotheses.py --train ORIGINAL_TRAIN --heldout ORIGINAL_HELDOUT --output AUDIT.json` 核验原始数据后计算覆盖和精确反事实 oracle。`analyze_shortcut_agreement.py --archive PRIVATE_ARCHIVE --results ACCEPTED_RESULT --output AUDIT.json` 可重复成对传入归档/结果，逐成员验收并重判保存输出；不解压、不加载权重、不运行模型。已有测试集的分析仅作探索，不能当独立确认。
+
+## Argon 第二轮有限 2D 复验
+
+[协议与执行记录](../../../docs/project-records/argon-round002-2d-replication-20261110.md)固定 102/103/104 三个新模型的总额度，复用匹配原编码基线，不恢复旧 seed stream。
+
+- `audit_position_generation.py`：对已验证的可信 checkpoint 做有限 CPU 元数据独立性审计；不训练。
+- `build_replication_panel.py --original-data ORIGINAL_DATA --output-dir NEW_PANEL`：冻结新输入、保留原函数/模板权重，与六个原数据文件输入隔离；已有冲突拒绝覆盖。
+- `run_position_replication_batch.py --root PRIVATE_ROOT --protocol-sha256 SHA`：加载独立冻结协议，持久预留至多三个模型额度，沿用协作空闲 GPU 与四核资源保护。只读原训练 checkout，实际 seed 由原 runner 的 CLI 覆盖。
+- `position_replication_report.py`：参数化验收 102/103/104 的实际配置、原六项资格、原两测试及逐 seed 精确 token 数；未达资格仍保留测试。
+- `evaluate_replication_panel.py`：为预定新 panel 提供单独推理入口，同时绑定原训练 manifest、可信 checkpoint 及新 panel，不放宽原 evaluator 的 manifest 保护。
+- `sync_position_replication_batch.py --host HOST --remote-root ROOT --backup-dir BACKUP --output LOCAL_STATUS`：只读同步原测试结果与逐成员校验归档；五个复用模型的 post 输出仍需另行私有备份和完整 fresh 语义验收，不能把同步成功当作最终交付。
+
+### 低负载共享调度修订
+
+用户另行授权低负载共享 GPU。`shared_gpu_resources.py` 负责连续观测、优先空卡和共享后的让出判定；`run_shared_position_replication.py` 在独立、SHA 绑定的资源修订上包装原有限控制器，原训练协议、模型代码、数据、seed、预算及验收均不改。`nvidia-smi pmon` 提供外来计算进程的 SM/显存带宽利用率；无法确认时不共享，不能把自己的高利用率误判为他人负载上升。
+
+`handoff_replication_resources.py --help` 仅允许在旧控制器没有工作子进程的自然等待边界接管同一台账，保留旧 helper 字节和迁移证据。它不恢复 STOP/stopped/blocked，不增加训练名额，也不操作他人进程。实际部署、资源阈值和命令追加在上方第二轮记录中。低优先级及轮询不能提供 GPU 服务质量或零干扰保证；共享运行不能与独占运行直接比较吞吐。
+
+共享修订后的实际只读同步在原命令追加 `--resource-policy configs/state-position-replication-resources-20261110.json --handoff-helper-name handoff_replication_resources_v2.py --handoff-helper-sha256 e4f1e05066042738cbf82d3ef0874ed7d97a14a6e69dc18ae796a0d6275455fc`。工具逐字节绑定修订、helper、交接证据和实际包装层进程身份，再判断新会话是否接替旧控制器；仅交接等待器存活不会掩盖旧控制器失联。省略这些选项仍保持原只读模式。

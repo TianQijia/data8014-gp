@@ -1,0 +1,56 @@
+{
+  "absolute_source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "available_bytes": 465831694336,
+  "baseline_checkpoints": [
+    {
+      "archive_members_verified": 28,
+      "archive_sha256": "e8527633f805985f274ab6bd2424e60d53c87e1aa966e946aab62966fc00946d",
+      "checkpoint": "baseline/learned_absolute-seed-101.pt",
+      "checkpoint_sha256": "1765be2547b0997430dbef554d537a88aac70cbcaaea10f60afbe0b9c70220fb",
+      "seed": 101,
+      "variant": "learned_absolute"
+    },
+    {
+      "archive_members_verified": 28,
+      "archive_sha256": "c3e16201dc193331843c28876beb19c7f172b1f1a093c40972e18c594b419a58",
+      "checkpoint": "baseline/learned_absolute-seed-102.pt",
+      "checkpoint_sha256": "81e2a904722f6acb818031452e411a8addbbf9bc87f245c0f311508c5b296880",
+      "seed": 102,
+      "variant": "learned_absolute"
+    },
+    {
+      "archive_members_verified": 28,
+      "archive_sha256": "0472ff69c203898b56a58f958157049d94a5dad42e4fa87fad93be6a58fbf9f7",
+      "checkpoint": "baseline/learned_absolute-seed-103.pt",
+      "checkpoint_sha256": "158c8aece8a662514237c46daac553bccd9ecd865edd9215e1d1107fbd828747",
+      "seed": 103,
+      "variant": "learned_absolute"
+    },
+    {
+      "archive_members_verified": 28,
+      "archive_sha256": "e1d508331c8aebc2adf61a0e63fd96f9acfbabfb47926e6f987655aff8664d51",
+      "checkpoint": "baseline/learned_absolute-seed-104.pt",
+      "checkpoint_sha256": "a87951c3e4581423d8e47bc41a6af963bf6833b9e31597bbfedba17a49427a5f",
+      "seed": 104,
+      "variant": "learned_absolute"
+    },
+    {
+      "archive_members_verified": 151,
+      "archive_sha256": "c8b8808e28f1dd0575b71c227cdc7d143496c5ebd966839b600fd2715a65944e",
+      "checkpoint": "baseline/segment_reset_2d-seed-101.pt",
+      "checkpoint_sha256": "742cbf38704072c63413fb2041d0803393d1717cfd958fefbe3354fa84d4f281",
+      "seed": 101,
+      "variant": "segment_reset_2d"
+    }
+  ],
+  "original_stream_stop_present": true,
+  "pe_source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+  "runtime": {
+    "cuda": "12.6",
+    "numpy": "2.2.6",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "tqdm": "4.67.1"
+  },
+  "status": "completed"
+}

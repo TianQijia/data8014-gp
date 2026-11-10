@@ -8,3 +8,4 @@
 *.docx binary
 # Preserve the external advisor's verbatim reply, including source whitespace.
 submissions/experiments/results/research-loop/round-001/critique.response.md whitespace=-blank-at-eol
+submissions/experiments/results/research-loop/round-002/propose.response.md whitespace=-blank-at-eol

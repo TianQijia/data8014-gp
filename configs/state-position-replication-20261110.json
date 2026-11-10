@@ -1,0 +1,113 @@
+{
+  "allow_nonpassing_seen": true,
+  "concurrency": 1,
+  "condition": "state",
+  "config_sha256": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+  "discovery_seed_separate": 101,
+  "fresh_panel": {
+    "manifest_path": "fresh-panel/panel-manifest.json",
+    "manifest_sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+    "path": "fresh-panel/test_heldout.jsonl",
+    "sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb"
+  },
+  "helper_sha256": {
+    "evaluate_replication_panel.py": "5155cf9200dfffa2b1d7d03ab47925c77dab8867aba290cd13b606f12876fbe8",
+    "position_replication_report.py": "573012303e6aa8a7097019ff1c06b5555ea46eb50e845737736aa24837755c89",
+    "research10_state_runner.py": "9919f40f25dfc161639dc98b6457b567757bf86f3b6743fdef339cb253f2bcfe",
+    "run_position_replication_batch.py": "59487e024ffa3750e0c27824f905139f258197a8deb6d79c500e8217efefaf5d",
+    "state_seed_stream.py": "26944fba7aecec19a3f5a23eeed1ece921d9cd1af9c8af1e81e6b7bcd7143313",
+    "sync_state_seed_stream.py": "9728a5737f87d569f5867ed7b9b97602b8fe16666645cd82b9f8f0199484da85"
+  },
+  "interpretation": "Prospective new-input replication of a bundled architecture selected on the old held-out set; no F0 condition-advantage or seed-population guarantee.",
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "max_new_training_runs": 3,
+  "max_steps": 30000,
+  "maximum_stage_failures": 3,
+  "minimum_free_active_bytes": 2147483648,
+  "minimum_free_before_seed_bytes": 4294967296,
+  "minimum_free_inodes": 10000,
+  "original_seed_stream_restart_forbidden": true,
+  "post_evaluations": [
+    {
+      "checkpoint": "baseline/learned_absolute-seed-101.pt",
+      "checkpoint_sha256": "1765be2547b0997430dbef554d537a88aac70cbcaaea10f60afbe0b9c70220fb",
+      "code": "code_absolute",
+      "label": "absolute-seed-101",
+      "output": "post-evaluations/absolute-seed-101",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 101,
+      "source": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "variant": "learned_absolute"
+    },
+    {
+      "checkpoint": "baseline/learned_absolute-seed-102.pt",
+      "checkpoint_sha256": "81e2a904722f6acb818031452e411a8addbbf9bc87f245c0f311508c5b296880",
+      "code": "code_absolute",
+      "label": "absolute-seed-102",
+      "output": "post-evaluations/absolute-seed-102",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 102,
+      "source": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "variant": "learned_absolute"
+    },
+    {
+      "checkpoint": "baseline/learned_absolute-seed-103.pt",
+      "checkpoint_sha256": "158c8aece8a662514237c46daac553bccd9ecd865edd9215e1d1107fbd828747",
+      "code": "code_absolute",
+      "label": "absolute-seed-103",
+      "output": "post-evaluations/absolute-seed-103",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 103,
+      "source": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "variant": "learned_absolute"
+    },
+    {
+      "checkpoint": "baseline/learned_absolute-seed-104.pt",
+      "checkpoint_sha256": "a87951c3e4581423d8e47bc41a6af963bf6833b9e31597bbfedba17a49427a5f",
+      "code": "code_absolute",
+      "label": "absolute-seed-104",
+      "output": "post-evaluations/absolute-seed-104",
+      "revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+      "seed": 104,
+      "source": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+      "variant": "learned_absolute"
+    },
+    {
+      "checkpoint": "baseline/segment_reset_2d-seed-101.pt",
+      "checkpoint_sha256": "742cbf38704072c63413fb2041d0803393d1717cfd958fefbe3354fa84d4f281",
+      "code": "code",
+      "label": "2d-seed-101",
+      "output": "post-evaluations/2d-seed-101",
+      "revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+      "seed": 101,
+      "source": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+      "variant": "segment_reset_2d"
+    }
+  ],
+  "primary_new_replication_seeds": [
+    102,
+    103,
+    104
+  ],
+  "runtime": {
+    "cuda": "12.6",
+    "driver": "550.54.15",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "numpy": "2.2.6",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "tqdm": "4.67.1"
+  },
+  "schema": "state-position-replication-protocol-v1",
+  "seed_selection": "Ascending next three IDs fixed without inspecting their baseline scores",
+  "seeds": [
+    102,
+    103,
+    104
+  ],
+  "source_revision": "d9f21d560cbfe7f10080b313c220ab800712de4e",
+  "source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+  "stop_on_test_scores": false,
+  "training_budget_seconds": 21600,
+  "variant": "segment_reset_2d"
+}

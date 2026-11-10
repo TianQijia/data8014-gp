@@ -7,7 +7,7 @@
   "max_output_tokens": 6000,
   "max_calls_per_round": 2,
   "max_context_chars": 48000,
-  "max_rounds_initial": 1,
+  "max_rounds_initial": 2,
   "max_new_training_runs_initial": 3,
   "gpu_host": "research10",
   "gpu_concurrency": 1,

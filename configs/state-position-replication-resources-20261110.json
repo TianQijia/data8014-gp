@@ -1,0 +1,25 @@
+{
+  "authorization": "User permits low-load GPU sharing to improve utilization; keep other tasks intact and yield our work on rising contention.",
+  "authorized_at_date": "2026-11-10",
+  "handoff_only_without_working_children": true,
+  "helper_sha256": {
+    "run_shared_position_replication.py": "8e68000280b749d42557da067918df0f751d534c5b7493b84d019f19d445248d",
+    "shared_gpu_resources.py": "220de9438d1a21dc05acf96834c4d1a176d95285f91162eabbe2f3fc4fce9923"
+  },
+  "limits": "Best-effort sharing, not a GPU QoS guarantee; never change MPS, clocks, power, or other jobs. Keep shared timing separate from exclusive throughput.",
+  "max_new_training_runs_total": 3,
+  "original_seed_stream_restart_forbidden": true,
+  "schema": "state-position-replication-resource-amendment-v1",
+  "sharing": {
+    "active_free_min_mib": 4096,
+    "admission_free_min_mib": 6144,
+    "foreign_busy_samples": 3,
+    "foreign_busy_threshold_percent": 50,
+    "foreign_memory_growth_max_mib": 1024,
+    "schema": "shared-low-load-gpu-policy-v1",
+    "shared_util_max_percent": 30,
+    "stable_samples": 7
+  },
+  "training_and_acceptance_unchanged": true,
+  "training_protocol_sha256": "07dd8e6b45ee0e253e114fade585c7c76136a0dc0156bb277deedf504302f182"
+}
