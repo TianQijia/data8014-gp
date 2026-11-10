@@ -48,6 +48,15 @@ resolves dependencies for multiple platforms, but the Windows CPU environment
 above is not a locked sync and Linux CUDA compatibility must be verified on
 the target machine.
 
+Training defaults to `--batching cached`: integer inputs/labels/segments are
+encoded once and gathered in the original sample order with the original
+minibatch width and layout. `--batching legacy` retains the reference collator.
+The research10 300-step benchmark measured median training time of 15.74 s
+versus 7.29 s (2.16×); model/AdamW/RNG states matched bitwise, including resume.
+See [measurement and reuse notes](docs/project-records/training-throughput-20261110.md).
+Frozen experiments retain their original checkout; old-source checkpoints
+cannot silently resume with the new source fingerprint.
+
 Run the test suite on Windows with:
 
 ```powershell

@@ -111,3 +111,58 @@ ssh research10 'tmux new-session -d -s data8014-resource-handoff "cd /var/tmp/ys
 新版启动脚本 SHA `beb6a75c0e4a876f7e72a92a6be0ff0df2ce2f5152f3d1504511b9861f5805b7`，三个 protocol/resource/entrypoint pin 与上段相同，仅 helper 文件名与输出日志改为 v2 独立文件。[修订记录](../../submissions/experiments/results/research-loop/round-002/resource-handoff-v2-preflight.json)保留故障、修复、测试和提交时仍在训练的状态；实际激活以迁移 receipt 和包装层启动事件为准。
 
 16:04 北京时间实际只读同步（含资源策略及新版 helper pin）成功：seed102 原测试及私有归档逐成员校验通过，seed103 为14,900/30,000步，已启动总数2/3，无备份错误；fresh 全批次语义验收仍未完成，不提前报告最终复验结论。资源状态为 `waiting_for_safe_handoff`，原控制器及新版等待会话均正常，尚无 receipt，不能宣称已切换。同步工具已经支持严格验证新 wrapper 的 Python/UID/实际 argv（含相对 cwd）、PID/starttime、receipt/intent 与 helper 字节，避免将交接等待器误当训练控制器。相关资源/交接/同步及有限控制回归合计 **137 passed**，归档一致性与 `git diff --check` 通过；没有自动提交 Git。
+
+
+### 2026-11-10 16:35：资源交接阻断，未重启
+
+只读同步确认seed102、103均完成30,000步，原结果及两份归档逐成员验证通过，backup_errors为空；seed104尚未预留/启动，fresh批次语义验收仍pending。发现原调度器和交接会话均已退出，无已验证继任者。交接器在16:17:32写入intent并停止无工作子进程的旧调度器后，检查daemon锁释放时报 `daemon_lock_not_released_no_launch`，未写receipt、未启动wrapper。此次不同于先前已修复的暂停确认超时，是新阻断。
+
+保留远端全部原件；intent及失败日志只读备份至 `D:/tmp/data8014-pe-replication-20261110-v2/handoff-issue-20261110T0835`，下载字节与远端SHA逐一一致。本次后续只读ps与lslocks快照没有匹配的控制器/训练/评估进程或相关锁条目；这不解释16:17锁检查失败的原始原因，也不作为自动重启授权。详情在本地 `runs/argon-loop/round-002/handoff-issue-20261110T0835.json`。未更改冻结helper、STOP、台账、模型或预算，未盲目重新提交。需要先审查锁释放失败并制定保留intent及同台账的一次性恢复方案；不伪造成功receipt，不新增第四个模型。
+
+
+### 2026-11-10 16:45–16:47：授权恢复完成，104开始训练
+
+用户明确要求排查交接故障、安全恢复同一任务，已完成不重复、训练配置/结果不变。检查确认原控制器、wrapper和交接器均用同一路径的fcntl.flock，不是锁类型混用；原交接器把进程消失/主线程Z作为退出证据后只尝试一次锁，缺乏实际锁释放的有限等待。历史具体持锁者不能由现有日志确定，延迟清理是候选原因，不写成已证实事实。本地可复用交接器改为最多10秒、每50ms尝试实际锁，STOP立即中止、持续占用仍拒绝启动；原服务器已pin helper字节保留。
+
+新增独立 `recover_replication_handoff.py`（SHA `95cfaa44b7523ad692b86263c516f7adb3ec018094e9967009a93aa2a2365420`），限定原intent SHA和原边界：102/103已完成、104尚未预留/启动；同时持有交接互斥与真实daemon锁，检查无工作进程、无STOP、旧台账/进度/checkpoint与intent一致、原源码/运行时/数据/helper指纹全部一致及磁盘充足。默认仅检查，显式apply才写独立恢复证据并exec原冻结共享wrapper；不删除原intent、不伪造旧receipt、不重写台账，不修改训练代码。二次恢复被已有receipt拒绝。
+
+16:44实际预检查通过，16:45:31恢复到原 `data8014-resource-handoff` 会话。独立 `control/resource-handoff-recovery.json` SHA `f8f13d3be66f40d39fb06112fc913921c7fdadbe3201eb5745020154c4ec3fd7`，绑定继任PID3948964/starttime551380499/UID1017及原intent。只读同步已校验进程身份、实际argv、会话、恢复记录与全部helper，状态 `shared_controller_verified`。恢复前后102/103两份checkpoint、两份results、两份archives共6份工件逐字节SHA不变；旧失败日志与证据保留。原wrapper读取完成记录，复核结果后跳过已完成训练。
+
+16:46:23连续七次确认空闲后选择GPU1，CPU37/44/45/60，nice10/IO7/协作锁及单任务仍保留；16:46:25启动seed104的唯一训练。16:47:15读到1,190/30,000步。完整事件日志中的训练启动恰为seed102-train-001、seed103-train-001、seed104-train-001，无重复或第四个模型。[恢复验证小型记录](../../submissions/experiments/results/research-loop/round-002/resource-handoff-recovery-validation.json)保存精确哈希、台账和进度；结果最终验收仍等待104及全部8模型fresh输出。
+
+**本批次继续原冻结d9/source24d训练，未采用本地cached提速版。** 单独的性能优化仅供后续新实验，不在恢复时更换来源或混用checkpoint。本次改动是调度恢复，不改变seed、batch128、30,000更新、数据、模型、优化器、精度或资格门槛。
+
+实际已执行的会话命令：
+
+```bash
+ssh research10 'tmux new-session -d -s data8014-resource-handoff "cd /var/tmp/ysfeng-data8014-pe-replication-20261110-v2 && exec sh control/start-resource-recovery.sh"'
+```
+
+启动脚本SHA `00557f6f9916542eef842de52d8026224222bb3952d0449d87fe5cca7b4304cc`。后续只读sync必须在上文资源参数后增加 `--recovery-helper-sha256 95cfaa44b7523ad692b86263c516f7adb3ec018094e9967009a93aa2a2365420`；同步工具SHA `b96f01dfcbdbd6cbde41f7e26d1d5cbf2ec6b74cdad3c08759ee3d104cbf7480`。旧receipt为空而有严格绑定的recovery证据是本次授权恢复的正常路径，不能重跑恢复脚本。后台自动化已同步这条约束，原seedstream/v1 STOP不变。
+
+本地恢复/交接/同步/wrapper相关 **115 passed、1 skipped**（Windows跳过Linux flock）；另在research10冻结venv、与批次无关的临时文件执行3项真实锁验证：延迟释放0.201秒后成功、持续占用10.004秒后拒绝、STOP拒绝，均通过。修复与验证没有操作他人进程或设备全局设置，未自动提交Git。
+
+### 2026-11-10 训练完成与独立结果验收
+
+北京时间 17:06，seed104 按冻结配置完成 30,000 步，累计 192,386,774 个训练 token。17:14 完成所有服务器端评估，调度器正常退出。三份新模型归档逐成员校验通过。五个复用模型的新面板输出已只读备份，逐文件核对 SHA 并复查索引。八个模型的 checkpoint、源码、seed、配置和数据绑定全部匹配，六项验证资格检查全部通过。
+
+本地从保存的生成 token 重判了 124,416 条预测。逐条核对 EOS、执行器真值、面板权重与输入身份，复算的指标与归档一致。新面板含 15,552 条加权记录、13,824 个输入簇，与原数据的 70,695 个不同输入无重叠。
+
+| Seed | 样本用途 | 原 seen EM（绝对→2D） | 原 held-out EM（绝对→2D） | 原 held-out Δ（pp） | 新面板 EM（绝对→2D） | 新面板 Δ（pp） |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 101 | 发现 | 99.71% → 99.99% | 63.76% → 99.86% | +36.10 | 63.84% → 99.74% | +35.91 |
+| 102 | 复验 | 99.80% → 99.30% | 44.99% → 96.34% | +51.35 | 44.83% → 96.04% | +51.21 |
+| 103 | 复验 | 99.82% → 100.00% | 75.21% → 99.99% | +24.78 | 74.89% → 100.00% | +25.11 |
+| 104 | 复验 | 98.83% → 99.98% | 39.29% → 99.82% | +60.53 | 39.93% → 99.90% | +59.97 |
+
+复验统计仅使用 102–104 三对。原 held-out 的平均配对增益为 45.55 pp，样本标准差 18.56 pp，范围 24.78–60.53 pp。新面板的平均配对增益为 45.43 pp，样本标准差 18.13 pp，范围 25.11–59.97 pp。新面板 EM 的 seed 间均值和样本标准差分别为绝对位置 53.22% 和 18.93 pp，2D 98.65% 和 2.26 pp。原 seen 的 seed102 差值为 −0.49 pp，表中保留。
+
+这三个配对支持完整 2D 方案在该 State 任务和新输入上的增益。新面板沿用同类未见程序组合。seed101 用于发现方案，单列。样本量为三个训练 seed，2D 分数接近上限，不能据此把总体 seed 敏感性或单独的段内重置、段间编号、容量效应归因给方案。F0 对照仍以原研究为准。
+
+工件见[配对结果和全精度统计](../../submissions/experiments/results/research-loop/round-002/replication-results.json)及[独立验收凭证](../../submissions/experiments/results/research-loop/round-002/fresh-semantic-acceptance.json)。
+
+### 配对图与 Argon 复盘
+
+[配对复验图和双语图注](../../submissions/figures/argon-round002-2d-replication/README.md)含 Python 脚本、全精度 CSV、SVG、PDF、600 dpi PNG 和 TIFF。用 Python 检查 PNG 与 PyMuPDF 渲染的 PDF，无裁剪或重叠。图内的 24 个数字标签与源数据一致。面板分别呈现原 held-out 与新输入，发现样本 101 单独显示。
+
+独立验收后用真实配对结果提交第二轮唯一一次 critique，成功返回 3,627 token。本轮两次调用额度用完。Argon 收回消除 seed 崩溃的说法，建议通过保存的轨迹检查首次分歧和 seed102 残余错误。本地审阅限定了初始化、元数据审计及相近跨面板结果各自能支持的推断。原始[复盘回复](../../submissions/experiments/results/research-loop/round-002/critique.response.md)及[本地审阅](../../submissions/experiments/results/research-loop/round-002/critique.local-review.md)已归档。

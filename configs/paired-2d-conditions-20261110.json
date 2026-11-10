@@ -1,0 +1,58 @@
+{
+  "schema": "paired-2d-conditions-v1",
+  "jobs": [
+    "direct-102",
+    "filler-102",
+    "direct-103",
+    "filler-103",
+    "direct-104",
+    "filler-104"
+  ],
+  "position_encoding": "segment_reset_2d",
+  "training_steps": 30000,
+  "max_parallel": 6,
+  "training_source_sha256": "bcfd6e167ef93ae868571d31973924e20cd6ddc659b0f43bb01042a5eca6d1b1",
+  "evaluation_files": {
+    "seen": "data/test_seen.jsonl",
+    "heldout": "data/test_heldout.jsonl",
+    "fresh": "fresh-panel/test_heldout.jsonl"
+  },
+  "reused_state": {
+    "102": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+    "103": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+    "104": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539"
+  },
+  "state_source_results_sha256": "6ccabcab03a300ac3c799d23c6bceae326bced904efc89a0f0de58edc744cbdc",
+  "files": {
+    "code/configs/state-segment_reset_2d-30000.json": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+    "code/pyproject.toml": "6fddde0e5524f54047498ba71936e704212f983542fc544b54e981445826d651",
+    "code/scripts/train.py": "7b65f5cd7c4a11bf8cbba6589781464ad5f5f16d1b1e50f801de402c3ae0af68",
+    "code/src/data8014/__init__.py": "b8a8b540cf4db322b97ebad97afc313541d3d0408b4541efb8726befbf03d23b",
+    "code/src/data8014/analysis.py": "f5fbd94bd5b23e6c898d58df104f73f4565cfc2ca6864dca6b56b286cd05c6c3",
+    "code/src/data8014/batching.py": "ac9d6983668d0bfd8bff6f191e208ac05e83367c28dd8f6566baa9d0fe5e5112",
+    "code/src/data8014/data.py": "c8d6de2abf5d83767e663b0b00ccfda30f82f009ba02f2b1bbeeccb5cd9fcb05",
+    "code/src/data8014/data_extension.py": "90b4e2fe142d7d2d238ef3e2018325a5467f4068ce8e28ca69aade52904cbe50",
+    "code/src/data8014/data_isolation.py": "d2facd6626aad92cd7e6768983e31280ce1a6479313b6a3c64c49effe8ce2cbf",
+    "code/src/data8014/error_analysis.py": "17a8607b75c73442816f764e3526fbe9f31fa8014092e6d092d1aa6dff3df740",
+    "code/src/data8014/evaluate.py": "d1c0ac7df53f7477a1c97ec5cceafe582cbc7bdf207440bde9c9cffac0e16899",
+    "code/src/data8014/formal_gate.py": "2c51ec146c1b9a2989ad4aae2e866a1af7a76b75db8e1f635bdacc5c664f882c",
+    "code/src/data8014/formatting.py": "1bdb89eeebe2f555951df96e527a69ab8f2a61538cfa35362005bd01683b9bb9",
+    "code/src/data8014/matched_cells.py": "e7ff7dc246af93ab5f3efdfae2e73a7f4339d4ddbf1e88bbbf9fc9b7234e1247",
+    "code/src/data8014/model.py": "f9c5032e07ccb478883b3a06b30e79346b785d1230d59e2b10e742ed6613a6d6",
+    "code/src/data8014/pilot_gate.py": "3039b5905f6293e5721ebec070ef241c657ad2fd3d3b00c57daac5c6385b0053",
+    "code/src/data8014/pilot_summary.py": "2fcd88d5de8d77d1210a05dd3fd5b5d45b9068d1e4566453fbac6cfb5c07f285",
+    "code/src/data8014/prefix_diagnostic.py": "bf8516969b8620056d876acc737b1124a0fcbf93fcefa2447f2503f7b5056da9",
+    "code/src/data8014/runtime.py": "4874c07b02e1feb544e1b7f61bf1fc3d4709772bb80b42263111cf13e821953d",
+    "code/src/data8014/task.py": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955",
+    "code/src/data8014/train.py": "5ab3705615880438ec502b718564690ca0f238767a54e6909f8c8b2f38cf8d02",
+    "code/uv.lock": "e074183ee10dea75059618cd0fdebac40d404de3db3a5c0a5fd5500d801e21a5",
+    "data/manifest.json": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "data/train_broad.jsonl": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "data/test_seen.jsonl": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+    "data/test_heldout.jsonl": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "fresh-panel/test_heldout.jsonl": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+    "fresh-panel/panel-manifest.json": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+    "control/research10_state_runner.py": "9919f40f25dfc161639dc98b6457b567757bf86f3b6743fdef339cb253f2bcfe",
+    "control/run_2d_condition_batch.py": "38f4e9e4baa3e6f068b063680a79210885ae18e4a9bd2697be4293ec8b81a573"
+  }
+}

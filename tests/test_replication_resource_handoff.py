@@ -2,7 +2,12 @@
 import argparse
 import importlib.util
 import json
+import os
 from pathlib import Path
+import sys
+import threading
+import time
+import types
 
 import pytest
 
@@ -187,6 +192,85 @@ def test_daemon_lock_not_released_prevents_successor_exec(state, monkeypatch):
     with pytest.raises(handoff.HandoffBlocked, match="lock_not_released"):
         tool.gate(old)
     assert signals == [(321, 19), (321, 9)]
+    assert not (tool.control / "resource-handoff-receipt.json").exists()
+
+
+def fake_lock_clock(monkeypatch, *, busy_attempts):
+    clock, calls = [0.], []
+    def flock(_handle, operation):
+        calls.append(operation)
+        if operation == 3 and calls.count(3) <= busy_attempts:
+            raise BlockingIOError("owned by another open file description")
+    monkeypatch.setitem(sys.modules, "fcntl", types.SimpleNamespace(LOCK_EX=1, LOCK_NB=2, LOCK_UN=4, flock=flock))
+    monkeypatch.setattr(handoff.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(handoff.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+    return clock, calls
+
+
+def test_actual_lock_confirmation_retries_transient_contention(state, monkeypatch):
+    tool, *_ = state
+    clock, calls = fake_lock_clock(monkeypatch, busy_attempts=3)
+    before = (tool.control / "attempts.json").read_bytes()
+    handoff.Handoff.confirm_daemon_lock_released(tool)
+    assert calls == [3, 3, 3, 3, 4]
+    assert .14 < clock[0] < .16
+    assert (tool.control / "attempts.json").read_bytes() == before
+    assert not (tool.control / "resource-handoff-receipt.json").exists()
+
+
+def test_actual_lock_confirmation_times_out_without_receipt_or_relaunch(state, monkeypatch):
+    tool, *_ = state
+    clock, calls = fake_lock_clock(monkeypatch, busy_attempts=10000)
+    before = (tool.control / "attempts.json").read_bytes()
+    with pytest.raises(handoff.HandoffBlocked, match="daemon_lock_not_released_no_launch"):
+        handoff.Handoff.confirm_daemon_lock_released(tool)
+    assert 10 <= clock[0] < 10.1
+    assert 4 not in calls
+    assert (tool.control / "attempts.json").read_bytes() == before
+    assert not (tool.control / "resource-handoff-receipt.json").exists()
+
+
+def test_stop_during_lock_wait_preserves_evidence_and_prevents_acquisition(state, monkeypatch):
+    tool, *_ = state
+    clock, calls = fake_lock_clock(monkeypatch, busy_attempts=10000)
+    intent = tool.control / "resource-handoff-intent.json"
+    intent.write_bytes(b"original immutable intent")
+    def sleep(seconds):
+        clock[0] += seconds
+        (tool.control / "STOP").touch()
+    monkeypatch.setattr(handoff.time, "sleep", sleep)
+    with pytest.raises(handoff.HandoffBlocked, match="stop_requested_during_daemon_lock_wait"):
+        handoff.Handoff.confirm_daemon_lock_released(tool)
+    assert calls == [3]
+    assert intent.read_bytes() == b"original immutable intent"
+    assert not (tool.control / "resource-handoff-receipt.json").exists()
+
+
+@pytest.mark.skipif(os.name != "posix", reason="Requires Linux flock semantics")
+def test_real_flock_delayed_release_on_isolated_file(tmp_path):
+    import fcntl
+    tool = object.__new__(handoff.Handoff)
+    tool.root = tmp_path
+    tool.control = tmp_path / "control"
+    tool.control.mkdir()
+    locked = (tool.control / ".daemon.lock").open("a+b")
+    fcntl.flock(locked, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    released = threading.Event()
+    def release():
+        time.sleep(.2)
+        fcntl.flock(locked, fcntl.LOCK_UN)
+        released.set()
+    thread = threading.Thread(target=release)
+    thread.start()
+    try:
+        tool.confirm_daemon_lock_released()
+        assert released.is_set()
+        # The confirmation must release its own temporary acquisition.
+        fcntl.flock(locked, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(locked, fcntl.LOCK_UN)
+    finally:
+        thread.join(timeout=2)
+        locked.close()
     assert not (tool.control / "resource-handoff-receipt.json").exists()
 
 

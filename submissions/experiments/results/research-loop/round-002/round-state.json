@@ -1,14 +1,14 @@
 {
   "schema": "argon-research-round-v1",
   "round": "002",
-  "status": "finite_replication_v2_running_seed_103",
-  "api_attempts_reserved": 1,
-  "api_successful_responses": 1,
+  "status": "delivered",
+  "api_attempts_reserved": 2,
+  "api_successful_responses": 2,
   "api_failed_attempts": 0,
-  "api_budget_exhausted": false,
+  "api_budget_exhausted": true,
   "max_new_training_runs_total_across_rounds": 3,
-  "new_training_runs_started_total": 2,
-  "new_training_runs_remaining_total": 1,
+  "new_training_runs_started_total": 3,
+  "new_training_runs_remaining_total": 0,
   "candidate_seeds": [
     102,
     103,
@@ -47,8 +47,8 @@
       "sha256": "e9614a52348d1a93957e34a15d3c8b6a16a589b6964c22e60fb350167cd5b4d2"
     },
     "budget.json": {
-      "bytes": 456,
-      "sha256": "41254dea1e600525b4ef326f4a0936e48463c3e14ecca0b537f45c5e672782b2"
+      "bytes": 838,
+      "sha256": "0a51f89cfe6287f871b1826b6ae22e67e282fbff1ae90f68d9a942f61532cdc6"
     },
     "generation-audit.json": {
       "bytes": 4760,
@@ -105,6 +105,50 @@
     "resource-handoff-v2-preflight.json": {
       "bytes": 1242,
       "sha256": "d8d09c76cdea15978f2239192088d56023a117299a42044d57412897ded7031d"
+    },
+    "resource-handoff-recovery-validation.json": {
+      "bytes": 2698,
+      "sha256": "b732eb25f5216b1dd79a0c8dd162401131829a6d5e76d97ec5f872001e3dafee"
+    },
+    "critique.request.json": {
+      "bytes": 7888,
+      "sha256": "cbd202ab0173e3bc4dff893f1be80706992c6be36fa52568a49fa74a0b9b684a"
+    },
+    "critique.response.json": {
+      "bytes": 8214,
+      "sha256": "af1999d0296c863d323af1b1f1df0965a6962d882480c8acec4196b6af3ab52c"
+    },
+    "critique.response.md": {
+      "bytes": 7396,
+      "sha256": "0506325d7cc2ba4edff827d527730ade0e3c0e5e17d52b1413a50b7a964b845a"
+    },
+    "critique.status.json": {
+      "bytes": 341,
+      "sha256": "27c32247f0966dac6008d6168dde294675400b9b645b98430000505664b4c910"
+    },
+    "critique.context.md": {
+      "bytes": 3141,
+      "sha256": "1d71d08ffc757a92c3288acbf0c6f2d04ddab7c98909640f2447968ce53010b1"
+    },
+    "critique.feedback.md": {
+      "bytes": 2456,
+      "sha256": "b2ce9aed1d9f0a8c7b5a24231a82a4db793772cb524fb7703d0a4e7a43349e1e"
+    },
+    "critique.sources.json": {
+      "bytes": 1225,
+      "sha256": "e36ca226a4615e4740e8bce1a47ec1cdc30baa1690639a29b1703ab8f534f836"
+    },
+    "critique.local-review.md": {
+      "bytes": 1774,
+      "sha256": "18613c30d1361082b6fc85ccbebc86bc17cc2ada1ddb7614d172808d466262e5"
+    },
+    "replication-results.json": {
+      "bytes": 12280,
+      "sha256": "6ccabcab03a300ac3c799d23c6bceae326bced904efc89a0f0de58edc744cbdc"
+    },
+    "fresh-semantic-acceptance.json": {
+      "bytes": 8287,
+      "sha256": "1806a5dd1d83d7b84e185460909f0b4c976938676f758a175555e8b9f0890792"
     }
   },
   "requested_model": "[j]gemini-4-argon-high",
@@ -140,10 +184,11 @@
   "replication_protocol_reference": "configs/state-position-replication-20261110-v2.json",
   "new_training_reserved_seeds": [
     102,
-    103
+    103,
+    104
   ],
-  "replication_controller_session_running": true,
-  "replication_current_seed": 103,
+  "replication_controller_session_running": false,
+  "replication_current_seed": null,
   "implementation_tests": {
     "passed": 129,
     "skipped": 1,
@@ -152,19 +197,44 @@
   "resource_amendment": {
     "policy_reference": "configs/state-position-replication-resources-20261110.json",
     "policy_sha256": "7da455398ab94c5c5892b843d81f111aed51ab49453d8e752d7e6c1898e9a8ce",
-    "activation_status": "waiting_for_safe_handoff",
+    "activation_status": "shared_controller_verified",
     "handoff_session_submitted": true,
     "old_helpers_unchanged": true,
     "handoff_helper_revision": 2,
     "handoff_helper_sha256": "e4f1e05066042738cbf82d3ef0874ed7d97a14a6e69dc18ae796a0d6275455fc",
     "handoff_helper_name": "handoff_replication_resources_v2.py",
     "initial_pause_confirmation_issue_resolved": true,
-    "sync_tool_sha256": "d3b2f5ea17718485a2d2d8b516646189690c089147e1ff665a2c1307e1caefba",
-    "resource_tests_and_regressions_passed": 137
+    "sync_tool_sha256": "b96f01dfcbdbd6cbde41f7e26d1d5cbf2ec6b74cdad3c08759ee3d104cbf7480",
+    "resource_tests_and_regressions_passed": 137,
+    "recovery_helper_sha256": "95cfaa44b7523ad692b86263c516f7adb3ec018094e9967009a93aa2a2365420",
+    "recovery_sha256": "f8f13d3be66f40d39fb06112fc913921c7fdadbe3201eb5745020154c4ec3fd7",
+    "handoff_lock_issue_resolved": true
   },
   "original_test_archives_verified_seeds": [
-    102
+    102,
+    103,
+    104
   ],
-  "independent_fresh_acceptance_complete": false,
-  "last_runtime_observed_at": "2026-11-10T08:04:55.313165+00:00"
+  "independent_fresh_acceptance_complete": true,
+  "last_runtime_observed_at": "2026-11-10T08:47:15.151740+00:00",
+  "critique_response_usage": {
+    "completion_tokens": 1650,
+    "prompt_tokens": 1977,
+    "total_tokens": 3627
+  },
+  "figure_provenance_sha256": "6c46179e3b7f3450afc322f8f84536ed521a704475ca95d6bbf1aac1e44d7d93",
+  "delivered_at": "2026-11-10T09:33:24.416155+00:00",
+  "final_acceptance_complete": true,
+  "delivery_checks": {
+    "archive_consistency": "passed",
+    "git_diff_check": "passed",
+    "figure_png_pdf_visual": "passed",
+    "figure_numeric_sha_and_dpi": "passed",
+    "regression_tests_passed": 74,
+    "regression_tests_skipped": 1
+  },
+  "delivery_tool_sha256": {
+    "accept_replication_fresh.py": "bfeaa5183538902ef95cff6b4ceb1d0760f1ce21cbe4fe33f7261c807fb12e65",
+    "summarize_replication_pairs.py": "1f49707f9c7334ec9ffa4c218fe67e65c798217bff1661ac3efc0f96b461e996"
+  }
 }

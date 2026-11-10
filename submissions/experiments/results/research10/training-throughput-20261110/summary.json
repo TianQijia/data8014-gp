@@ -1,0 +1,131 @@
+{
+  "schema": "training-throughput-equivalence-v1",
+  "finished_at": "2026-11-10T08:21:42.493292+00:00",
+  "scope": "Bounded technical prefixes, not extra research models, test scores or a full 30000-step replication.",
+  "source_sha256": "bcfd6e167ef93ae868571d31973924e20cd6ddc659b0f43bb01042a5eca6d1b1",
+  "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "config_sha256": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+  "seed": 88014,
+  "device": "cuda",
+  "torch": "2.8.0+cu126",
+  "cuda": "12.6",
+  "steps_per_run": 300,
+  "resume_step": 73,
+  "timings": [
+    {
+      "repeat": 1,
+      "backend": "legacy",
+      "steps": 300,
+      "trainer_seconds": 11.334656078368425,
+      "process_wall_seconds": 15.007908327504992,
+      "trainer_steps_per_second": 26.467499139434295,
+      "cache_bytes": 0
+    },
+    {
+      "repeat": 1,
+      "backend": "cached",
+      "steps": 300,
+      "trainer_seconds": 5.841970821842551,
+      "process_wall_seconds": 9.490975477732718,
+      "trainer_steps_per_second": 51.35253310035881,
+      "cache_bytes": 17694720
+    },
+    {
+      "repeat": 2,
+      "backend": "cached",
+      "steps": 300,
+      "trainer_seconds": 7.290279281325638,
+      "process_wall_seconds": 11.210535675287247,
+      "trainer_steps_per_second": 41.15068688362362,
+      "cache_bytes": 17694720
+    },
+    {
+      "repeat": 2,
+      "backend": "legacy",
+      "steps": 300,
+      "trainer_seconds": 16.37525480799377,
+      "process_wall_seconds": 22.60540557280183,
+      "trainer_steps_per_second": 18.320325608219026,
+      "cache_bytes": 0
+    },
+    {
+      "repeat": 3,
+      "backend": "legacy",
+      "steps": 300,
+      "trainer_seconds": 15.741534397006035,
+      "process_wall_seconds": 21.014764482155442,
+      "trainer_steps_per_second": 19.057862622150644,
+      "cache_bytes": 0
+    },
+    {
+      "repeat": 3,
+      "backend": "cached",
+      "steps": 300,
+      "trainer_seconds": 8.472653556615114,
+      "process_wall_seconds": 13.972843839786947,
+      "trainer_steps_per_second": 35.40803338592451,
+      "cache_bytes": 17694720
+    }
+  ],
+  "comparisons": [
+    {
+      "left": "repeat-1-legacy",
+      "right": "repeat-1-cached",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    },
+    {
+      "left": "repeat-1-legacy",
+      "right": "repeat-2-cached",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    },
+    {
+      "left": "repeat-1-legacy",
+      "right": "repeat-2-legacy",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    },
+    {
+      "left": "repeat-1-legacy",
+      "right": "repeat-3-legacy",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    },
+    {
+      "left": "repeat-1-legacy",
+      "right": "repeat-3-cached",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    },
+    {
+      "left": "repeat-1-legacy",
+      "right": "resume-legacy-to-cached",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    },
+    {
+      "left": "repeat-1-legacy",
+      "right": "resume-cached-to-cached",
+      "bitwise_state_equal": true,
+      "mismatched_fields": []
+    }
+  ],
+  "all_checked_states_bitwise_equal": true,
+  "median_trainer_seconds": {
+    "legacy": 15.741534397006035,
+    "cached": 7.290279281325638
+  },
+  "median_trainer_speedup": 2.1592498434632876,
+  "preserved": [
+    "model",
+    "precision",
+    "AdamW",
+    "loss",
+    "clip",
+    "nonfinite_checks",
+    "shuffle",
+    "logging",
+    "checkpoint_cadence"
+  ]
+}

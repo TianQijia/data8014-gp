@@ -316,12 +316,23 @@ class Handoff:
 
     def confirm_daemon_lock_released(self):
         import fcntl
+        # A /proc exit observation is not proof that all file-description
+        # cleanup has finished. Confirm the actual lock, with a bounded wait;
+        # a persistent owner or STOP must still prevent successor launch.
+        deadline = time.monotonic() + 10.
         with (self.control / ".daemon.lock").open("a+b") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as error:
-                raise HandoffBlocked("daemon_lock_not_released_no_launch") from error
-            fcntl.flock(lock, fcntl.LOCK_UN)
+            while True:
+                if stop_exists(self.root):
+                    raise HandoffBlocked("stop_requested_during_daemon_lock_wait_no_launch")
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError as error:
+                    if time.monotonic() >= deadline:
+                        raise HandoffBlocked("daemon_lock_not_released_no_launch") from error
+                    time.sleep(.05)
+                else:
+                    fcntl.flock(lock, fcntl.LOCK_UN)
+                    return
 
     def run(self):
         end = time.monotonic() + self.args.max_wait_seconds

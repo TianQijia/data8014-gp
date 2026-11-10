@@ -1,0 +1,29 @@
+{
+  "source": "submissions/experiments/results/research-loop/round-002/replication-results.json",
+  "source_sha256": "6ccabcab03a300ac3c799d23c6bceae326bced904efc89a0f0de58edc744cbdc",
+  "script_sha256": "42e943ecd9717df396183bde5f6c7314711b6bc5bbe2179fca38b8c89dff2c84",
+  "backend": "Python / Matplotlib 3.9.2",
+  "font": "arial",
+  "dimensions_mm": [
+    183,
+    75
+  ],
+  "raster_dpi": 600,
+  "replication_seeds": [
+    102,
+    103,
+    104
+  ],
+  "discovery_seed": 101,
+  "panels": [
+    "original_heldout_em",
+    "fresh_em"
+  ],
+  "outputs_sha256": {
+    "source_data.csv": "65067fa8862bfdbaa3bf1f2b774d8a6516a2345d1d02be09a946f139f3e48f46",
+    "argon_round002_paired_replication.svg": "9e8094489fe7bc12952c35820a184e69ed14880db3e23169fd0024c3f478853c",
+    "argon_round002_paired_replication.pdf": "8d7b9b7aab02b769481ce4449317c4f54bdfe7d2d6e7aaee3c15a332052fdcfb",
+    "argon_round002_paired_replication.png": "a4b44a7cf1f7522fa020e19f32bfea1cec344f8c5d18e64a9c6be69288f56b80",
+    "argon_round002_paired_replication.tiff": "063449fb9e17c0334dc11562cd192b1b73fd0fc3f36c63dae6a020c008d3eb0d"
+  }
+}

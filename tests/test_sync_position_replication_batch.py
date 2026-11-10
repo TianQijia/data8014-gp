@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -372,3 +373,199 @@ def test_relative_controller_script_in_receipt_is_resolved_against_batch_root():
 def test_remote_export_remains_python38_syntax_compatible():
     import ast
     ast.parse(tool.EXPORT, feature_version=(3, 8))
+
+
+RECOVERY_SHA = "f" * 64
+
+
+def recovery_fixture():
+    packet, policy, root = resource_fixture()
+    amendment = packet["resource_amendment"]
+    intent = tool.read_json_bytes(base64.b64decode(amendment["intent"]["bytes"]))
+    amendment["receipt"] = None
+    amendment["helpers_sha256"]["recover_replication_handoff.py"] = RECOVERY_SHA
+    successor = amendment["processes"][0]
+    successor.update(pid=300, starttime=789)
+    recovery = {"schema": "state-position-resource-handoff-recovery-v1",
+                "original_intent_sha256": amendment["intent"]["sha256"],
+                "recovery_helper_sha256": RECOVERY_SHA, "protocol_sha256": tool.PROTOCOL_SHA,
+                "resource_policy_sha256": tool.RESOURCE_POLICY_SHA,
+                "entrypoint_sha256": policy["helper_sha256"]["run_shared_position_replication.py"],
+                "successor_pid": 300, "successor_starttime": 789, "successor_uid": 1000,
+                "status": "ready_to_exec_pinned_wrapper", "ledger_mutations_performed": False,
+                "no_batch_processes_confirmed": True, "daemon_lock_acquired": True,
+                "before": intent["before"], "authorization": "user_requested_safe_recovery_20261110",
+                "created_at": "2026-11-10T01:00:00+00:00"}
+    raw = json.dumps(recovery).encode()
+    amendment["recovery"] = {"bytes": base64.b64encode(raw).decode(), "sha256": hashlib.sha256(raw).hexdigest()}
+    return packet, policy, root
+
+
+def test_authorized_recovery_binds_new_process_preserving_original_intent():
+    packet, policy, root = recovery_fixture()
+    original = packet["resource_amendment"]["intent"]["bytes"]
+    status, raw = tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+    assert status["lifecycle"] == "shared_controller_verified"
+    assert status["wrapper_controller_pid"] == 300 and status["wrapper_controller_starttime"] == 789
+    assert status["recovery_sha256"] == hashlib.sha256(raw["resource-handoff-recovery.json"]).hexdigest()
+    assert status["recovery_helper_sha256"] == RECOVERY_SHA
+    assert status["receipt_sha256"] is None
+    assert raw["resource-handoff-intent.json"] == base64.b64decode(original)
+    assert "resource-handoff-receipt.json" not in raw
+
+
+@pytest.mark.parametrize("field,value", [
+    ("original_intent_sha256", "0" * 64), ("recovery_helper_sha256", "0" * 64),
+    ("protocol_sha256", "0" * 64), ("resource_policy_sha256", "0" * 64),
+    ("entrypoint_sha256", "0" * 64), ("ledger_mutations_performed", True),
+    ("no_batch_processes_confirmed", False), ("daemon_lock_acquired", False),
+    ("daemon_lock_acquired", 1), ("authorization", "unapproved"),
+    ("successor_uid", 1001), ("successor_pid", 0), ("successor_starttime", True),
+    ("created_at", "2026-11-10T01:00:00"), ("created_at", None),
+    ("before", {"decision": "handoff", "ledger_sha256": "0" * 64, "progress_sha256": "b" * 64})])
+def test_recovery_changed_evidence_is_rejected(field, value):
+    packet, policy, root = recovery_fixture()
+    replace_resource_blob(packet, "recovery", lambda item: item.update({field: value}))
+    with pytest.raises(ValueError, match="recovery_"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+
+
+@pytest.mark.parametrize("field,value", [("pid", 301), ("starttime", 790)])
+def test_recovery_does_not_adopt_other_or_reused_process(field, value):
+    packet, policy, root = recovery_fixture()
+    packet["resource_amendment"]["processes"][0][field] = value
+    with pytest.raises(ValueError, match="recovery_identity_mismatch"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+
+
+def test_recovery_does_not_mask_wrong_identity_or_missing_session():
+    for field, value in (("uid", 1001), ("python_matches", False), ("state", "Z")):
+        packet, policy, root = recovery_fixture()
+        packet["resource_amendment"]["processes"][0][field] = value
+        status, _ = tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+        assert not status["session_running"]
+    packet, policy, root = recovery_fixture()
+    packet["shared_session_running"] = False
+    status, _ = tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+    assert not status["session_running"]
+
+
+def test_recovery_needs_explicit_pin_and_unchanged_helper_bytes():
+    packet, policy, root = recovery_fixture()
+    packet["resource_amendment"]["helpers_sha256"].pop("recover_replication_handoff.py")
+    with pytest.raises(ValueError, match="explicit_helper_pin"):
+        tool.resource_lifecycle(packet, policy, root)
+    packet, policy, root = recovery_fixture()
+    with pytest.raises(ValueError, match="helper_bytes"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha="0" * 64)
+    with pytest.raises(ValueError, match="recovery_helper_pin_invalid"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=True)
+
+
+def test_recovery_rejects_missing_intent_dual_receipt_or_old_live_session():
+    packet, policy, root = recovery_fixture()
+    packet["resource_amendment"]["intent"] = None
+    with pytest.raises(ValueError, match="requires_original_intent"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+    packet, policy, root = recovery_fixture()
+    original_packet, _, _ = resource_fixture()
+    packet["resource_amendment"]["receipt"] = original_packet["resource_amendment"]["receipt"]
+    with pytest.raises(ValueError, match="no_original_receipt"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+    packet, policy, root = recovery_fixture()
+    packet["old_session_running"] = True
+    with pytest.raises(ValueError, match="conflicts_with_original"):
+        tool.resource_lifecycle(packet, policy, root, recovery_helper_sha=RECOVERY_SHA)
+
+
+def test_recovery_receipt_after_normal_exit_does_not_claim_live_or_final_acceptance(tmp_path, result):
+    _, training_policy = result
+    packet, policy, root = recovery_fixture()
+    packet["resource_amendment"]["processes"] = []
+    packet["shared_session_running"] = False
+    (tmp_path / "results").mkdir()
+    packet.update(records=[])
+    status = tool.sync_packet(packet, training_policy, tmp_path, tmp_path, [], root,
+                              resource_policy=policy, recovery_helper_sha=RECOVERY_SHA)
+    assert not status["backup_errors"] and not status["session_running"]
+    assert status["resource_amendment"]["lifecycle"] == "handoff_receipt_without_live_shared_controller"
+    assert status["final_acceptance_complete"] is False
+    assert status["fresh_panel_semantic_acceptance"] == "pending_independent_validation"
+
+
+def test_recovery_evidence_conflict_preserves_local_original(tmp_path, result):
+    _, training_policy = result
+    packet, policy, root = recovery_fixture()
+    (tmp_path / "results").mkdir()
+    packet.update(records=[])
+    status = tool.sync_packet(packet, training_policy, tmp_path, tmp_path, [], root,
+                              resource_policy=policy, recovery_helper_sha=RECOVERY_SHA)
+    assert not status["backup_errors"]
+    path = tmp_path / "resource-amendment/resource-handoff-recovery.json"
+    original = path.read_bytes()
+    replace_resource_blob(packet, "recovery", lambda item: item.update(created_at="2026-11-10T02:00:00+00:00"))
+    status = tool.sync_packet(packet, training_policy, tmp_path, tmp_path, [], root,
+                              resource_policy=policy, recovery_helper_sha=RECOVERY_SHA)
+    assert status["backup_errors"] and not status["session_running"]
+    assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("with_pin", [False, True])
+def test_resource_export_retains_recovery_evidence_and_hashes_helper_only_when_requested(tmp_path, monkeypatch, with_pin):
+    control = tmp_path / "control"; control.mkdir()
+    (control / "protocol.json").write_bytes(b"{}")
+    (control / "resource-policy.json").write_bytes(b"{}")
+    recovery = b'{"schema":"state-position-resource-handoff-recovery-v1"}'
+    (control / "resource-handoff-recovery.json").write_bytes(recovery)
+    for name in ("run_shared_position_replication.py", "shared_gpu_resources.py", "handoff_replication_resources_v2.py", "recover_replication_handoff.py"):
+        (control / name).write_bytes(name.encode())
+    before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    out = io.StringIO()
+    argv = ["export", str(tmp_path), tool.RESOURCE_POLICY_SHA, "handoff_replication_resources_v2.py"]
+    if with_pin:
+        argv.append(RECOVERY_SHA)
+    original_iterdir = Path.iterdir
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "argv", argv)
+        patch.setattr(sys, "stdout", out)
+        patch.setattr(Path, "iterdir", lambda p: iter(()) if p.as_posix() == "/proc" else original_iterdir(p))
+        patch.setattr(os, "getuid", lambda: 1000, raising=False)
+        def readonly(command, **kwargs):
+            assert command[:3] == ['tmux', 'has-session', '-t']
+            assert command[3] in ('data8014-state-pe-replication', 'data8014-resource-handoff')
+            return SimpleNamespace(returncode=1)
+        patch.setattr(tool.subprocess, "run", readonly)
+        exec(compile(tool.EXPORT, "read-only-resource-export", "exec"), {})
+    amendment = json.loads(out.getvalue())["resource_amendment"]
+    assert base64.b64decode(amendment["recovery"]["bytes"]) == recovery
+    assert amendment["recovery"]["sha256"] == hashlib.sha256(recovery).hexdigest()
+    assert ("recover_replication_handoff.py" in amendment["helpers_sha256"]) is with_pin
+    if with_pin:
+        assert amendment["helpers_sha256"]["recover_replication_handoff.py"] == hashlib.sha256(b"recover_replication_handoff.py").hexdigest()
+    assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+
+
+def test_cli_recovery_pin_is_forwarded_to_export_and_validation(tmp_path, monkeypatch):
+    packet, policy, root = recovery_fixture()
+    output = tmp_path / "out"
+    def fetch(command, **kwargs):
+        assert command[0] == "ssh" and "recover_replication_handoff.py" in command[-1]
+        assert command[-1].endswith(RECOVERY_SHA)
+        return SimpleNamespace(stdout=json.dumps(packet))
+    monkeypatch.setattr(tool.subprocess, "run", fetch)
+    monkeypatch.setattr(sys, "argv", ["sync", "--host", "research10", "--remote-root", root,
+        "--backup-dir", str(tmp_path / "backups"), "--output", str(output),
+        "--resource-policy", str(ROOT / "configs/state-position-replication-resources-20261110.json"),
+        "--recovery-helper-sha256", RECOVERY_SHA])
+    assert tool.main() == 0
+    result = json.loads((output / "status.json").read_text())
+    assert result["resource_amendment"]["recovery_helper_sha256"] == RECOVERY_SHA
+    assert result["session_running"] is True
+
+
+def test_cli_recovery_cannot_skip_resource_policy(tmp_path, monkeypatch):
+    monkeypatch.setattr(tool.subprocess, "run", lambda *a, **k: pytest.fail("invalid recovery must not contact remote"))
+    monkeypatch.setattr(sys, "argv", ["sync", "--host", "research10", "--remote-root", "/remote",
+        "--backup-dir", str(tmp_path), "--recovery-helper-sha256", RECOVERY_SHA])
+    with pytest.raises(ValueError, match="recovery_requires_resource_policy"):
+        tool.main()

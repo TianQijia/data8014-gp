@@ -1,0 +1,71 @@
+{
+  "preserved_artifacts_sha256": {
+    "archives/seed-102.tar.gz": "bb0042ad5a54e4930eb435c83b1b49b1064f625b5704f189736ca726bc7f04f6",
+    "archives/seed-103.tar.gz": "ce2c7bf7717de197b3fa92b796998d04d66a465beb51f744242c0299b7a1469a",
+    "results/seed-102.json": "1dd93d449467b6e082782d76651f8a4d414582a43bce5aef6a476c32c2a28db6",
+    "results/seed-103.json": "dc71854d310ae65bec6f9e53e6769710e60bed85d348d6fd3a4e1d4f4868c74c",
+    "seeds/seed-102/runs/segment_reset_2d/last.pt": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+    "seeds/seed-103/runs/segment_reset_2d/last.pt": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd"
+  },
+  "attempts": {
+    "completed_seeds": [
+      102,
+      103
+    ],
+    "issue": null,
+    "launched_seeds": [
+      102,
+      103,
+      104
+    ],
+    "pending": {
+      "phase": "train",
+      "seed": 104
+    },
+    "protocol_sha256": "07dd8e6b45ee0e253e114fade585c7c76136a0dc0156bb277deedf504302f182",
+    "reserved_seeds": [
+      102,
+      103,
+      104
+    ],
+    "schema": "state-position-replication-attempts-v1",
+    "stage_failures": {},
+    "status": "running",
+    "updated_at": "2026-11-10T08:46:24.722530+00:00"
+  },
+  "seed104_status": {
+    "answer_loss": 0.013417225331068039,
+    "auxiliary_loss": 0.0067514777183532715,
+    "condition": "state",
+    "elapsed_seconds": 44.482657306827605,
+    "loss": 0.02016870304942131,
+    "max_steps": 30000,
+    "status": "running",
+    "step": 1190,
+    "tokens": 7631226,
+    "updated_at": "2026-11-10T08:47:15.372803+00:00"
+  },
+  "training_spawn_labels": [
+    "seed-102-train-001",
+    "seed-103-train-001",
+    "seed-104-train-001"
+  ],
+  "recovery_sha256": "f8f13d3be66f40d39fb06112fc913921c7fdadbe3201eb5745020154c4ec3fd7",
+  "schema": "replication-resource-recovery-validation-v1",
+  "checked_at": "2026-11-10T08:47:15.151740+00:00",
+  "training_source_unchanged": true,
+  "training_optimization_enabled": false,
+  "local_tests": {
+    "passed": 115,
+    "skipped": 1,
+    "skip": "Windows excludes real Linux flock test"
+  },
+  "linux_lock_checks_passed": 3,
+  "historical_lock_owner_known": false,
+  "repair": "Bounded wait for actual daemon lock, separate user-authorized recovery evidence, unchanged pinned wrapper and ledger.",
+  "tools_sha256": {
+    "recover_replication_handoff.py": "95cfaa44b7523ad692b86263c516f7adb3ec018094e9967009a93aa2a2365420",
+    "handoff_replication_resources.py": "b83e903e6ed6d033852adcbc3db335c8859678a6c90604bbec1f16c86651e49b",
+    "sync_position_replication_batch.py": "b96f01dfcbdbd6cbde41f7e26d1d5cbf2ec6b74cdad3c08759ee3d104cbf7480"
+  }
+}

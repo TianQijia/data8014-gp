@@ -102,9 +102,10 @@ if len(sys.argv)>2:
  helper_name=sys.argv[3] if len(sys.argv)>3 else 'handoff_replication_resources.py'
  if helper_name not in ('handoff_replication_resources.py','handoff_replication_resources_v2.py'):raise ValueError('unapproved_handoff_helper_basename')
  names=('run_shared_position_replication.py','shared_gpu_resources.py',helper_name)
+ if len(sys.argv)>4:names+=('recover_replication_handoff.py',)
  packet.update(old_session_running=alive,shared_session_running=shared_alive,resource_amendment={
   'policy':blob(root/'control/resource-policy.json'),'intent':blob(root/'control/resource-handoff-intent.json'),
-  'receipt':blob(root/'control/resource-handoff-receipt.json'),'helpers_sha256':{name:hashlib.sha256((root/'control'/name).read_bytes()).hexdigest() for name in names},
+  'receipt':blob(root/'control/resource-handoff-receipt.json'),'recovery':blob(root/'control/resource-handoff-recovery.json'),'helpers_sha256':{name:hashlib.sha256((root/'control'/name).read_bytes()).hexdigest() for name in names},
   'remote_uid':os.getuid(),'processes':processes})
 print(json.dumps(packet))
 '''
@@ -307,7 +308,8 @@ def _controller_argv(argv, root, *, shared, policy_sha):
     return True
 
 
-def resource_lifecycle(packet, policy, remote_root, *, handoff_helper_name="handoff_replication_resources.py", handoff_helper_sha=HANDOFF_HELPER_SHA):
+def resource_lifecycle(packet, policy, remote_root, *, handoff_helper_name="handoff_replication_resources.py",
+                       handoff_helper_sha=HANDOFF_HELPER_SHA, recovery_helper_sha=None):
     """Only a receipt-bound live wrapper can replace the original session."""
     amendment = packet.get("resource_amendment")
     if not isinstance(amendment, dict):
@@ -321,10 +323,17 @@ def resource_lifecycle(packet, policy, remote_root, *, handoff_helper_name="hand
             or not isinstance(handoff_helper_sha, str) or not SHA.fullmatch(handoff_helper_sha)):
         raise ValueError("handoff_helper_pin_invalid")
     helpers = dict(policy["helper_sha256"], **{handoff_helper_name: handoff_helper_sha})
+    if recovery_helper_sha is not None:
+        if not isinstance(recovery_helper_sha, str) or not SHA.fullmatch(recovery_helper_sha):
+            raise ValueError("recovery_helper_pin_invalid")
+        helpers["recover_replication_handoff.py"] = recovery_helper_sha
     if amendment.get("helpers_sha256") != helpers:
         raise ValueError("resource_helper_bytes_mismatch")
     intent, intent_raw = _resource_blob(amendment.get("intent"))
     receipt, receipt_raw = _resource_blob(amendment.get("receipt"))
+    recovery, recovery_raw = _resource_blob(amendment.get("recovery"))
+    if recovery is not None and recovery_helper_sha is None:
+        raise ValueError("recovery_evidence_requires_explicit_helper_pin")
     uid = amendment.get("remote_uid")
     if type(uid) is not int or uid < 0 or not isinstance(amendment.get("processes"), list):
         raise ValueError("resource_process_inventory_invalid")
@@ -364,15 +373,46 @@ def resource_lifecycle(packet, policy, remote_root, *, handoff_helper_name="hand
                 or receipt.get("daemon_lock_release_confirmed") is not True
                 or receipt.get("ledger_after_sha256") != receipt["before"]["ledger_sha256"]):
             raise ValueError("resource_receipt_intent_binding_mismatch")
-    if wrappers and (receipt is None or wrappers[0]["pid"] != receipt["successor_pid"]):
+    if recovery is not None:
+        if intent is None or receipt is not None:
+            raise ValueError("recovery_requires_original_intent_and_no_original_receipt")
+        recovery_expected = {
+            "schema": "state-position-resource-handoff-recovery-v1",
+            "original_intent_sha256": hashlib.sha256(intent_raw).hexdigest(),
+            "recovery_helper_sha256": recovery_helper_sha,
+            "protocol_sha256": PROTOCOL_SHA, "resource_policy_sha256": RESOURCE_POLICY_SHA,
+            "entrypoint_sha256": helpers["run_shared_position_replication.py"],
+            "status": "ready_to_exec_pinned_wrapper", "ledger_mutations_performed": False,
+            "no_batch_processes_confirmed": True, "daemon_lock_acquired": True,
+            "authorization": "user_requested_safe_recovery_20261110"}
+        if any(type(recovery.get(k)) is not type(v) or recovery[k] != v for k, v in recovery_expected.items()):
+            raise ValueError("recovery_identity_or_evidence_mismatch")
+        if json.dumps(recovery.get("before"), sort_keys=True) != json.dumps(intent["before"], sort_keys=True):
+            raise ValueError("recovery_original_boundary_mismatch")
+        if (type(recovery.get("successor_pid")) is not int or recovery["successor_pid"] <= 0
+                or type(recovery.get("successor_starttime")) is not int or recovery["successor_starttime"] <= 0
+                or type(recovery.get("successor_uid")) is not int or recovery["successor_uid"] != uid):
+            raise ValueError("recovery_successor_identity_invalid")
+        try:
+            created = datetime.fromisoformat(recovery["created_at"])
+            if created.tzinfo is None:
+                raise ValueError("missing_timezone")
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError("recovery_timestamp_invalid") from error
+        if wrappers and any(wrappers[0][key] != recovery["successor_" + key] for key in ("pid", "starttime", "uid")):
+            raise ValueError("shared_wrapper_recovery_identity_mismatch")
+    active_receipt = recovery if recovery is not None else receipt
+    if wrappers and (active_receipt is None or wrappers[0]["pid"] != active_receipt["successor_pid"]):
         raise ValueError("shared_wrapper_without_matching_receipt")
     old, shared = packet.get("old_session_running"), packet.get("shared_session_running")
     if type(old) is not bool or type(shared) is not bool:
         raise ValueError("resource_session_inventory_invalid")
-    valid_shared = bool(shared and receipt is not None and wrappers)
+    if recovery is not None and old:
+        raise ValueError("recovery_conflicts_with_original_controller_session")
+    valid_shared = bool(shared and active_receipt is not None and wrappers)
     if valid_shared:
         lifecycle = "shared_controller_verified"
-    elif receipt is not None:
+    elif active_receipt is not None:
         lifecycle = "handoff_receipt_without_live_shared_controller"
     elif old:
         lifecycle = "waiting_for_safe_handoff"
@@ -381,6 +421,8 @@ def resource_lifecycle(packet, policy, remote_root, *, handoff_helper_name="hand
     status = {"lifecycle": lifecycle, "policy_sha256": RESOURCE_POLICY_SHA, "helpers_sha256": helpers,
               "intent_sha256": hashlib.sha256(intent_raw).hexdigest() if intent_raw is not None else None,
               "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest() if receipt_raw is not None else None,
+              "recovery_sha256": hashlib.sha256(recovery_raw).hexdigest() if recovery_raw is not None else None,
+              "recovery_helper_sha256": recovery_helper_sha,
               "wrapper_controller_pid": wrappers[0]["pid"] if valid_shared else None,
               "wrapper_controller_starttime": wrappers[0]["starttime"] if valid_shared else None,
               "old_session_running": old, "shared_session_running": shared,
@@ -390,6 +432,8 @@ def resource_lifecycle(packet, policy, remote_root, *, handoff_helper_name="hand
         raw["resource-handoff-intent.json"] = intent_raw
     if receipt_raw is not None:
         raw["resource-handoff-receipt.json"] = receipt_raw
+    if recovery_raw is not None:
+        raw["resource-handoff-recovery.json"] = recovery_raw
     return status, raw
 
 
@@ -436,7 +480,8 @@ def verify_result_in_archive(path, row):
 
 
 def sync_packet(packet, policy, output, backup, ssh, remote_root, *, resource_policy=None,
-                handoff_helper_name="handoff_replication_resources.py", handoff_helper_sha=HANDOFF_HELPER_SHA):
+                handoff_helper_name="handoff_replication_resources.py", handoff_helper_sha=HANDOFF_HELPER_SHA,
+                recovery_helper_sha=None):
     """Consume a read-only export; independently retain each failure and original."""
     rows, completed, verified, errors = [], [], [], {}
     resource_status = None
@@ -445,7 +490,8 @@ def sync_packet(packet, policy, output, backup, ssh, remote_root, *, resource_po
         validate_post_index(packet.get("post_evaluations", {}), policy)
         if resource_policy is not None:
             resource_status, metadata = resource_lifecycle(packet, resource_policy, remote_root,
-                handoff_helper_name=handoff_helper_name, handoff_helper_sha=handoff_helper_sha)
+                handoff_helper_name=handoff_helper_name, handoff_helper_sha=handoff_helper_sha,
+                recovery_helper_sha=recovery_helper_sha)
             folder = output / "resource-amendment"
             folder.mkdir(exist_ok=True)
             for name, raw in metadata.items():
@@ -502,6 +548,7 @@ def main():
     parser.add_argument("--handoff-helper-name", choices=("handoff_replication_resources.py", "handoff_replication_resources_v2.py"),
                         default="handoff_replication_resources.py")
     parser.add_argument("--handoff-helper-sha256", default=HANDOFF_HELPER_SHA)
+    parser.add_argument("--recovery-helper-sha256", help="Explicit pin for separately authorized failed-handoff recovery")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.@-]*", args.host):
         parser.error("host must be an SSH alias or hostname")
@@ -512,6 +559,8 @@ def main():
         raise ValueError("local_protocol_identity_mismatch")
     policy = read_json_bytes(args.protocol.read_bytes())
     resource_policy = None
+    if args.recovery_helper_sha256 is not None and (args.resource_policy is None or not SHA.fullmatch(args.recovery_helper_sha256)):
+        raise ValueError("recovery_requires_resource_policy_and_valid_helper_pin")
     if args.resource_policy is not None:
         if sha(args.resource_policy) != RESOURCE_POLICY_SHA:
             raise ValueError("local_resource_policy_identity_mismatch")
@@ -524,6 +573,8 @@ def main():
     command = "python3 -c " + shlex.quote(EXPORT) + " " + shlex.quote(args.remote_root)
     if resource_policy is not None:
         command += " " + shlex.quote(RESOURCE_POLICY_SHA) + " " + shlex.quote(args.handoff_helper_name)
+        if args.recovery_helper_sha256 is not None:
+            command += " " + shlex.quote(args.recovery_helper_sha256)
     try:
         packet = read_json_bytes(subprocess.run([*ssh, command], text=True, capture_output=True, timeout=120, check=True).stdout)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
@@ -532,7 +583,7 @@ def main():
         return 1
     summary = sync_packet(packet, policy, output, backup, ssh, args.remote_root,
                           resource_policy=resource_policy, handoff_helper_name=args.handoff_helper_name,
-                          handoff_helper_sha=args.handoff_helper_sha256)
+                          handoff_helper_sha=args.handoff_helper_sha256, recovery_helper_sha=args.recovery_helper_sha256)
     print(json.dumps({k: summary[k] for k in ("completed_seeds", "archives_verified_seeds", "backup_errors", "final_acceptance_complete")}))
     return 1 if summary["backup_errors"] else 0
 
