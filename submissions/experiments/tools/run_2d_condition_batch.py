@@ -1,4 +1,4 @@
-"""Run six frozen 2D Direct/Filler jobs on distinct idle GPUs on Linux."""
+"""Run frozen 2D jobs on distinct idle GPUs on Linux."""
 import argparse
 from contextlib import ExitStack
 import fcntl
@@ -138,6 +138,36 @@ def cpu_candidates(before, after, topology, used):
     return [], set()
 
 
+def recover_preempted(root, job, attempt):
+    """Keep interrupted output; return a pin only for an unambiguous safe continuation."""
+    run = root / "jobs" / job
+    training = run / "training"
+    if (run / "result.json").exists():
+        return None
+    if not training.exists():
+        return {"action": "start"}
+    checkpoint = training / "last.pt"
+    status_path = training / "status.json"
+    if not checkpoint.is_file() or not status_path.is_file():
+        return None
+    status = read(status_path)
+    if status["status"] not in {"interrupted", "completed"} or type(status["step"]) is not int:
+        return None
+    if not 0 <= status["step"] <= status["max_steps"]:
+        return None
+    evidence = run / f"preempted-{attempt}"
+    evidence.mkdir(exist_ok=False)
+    for name in ("last.pt", "status.json", "metrics.jsonl", "run.json", "batching.json", "invocation.json"):
+        source = training / name
+        if source.is_file():
+            (evidence / name).write_bytes(source.read_bytes())
+    pin = sha(evidence / "last.pt")
+    if pin != sha(checkpoint):
+        raise ValueError("checkpoint changed while preserving interruption evidence")
+    return {"action": "evaluate" if status["status"] == "completed" else "resume",
+            "checkpoint_sha256": pin, "step": status["step"]}
+
+
 def run(root, plan, pin):
     sys.path.insert(0, str(root / "control"))
     from research10_state_runner import cpu_times, descendants, gpu_snapshot
@@ -202,7 +232,17 @@ def run(root, plan, pin):
                 code = process.poll()
                 if code is None and compute.get(gpu, set()) - descendants(process.pid):
                     terminate(process)
-                    jobs[job].update(status="blocked", issue="foreign compute appeared on assigned GPU")
+                    info = jobs[job]
+                    info.update(status="blocked", issue="foreign compute appeared on assigned GPU")
+                    if "job_specs" in plan:
+                        previous = read(root / "jobs" / job / "result.json") if (root / "jobs" / job / "result.json").is_file() else None
+                        if previous is not None and previous["plan_sha256"] == pin and previous["job"] == job:
+                            info["status"] = "completed"
+                        elif info["attempt"] < plan["max_attempts"] and not (control / "STOP").exists():
+                            recovery = recover_preempted(root, job, info["attempt"])
+                            if recovery is not None:
+                                info["preemptions"].append({"attempt": info["attempt"], "gpu_uuid": gpu, **recovery})
+                                info.update(status="queued", recovery=recovery)
                 elif code is None:
                     continue
                 elif code == 0 and (root / "jobs" / job / "result.json").is_file():
@@ -241,13 +281,22 @@ def run(root, plan, pin):
                     if space.f_frsize * space.f_bavail < 8 * 1024**3:
                         raise RuntimeError("insufficient disk reserve")
                     jobs[job].update(status="running", gpu_index=index, gpu_uuid=gpu, cpu_affinity=cpus)
+                    log_name = f"{job}.log"
+                    worker_args = []
+                    if "job_specs" in plan:
+                        info = jobs[job]
+                        info.pop("issue", None)
+                        info["attempt"] = info.get("attempt", 0) + 1
+                        info.setdefault("preemptions", [])
+                        log_name = f"{job}.attempt-{info['attempt']}.log"
+                        worker_args = ["--attempt", str(info["attempt"])]
                     save()  # A launch intent is durable before the subprocess starts.
                     env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu, OMP_NUM_THREADS="4", MKL_NUM_THREADS="4")
                     env["CONDITION_LEASE_FDS"] = " ".join(map(str, leases))
                     command = ["nice", "-n", "10", "ionice", "-c", "2", "-n", "7", "taskset", "-c",
                                ",".join(map(str, cpus)), sys.executable, str(Path(__file__).resolve()),
-                               "--root", str(root), "--plan-sha256", pin, "--job", job]
-                    with (control / f"{job}.log").open("xb") as log:
+                               "--root", str(root), "--plan-sha256", pin, "--job", job, *worker_args]
+                    with (control / log_name).open("xb") as log:
                         process = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT,
                                                    start_new_session=True, pass_fds=tuple(leases))
                     active[job] = process, stack, gpu, cores
@@ -272,6 +321,7 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--plan-sha256", required=True)
     parser.add_argument("--job")
+    parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
@@ -281,7 +331,14 @@ def main():
     elif args.job:
         if args.job not in plan["jobs"] or (root / "control/STOP").exists():
             raise ValueError("unplanned or stopped job")
-        worker(root, plan, args.job)
+        if "job_specs" in plan:
+            from run_narrow_context_worker import run_job
+            info = read(root / "control/status.json")["jobs"][args.job]
+            if info["status"] != "running" or info["attempt"] != args.attempt:
+                raise ValueError("Job does not bind its current launch intent")
+            run_job(root, plan, args.job, args.attempt, info.get("recovery"))
+        else:
+            worker(root, plan, args.job)
     else:
         with (root / "control/daemon.lock").open("a+b") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

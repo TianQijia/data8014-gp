@@ -7,13 +7,23 @@ import pytest
 import torch
 
 from data8014.formatting import BOS, EOS, PROGRAM, TARGET, TOKEN_IDS, VOCAB
-from data8014.model import Decoder, POSITION_ENCODINGS, apply_rotary, segment_coordinates
+from data8014.model import (
+    Decoder, POSITION_ENCODINGS, apply_rotary, segment_coordinates, step_coordinates,
+    validate_position_condition,
+)
 
 CONFIG = {"width": 16, "heads": 2, "layers": 2, "max_seq_len": 32, "dropout": 0.0}
 
 
+def model_config(mode, **options):
+    config = {**CONFIG, "position_encoding": mode}
+    if mode == "step_relative_2d":
+        config["step_condition"] = "state"
+    return {**config, **options}
+
+
 def make(mode="learned_absolute", **options):
-    return Decoder({**CONFIG, "position_encoding": mode, **options})
+    return Decoder(model_config(mode, **options))
 
 
 def prefix():
@@ -78,6 +88,13 @@ def test_shared_initialization_and_training_rng_are_matched(mode):
         assert not hasattr(variant, "positions")
         assert all(torch.count_nonzero(block.relative_bias) == 0 for block in variant.blocks)
         assert all("rope_" not in name and "relative_lag" not in name for name in state)
+    elif mode == "axial_relative_2d_rope":
+        assert not hasattr(variant, "positions")
+        assert all("axial_" not in name for name in state)
+    elif mode == "step_relative_2d":
+        assert torch.equal(variant.positions.weight[:-2], baseline.positions.weight)
+        assert all(torch.count_nonzero(block.step_relative_bias) == 0 for block in variant.blocks)
+        assert all("old_step_distance" not in name for name in state)
     else:
         assert torch.equal(variant.positions.weight, baseline.positions.weight)
 
@@ -159,7 +176,7 @@ def test_checkpoint_roundtrip_reconstructs_buffers_and_outputs(mode):
     torch.manual_seed(4)
     model = make(mode).eval()
     stream = io.BytesIO()
-    torch.save({"config": {**CONFIG, "position_encoding": mode}, "model": model.state_dict()}, stream)
+    torch.save({"config": model_config(mode), "model": model.state_dict()}, stream)
     stream.seek(0)
     saved = torch.load(stream, weights_only=True)
     restored = Decoder(saved["config"]).eval()
@@ -187,6 +204,11 @@ def test_bfloat16_autocast_is_finite_with_gradients(mode):
     {"position_encoding": "rope_relative_bias", "rope_base": float("nan")},
     {"position_encoding": "rope_relative_bias", "rope_base": True},
     {"rope_base": 100},
+    {"position_encoding": "axial_relative_2d_rope", "width": 12},
+    {"position_encoding": "axial_relative_2d_rope", "rope_base": 1},
+    {"position_encoding": "step_relative_2d"},
+    {"position_encoding": "step_relative_2d", "step_condition": "other"},
+    {"position_encoding": "segment_reset_2d", "step_condition": "state"},
 ])
 def test_invalid_position_configs_fail_before_training(options):
     with pytest.raises(ValueError):
@@ -198,3 +220,120 @@ def test_sequence_limit_applies_to_all_modes(mode):
     model = make(mode)
     with pytest.raises(ValueError, match="max_seq_len"):
         model(torch.full((1, CONFIG["max_seq_len"] + 1), BOS))
+
+
+def three_step_prefix():
+    symbols = ("<bos>", "a", "b", "<program>", "R", "C", "T", "<target>",
+               "b", "a", "|", "a", "a", "|", "a", "b")
+    return torch.tensor([[TOKEN_IDS[symbol] for symbol in symbols]])
+
+
+@pytest.mark.parametrize("condition", ["direct", "state", "filler"])
+def test_step_coordinates_map_prompt_operators_and_output_delimiters(condition):
+    ids = three_step_prefix()
+    if condition == "direct":
+        # The same prompt followed by one final answer.
+        ids = torch.cat((ids[:, :8], ids[:, -2:]), dim=1)
+    steps, columns = step_coordinates(ids, condition, CONFIG["max_seq_len"])
+    op, sep = CONFIG["max_seq_len"], CONFIG["max_seq_len"] + 1
+    if condition == "direct":
+        assert steps.tolist() == [[0, 0, 0, 0, 1, 2, 3, 3, 3, 3]]
+        assert columns.tolist() == [[sep, 0, 1, sep, op, op, op, sep, 0, 1]]
+    else:
+        assert steps.tolist() == [[0, 0, 0, 0, 1, 2, 3, 1, 1, 1, 2, 2, 2, 3, 3, 3]]
+        assert columns.tolist() == [[sep, 0, 1, sep, op, op, op, sep, 0, 1, sep, 0, 1, sep, 0, 1]]
+
+
+@pytest.mark.parametrize("condition", ["direct", "state", "filler"])
+def test_generated_markers_cannot_restart_prompt_or_change_earlier_step_coords(condition):
+    ids = three_step_prefix()
+    malformed = torch.tensor([[PROGRAM, TOKEN_IDS["R"], TARGET, BOS, TOKEN_IDS["|"], TOKEN_IDS["C"]]])
+    ids = torch.cat((ids, malformed), dim=1)
+    steps, columns = step_coordinates(ids, condition, CONFIG["max_seq_len"])
+    assert steps[0, -6:].tolist() == ([3] * 6 if condition == "direct" else [3, 3, 3, 3, 4, 4])
+    assert columns[0, -6:].tolist() == [2, 3, 4, 5, CONFIG["max_seq_len"] + 1, 0]
+    for end in range(1, ids.shape[1] + 1):
+        prefix_steps, prefix_columns = step_coordinates(ids[:, :end], condition, CONFIG["max_seq_len"])
+        assert torch.equal(prefix_steps, steps[:, :end])
+        assert torch.equal(prefix_columns, columns[:, :end])
+    model = make("step_relative_2d", step_condition=condition).eval()
+    with torch.no_grad():
+        full = model(ids)
+        for end in (7, 8, 10, 11, 16, 17, 19, 20, 21, 22):
+            torch.testing.assert_close(model(ids[:, :end])[:, -1], full[:, end - 1], rtol=1e-5, atol=2e-7)
+
+
+def test_step_bias_keeps_negative_causal_lags_and_discounts_only_older_steps():
+    ids = three_step_prefix()
+    maximum = CONFIG["max_seq_len"]
+    step, _ = step_coordinates(ids, "state", maximum)
+    offsets = step[:, :, None] - step[:, None, :] + maximum - 1
+    index = torch.arange(ids.shape[1])
+    future = index[None, :] > index[:, None]
+    block = make("step_relative_2d").blocks[0]
+    with torch.no_grad():
+        block.step_relative_bias[:, maximum - 1 - 2] = torch.tensor([1.25, -.75])
+    bias = block.step_attention_bias(offsets, future, torch.float32)
+    # State step 1 can attend to the already-observed step-3 prompt operation.
+    torch.testing.assert_close(bias[0, :, 7, 6], torch.tensor([1.25, -.75]))
+    # The reverse pair is a future token despite its positive semantic lag.
+    assert torch.isneginf(bias[0, :, 6, 7]).all()
+    # From step 3, the previous state is unpenalized and step-zero input is not.
+    torch.testing.assert_close(bias[0, :, 13, 11], torch.zeros(2))
+    expected = -2 * torch.nn.functional.softplus(torch.zeros(2))
+    torch.testing.assert_close(bias[0, :, 13, 1], expected)
+    assert torch.isfinite(bias[:, :, ~future]).all()
+
+
+def test_axial_rotation_separates_row_and_column_and_is_shift_invariant():
+    model = make("axial_relative_2d_rope")
+    rotations = []
+    def capture(_block, _args, kwargs):
+        rotations.append(kwargs["axial_rotation"])
+    handle = model.blocks[0].register_forward_pre_hook(capture, with_kwargs=True)
+    with torch.no_grad():
+        model(three_step_prefix())
+    handle.remove()
+    cosine, sine = rotations[0]
+    half = cosine.shape[-1] // 2
+    # Positions 1 and 2 share a row. Positions 1 and 8 share local column 1.
+    torch.testing.assert_close(cosine[..., 1, :half], cosine[..., 2, :half])
+    torch.testing.assert_close(cosine[..., 1, half:], cosine[..., 8, half:])
+    assert not torch.equal(cosine[..., 1, :half], cosine[..., 8, :half])
+    assert not torch.equal(cosine[..., 1, half:], cosine[..., 2, half:])
+    torch.manual_seed(13)
+    q, k = torch.randn(1, 2, 1, 8), torch.randn(1, 2, 1, 8)
+    def rotate(x, row, col):
+        cos = torch.cat((model.axial_cosine[row], model.axial_cosine[col]))
+        sin = torch.cat((model.axial_sine[row], model.axial_sine[col]))
+        return apply_rotary(x, cos, sin)
+    reference = (rotate(q, 0, 2) * rotate(k, 2, 1)).sum(-1)
+    shifted = (rotate(q, 3, 7) * rotate(k, 5, 6)).sum(-1)
+    torch.testing.assert_close(reference, shifted)
+    torch.testing.assert_close(rotate(q, 3, 7).square().sum(-1), q.square().sum(-1))
+    assert sine.shape == cosine.shape
+
+
+@pytest.mark.parametrize("mode", ["axial_relative_2d_rope", "step_relative_2d"])
+def test_new_variants_forward_backward_updates_intended_parameters(mode):
+    torch.manual_seed(2)
+    model = make(mode)
+    logits = model(three_step_prefix())
+    assert torch.isfinite(logits).all()
+    logits.square().mean().backward()
+    trainable = [block.qkv.weight for block in model.blocks]
+    if mode == "step_relative_2d":
+        trainable.extend([model.positions.weight])
+        for block in model.blocks:
+            trainable.extend([block.step_relative_bias, block.step_decay_logit])
+    for parameter in trainable:
+        assert parameter.grad is not None
+        assert torch.isfinite(parameter.grad).all()
+        assert torch.count_nonzero(parameter.grad) > 0
+
+
+def test_step_condition_guard_binds_actual_supervision():
+    validate_position_condition(model_config("segment_reset_2d"), "direct")
+    validate_position_condition(model_config("step_relative_2d"), "state")
+    with pytest.raises(ValueError, match="step_condition must match"):
+        validate_position_condition(model_config("step_relative_2d"), "filler")

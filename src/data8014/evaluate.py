@@ -244,7 +244,7 @@ def evaluate_checkpoint(
 ) -> dict[str, Any]:
     import torch
     from .formatting import VOCAB
-    from .model import Decoder
+    from .model import Decoder, validate_position_condition
     from .runtime import provenance
 
     # Loading arbitrary pickle checkpoints can execute code; this entry point is
@@ -275,6 +275,7 @@ def evaluate_checkpoint(
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     config = checkpoint["config"]["model"]
+    validate_position_condition(config, condition)
     torch.set_num_threads(checkpoint["config"].get("training", {}).get("threads", 2))
     model = Decoder(config).to(device)
     model.load_state_dict(checkpoint["model"], strict=True)
