@@ -31,3 +31,11 @@ ssh research10 'tmux new-session -d -s data8014-2d-conditions "cd /var/tmp/ysfen
 这组结果描述固定 2D 编码下的三个同 seed 比较。训练重复数为三，新面板沿用同一未见程序分布。State 来自此前冻结训练，Direct 和 Filler 由缓存版训练。本实验与 F0 的设定不同，分别报告。
 
 [完整结果表](../../submissions/figures/paired-2d-conditions-20261110/results.md)及[源 JSON](../../submissions/experiments/results/research10/paired-2d-conditions-20261110/paired-results.json)含三套评估、全部差值和描述统计。[配对图 PDF](../../submissions/figures/paired-2d-conditions-20261110/paired_2d_conditions.pdf)附有 SVG、600 dpi PNG／TIFF、全精度 CSV、双语图注和导出 SHA。已用 Python 核对 PNG 和 PyMuPDF 渲染的 PDF，并验证 CSV、配对统计和分辨率。
+
+## 首个 RC 中 C 的作用
+
+用同一批九个模型在原 held-out 和新输入 held-out 上的 279,936 条已保存预测做离线分析。先按真实执行器的中间状态和删去首个 `RC` 中 C 后的最终答案确定三层，再从保存 token 重判预测。每个模型在两个面板上的分层贡献均加回已验收的原总体 EM。新面板的三层权重依次为 49.42%、11.27%、39.31%，原 held-out 为 50.34%、10.98%、38.67%。删指定 C 的 oracle 在新面板上仍能答对 60.69%，删全部 C 的 oracle 为 41.70%。两个操作在多 C 程序中对应不同的反事实。
+
+新面板上，Direct 的正确权重有 81.44%–87.04% 来自前两层，Filler 为 80.08%–90.40%，State 为 60.69%–61.75%。「影响答案」层的 EM 分别为 Direct 9.22%–22.45%、Filler 3.55%–17.72%、State 93.46%–100.00%。Direct 在这层仍有正确答案。Direct 错误中等于删指定 C 答案的加权比例在 seed102／103／104 分别为 21.81%、51.79%、37.37%，删全部 C 的对应比例为 15.17%、34.92%、23.56%。因此，三个 seed 的成绩来源支持前两层占主导的判断，只有 seed103 的第一种删 C 匹配超过一半。输出匹配无法单独识别模型采用的内部步骤。
+
+[分层表](../../submissions/figures/paired-2d-c-relevance-20261110/results.md)、[四面板图](../../submissions/figures/paired-2d-c-relevance-20261110/c_relevance.pdf)和[全精度汇总](../../submissions/experiments/results/research10/paired-2d-conditions-20261110/c-relevance.json)保留每个 seed 和条件的结果及错误分母。

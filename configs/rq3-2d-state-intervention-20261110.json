@@ -1,0 +1,32 @@
+{
+  "schema": "rq3-2d-donor-state-v1",
+  "seeds": [
+    102,
+    103,
+    104
+  ],
+  "position_encoding": "segment_reset_2d",
+  "panel_sha256": "03a587ef484699f1e181c870efee8b24ab5d42838707610d869d80cc8cdc83f7",
+  "cases": 6336,
+  "quota_per_split_template_length_t": 4,
+  "seen_data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+  "heldout_fresh_data_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+  "checkpoints": {
+    "102": {
+      "path": "previous/seeds/seed-102/runs/segment_reset_2d/last.pt",
+      "sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc"
+    },
+    "103": {
+      "path": "previous/seeds/seed-103/runs/segment_reset_2d/last.pt",
+      "sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd"
+    },
+    "104": {
+      "path": "previous/seeds/seed-104/runs/segment_reset_2d/last.pt",
+      "sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539"
+    }
+  },
+  "tool_sha256": {
+    "run_2d_state_intervention.py": "a6accbb598156e9e9c08c23a8370f6d68efaf2cc500c802406d324f26e4e5f73",
+    "supervise_2d_state_intervention.py": "0daf34d1eb25086ed59cbf98569927bca36ffe760d0f09e134d7813645ac8bce"
+  }
+}
