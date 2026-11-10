@@ -23,7 +23,13 @@
 python submissions/experiments/tools/verify_5060_cache_validation.py
 ```
 
-若仍保有本次私有原始输出，可用同一工具追加 `--baseline-output BASELINE --generic-output GENERIC --placement-output PLACEMENTS`，在 CPU 上重新加载**可信的本次** checkpoint，逐项比较权重、优化器、RNG、loss、暂停边界、训练状态和缓存元数据；它核对已记录的墙钟数字，但无法事后独立重测当时墙钟。原始 checkpoint 和完整日志不提交 Git。
+本次原始 checkpoint 和完整日志已存入[私有 Release](https://github.com/TianQijia/data8014-gp/releases/tag/local-5060-validation-20261110)，不提交 Git。[训练验收包](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/training-cache-validation-20261110.zip) SHA-256 为 `26109edc49ad67d9a99817233c7311803d4531e11d2eab2b49f313a8f0422d72`；[源码快照](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/local-validation-sources-20261110.zip) SHA-256 为 `7218c60467806ac9b4984a00ea209d2e55ab0744e0a35b1fec15f1fec2a9aff1`；[逐文件清单](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/manifest-local-5060-validation-20261110.json) SHA-256 为 `7fb1837512341dadacdb97cc5d8678cb3c1dd877c0a57e454f0d75421a2ef1cf`。清单记录归档文件大小和 SHA，并记录命令路径脱敏前的原始文件 SHA。为保持 checkpoint 绑定的 SHA，数据 manifest 保留历史 output 路径；此路径不用于定位文件。
+
+将三个压缩包解至同一目录后，从该目录运行以下命令，在 CPU 上重新加载**可信的本次** checkpoint，逐项比较权重、优化器、RNG、loss、暂停边界、训练状态和缓存元数据；它核对已记录的墙钟数字，但无法事后独立重测当时墙钟：
+
+```powershell
+python sources/throughput-check/submissions/experiments/tools/verify_5060_cache_validation.py --baseline-output outputs/baseline --generic-output outputs/generic --placement-output outputs/placements
+```
 
 复做有界对照时先按项目数据生成器准备数据与相邻 manifest，然后在独占设备、新输出目录上使用以下命令（两者均会写私有 checkpoint）：
 
