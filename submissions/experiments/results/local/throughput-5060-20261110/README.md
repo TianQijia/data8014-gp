@@ -31,6 +31,8 @@ python submissions/experiments/tools/verify_5060_cache_validation.py
 python sources/throughput-check/submissions/experiments/tools/verify_5060_cache_validation.py --baseline-output outputs/baseline --generic-output outputs/generic --placement-output outputs/placements
 ```
 
+冻结格式化文件的 CI 修复及随后 20 步、7→20 步恢复验收另见 [guard-fix-validation.md](guard-fix-validation.md)。[补充归档](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/guard-fix-validation-20261110.zip) 包含修复时源码、六份完整技术 checkpoint、原始日志和离线复核器，SHA-256 为 `8892471d6f9c4179f683f8cdab16ca6f4556a33d3e4f4ba3639029c8b08a5036`；[补充清单](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/guard-fix-manifest-20261110.json) SHA-256 为 `911e8243f55e45cc4d113faa865a8678743971ed8ac2c3d47ad2778af4efdf0c`；[补充说明](https://github.com/TianQijia/data8014-gp/releases/download/local-5060-validation-20261110/guard-fix-README-20261110.md) 给出来源和解包后的复核命令。此短测不提供新的 300 步性能结论，上述原计时仍只适用于当时记录的代码版本。
+
 复做有界对照时先按项目数据生成器准备数据与相邻 manifest，然后在独占设备、新输出目录上使用以下命令（两者均会写私有 checkpoint）：
 
 ```powershell
