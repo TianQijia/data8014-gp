@@ -19,3 +19,4 @@
 - [Argon 研究评议与验证环](argon-loop-20261110.md)：有来源的上下文、外部建议核对、有限 API/训练预算、已执行 CPU 验证及图注。
 - [Argon 第二轮 2D 有限复验](argon-round002-2d-replication-20261110.md)：三模型结果后的生成审计、固定 seed102/103/104 候选复验与跨轮三个训练额度。
 - [训练吞吐优化与等价验证](training-throughput-20261110.md)：缓存组批、research10 短程配对提速、逐位一致与恢复检查，以及后续复用方法。
+- [Grid state machine v1 预 pilot 协议](grid-state-machine-v1.md)：格子机语义、持出审计、匹配面板与对照。

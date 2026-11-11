@@ -1,0 +1,26 @@
+{
+  "task": "grid-state-machine-v1",
+  "study": {"profile": "pilot", "budget": "equal_updates", "seeds": [11, 23, 37], "evaluation_batch_size": 64, "bootstrap_seed": 8014, "bootstrap_replicates": 10000, "seen_threshold": 0.90, "primitive_threshold": 0.85},
+  "model": {
+    "width": 96,
+    "heads": 4,
+    "layers": 2,
+    "max_seq_len": 128,
+    "dropout": 0.0,
+    "position_encoding": "segment_reset_2d",
+    "vocab_size": 29
+  },
+  "training": {
+    "seed": 17,
+    "batch_size": 64,
+    "max_steps": 3000,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "auxiliary_weight": 1.0,
+    "gradient_clip": 1.0,
+    "checkpoint_every": 100,
+    "log_every": 10,
+    "threads": 4,
+    "precision": "bfloat16"
+  }
+}

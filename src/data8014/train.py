@@ -45,7 +45,7 @@ def validate_config(config):
         raise ValueError("Only float32 and bfloat16 precision are supported")
 
 
-def validate_inputs(args, cfg):
+def validate_inputs(args, cfg, task=None):
     """Reject invalid inputs before creating a new output directory."""
     records = read_records(args.data)
     data_sha = sha256_file(args.data)
@@ -54,10 +54,16 @@ def validate_inputs(args, cfg):
         raise ValueError("Training data requires its generated manifest.json")
     manifest_sha = sha256_file(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("files", {}).get(Path(args.data).name, {}).get("sha256") != data_sha:
+    entry = manifest.get("files", {}).get(Path(args.data).name)
+    is_grid = manifest.get("version") == "grid-state-machine-v1"
+    if (task == "grid-state-machine-v1") != is_grid or task not in (None, "grid-state-machine-v1"):
+        raise ValueError("Config task and dataset manifest do not match")
+    if (entry if is_grid else (entry or {}).get("sha256")) != data_sha:
         raise ValueError("Training file does not match its manifest hash")
     splits = {record.get("split") for record in records}
-    if len(splits) != 1 or not splits <= {"train_broad", "train_narrow"}:
+    if is_grid and Path(args.data).name != "train.jsonl":
+        raise ValueError("Grid training requires train.jsonl")
+    if len(splits) != 1 or not splits <= ({"train"} if is_grid else {"train_broad", "train_narrow"}):
         raise ValueError("Training accepts only a single train_broad or train_narrow split")
     device = torch.device(args.device)
     if device.type == "cuda" and not torch.cuda.is_available():
@@ -111,8 +117,20 @@ def resolve_cuda_graph(requested, device, training, model):
 
 
 def train(args):
+    invocation_started = time.perf_counter()
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     validate_config(config)
+    task = config.get("task")
+    run_type = getattr(args, "run_type", "technical")
+    grid = task == "grid-state-machine-v1"
+    if grid:
+        from . import grid_formatting as formatting
+        if config["model"].get("vocab_size") != len(formatting.VOCAB) or config["model"].get("position_encoding") != "segment_reset_2d":
+            raise ValueError("Grid requires its vocabulary size and segment_reset_2d")
+    else:
+        from . import formatting
+        if config["model"].get("vocab_size", len(VOCAB)) != len(VOCAB):
+            raise ValueError("String task vocabulary size mismatch")
     validate_position_condition(config["model"], args.condition)
     cfg = config["training"]
     if args.seed is not None:
@@ -126,7 +144,7 @@ def train(args):
         raise FileExistsError(f"Run directory already exists: {output}")
     if args.resume and not (output / "last.pt").is_file():
         raise ValueError("--resume requires an existing last.pt")
-    records, data_sha, manifest_sha, device = validate_inputs(args, cfg)
+    records, data_sha, manifest_sha, device = validate_inputs(args, cfg, task)
     requested = getattr(args, "cuda_graph", None)
     graph_mode = "auto" if requested is None else "on" if requested else "off"
     graph_requested, graph_fallback = resolve_cuda_graph(requested, device, cfg, config["model"])
@@ -136,6 +154,9 @@ def train(args):
     torch.manual_seed(cfg["seed"])
     if device.type == "cuda":
         torch.cuda.manual_seed_all(cfg["seed"])
+        if grid:
+            torch.cuda.synchronize(device)
+            torch.cuda.reset_peak_memory_stats(device)
     # Reproducibility is within a fixed runtime/device; GPU kernels may differ.
     model = Decoder(config["model"]).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"])
@@ -151,8 +172,10 @@ def train(args):
             # Only load this experiment's own trusted checkpoint files.
             checkpoint = torch.load(output / "last.pt", map_location=device, weights_only=False)
             expected = {"config": config, "condition": args.condition, "data_sha256": data_sha,
-                        "data_manifest_sha256": manifest_sha, "vocabulary": list(VOCAB),
+                        "data_manifest_sha256": manifest_sha, "vocabulary": list(formatting.VOCAB),
                         "source_sha256": source_sha}
+            if grid:
+                expected.update(run_type=run_type, data_file=Path(args.data).name, data_split=records[0]["split"])
             for key, value in expected.items():
                 if checkpoint.get(key) != value:
                     raise ValueError(f"Cannot resume: {key} differs from checkpoint")
@@ -172,18 +195,28 @@ def train(args):
         else:
             metadata.update({"config": config, "condition": args.condition,
                              "data_sha256": data_sha, "data_manifest_sha256": manifest_sha,
-                             "data_file": Path(args.data).name, "vocabulary": list(VOCAB),
+                             "data_file": Path(args.data).name, "vocabulary": list(formatting.VOCAB),
                              "device": str(device), "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
                              "model_parameters": sum(p.numel() for p in model.parameters()),
                              "model_version": "causal-decoder-v1", "seed": cfg["seed"],
                              "cuda_graph_requested": graph_mode})
+            if grid:
+                import subprocess
+                try:
+                    driver = subprocess.check_output(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"], text=True).strip() if device.type == "cuda" else None
+                except (OSError, subprocess.SubprocessError):
+                    driver = None
+                metadata.update(task=task, run_type=run_type, data_split=records[0]["split"],
+                                precision=cfg["precision"], batch_size=cfg["batch_size"], gpu_driver=driver,
+                                checkpoint_initial="initial.pt", checkpoint_last="last.pt",
+                                optimizer_and_rng_saved=True)
             atomic_json(output / "run.json", metadata)
         execution = {"requested": graph_mode, "fallback_reason": graph_fallback, "effective": False, "previous_checkpoint": previous_graph,
                      "resumed": args.resume, "capture_shape": None, "capture_seconds": None,
                      "graphed_batches": 0, "eager_batches": 0}
         atomic_json(output / "invocation.json", {"command": sys.argv, "resumed": args.resume, "at": utc_now(),
                                                  "cuda_graph_requested": graph_mode,
-                                                 "previous_checkpoint_cuda_graph": previous_graph})
+                                                 "previous_checkpoint_cuda_graph": previous_graph, **({"run_type": run_type} if grid else {})})
         atomic_json(output / "graph_execution.json", execution)
         graph_shape, eager_forward, graph_forward = None, None, None
         stopped = []
@@ -202,32 +235,40 @@ def train(args):
             atomic_json(output / "status.json", result)
             return result
         batches = None
-        def save():
-            atomic_checkpoint(output / "last.pt", {
+        checkpoint_io_seconds = 0.0
+        def save(path="last.pt"):
+            nonlocal checkpoint_io_seconds
+            io_started = time.perf_counter() if grid else None
+            atomic_checkpoint(output / path, {
                 "model": model.state_dict(), "optimizer": optimizer.state_dict(),
                 "config": config, "condition": args.condition, "step": step,
                 "epoch": epoch, "offset": offset, "tokens": tokens,
                 "data_sha256": data_sha, "data_manifest_sha256": manifest_sha,
-                "vocabulary": list(VOCAB), "source_sha256": source_sha,
+                "vocabulary": list(formatting.VOCAB), "source_sha256": source_sha,
                 "device_type": device.type, "elapsed_seconds": elapsed(),
                 "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
                 "torch_rng": torch.get_rng_state(),
                 "cuda_rng": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
+                **({"run_type": run_type, "data_file": Path(args.data).name, "data_split": records[0]["split"]} if grid else {}),
                 "batching_backend": args.batching, "cuda_graph": graph_requested,
                 "cuda_graph_mode": graph_mode, "cuda_graph_fallback_reason": graph_fallback,
                 "requested_cpu_gather": getattr(args, "cache_cpu_gather", "legacy"),
                 "effective_cpu_gather": (batches.effective_cpu_gather if batches is not None else
                                          "not-used" if args.batching == "legacy" else "not-initialized"),
             })
+            if grid:
+                checkpoint_io_seconds += time.perf_counter() - io_started
         try:
             status("running")
             if not args.resume:
+                if grid:
+                    save("initial.pt")
                 save()  # A recoverable initial state, even if the first batch fails.
             cpu_budget = args.cache_cpu_budget_mib * 1024 * 1024
             cuda_budget = args.cache_cuda_budget_mib * 1024 * 1024
             batches = (EncodedBatchCache(records, args.condition, device, placement=args.cache_placement,
                                          cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget,
-                                         cpu_gather=getattr(args, "cache_cpu_gather", "legacy"))
+                                         cpu_gather=getattr(args, "cache_cpu_gather", "legacy"), formatting=formatting if grid else None)
                        if args.batching == "cached" else None)
             atomic_json(output / "batching.json", {"backend": args.batching,
                         "cache_bytes": batches.storage_bytes if batches is not None else 0,
@@ -239,6 +280,10 @@ def train(args):
                         "padded_bytes": batches.padded_bytes if batches is not None else 0,
                         "packed_bytes": batches.packed_bytes if batches is not None else 0,
                         "resumed": args.resume, "at": utc_now()})
+            if grid and device.type == "cuda":
+                torch.cuda.synchronize(device)
+            loop_started = time.perf_counter()
+            loop_checkpoint_io_before = checkpoint_io_seconds
             order = list(range(len(records)))
             random.Random(cfg["seed"] + epoch).shuffle(order)
             model.train()
@@ -253,7 +298,7 @@ def train(args):
                         random.Random(cfg["seed"] + epoch).shuffle(order)
                     ids = order[offset:offset + cfg["batch_size"]]
                     inputs, labels, segments, count = (batches.batch(ids) if batches is not None
-                                                       else collate([records[i] for i in ids], args.condition, device))
+                                                       else formatting.collate([records[i] for i in ids], args.condition, device))
                     if graph_requested and graph_shape is None:
                         # One graph per invocation; other batch shapes use the original forward.
                         torch.cuda.synchronize(device)
@@ -307,7 +352,29 @@ def train(args):
                         save()
                     if args.stop_after is not None and step >= args.stop_after:
                         break
+            if grid and device.type == "cuda":
+                torch.cuda.synchronize(device)
+            loop_seconds = time.perf_counter() - loop_started
+            loop_checkpoint_io = checkpoint_io_seconds - loop_checkpoint_io_before
             save()
+            if grid:
+                atomic_json(output / "runtime.json", {"scope": "this training invocation",
+                    "input_validation_and_initialization_seconds_including_initial_checkpoint_io": loop_started - invocation_started,
+                    "training_loop_seconds_including_logging_and_checkpoint_io": loop_seconds,
+                    "checkpoint_io_seconds_all": checkpoint_io_seconds,
+                    "checkpoint_io_seconds_in_training_loop": loop_checkpoint_io,
+                    "checkpoint_io_method": "wall time around atomic torch serialization and replace; may include synchronization",
+                    "log_io_seconds": None, "other_io_seconds": None,
+                    "validation_generation_seconds": 0.0,
+                    "whole_process_seconds": None, "whole_invocation_seconds_before_runtime_write": time.perf_counter() - invocation_started,
+                    "synchronization": "CUDA synchronized before and after training loop" if device.type == "cuda" else "CPU synchronous",
+                    "torch_peak_allocated_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None,
+                    "torch_peak_reserved_bytes": torch.cuda.max_memory_reserved(device) if device.type == "cuda" else None,
+                    "torch_memory_scope": "current process and device, since reset before model initialization" if device.type == "cuda" else "not applicable on CPU",
+                    "sampled_device_usage_bytes": None, "cpu_rss_bytes": None,
+                    "warmup": "none separately measured", "repetitions": 1, "shared_load": "unmeasured",
+                    "initial_checkpoint_sha256": sha256_file(output / "initial.pt"),
+                    "last_checkpoint_sha256": sha256_file(output / "last.pt")})
             state = "completed" if step >= cfg["max_steps"] else "interrupted" if stopped else "paused"
             result = status(state)
             print("DATA8014_RESULT " + json.dumps(result), flush=True)
@@ -335,6 +402,7 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--run-type", choices=("technical", "exploratory_pilot", "token_control", "scientific_training"), default="technical")
     parser.add_argument("--resume", action="store_true")
     graph_flags = parser.add_mutually_exclusive_group()
     graph_flags.add_argument("--cuda-graph", dest="cuda_graph", action="store_true", default=None,

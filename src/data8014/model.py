@@ -168,11 +168,14 @@ class Decoder(nn.Module):
         # Keep the original module construction and initialization order exactly.
         # All variants therefore start with identical shared non-PE weights and
         # leave the same global RNG state for training/dropout.
-        self.tokens = nn.Embedding(len(VOCAB), width)
+        vocab_size = config.get("vocab_size", len(VOCAB))
+        if type(vocab_size) is not int or vocab_size < 7:
+            raise ValueError("vocab_size must be an integer >= 7")
+        self.tokens = nn.Embedding(vocab_size, width)
         self.positions = nn.Embedding(self.max_seq_len, width)
         self.blocks = nn.ModuleList([Block(width, heads, config.get("dropout", 0.0)) for _ in range(config["layers"])])
         self.norm = nn.LayerNorm(width)
-        self.output = nn.Linear(width, len(VOCAB), bias=False)
+        self.output = nn.Linear(width, vocab_size, bias=False)
         self.apply(self._initialize)
         if self.position_encoding == "rope_relative_bias":
             del self.positions

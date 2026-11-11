@@ -13,6 +13,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import time
 from typing import Any
 
 
@@ -90,6 +91,56 @@ def score_output(
     return result
 
 
+def score_grid_output(record, output, condition, *, terminated, invalid_token=False):
+    """Score final state independently of auxiliary values, with transition diagnostics."""
+    from .grid_task import decode_input, encode_input, execute
+    parts = [part.strip() for part in output.split("|")]
+    expected = 1 if condition == "direct" else len(record["program"])
+    def valid(value):
+        tokens = value.split()
+        return (len(tokens) == 4 and tokens[0] in ("X0", "X1", "X2")
+                and tokens[1] in ("Y0", "Y1", "Y2") and tokens[2] in ("DN", "DE", "DS", "DW")
+                and tokens[3] in ("B0", "B1"))
+    answer_valid = terminated and len(parts) == expected and valid(parts[-1])
+    if condition == "direct" and invalid_token:
+        answer_valid = False
+    aux_valid = all((p == "# # # #" if condition == "filler" else valid(p)) for p in parts[:-1])
+    result = {"output": output, "terminated": terminated,
+              "format_valid": bool(answer_valid and aux_valid and not invalid_token),
+              "predicted_answer": parts[-1] if answer_valid else None,
+              "answer_correct": bool(answer_valid and parts[-1] == record["answer"]),
+              "bit_correct": bool(answer_valid and parts[-1].split()[-1] == record["answer"].split()[-1])}
+    if condition == "state":
+        matches, transitions = [], []
+        previous = record["input"]
+        switch = decode_input(record["input"])[:2]
+        for i, op in enumerate(record["program"]):
+            current = parts[i] if i < len(parts) else ""
+            ok = valid(current)
+            matches.append(bool(ok and current == record["states"][i]))
+            transitions.append(current == execute(previous, op)[-1] if previous is not None and ok else None)
+            if ok:
+                x, y, direction, bit = current.split()
+                from .grid_task import DIRECTIONS
+                previous = encode_input((*switch, int(x[1:]), int(y[1:]), DIRECTIONS.index(direction[1:]), int(bit[1:])))
+            else:
+                previous = None
+        first = next((i + 1 for i, match in enumerate(matches) if not match), None)
+        result.update(state_correct=matches, transition_consistent=transitions,
+                      first_incorrect_state=first,
+                      first_inconsistent_transition=next((i + 1 for i, x in enumerate(transitions) if x is False), None),
+                      first_unscorable_transition=next((i + 1 for i, x in enumerate(transitions) if x is None), None),
+                      recovered_after_error=bool(first is not None and any(matches[first:])))
+    return result
+
+
+def summarize_grid(predictions):
+    result = weighted_metrics(predictions)
+    total = math.fsum(float(row["weight"]) for row in predictions)
+    result["bit_accuracy"] = math.fsum(float(row["weight"]) * row["bit_correct"] for row in predictions) / total
+    return result
+
+
 def weighted_metrics(predictions: list[dict[str, Any]]) -> dict[str, Any]:
     """Use generator weights rather than accidentally giving aliases more mass."""
     if not predictions:
@@ -156,17 +207,45 @@ def summarize(predictions: list[dict[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def greedy_token_batch(generator, prompts, budget, *, device="cpu", eos_id=2, pad_id=0):
+    """Greedily continue equal-length prompts (which may include forced IDs)."""
+    import torch
+    if not prompts or len({len(p) for p in prompts}) != 1 or budget < 0:
+        raise ValueError("prompts must be nonempty and equally long; budget must be nonnegative")
+    tokens = torch.tensor(prompts, dtype=torch.long, device=device)
+    generated = [[] for _ in prompts]
+    finished = [False] * len(prompts)
+    for _ in range(budget):
+        next_ids = generator(tokens)[:, -1].argmax(dim=-1).tolist()
+        appended = []
+        for i, token in enumerate(next_ids):
+            if finished[i]:
+                appended.append(pad_id)
+            else:
+                generated[i].append(token)
+                finished[i] = token == eos_id
+                appended.append(token)
+        if all(finished):
+            break
+        tokens = torch.cat((tokens, torch.tensor(appended, device=device)[:, None]), dim=1)
+    return generated
+
+
 def greedy_predictions(
     model: Any, records: list[dict[str, Any]], condition: str, *,
     device: Any = "cpu", batch_size: int = 64, max_seq_len: int = 128,
     extra_tokens: int = 4, progress: bool = True, kv_cache: bool = False, cuda_graph: bool = False,
-    generation_stats: dict[str, Any] | None = None,
+    generation_stats: dict[str, Any] | None = None, task: str | None = None,
 ) -> list[dict[str, Any]]:
     """Generate without gold tokens, grouping equal prompt and output lengths."""
     import torch
     from tqdm import tqdm
 
-    from .formatting import EOS, PAD, VOCAB, decode, prompt_ids, target_ids
+    from .formatting import EOS, PAD
+    if task == "grid-state-machine-v1":
+        from .grid_formatting import VOCAB, decode, prompt_ids, target_ids
+    else:
+        from .formatting import VOCAB, decode, prompt_ids, target_ids
 
     if condition not in CONDITIONS:
         raise ValueError(f"Unknown condition: {condition}")
@@ -181,7 +260,8 @@ def greedy_predictions(
         limit = min(len(target) + extra_tokens, max_seq_len - len(prompt) + 1)
         groups[(len(prompt), limit)].append((index, record, prompt))
     results: list[dict[str, Any] | None] = [None] * len(records)
-    allowed = {i for i, token in enumerate(VOCAB) if token in tuple("abcd|#")}
+    allowed = ({i for i, token in enumerate(VOCAB) if token in tuple("abcd|#")} if task is None
+               else set(range(5, len(VOCAB))))
     if cuda_graph and not kv_cache:
         raise ValueError("CUDA Graph requires KV cache")
     if cuda_graph:
@@ -203,31 +283,18 @@ def greedy_predictions(
                     batch = rows[offset:offset + batch_size]
                     if kv_cache or cuda_graph:
                         generator.reset()
-                    tokens = torch.tensor([row[2] for row in batch], dtype=torch.long, device=device)
-                    generated: list[list[int]] = [[] for _ in batch]
-                    finished = [False] * len(batch)
-                    for _ in range(limit):
-                        next_ids = generator(tokens)[:, -1].argmax(dim=-1).tolist()
-                        appended = []
-                        for i, token in enumerate(next_ids):
-                            if finished[i]:
-                                appended.append(PAD)
-                                continue
-                            generated[i].append(token)
-                            finished[i] = token == EOS
-                            appended.append(token)
-                        if all(finished):
-                            break
-                        tokens = torch.cat((tokens, torch.tensor(appended, device=device)[:, None]), dim=1)
+                    generated = greedy_token_batch(generator, [row[2] for row in batch], limit, device=device)
+                    finished = [bool(row and row[-1] == EOS) for row in generated]
                     for i, (original_index, record, _) in enumerate(batch):
                         content = generated[i][:-1] if finished[i] else generated[i]
-                        scored = score_output(
+                        scorer = score_grid_output if task == "grid-state-machine-v1" else score_output
+                        scored = scorer(
                             record, decode(content), condition, terminated=finished[i],
                             invalid_token=any(token not in allowed for token in content),
                         )
                         results[original_index] = {
                             **record, "condition": condition,
-                            "generated_token_ids": generated[i], **scored,
+                            "generated_token_ids": generated[i], **({"gold_token_ids": target_ids(record, condition)[0], "oracle_version": "grid-state-machine-v1"} if task else {}), **scored,
                         }
                     bar.update(len(batch))
     finally:
@@ -305,18 +372,32 @@ def evaluate_checkpoint(
     condition = checkpoint["condition"]
     if condition not in CONDITIONS:
         raise ValueError(f"Unknown checkpoint condition: {condition}")
+    task = checkpoint["config"].get("task")
+    if task == "grid-state-machine-v1":
+        from .grid_formatting import VOCAB
+    elif task is not None:
+        raise ValueError("Unknown checkpoint task")
+    if task and checkpoint.get("vocabulary") != list(VOCAB):
+        raise ValueError("Grid checkpoint vocabulary is missing or differs")
     if "vocabulary" in checkpoint and checkpoint["vocabulary"] != list(VOCAB):
         raise ValueError("Checkpoint vocabulary differs from evaluation code")
     manifest = data_path.parent / "manifest.json"
     actual_manifest_hash = sha256_file(manifest) if manifest.is_file() else None
     expected_manifest_hash = checkpoint.get("data_manifest_sha256")
+    if task and (not expected_manifest_hash or not actual_manifest_hash or not checkpoint.get("data_sha256")):
+        raise ValueError("Grid checkpoint and data require training and manifest identities")
     if expected_manifest_hash and actual_manifest_hash != expected_manifest_hash:
         raise ValueError("Evaluation dataset manifest does not match training checkpoint")
     data_hash = sha256_file(data_path)
     if manifest.is_file():
         manifest_contents = json.loads(manifest.read_text(encoding="utf-8"))
         entry = manifest_contents.get("files", {}).get(data_path.name)
-        if entry is None or entry.get("sha256") != data_hash:
+        if task and (checkpoint.get("data_split") != "train" or checkpoint.get("data_file") != "train.jsonl"
+                     or manifest_contents.get("files", {}).get(checkpoint.get("data_file")) != checkpoint.get("data_sha256")):
+            raise ValueError("Grid training data identity differs from manifest")
+        if (manifest_contents.get("version") == "grid-state-machine-v1") != (task == "grid-state-machine-v1"):
+            raise ValueError("Checkpoint task and dataset manifest differ")
+        if entry is None or (entry if task else entry.get("sha256")) != data_hash:
             raise ValueError("Evaluation JSONL does not match the dataset manifest")
     with data_path.open(encoding="utf-8") as handle:
         records = [json.loads(line) for line in handle if line.strip()]
@@ -327,6 +408,11 @@ def evaluate_checkpoint(
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     config = checkpoint["config"]["model"]
+    if task == "grid-state-machine-v1":
+        if config.get("vocab_size") != len(VOCAB) or config.get("position_encoding") != "segment_reset_2d":
+            raise ValueError("Invalid grid vocabulary or position encoding")
+    elif config.get("vocab_size", len(VOCAB)) != len(VOCAB):
+        raise ValueError("String task vocabulary size mismatch")
     validate_position_condition(config, condition)
     torch.set_num_threads(checkpoint["config"].get("training", {}).get("threads", 2))
     model = Decoder(config).to(device)
@@ -334,22 +420,33 @@ def evaluate_checkpoint(
     requested_kv, requested_graph = kv_cache, cuda_graph
     kv_cache, cuda_graph, auto_reason = _resolve_inference_options(model, device, kv_cache, cuda_graph)
     output.mkdir(parents=True, exist_ok=False)
+    if task and torch.device(device).type == "cuda":
+        torch.cuda.synchronize(device)
+        torch.cuda.reset_peak_memory_stats(device)
     generation_stats = {}
     started = datetime.now(timezone.utc).isoformat()
     try:
+        if task and torch.device(device).type == "cuda":
+            torch.cuda.synchronize(device)
+        generation_started = time.perf_counter() if task else None
         predictions = greedy_predictions(
             model, records, condition, device=device, batch_size=batch_size,
-            max_seq_len=config.get("max_seq_len", 128), kv_cache=kv_cache, cuda_graph=cuda_graph, generation_stats=generation_stats,
+            max_seq_len=config.get("max_seq_len", 128), kv_cache=kv_cache, cuda_graph=cuda_graph, generation_stats=generation_stats, task=task,
         )
+        if task and torch.device(device).type == "cuda":
+            torch.cuda.synchronize(device)
+        generation_seconds = time.perf_counter() - generation_started if task else None
         generation_stats["selection"] = {"kv_cache": requested_kv, "cuda_graph": requested_graph,
                                          "auto_fallback_reason": auto_reason if requested_kv is None or requested_graph is None else None}
         temporary = output / "predictions.jsonl.tmp"
+        predictions_io_started = time.perf_counter() if task else None
         with temporary.open("x", encoding="utf-8", newline="\n") as handle:
             for row in predictions:
                 handle.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
             handle.flush()
             os.fsync(handle.fileno())
         temporary.replace(output / "predictions.jsonl")
+        predictions_io_seconds = time.perf_counter() - predictions_io_started if task else None
         root = Path(__file__).resolve().parents[2]
         source = provenance(root)
         def git(*args: str) -> str | None:
@@ -383,9 +480,20 @@ def evaluate_checkpoint(
             "device": device, "batch_size": batch_size,
             "generation": {"method": ("greedy_kv_cache_graph" if cuda_graph else "greedy_kv_cache" if kv_cache else "greedy"), "extra_tokens": 4},
             "inference_backend": generation_stats,
-            "metrics": summarize(predictions),
+            "metrics": summarize_grid(predictions) if task else summarize(predictions),
             "scope": "Point estimates only; paired bootstrap and seed comparisons are separate analyses.",
         }
+        if task:
+            is_cuda = torch.device(device).type == "cuda"
+            metrics["runtime"] = {"generation_seconds": generation_seconds,
+                "predictions_io_seconds": predictions_io_seconds,
+                "generation_synchronization": "CUDA synchronized before and after generation" if is_cuda else "CPU synchronous",
+                "predictions_io_method": "wall time writing, flushing, fsync and replacing predictions JSONL",
+                "torch_peak_allocated_bytes": torch.cuda.max_memory_allocated(device) if is_cuda else None,
+                "torch_peak_reserved_bytes": torch.cuda.max_memory_reserved(device) if is_cuda else None,
+                "torch_memory_scope": "current process and device, reset before generation" if is_cuda else "not applicable on CPU",
+                "sampled_device_usage_bytes": None, "cpu_rss_bytes": None,
+                "whole_process_seconds": None}
         _atomic_json(output / "metrics.json", metrics)
         return metrics
     except BaseException as error:
