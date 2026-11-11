@@ -19,6 +19,10 @@ Keep datasets, model weights, local runs and scratch work outside version contro
 
 The [experiment archive](submissions/experiments/README.md) separates local and cloud runs and links the Release downloads. See the [experience README](submissions/experiments/experience/README.md) for practical GPU, cloud and transfer lessons, and [study records](docs/project-records/README.md) for protocol decisions and experiment history.
 
+Future runs record source and data identities, model/configuration, seeds and splits, checkpoint/resume identities and per-example outputs. Record runtime and scoped memory and timing measurements; mark missing measurements rather than infer them. Technical benchmarks and retries are not new research seeds. These requirements apply prospectively and do not fill gaps in historical records. See [AGENTS.md](AGENTS.md) for details.
+
+Keep local run output in `runs/`; retain small summaries and manifests in [results](submissions/experiments/results/), practical notes in [experience](submissions/experiments/experience/), and verification utilities in [tools](submissions/experiments/tools/). Large artifacts use versioned Release assets when upload is authorized, with size, SHA-256 and source provenance; reuse existing assets and verify downloaded bytes. From the repository root, check the shared archive with `python submissions/experiments/tools/verify_archive.py`.
+
 ## Local CPU smoke run
 
 The pilot foundation generates synthetic data and trains a small decoder in
