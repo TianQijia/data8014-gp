@@ -22,8 +22,11 @@ from data8014.model import Decoder, validate_position_condition
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--memory-pass", action="store_true")
-    parser.add_argument("--kv-cache-compare", action="store_true",
-                        help="compare full-prefix and opt-in KV generation at batch 128")
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--kv-cache-compare", action="store_true",
+                            help="compare full-prefix and opt-in KV generation at batch 128")
+    comparison.add_argument("--graph-compare", action="store_true",
+                            help="compare full-prefix, KV and cold CUDA Graph generation")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--data", type=Path, required=True)
@@ -56,7 +59,16 @@ def main():
         def evaluate(model, records, condition, **options):
             return baseline.greedy_predictions(model, records, condition, **(options | {"batch_size": size}))
         return evaluate
-    if args.kv_cache_compare:
+    if args.graph_compare:
+        def cached(model, records, condition, *, graph, **options):
+            return greedy_predictions(model, records, condition, **(options | {
+                "batch_size": 128, "kv_cache": True, "cuda_graph": graph}))
+        methods = {"original_64": with_batch(64), "original_128": with_batch(128),
+                   "eager_kv_128": lambda model, records, condition, **options:
+                       cached(model, records, condition, graph=False, **options),
+                   "cold_graph_128": lambda model, records, condition, **options:
+                       cached(model, records, condition, graph=True, **options)}
+    elif args.kv_cache_compare:
         def cached(model, records, condition, **options):
             return greedy_predictions(model, records, condition,
                                       **(options | {"batch_size": 128, "kv_cache": True}))
@@ -66,17 +78,21 @@ def main():
     timings = {name: [] for name in methods}
     reference = None
     peaks = {name: [] for name in methods}
+    live_allocation = {name: [] for name in methods}
     for iteration in range(args.warmups + args.repeats):
         order = list(methods) if iteration % 2 == 0 else list(reversed(methods))
         for name in order:
             if args.device.startswith("cuda"):
                 torch.cuda.synchronize()
                 torch.cuda.reset_peak_memory_stats()
+                live_before = torch.cuda.memory_allocated()
             start = time.perf_counter()
             result = methods[name](model, records, condition, **kwargs)
             if args.device.startswith("cuda"):
                 torch.cuda.synchronize()
             elapsed = time.perf_counter() - start
+            if args.device.startswith("cuda"):
+                live_allocation[name].append({"before": live_before, "after": torch.cuda.memory_allocated()})
             if reference is None:
                 reference = result
             elif result != reference:
@@ -124,9 +140,10 @@ def main():
               "parameter_count": sum(p.numel() for p in model.parameters()), "records": len(records),
               "python": platform.python_version(), "torch": torch.__version__, "cuda_runtime": torch.version.cuda,
               "device": str(args.device), "gpu": torch.cuda.get_device_name(args.device) if args.device.startswith("cuda") else None,
-              "precision": "float32", "batch_sizes": [128] if args.kv_cache_compare else [64, 128, 256], "warmups_per_variant": args.warmups,
+              "precision": "float32", "batch_sizes": ([64, 128] if args.graph_compare else [128] if args.kv_cache_compare else [64, 128, 256]), "warmups_per_variant": args.warmups,
               "repeats_per_variant": args.repeats, "order": "listed variants then reversed on alternating repetitions", "synchronization": "before and after each generation on CUDA",
               "measurement_scope": "greedy_predictions including grouping and scoring; excludes loading and initialization",
+              "live_allocation": live_allocation,
               "isolated_memory": {"method": "separate untimed passes; synchronized, empty_cache and reset peaks before each", "peaks": isolated_memory},
               "memory": {"method": "torch CUDA peak allocated and reserved bytes per measured invocation; reset before each call", "peaks": peaks, "sampled_device_usage": "not measured", "cpu_rss": "not measured"}, "shared_load": "not measured", "prediction_match": True,
               "seconds": timings, "median_seconds": {k: statistics.median(v) for k, v in timings.items()}}

@@ -39,6 +39,9 @@ class GreedyKVCache:
         self.cache = None
         self.last_length = 0
 
+    def _new_cache(self, input_ids):
+        return [_LayerCache(self.model.max_seq_len) for _ in self.model.blocks]
+
     def __call__(self, input_ids):
         model = self.model
         if model.training or torch.is_grad_enabled():
@@ -50,7 +53,7 @@ class GreedyKVCache:
         if incremental and length != self.last_length + 1:
             raise ValueError("KV cache requires consecutive prefixes")
         if not incremental:
-            self.cache = [_LayerCache(model.max_seq_len) for _ in model.blocks]
+            self.cache = self._new_cache(input_ids)
         tokens = input_ids[:, -1:] if incremental else input_ids
         x = model.tokens(tokens)
         if model.position_encoding == "learned_absolute":

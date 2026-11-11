@@ -112,9 +112,10 @@ class Block(nn.Module):
         q, k, v = self.qkv(self.norm1(x)).reshape(batch, length, 3, self.heads, width // self.heads).permute(2, 0, 3, 1, 4)
         if kv_cache is not None:
             keys, values = kv_cache.write(k, v, cache_length)
+            mask = getattr(kv_cache, "attention_mask", None)
             attention = F.scaled_dot_product_attention(
-                q, keys, values,
-                is_causal=length > 1, dropout_p=0.0,
+                q, keys, values, attn_mask=mask,
+                is_causal=length > 1 and mask is None, dropout_p=0.0,
             )
         elif self.use_rotary:
             cosine, sine = self.rope_cosine[:, :, :length], self.rope_sine[:, :, :length]

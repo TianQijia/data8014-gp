@@ -48,6 +48,12 @@ Evaluation also accepts the experimental `--kv-cache` option for
 generation method in `metrics.json`; the default remains full-prefix greedy
 evaluation. Cached decoding changes attention shapes, so verify predictions
 for the model and device before using it in a formal comparison.
+`--kv-cache --cuda-graph` requests CUDA Graph replay with the same supported position
+encodings. It captures at most four batch shapes and bounds fixed KV payloads
+to 128 MiB; excess shapes and unsupported precisions use eager KV decoding.
+Graph private pools and activations are additional. Its distinct recorded
+generation method denotes the requested backend. `inference_backend` records
+requested and effective backends, captures, replays and eager fallback batches by precision/autocast or shape/payload budget.
 
 The generator verifies the manifest and file hashes if the output already
 exists; use a new dataset directory when changing the generator. The trainer

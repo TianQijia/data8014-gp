@@ -126,4 +126,96 @@ def test_checkpoint_opt_in_records_distinct_generation_method(tmp_path):
     accelerated = evaluate_checkpoint(checkpoint, data, cached, device="cpu", kv_cache=True)
     assert ordinary["generation"] == {"method": "greedy", "extra_tokens": 4}
     assert accelerated["generation"] == {"method": "greedy_kv_cache", "extra_tokens": 4}
+    assert ordinary["inference_backend"]["effective"] == "full_prefix"
+    assert accelerated["inference_backend"]["effective"] == "eager_kv"
     assert (baseline / "predictions.jsonl").read_bytes() == (cached / "predictions.jsonl").read_bytes()
+    if torch.cuda.is_available():
+        graph_output = tmp_path / "graph"
+        graph = evaluate_checkpoint(checkpoint, data, graph_output, device="cuda", kv_cache=True, cuda_graph=True)
+        assert graph["generation"]["method"] == "greedy_kv_cache_graph"
+        assert graph["inference_backend"]["requested"] == "cuda_graph"
+        assert graph["inference_backend"]["effective"] == "cuda_graph"
+        assert graph["inference_backend"]["graph_captures"] > 0
+        assert graph["inference_backend"]["graph_replays"] > 0
+
+
+def test_graph_requires_cuda_and_rejects_incompatible_options():
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    model = decoder("learned_absolute")
+    rows = [record("one", "abca")]
+    with pytest.raises(ValueError, match="requires CUDA"):
+        greedy_predictions(model, rows, "direct", max_seq_len=32, progress=False, kv_cache=True, cuda_graph=True)
+    with pytest.raises(ValueError, match="requires KV cache"):
+        greedy_predictions(model, rows, "direct", max_seq_len=32, progress=False, cuda_graph=True)
+    script = Path(__file__).resolve().parents[1] / "scripts" / "evaluate.py"
+    result = subprocess.run([sys.executable, str(script), "--checkpoint", "x", "--data", "x",
+                             "--output", "x", "--cuda-graph"], capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "--cuda-graph requires --kv-cache" in result.stderr
+    unsupported = decoder("rope_relative_bias")
+    with pytest.raises(ValueError, match="supports"):
+        greedy_predictions(unsupported, rows, "direct", max_seq_len=32, progress=False, kv_cache=True, cuda_graph=True)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA Graph requires CUDA")
+@pytest.mark.parametrize("mode", ["learned_absolute", "segment_reset_2d"])
+@pytest.mark.parametrize("condition", ["direct", "state", "filler"])
+def test_graph_replay_matches_eager_kv_across_batch_resets(mode, condition):
+    model = decoder(mode).cuda().eval()
+    rows = [record("one", "abca"), record("two", "bcab"), record("three", "cabc"),
+            record("four", "abcb"), record("five", "cbac")]
+    options = {"device": "cuda", "batch_size": 2, "max_seq_len": 32, "extra_tokens": 1, "progress": False}
+    expected = greedy_predictions(model, rows, condition, kv_cache=True, **options)
+    for _ in range(2):
+        assert greedy_predictions(model, rows, condition, kv_cache=True, cuda_graph=True, **options) == expected
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA Graph requires CUDA")
+def test_graph_repeated_calls_release_live_allocations():
+    model = decoder("segment_reset_2d").cuda().eval()
+    rows = [record("one", "abca"), record("two", "bcab"), record("three", "cabc")]
+    options = {"device": "cuda", "batch_size": 2, "max_seq_len": 32,
+               "extra_tokens": 1, "progress": False, "kv_cache": True, "cuda_graph": True}
+    reference = greedy_predictions(model, rows, "state", **options)
+    torch.cuda.synchronize()
+    before = torch.cuda.memory_allocated()
+    for _ in range(2):
+        assert greedy_predictions(model, rows, "state", **options) == reference
+        torch.cuda.synchronize()
+        assert torch.cuda.memory_allocated() <= before + 2 * 1024 * 1024
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA Graph requires CUDA")
+def test_graph_budget_fallback_is_reported(monkeypatch):
+    from data8014.graph_inference import GraphGreedyKVCache
+    model = decoder("segment_reset_2d").cuda().eval()
+    rows = [record("one", "abca"), record("two", "bcab")]
+    options = {"device": "cuda", "batch_size": 2, "max_seq_len": 32, "progress": False}
+    expected = greedy_predictions(model, rows, "state", kv_cache=True, **options)
+    monkeypatch.setattr(GraphGreedyKVCache, "MAX_SHAPES", 0)
+    stats = {}
+    actual = greedy_predictions(model, rows, "state", kv_cache=True, cuda_graph=True,
+                                generation_stats=stats, **options)
+    assert actual == expected
+    assert stats == {"requested": "cuda_graph", "effective": "eager_kv", "graph_captures": 0,
+                     "graph_replays": 0, "eager_fallback_batches": 1,
+                     "fallback_precision_batches": 0, "fallback_budget_batches": 1}
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA Graph requires CUDA")
+def test_graph_autocast_fallback_is_reported():
+    model = decoder("segment_reset_2d").cuda().eval()
+    rows = [record("one", "abca")]
+    options = {"device": "cuda", "batch_size": 2, "max_seq_len": 32, "progress": False}
+    stats = {}
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        expected = greedy_predictions(model, rows, "state", kv_cache=True, **options)
+        actual = greedy_predictions(model, rows, "state", kv_cache=True, cuda_graph=True,
+                                    generation_stats=stats, **options)
+    assert actual == expected
+    assert stats["effective"] == "eager_kv"
+    assert stats["fallback_precision_batches"] == 1
+    assert stats["fallback_budget_batches"] == 0
