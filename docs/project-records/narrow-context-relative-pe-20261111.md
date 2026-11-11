@@ -19,7 +19,7 @@
 
 ## 提交与复算
 
-研究分支 `feat/tian-narrow-context-and-relative-pe` 从 `origin/main` 的 `a39986d` 建立，冻结实现为 `c9fc5e7`。七档数据清单 SHA256 为 `bebb39029579e13d63b72f19578bb74bcd4ac6001b44d2ca14fc8f3edb7ed3f2`。research10 上 Python 3.12.4、PyTorch 2.8.0+cu126 和 CUDA 12.6 通过预检，批次清单 SHA256 为 `6b80a272f1fa02d45edf9348cc3dff037670fd85aa06276e396456f429f96718`。实际提交命令如下。
+研究分支 `feat/tian-narrow-context-and-relative-pe` 从 `origin/main` 的 `a39986d` 建立，训练源冻结于 `c9fc5e7`。数据生成器保留历史字节（LF 归一化 SHA256 `1e18311e593f1cbdd72fe687a4924dc36707cc70207316769ae1584d55e918e6`）；其自身哈希写入混合数据元数据，因此须保留末尾空行以复现固定的元数据哈希。七档数据清单 SHA256 为 `bebb39029579e13d63b72f19578bb74bcd4ac6001b44d2ca14fc8f3edb7ed3f2`。research10 上 Python 3.12.4、PyTorch 2.8.0+cu126 和 CUDA 12.6 通过预检，批次清单 SHA256 为 `6b80a272f1fa02d45edf9348cc3dff037670fd85aa06276e396456f429f96718`。实际提交命令如下。
 
 ```bash
 ssh research10 'tmux new-session -d -s data8014-narrow-context "cd /var/tmp/ysfeng-data8014-narrow-context-20261111 && exec sh control/start.sh"'
