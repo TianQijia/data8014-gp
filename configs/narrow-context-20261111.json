@@ -1,0 +1,15 @@
+{
+  "schema": "narrow-context-experiment-v1",
+  "base_config": "configs/state-segment_reset_2d-30000.json",
+  "seeds": [102, 103, 104],
+  "reference_direct_seed": 102,
+  "mixture_metadata_sha256": "bebb39029579e13d63b72f19578bb74bcd4ac6001b44d2ca14fc8f3edb7ed3f2",
+  "mixture_counts": [0, 41, 82, 164, 410, 819, 1359],
+  "narrow_variants": {
+    "axial_relative_2d_rope": {"position_encoding": "axial_relative_2d_rope", "rope_base": 100.0},
+    "step_relative_2d": {"position_encoding": "step_relative_2d", "step_condition": "state"}
+  },
+  "max_parallel": 8,
+  "max_attempts": 4,
+  "runtime": ["3.12.4", "2.8.0+cu126", "12.6", "NVIDIA GeForce RTX 3090"]
+}

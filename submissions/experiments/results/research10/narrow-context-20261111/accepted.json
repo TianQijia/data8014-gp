@@ -1,0 +1,4466 @@
+{
+  "schema": "narrow-context-experiment-v1",
+  "plan_sha256": "6b80a272f1fa02d45edf9348cc3dff037670fd85aa06276e396456f429f96718",
+  "source_commit": "c9fc5e7d0a5b19a74f47f644710c76d611700bb3",
+  "mixture": {
+    "allocation": "largest remainders using realized broad late-C row counts; ties by smaller depth",
+    "arms": [
+      {
+        "active_late_c_events": 0,
+        "arm": "late-c-0000",
+        "c_events": 3994,
+        "c_rewrite_characters": 2754,
+        "changed_final_answers": 0,
+        "late_c_event_fraction": 0.0,
+        "late_c_events": 0,
+        "late_c_row_fraction": 0.0,
+        "late_c_rows": 0,
+        "moved_rows": 0,
+        "moved_rows_by_depth": {
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "selection_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "template_count": 45,
+        "training_data_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+        "training_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8"
+      },
+      {
+        "active_late_c_events": 21,
+        "arm": "late-c-0041",
+        "c_events": 3994,
+        "c_rewrite_characters": 2751,
+        "changed_final_answers": 3,
+        "late_c_event_fraction": 0.010265398097145719,
+        "late_c_events": 41,
+        "late_c_row_fraction": 0.0050048828125,
+        "late_c_rows": 41,
+        "moved_rows": 41,
+        "moved_rows_by_depth": {
+          "2": 12,
+          "3": 14,
+          "4": 15
+        },
+        "selection_sha256": "692b048831b4172aacbd65dbc5895696596c9eec61c97f831728cc4285ec1e97",
+        "template_count": 51,
+        "training_data_sha256": "894f9db987963c121c8f38c8c41e1aaf5434f7ea4c71fccd4be54cb70c3c21d0",
+        "training_manifest_sha256": "c7a90244418ffffe37af142ba860d20e19cb966529d1dc70531352418adf326f"
+      },
+      {
+        "active_late_c_events": 42,
+        "arm": "late-c-0082",
+        "c_events": 3994,
+        "c_rewrite_characters": 2748,
+        "changed_final_answers": 6,
+        "late_c_event_fraction": 0.020530796194291438,
+        "late_c_events": 82,
+        "late_c_row_fraction": 0.010009765625,
+        "late_c_rows": 82,
+        "moved_rows": 82,
+        "moved_rows_by_depth": {
+          "2": 25,
+          "3": 28,
+          "4": 29
+        },
+        "selection_sha256": "4d420fa03f8e922d38a5c074b1d47eb2b6b4e5e3032221b71f95e85ddbe73b5a",
+        "template_count": 52,
+        "training_data_sha256": "fe896d53daff756418042747ea052cd1d5a291d96b802f333e56d4d2bf584d29",
+        "training_manifest_sha256": "d0a662ca0dc66a048b4996b495571ec0bac65fca732904a4a36f3956bc3aac2f"
+      },
+      {
+        "active_late_c_events": 75,
+        "arm": "late-c-0164",
+        "c_events": 3994,
+        "c_rewrite_characters": 2744,
+        "changed_final_answers": 18,
+        "late_c_event_fraction": 0.041061592388582875,
+        "late_c_events": 164,
+        "late_c_row_fraction": 0.02001953125,
+        "late_c_rows": 164,
+        "moved_rows": 164,
+        "moved_rows_by_depth": {
+          "2": 50,
+          "3": 55,
+          "4": 59
+        },
+        "selection_sha256": "16d7484ea676a605d2f1f1023dceea1544bf0edce3d772f2bcb0e62435e06b45",
+        "template_count": 52,
+        "training_data_sha256": "de238843a0c15088d60707560f0de28bde4c5542001b3939308cb5c1460c5cc7",
+        "training_manifest_sha256": "3c8ea592938a42ed682c7b3e005ca68f5e1eb99485e19bdf4054dfc5abe32d4d"
+      },
+      {
+        "active_late_c_events": 203,
+        "arm": "late-c-0410",
+        "c_events": 3994,
+        "c_rewrite_characters": 2742,
+        "changed_final_answers": 40,
+        "late_c_event_fraction": 0.10265398097145718,
+        "late_c_events": 410,
+        "late_c_row_fraction": 0.050048828125,
+        "late_c_rows": 410,
+        "moved_rows": 410,
+        "moved_rows_by_depth": {
+          "2": 125,
+          "3": 139,
+          "4": 146
+        },
+        "selection_sha256": "3d1b4af4f7e4a742a8ade4b2ba5e6a92c94b50e8d2ca95b2c93755777ad842d2",
+        "template_count": 52,
+        "training_data_sha256": "13d59d6bc6a14066d7794b9e298aaff6954f524faf18d1ed1a7ae41f61f313e8",
+        "training_manifest_sha256": "c785bb8da1ad52ea7d1cca9ab7449e0251f2d3ab91be61c59349f55f62edd2e4"
+      },
+      {
+        "active_late_c_events": 424,
+        "arm": "late-c-0819",
+        "c_events": 3994,
+        "c_rewrite_characters": 2743,
+        "changed_final_answers": 93,
+        "late_c_event_fraction": 0.20505758637956936,
+        "late_c_events": 819,
+        "late_c_row_fraction": 0.0999755859375,
+        "late_c_rows": 819,
+        "moved_rows": 819,
+        "moved_rows_by_depth": {
+          "2": 250,
+          "3": 277,
+          "4": 292
+        },
+        "selection_sha256": "4d0a257a50803935a518396c7ae76339ca5a4340be4fe4694c61437478f66bf7",
+        "template_count": 52,
+        "training_data_sha256": "06cc243c10871d9414497e4b2ac76cc3419f6820d470a8f53ffe02d63d1624dd",
+        "training_manifest_sha256": "e09ae6822d58efc51278e3cbe37933c6ea925c0184ee89abf132902047635f89"
+      },
+      {
+        "active_late_c_events": 730,
+        "arm": "late-c-1359",
+        "c_events": 3994,
+        "c_rewrite_characters": 2741,
+        "changed_final_answers": 179,
+        "late_c_event_fraction": 0.3402603905858788,
+        "late_c_events": 1359,
+        "late_c_row_fraction": 0.1658935546875,
+        "late_c_rows": 1359,
+        "moved_rows": 1359,
+        "moved_rows_by_depth": {
+          "2": 414,
+          "3": 460,
+          "4": 485
+        },
+        "selection_sha256": "eb07dc4bb72ba236c93fba991b1c741b2193196523c065af01163bb172e47eb6",
+        "template_count": 52,
+        "training_data_sha256": "5140ea5af59941c275fddd695696d1e080ea55030ed2e65f21365312e1f57eee",
+        "training_manifest_sha256": "b02b5b964383bd3ddb9fe0d13bc5a96bea8f90473138101c64cef001e86e7efe"
+      }
+    ],
+    "audit_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+    "broad_calibration": {
+      "active_late_c_events": 543,
+      "c_events": 4027,
+      "c_rewrite_characters": 2302,
+      "late_c_events": 1682,
+      "late_c_rows": 1359
+    },
+    "broad_calibration_late_rows_by_depth": {
+      "2": 414,
+      "3": 460,
+      "4": 485
+    },
+    "eligible_rows_by_depth": {
+      "2": 496,
+      "3": 499,
+      "4": 534
+    },
+    "evaluation_files_sha256": {
+      "fresh_heldout.jsonl": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+      "test_heldout.jsonl": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "test_seen.jsonl": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "validation_broad.jsonl": "39f59ed04e262f17c46146a72201f0948253b2740d1f99e45bde2957a91b87af",
+      "validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672"
+    },
+    "executor_sha256_lf": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955",
+    "generator_sha256_lf": "1e18311e593f1cbdd72fe687a4924dc36707cc70207316769ae1584d55e918e6",
+    "operation": "initial CT -> TC; same suffix and R/T subsequence",
+    "original_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "original_train_broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "original_train_narrow_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+    "row_count": 8192,
+    "schedule_seed": 2026111101,
+    "schema": "narrow-context-mixture-v1",
+    "selection": "SHA-256 seed:depth:sample_id ascending rank; nested prefixes by depth",
+    "train_evaluation_input_overlap": 0,
+    "unique_inputs": 8187
+  },
+  "results": [
+    {
+      "job": "axial_relative_2d_rope-state-102",
+      "arm": "axial_relative_2d_rope",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "axial_relative_2d_rope",
+      "scores": {
+        "seen": 0.999338911394033,
+        "heldout": 0.002278645833333333,
+        "fresh": 0.0027970679012345677
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0002898550724637681,
+              "rows": 4,
+              "weight": 0.00028935185185185184
+            },
+            "correct": {
+              "rate": 0.0005072463768115942,
+              "rows": 7,
+              "weight": 0.0005063657407407407
+            },
+            "malformed": {
+              "rate": 0.07108695652173913,
+              "rows": 981,
+              "weight": 0.07096354166666666
+            },
+            "other": {
+              "rate": 0.8060507246376811,
+              "rows": 12237,
+              "weight": 0.8046513310185185
+            },
+            "shortcut_c_s0": {
+              "rate": 0.12206521739130435,
+              "rows": 2292,
+              "weight": 0.1218532986111111
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "b67c2c9577428f46611d1ca075d8e17e3dac2db2c1d7481018f45b639b2c717a",
+          "config_sha256": "78958eefa9417807d4c9cd4ffdaf2fb84df04341091d988ac5854a32f6b3bb33",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "axial_relative_2d_rope"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.01108695652173913,
+              "rows": 179,
+              "weight": 0.011067708333333332
+            },
+            "correct": {
+              "rate": 0.025797101449275363,
+              "rows": 414,
+              "weight": 0.025752314814814815
+            },
+            "malformed": {
+              "rate": 0.11416666666666667,
+              "rows": 1576,
+              "weight": 0.11396846064814814
+            },
+            "other": {
+              "rate": 0.7641183574879227,
+              "rows": 11911,
+              "weight": 0.7627917631172839
+            },
+            "shortcut_c_s0": {
+              "rate": 0.08483091787439614,
+              "rows": 1441,
+              "weight": 0.08468364197530864
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "fbecfc936c885a58ab2a44d39987e4b01d10b9971bdd1d51fc2ba40a581cd847",
+        "predictions_sha256": "6a554dffbb96d57d3856c0400e29ee13f37fa887bfe912c7e04c9c00e3eb1f7d",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "b67c2c9577428f46611d1ca075d8e17e3dac2db2c1d7481018f45b639b2c717a",
+      "result_sha256": "3d8b35b4c1e34ad92d716c8c2adac410c362f4afa6294a4be044f75ba95f8850",
+      "prediction_sha256": {
+        "seen": "4bcacbcb20b41e980247edcf7cc29974a40bba88a3b9148001c1f2a652255742",
+        "heldout": "fbecfc936c885a58ab2a44d39987e4b01d10b9971bdd1d51fc2ba40a581cd847",
+        "fresh": "fc0cd3300b334926835f47d87d1dd1e4f91e90f74c7885cf0b795d6dc1c45652"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 657.2168369190767,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "133cf5d7321d837db0ddb8ef5310b1e321cb45310f05b79b2fcaa26e14025d1e",
+          "step": 8790
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "084b3fe11324d31db8ec12daab361d3161dde5a8f926f6bae6f712658d41103a",
+          "step": 10653
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "570a1408f7f6f005516d891b8a79a8c8cab4032f231e49c24fad7f18e9f1b497",
+          "step": 12466
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "bc7b93ad511e3af30e4b88acc9a3c641d042e99cd508c5c0ac993a7bc59e889d",
+          "step": 13797
+        },
+        {
+          "attempt": 5,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "5535dc3039a9d548065caea133fe5b87325d1b83c9b0324c300c533e398c0df6",
+          "step": 14214
+        },
+        {
+          "attempt": 6,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "36b729c3ff0535cfcd844fbde1da8aa46c3987f842a0a386ccec75daaf8999cf",
+          "step": 15105
+        },
+        {
+          "attempt": 7,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "e4e0c4b16ab151eef5d3f31f6dfb4718563ee15bb101fe11419709222b11d0fc",
+          "step": 15873
+        },
+        {
+          "attempt": 8,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "82b277a6080f2e74c287f8eb7a9f3b8d8b85064f6ccd588e36987c3f2fdeca96",
+          "step": 16549
+        }
+      ]
+    },
+    {
+      "job": "step_relative_2d-state-102",
+      "arm": "step_relative_2d",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "step_relative_2d",
+      "scores": {
+        "seen": 0.9999437371399177,
+        "heldout": 0.006618923611111111,
+        "fresh": 0.007691936728395061
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0038768115942028987,
+              "rows": 59,
+              "weight": 0.0038700810185185184
+            },
+            "correct": {
+              "rate": 0.025591787439613527,
+              "rows": 409,
+              "weight": 0.02554735725308642
+            },
+            "malformed": {
+              "rate": 0.17317632850241546,
+              "rows": 2409,
+              "weight": 0.17287567515432098
+            },
+            "other": {
+              "rate": 0.7878019323671497,
+              "rows": 12508,
+              "weight": 0.7864342206790123
+            },
+            "shortcut_c_s0": {
+              "rate": 0.009553140096618357,
+              "rows": 136,
+              "weight": 0.009536554783950617
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "771840f9fdb9ad29e5a0cc75a88975d8cc9191a45aedee3daabc405097edcd45",
+          "config_sha256": "c99020653d6d1044e7a68c0428a032b58566b25002273cd6bbd56fac0ab5fc3d",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "step_relative_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0007125603864734299,
+              "rows": 11,
+              "weight": 0.0007113233024691357
+            },
+            "correct": {
+              "rate": 0.006896135265700483,
+              "rows": 114,
+              "weight": 0.006884162808641975
+            },
+            "malformed": {
+              "rate": 0.49044685990338166,
+              "rows": 7542,
+              "weight": 0.4895953896604938
+            },
+            "other": {
+              "rate": 0.4996739130434783,
+              "rows": 7820,
+              "weight": 0.4988064236111111
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0022705314009661835,
+              "rows": 34,
+              "weight": 0.002266589506172839
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "9248008744dba9c590bc635c659a6a6b8911a369cdcc4cef2675d033287b0f06",
+        "predictions_sha256": "0028c09767cc37b257753797fbb308b954fe90e598fcddb0570ba84e3e64e623",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "771840f9fdb9ad29e5a0cc75a88975d8cc9191a45aedee3daabc405097edcd45",
+      "result_sha256": "42e0f0e921e7304ea1408392feced68d7febe55e0029168a990250ca96da81d2",
+      "prediction_sha256": {
+        "seen": "fdf0a8d88ae38a70c4d939b9ae4a886f9fcaed8c91263d21dafd37af47376d49",
+        "heldout": "9248008744dba9c590bc635c659a6a6b8911a369cdcc4cef2675d033287b0f06",
+        "fresh": "069cd51d5baf2bec18d17e570ec99058184c4328947584639519bcf3b86a5a2b"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 7377.028607216664,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "b124862cec3bdb0f3e037a2ffb64cd5885df60ea8c77ed393b50edf7715a5996",
+          "step": 215
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "1beb059e16fcf50c1f8fc767a1db43277761459113f1dbfc108678d7610e9777",
+          "step": 269
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "f518ef93f8f742876ec7c18e4da261806a7370920c51d6785b7fd242e911a681",
+          "step": 328
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "008e2e11694df36b0486c99be70a66be9ff14850b017664f898d4e1d4f5fe355",
+          "step": 345
+        },
+        {
+          "attempt": 5,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "ef54630feaa9f8e9f19ba1e752cb2ea07243f94e3821a74afe042beb0ac57e2e",
+          "step": 362
+        },
+        {
+          "attempt": 6,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "2bdb85b77b18b5f2c471cc1774f7f215ba566cb5ae9f75cd12d26b5bc3bf46cf",
+          "step": 423
+        },
+        {
+          "attempt": 7,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "372c5ea09da802d9937c98a6ef7cb0b23475c8627035f435de6c6afaf5b4466b",
+          "step": 439
+        },
+        {
+          "attempt": 8,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "b3f34733a7a2b8821b5cc4cbc121a2b78aaedf95003faea7758fe5dc9ac0c3e6",
+          "step": 477
+        }
+      ]
+    },
+    {
+      "job": "axial_relative_2d_rope-state-103",
+      "arm": "axial_relative_2d_rope",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "axial_relative_2d_rope",
+      "scores": {
+        "seen": 0.9994333526234568,
+        "heldout": 0.031093267746913577,
+        "fresh": 0.029803240740740738
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0007971014492753623,
+              "rows": 11,
+              "weight": 0.0007957175925925925
+            },
+            "correct": {
+              "rate": 0.0009420289855072464,
+              "rows": 13,
+              "weight": 0.0009403935185185185
+            },
+            "malformed": {
+              "rate": 0.1463405797101449,
+              "rows": 2020,
+              "weight": 0.1460865162037037
+            },
+            "other": {
+              "rate": 0.7316908212560387,
+              "rows": 11179,
+              "weight": 0.730420524691358
+            },
+            "shortcut_c_s0": {
+              "rate": 0.12022946859903381,
+              "rows": 2298,
+              "weight": 0.12002073688271604
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "c945988581e06d3803b67edfdba4a518fb7f691887ec5e81f4c4ce33d145bfc4",
+          "config_sha256": "c7abdca03f03e210983ccd15d1f15ebdc54e5328b3c239c716c3fc06d311cfe7",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "axial_relative_2d_rope"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.03698067632850242,
+              "rows": 642,
+              "weight": 0.0369164737654321
+            },
+            "correct": {
+              "rate": 0.07434782608695653,
+              "rows": 1317,
+              "weight": 0.07421875
+            },
+            "malformed": {
+              "rate": 0.3577415458937198,
+              "rows": 5364,
+              "weight": 0.35712046682098764
+            },
+            "other": {
+              "rate": 0.4484782608695652,
+              "rows": 6773,
+              "weight": 0.44769965277777773
+            },
+            "shortcut_c_s0": {
+              "rate": 0.08245169082125604,
+              "rows": 1425,
+              "weight": 0.08230854552469136
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "341e62ca8f1f013d75bf267b2807643d986d96dee28232caa0a9aeda1ef569d2",
+        "predictions_sha256": "4b973ba7406f0fc21b558dc8f71f12b80967b61e9ab9a881c102dbde8230af51",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "c945988581e06d3803b67edfdba4a518fb7f691887ec5e81f4c4ce33d145bfc4",
+      "result_sha256": "08b481a83908fe93a203e82f1e6d45f4eac9022a9748aeac38ec5533472686a8",
+      "prediction_sha256": {
+        "seen": "1c3bd030e231fc29bffde638ed4be4a577ed38649fe55c3cc62ff6140cfa6894",
+        "heldout": "341e62ca8f1f013d75bf267b2807643d986d96dee28232caa0a9aeda1ef569d2",
+        "fresh": "b72b5a8bcab05569b5290235d126fa86edea35394ab165a4462574b735553e48"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 703.7274695662782,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "7e8e9ed67b141c0d7463f450dba2061470818a7b2bb4384c9a50aa682ab2c945",
+          "step": 664
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "4a1f9a2421841563923ad60f52262c86670eece240c56883405a2aacb5096f14",
+          "step": 1391
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "d6d0c4db70cd1ca2e591e5aeb0d0952a4ffa0f3e06f7534a44db740f83357e47",
+          "step": 2261
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "2352ddbb4bee0eff71762b54e96391c912de1b70c5c127037dc5610478a1c4b9",
+          "step": 2745
+        }
+      ]
+    },
+    {
+      "job": "step_relative_2d-state-103",
+      "arm": "step_relative_2d",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "step_relative_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.02804301697530864,
+        "fresh": 0.03135850694444444
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0061111111111111106,
+              "rows": 95,
+              "weight": 0.006100501543209876
+            },
+            "correct": {
+              "rate": 0.08740338164251207,
+              "rows": 1299,
+              "weight": 0.08725163966049382
+            },
+            "malformed": {
+              "rate": 0.10003623188405797,
+              "rows": 1381,
+              "weight": 0.09986255787037036
+            },
+            "other": {
+              "rate": 0.8044565217391304,
+              "rows": 12710,
+              "weight": 0.8030598958333333
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0019927536231884057,
+              "rows": 36,
+              "weight": 0.001989293981481481
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "a9c3200b3426de1fca637c2def297a36024f789acba39073a8f4c1df99ef5b48",
+          "config_sha256": "0872e13747c8baaedb41f7585e29e2f867eacfa64ec994b4251523efb278009f",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "step_relative_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.003538647342995169,
+              "rows": 56,
+              "weight": 0.003532503858024691
+            },
+            "correct": {
+              "rate": 0.027777777777777776,
+              "rows": 447,
+              "weight": 0.0277295524691358
+            },
+            "malformed": {
+              "rate": 0.24182367149758455,
+              "rows": 3558,
+              "weight": 0.2414038387345679
+            },
+            "other": {
+              "rate": 0.69243961352657,
+              "rows": 10955,
+              "weight": 0.6912374614197531
+            },
+            "shortcut_c_s0": {
+              "rate": 0.034420289855072464,
+              "rows": 505,
+              "weight": 0.034360532407407406
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "3da889cb24214ec84e1c7bda4bc3254bf5fcab48e47a8d32b5c2f492babe700f",
+        "predictions_sha256": "a83903148211a62be872c5415db4b56b84e7d61db74140bb767159f1188c53fc",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "a9c3200b3426de1fca637c2def297a36024f789acba39073a8f4c1df99ef5b48",
+      "result_sha256": "189949f39e7812285a25c4276463a52ffdec110cbdd3c77f93a807a806d09e2c",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "3da889cb24214ec84e1c7bda4bc3254bf5fcab48e47a8d32b5c2f492babe700f",
+        "fresh": "2c91936bf3643805700e42c57f1768127bc15c9b37e7f44dd8e62f7c819a025f"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 7324.577021483332,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "4c48c4032dcb68eed7977faed373273cbdc4a7dacd352659ba46e0b2b901916a",
+          "step": 83
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "908b014e34edb7ebb759b12faabea60cf3e4560ffe20fd1f560ada03b46e07ce",
+          "step": 122
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "d48778f1f2d3393361f61e155065ef159be911ff92c9f48a45c26ec9363a559f",
+          "step": 195
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "466af69b37704db9c1f6747f6ee8c30c593ca7d4c94befb33ce26695bea48e54",
+          "step": 277
+        },
+        {
+          "attempt": 5,
+          "gpu_uuid": "GPU-2d7ab641-232f-b271-8724-96f4f8e4c638",
+          "action": "resume",
+          "checkpoint_sha256": "77c594a901afa3c4246b0b693b78f517733961853dcd9eeac71c8020a88f015f",
+          "step": 3334
+        },
+        {
+          "attempt": 6,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "59e987b7a5e3b417c364ce5ac27cd344ed2aab7bc1977dc45cdb145f80c4a8de",
+          "step": 3373
+        }
+      ]
+    },
+    {
+      "job": "axial_relative_2d_rope-state-104",
+      "arm": "axial_relative_2d_rope",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "axial_relative_2d_rope",
+      "scores": {
+        "seen": 0.8894394611625515,
+        "heldout": 0.04240210262345679,
+        "fresh": 0.039400077160493825
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0007125603864734299,
+              "rows": 13,
+              "weight": 0.0007113233024691357
+            },
+            "correct": {
+              "rate": 0.0007971014492753623,
+              "rows": 14,
+              "weight": 0.0007957175925925925
+            },
+            "malformed": {
+              "rate": 0.15963768115942029,
+              "rows": 2203,
+              "weight": 0.15936053240740738
+            },
+            "other": {
+              "rate": 0.7390096618357488,
+              "rows": 11493,
+              "weight": 0.7377266589506173
+            },
+            "shortcut_c_s0": {
+              "rate": 0.09984299516908213,
+              "rows": 1798,
+              "weight": 0.09966965663580246
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "650eecd4153cb75e95ca3e8fdf25087f4c6c38295f6a0f6e21012b50f0dedcdb",
+          "config_sha256": "ce962c7b58742c1433e43c2ed950d947594c6560533bf7586a556ed72cf0d881",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "axial_relative_2d_rope"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.04210144927536232,
+              "rows": 687,
+              "weight": 0.04202835648148148
+            },
+            "correct": {
+              "rate": 0.07926328502415458,
+              "rows": 1311,
+              "weight": 0.07912567515432098
+            },
+            "malformed": {
+              "rate": 0.4439130434782609,
+              "rows": 6800,
+              "weight": 0.4431423611111111
+            },
+            "other": {
+              "rate": 0.35742753623188406,
+              "rows": 5398,
+              "weight": 0.35680700231481477
+            },
+            "shortcut_c_s0": {
+              "rate": 0.07729468599033816,
+              "rows": 1325,
+              "weight": 0.07716049382716049
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "b61df6ee8cb98abcaf3138a0f7213ecf10c6637f720ee534ac61a69539d2e06c",
+        "predictions_sha256": "6b4899fc11fec72d63110f1dec9b2b91d1473a51f1be5082c3575a7442bde4bc",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "650eecd4153cb75e95ca3e8fdf25087f4c6c38295f6a0f6e21012b50f0dedcdb",
+      "result_sha256": "c2f76679f584c5ba0dea14d9b28fd7310bbd226b594e453ceee4e22526ff4569",
+      "prediction_sha256": {
+        "seen": "e51dd76f54a38c6b95469ca45cc784370f179e1ea50f195286acf1c7630a6063",
+        "heldout": "b61df6ee8cb98abcaf3138a0f7213ecf10c6637f720ee534ac61a69539d2e06c",
+        "fresh": "3a4c0f375ab2b8ec4a3d7c1bfd17d7ff68c946ae5ab57a55600e31d5a9eabdec"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 693.6954293614253,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "a1867cd17d52b7d83061f0972615d80cdf0a7f4125bda01ebe1f46f5895c3f11",
+          "step": 1020
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "fdbaa25c210dbcd92048bceae9ddbbb783338a506f6dac8d3a82573f384bacbb",
+          "step": 1632
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "a64ce92ed9af9bd6184c0a61703459290128f9dcf31e15c3a2a736847c27b231",
+          "step": 2531
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "f4d16f8bcfd21b7cc9db68e53d4e239304ab9e52b68959f29ef4e9a43429979d",
+          "step": 3087
+        },
+        {
+          "attempt": 5,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "518bab0766a632ec8ae1a727fd20fe4f83e1fea380730498da068655737d8c8b",
+          "step": 19145
+        }
+      ]
+    },
+    {
+      "job": "step_relative_2d-state-104",
+      "arm": "step_relative_2d",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "step_relative_2d",
+      "scores": {
+        "seen": 0.9993469489454733,
+        "heldout": 0.016119309413580245,
+        "fresh": 0.017541956018518517
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.002065217391304348,
+              "rows": 31,
+              "weight": 0.0020616319444444445
+            },
+            "correct": {
+              "rate": 0.025446859903381643,
+              "rows": 399,
+              "weight": 0.025402681327160493
+            },
+            "malformed": {
+              "rate": 0.025797101449275363,
+              "rows": 417,
+              "weight": 0.025752314814814815
+            },
+            "other": {
+              "rate": 0.9355434782608696,
+              "rows": 14515,
+              "weight": 0.9339192708333333
+            },
+            "shortcut_c_s0": {
+              "rate": 0.011147342995169082,
+              "rows": 159,
+              "weight": 0.011127989969135802
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "fa25d4b6f7f34778feb51d8bf6fe8302902927d44cbeb838f24f8efe3825fc6c",
+          "config_sha256": "578118db1e0aeb03028bf27afaf31b8cc2bbc596dc057daf6843a6eba466133d",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "step_relative_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0019202898550724637,
+              "rows": 29,
+              "weight": 0.0019169560185185184
+            },
+            "correct": {
+              "rate": 0.021594202898550723,
+              "rows": 350,
+              "weight": 0.02155671296296296
+            },
+            "malformed": {
+              "rate": 0.025458937198067633,
+              "rows": 410,
+              "weight": 0.025414737654320986
+            },
+            "other": {
+              "rate": 0.9404106280193236,
+              "rows": 14583,
+              "weight": 0.9387779706790123
+            },
+            "shortcut_c_s0": {
+              "rate": 0.010615942028985506,
+              "rows": 149,
+              "weight": 0.010597511574074073
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "a7514ae5253bc30eefcbe78c298dc2e84d28b2ead9fdcc14956e4f66166a9fcf",
+        "predictions_sha256": "66c1ac9c41e5061aacc1cae84d1995a1b7a6e4bc0b0283000a99610e72defdb5",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "fa25d4b6f7f34778feb51d8bf6fe8302902927d44cbeb838f24f8efe3825fc6c",
+      "result_sha256": "6c59d8738ac33dc065335c4a4291fb029a7a1c1f71b4ad810138e7eae4b14784",
+      "prediction_sha256": {
+        "seen": "18e4972eeeee8894a54c3dcf327552fd3d1de0d3d394a45867cef89d487f30c1",
+        "heldout": "a7514ae5253bc30eefcbe78c298dc2e84d28b2ead9fdcc14956e4f66166a9fcf",
+        "fresh": "edb120f3dbad952a131a4b020822cb56f1cf8ed194e161c06071892d083a06b7"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 7336.961578728631,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "4b5a5d0a4ce692061fcab89a4b766ad514dea5531dcecc2fcdb90b5f170a0d9f",
+          "step": 83
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "b8801a41a48aacf1d9bea26be557ced2b130625739273780ce698f67f5dba3e7",
+          "step": 101
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "a2fe6fa576ff9331829877aea01ad6e45d54166bede360144bb50519ced1161e",
+          "step": 182
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "53d7cfd843026e6222d64ecc51ef6781d17c83e580bf396c863dcca85546fbd4",
+          "step": 239
+        }
+      ]
+    },
+    {
+      "job": "late-c-0000-state-102",
+      "arm": "late-c-0000",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9560747813786008,
+        "heldout": 0.002013406635802469,
+        "fresh": 0.002965856481481481
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.00036231884057971015,
+              "rows": 5,
+              "weight": 0.0003616898148148148
+            },
+            "correct": {
+              "rate": 0.0004347826086956522,
+              "rows": 6,
+              "weight": 0.00043402777777777775
+            },
+            "malformed": {
+              "rate": 0.11840579710144927,
+              "rows": 1634,
+              "weight": 0.11820023148148147
+            },
+            "other": {
+              "rate": 0.6959420289855073,
+              "rows": 10552,
+              "weight": 0.6947337962962963
+            },
+            "shortcut_c_s0": {
+              "rate": 0.18485507246376812,
+              "rows": 3324,
+              "weight": 0.18453414351851852
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "4c6b234b34574f3c2c60afff47fea784318b069c927eee2828b0be92d02d4bb7",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.00014492753623188405,
+              "rows": 2,
+              "weight": 0.00014467592592592592
+            },
+            "correct": {
+              "rate": 0.00018115942028985507,
+              "rows": 3,
+              "weight": 0.0001808449074074074
+            },
+            "malformed": {
+              "rate": 0.3646135265700483,
+              "rows": 5439,
+              "weight": 0.36398051697530864
+            },
+            "other": {
+              "rate": 0.5358937198067633,
+              "rows": 8244,
+              "weight": 0.5349633487654321
+            },
+            "shortcut_c_s0": {
+              "rate": 0.09916666666666667,
+              "rows": 1833,
+              "weight": 0.09899450231481481
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "04e5ddbf20a7a1db136e3abd48ffa1e826f4905375e50222764a8a5ccefffc48",
+        "predictions_sha256": "c6bad1b119f430073de05ff423e4c70e715fc7290d3c689ffea3a96884454daa",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "4c6b234b34574f3c2c60afff47fea784318b069c927eee2828b0be92d02d4bb7",
+      "result_sha256": "10bc6307d6a2cb6dcaad50b3ef3d87d5e225fa4d3089adfe4e7a25f7ddab3d1c",
+      "prediction_sha256": {
+        "seen": "4aeeb267892a0ab1a04a437d11358beb574ac6a97144bbc47cac5c74d1a078fa",
+        "heldout": "04e5ddbf20a7a1db136e3abd48ffa1e826f4905375e50222764a8a5ccefffc48",
+        "fresh": "325f08787886c86ffb11125d4badb991a721aca806cda2d12cb0f66b7a8276f3"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 552.0878451904282,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "a9ab3a55e5aff9bdcedd26b2dbf80a4fa421c431cc27c49d3dfc2c691567dd30",
+          "step": 1064
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "8f23bad59b413897b1b8581a36f3197a71b51850e0aaa363627ba9ed84c2ea49",
+          "step": 1761
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "c538191e938d036bd92fb6fe1bde43f8a0eb14c80b0c4cc54ed90d644f95b6e8",
+          "step": 3900
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "99c9a2fbf2adc593a3d09698c7816aa9fcd9992b28cb4425cd36cad1cb599d1d",
+          "step": 4331
+        },
+        {
+          "attempt": 5,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "c075960dd946cf353ef7d7f71f850ebfdb2b13a50fdba52cc4511ed45801874c",
+          "step": 8595
+        },
+        {
+          "attempt": 6,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "a5120ae7ad0242314afa67107956e107b3467453b39cb058e375ce05b9a14733",
+          "step": 8856
+        }
+      ]
+    },
+    {
+      "job": "late-c-0000-state-103",
+      "arm": "late-c-0000",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9893864133230452,
+        "heldout": 0.0004581404320987654,
+        "fresh": 0.0008439429012345679
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0005072463768115942,
+              "rows": 7,
+              "weight": 0.0005063657407407407
+            },
+            "correct": {
+              "rate": 0.0002536231884057971,
+              "rows": 4,
+              "weight": 0.00025318287037037036
+            },
+            "malformed": {
+              "rate": 0.24369565217391304,
+              "rows": 3363,
+              "weight": 0.24327256944444442
+            },
+            "other": {
+              "rate": 0.7144565217391304,
+              "rows": 11384,
+              "weight": 0.7132161458333333
+            },
+            "shortcut_c_s0": {
+              "rate": 0.04108695652173913,
+              "rows": 763,
+              "weight": 0.041015625
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "37031560e4063e9f7946cc33b20cd5d813c3f990d6571c9788ea0711c8eaba47",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 7.246376811594203e-05,
+              "rows": 3,
+              "weight": 7.233796296296296e-05
+            },
+            "correct": {
+              "rate": 0.0009057971014492753,
+              "rows": 18,
+              "weight": 0.0009042245370370369
+            },
+            "malformed": {
+              "rate": 0.5818961352657005,
+              "rows": 8425,
+              "weight": 0.5808858989197531
+            },
+            "other": {
+              "rate": 0.41393719806763285,
+              "rows": 7003,
+              "weight": 0.4132185570987654
+            },
+            "shortcut_c_s0": {
+              "rate": 0.003188405797101449,
+              "rows": 72,
+              "weight": 0.00318287037037037
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "ceec94b80ef92ac17d0ea9eea7b28a8837433182808d34ee8ed11d0e48971d4c",
+        "predictions_sha256": "63d3eb000a4c8429ee218a4bb43727d07dade1b8f6a959f9a0072bb8ff9d3e0f",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "37031560e4063e9f7946cc33b20cd5d813c3f990d6571c9788ea0711c8eaba47",
+      "result_sha256": "974c2a1eb665aa750adfa58c21209b4b87fa01fd16107da60f9db3fa63457226",
+      "prediction_sha256": {
+        "seen": "39c1ab20eed0616c5ed903e139f90495959f1714bf1f67cc837a9ae8158b826b",
+        "heldout": "ceec94b80ef92ac17d0ea9eea7b28a8837433182808d34ee8ed11d0e48971d4c",
+        "fresh": "1d9283b50547dd00aa2fd2aa5643578218875d1d024ca55a1bcf382b24e21b33"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 560.5144545631483,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "373df5e24e98833140b724d105999f3aa80ee80c12eb19a6bae904c7e8c8b332",
+          "step": 817
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "d4f99616c03546693969c646e36a412b97dc442a2d1122561db34c58d177a4ee",
+          "step": 1978
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "1da6c88e7b8ab04e1d6e1eb9821485d2c7befeeb6d80e16f7ab3a13a6fd6d214",
+          "step": 3000
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "a0506e1b05b18f4cf19c0001165661e669b1517356dee6fc592aeb9ef7ebafe3",
+          "step": 3796
+        },
+        {
+          "attempt": 5,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "a9f9d5cc00554c9773a8dc4a593576255bd184650229ad90d87ee422bdf7c745",
+          "step": 13300
+        }
+      ]
+    },
+    {
+      "job": "late-c-0000-state-104",
+      "arm": "late-c-0000",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.0,
+        "fresh": 0.0
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 7.246376811594203e-05,
+              "rows": 1,
+              "weight": 7.233796296296296e-05
+            },
+            "correct": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "malformed": {
+              "rate": 0.24992753623188405,
+              "rows": 3449,
+              "weight": 0.24949363425925924
+            },
+            "other": {
+              "rate": 0.7282971014492753,
+              "rows": 11757,
+              "weight": 0.7270326967592592
+            },
+            "shortcut_c_s0": {
+              "rate": 0.021702898550724638,
+              "rows": 314,
+              "weight": 0.021665219907407406
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "fd2cedbd0f5952926620d03fe19b1f06613551d9730573b7df691763fc93d823",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "correct": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "malformed": {
+              "rate": 0.701195652173913,
+              "rows": 10346,
+              "weight": 0.699978298611111
+            },
+            "other": {
+              "rate": 0.2986231884057971,
+              "rows": 5172,
+              "weight": 0.29810474537037035
+            },
+            "shortcut_c_s0": {
+              "rate": 0.00018115942028985507,
+              "rows": 3,
+              "weight": 0.0001808449074074074
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "adf245ec960d51f55e822c0898db5cd0081c4806ccbaec9f13d75aa22bfd7024",
+        "predictions_sha256": "f8a00b8dd3e7014efc55c0814a256e56e83cb7d9ac7d7cbb283a8d715f2bffdd",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "fd2cedbd0f5952926620d03fe19b1f06613551d9730573b7df691763fc93d823",
+      "result_sha256": "1528dd12d7030bc0f28c263031c84d5587713b551d296644d33ce36345e0f279",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "adf245ec960d51f55e822c0898db5cd0081c4806ccbaec9f13d75aa22bfd7024",
+        "fresh": "3a899b2afd000cf27d88b99e54e6fcae0863e194a9643c459aeb5bf192edc18e"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 513.9900658568367,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "9f0e0f85956567b62bb1cb1fd7ba68c8969f092bf6cdc7e0185166550e520549",
+          "step": 947
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "5158d3ac6216d694291ee9085d64231422d2ae6d362b81d92fc4c9bcd8138c4f",
+          "step": 1736
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "d511a9c1c8767d1267483d6c1cba9c4f2f090a137889be2ee67ce11f2cd653a5",
+          "step": 2193
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "a65f79db438e4b7aad7722111a53a76ca11eb70ce47c2d8390e2ee7a570f6fd8",
+          "step": 2970
+        }
+      ]
+    },
+    {
+      "job": "late-c-0041-state-102",
+      "arm": "late-c-0041",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9999437371399177,
+        "heldout": 0.22541714891975306,
+        "fresh": 0.2267192322530864
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0034299516908212558,
+              "rows": 55,
+              "weight": 0.0034239969135802465
+            },
+            "correct": {
+              "rate": 0.40910628019323675,
+              "rows": 6652,
+              "weight": 0.4083960262345679
+            },
+            "malformed": {
+              "rate": 0.13021739130434784,
+              "rows": 1797,
+              "weight": 0.12999131944444445
+            },
+            "other": {
+              "rate": 0.4467391304347826,
+              "rows": 6839,
+              "weight": 0.44596354166666663
+            },
+            "shortcut_c_s0": {
+              "rate": 0.010507246376811594,
+              "rows": 178,
+              "weight": 0.01048900462962963
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "90a3fc314603feea0a247a1be0c6b4ad1bf33b4e0b488b4b9a410ca48b227981",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "c7a90244418ffffe37af142ba860d20e19cb966529d1dc70531352418adf326f",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0028864734299516906,
+              "rows": 45,
+              "weight": 0.0028814621913580245
+            },
+            "correct": {
+              "rate": 0.35542270531400966,
+              "rows": 5812,
+              "weight": 0.3548056520061728
+            },
+            "malformed": {
+              "rate": 0.42289855072463767,
+              "rows": 6218,
+              "weight": 0.4221643518518518
+            },
+            "other": {
+              "rate": 0.21535024154589372,
+              "rows": 3377,
+              "weight": 0.21497636959876543
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0034420289855072463,
+              "rows": 69,
+              "weight": 0.0034360532407407404
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "8b7f6a5c6ebfb68d7d559100cdf7c70d252588441a3bfaf4ef80fd30a3e647fe",
+        "predictions_sha256": "c1e57d5ffa6ddda2c727fb49a36b48b9235415791e63c3cb45b2f29f2c575d5e",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "90a3fc314603feea0a247a1be0c6b4ad1bf33b4e0b488b4b9a410ca48b227981",
+      "result_sha256": "dcbfbcf2b802e92c36370746af7d09e6676175eb484250a54e6633455246c009",
+      "prediction_sha256": {
+        "seen": "9cfa8aeb48c911b150f036ec2f072c19391276f3763961707fe783bd391affc2",
+        "heldout": "8b7f6a5c6ebfb68d7d559100cdf7c70d252588441a3bfaf4ef80fd30a3e647fe",
+        "fresh": "4924e1dcf5f1e644636c95be91bc5be881ec79e85c874a0b94a7a76dca71de81"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 483.546988083981,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "27b2d4ebc662f35ce80e8cd5ff35a966dbc107b0f0d93041d7e77b74da1ade3b",
+          "step": 553
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "c74475847faec09e7d7b780af5fae77c26a7b5b7ebd20c718e6733d1d60fe308",
+          "step": 1318
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "64c7f4a3a22a973bac4d6dbbbe975059482d967971a9e23f4b6cb8f6de3237e8",
+          "step": 2747
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "5bff687daa58692d5fe6c984548456a7d13a828fb6684b7e8d3f6fa8cc168a96",
+          "step": 3559
+        }
+      ]
+    },
+    {
+      "job": "late-c-0041-state-103",
+      "arm": "late-c-0041",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9999397183641975,
+        "heldout": 0.018916377314814815,
+        "fresh": 0.02007378472222222
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.005483091787439614,
+              "rows": 89,
+              "weight": 0.0054735725308641976
+            },
+            "correct": {
+              "rate": 0.05654589371980676,
+              "rows": 893,
+              "weight": 0.0564477237654321
+            },
+            "malformed": {
+              "rate": 0.042801932367149756,
+              "rows": 682,
+              "weight": 0.04272762345679012
+            },
+            "other": {
+              "rate": 0.8918719806763286,
+              "rows": 13802,
+              "weight": 0.8903235918209876
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0032971014492753623,
+              "rows": 55,
+              "weight": 0.0032913773148148147
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "54668f7deabb7085bbab06a49a9705ee49eb6c2a38adca3e223ded1ff6f57769",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "c7a90244418ffffe37af142ba860d20e19cb966529d1dc70531352418adf326f",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0034420289855072463,
+              "rows": 53,
+              "weight": 0.0034360532407407404
+            },
+            "correct": {
+              "rate": 0.023816425120772946,
+              "rows": 363,
+              "weight": 0.023775077160493825
+            },
+            "malformed": {
+              "rate": 0.10434782608695652,
+              "rows": 1564,
+              "weight": 0.10416666666666666
+            },
+            "other": {
+              "rate": 0.8675966183574879,
+              "rows": 13520,
+              "weight": 0.866090374228395
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0007971014492753623,
+              "rows": 21,
+              "weight": 0.0007957175925925925
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "5867e4ac92c529ae4524aed72171fc4f74b815bfaa1759feb0ce5a52b217da45",
+        "predictions_sha256": "e977f061bd7e2108fea784725893b62fc59d790a63e48bbb76a2e414e2a494d6",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "54668f7deabb7085bbab06a49a9705ee49eb6c2a38adca3e223ded1ff6f57769",
+      "result_sha256": "d2a7460a06b69e56f7dbb23fb69249ca2d158fa3354b7ec22747298ca81257bc",
+      "prediction_sha256": {
+        "seen": "0499c02e795b8aee94a79f2512a31e47465fa4356c0586586c155ce0fb01bb62",
+        "heldout": "5867e4ac92c529ae4524aed72171fc4f74b815bfaa1759feb0ce5a52b217da45",
+        "fresh": "75a7681a126d73271302beab71b4cebf414b87182499953f9673b4e00456126c"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 531.8345975335687,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "f0d8ec335d5732d260a879ad3ce221402e02d389f201cbd546be5fb3b700984c",
+          "step": 1127
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "752f5c25221204c89d7feef7d7634aa5445ef6db8d6fafc0a64d1b40f7b5169a",
+          "step": 1900
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-1c92ed23-2a5e-f374-1dfb-774a007bae6e",
+          "action": "resume",
+          "checkpoint_sha256": "263d0b0f52a9067bc13e3110859415d96ae5c1241b902464096bf5f3dd3697fc",
+          "step": 2928
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "51e9d3e015b828e170889e0324024c78807227e2e2b527f36dfc19a22e5ed481",
+          "step": 3799
+        }
+      ]
+    },
+    {
+      "job": "late-c-0041-state-104",
+      "arm": "late-c-0041",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9985391750257202,
+        "heldout": 0.1931423611111111,
+        "fresh": 0.19087577160493827
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0035628019323671496,
+              "rows": 53,
+              "weight": 0.0035566165123456788
+            },
+            "correct": {
+              "rate": 0.3059541062801932,
+              "rows": 4994,
+              "weight": 0.3054229359567901
+            },
+            "malformed": {
+              "rate": 0.002391304347826087,
+              "rows": 33,
+              "weight": 0.0023871527777777775
+            },
+            "other": {
+              "rate": 0.6680797101449275,
+              "rows": 10162,
+              "weight": 0.666919849537037
+            },
+            "shortcut_c_s0": {
+              "rate": 0.02001207729468599,
+              "rows": 279,
+              "weight": 0.01997733410493827
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "f914ec47dbdf657ea58ffd0d774780d0b3d1819055ee851169c3d1964f4c30b3",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "c7a90244418ffffe37af142ba860d20e19cb966529d1dc70531352418adf326f",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0028502415458937194,
+              "rows": 42,
+              "weight": 0.002845293209876543
+            },
+            "correct": {
+              "rate": 0.22526570048309177,
+              "rows": 3749,
+              "weight": 0.22487461419753085
+            },
+            "malformed": {
+              "rate": 0.004142512077294686,
+              "rows": 60,
+              "weight": 0.004135320216049383
+            },
+            "other": {
+              "rate": 0.7647463768115942,
+              "rows": 11627,
+              "weight": 0.7634186921296295
+            },
+            "shortcut_c_s0": {
+              "rate": 0.002995169082125604,
+              "rows": 43,
+              "weight": 0.002989969135802469
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "4122ffc6dce83f93ca0d706e0a44b9553c347eef89a5a903e1ba2bfce9ab20c3",
+        "predictions_sha256": "a7e909f870576f35179197bbd642444380e06d27674eb4470786a62dc82cba2d",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "f914ec47dbdf657ea58ffd0d774780d0b3d1819055ee851169c3d1964f4c30b3",
+      "result_sha256": "e140af521f1b28882c49d2f670b64cfd514e98c1d07de1512630c81b8bb99cbd",
+      "prediction_sha256": {
+        "seen": "93d976c9fb135f845d29733c4ef6d360f812bd909239e16f8f68093447406c64",
+        "heldout": "4122ffc6dce83f93ca0d706e0a44b9553c347eef89a5a903e1ba2bfce9ab20c3",
+        "fresh": "458be6f53cf6d04495c2a2e614c980be3df1baf347be0b98450719c89733b454"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 569.3676566071808,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "92a5594e51f78bed4a2173dc8f533b9b72c3ef234ca6b32c7538c5e9eb0ae1e9",
+          "step": 1249
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-0dbcfa6d-8aef-3c7b-862c-98f1e3adbee7",
+          "action": "resume",
+          "checkpoint_sha256": "1a4799a109c4ae4c1f7ab36fc31a86caee755d466c347f72bf9ceb915a3071e6",
+          "step": 2086
+        },
+        {
+          "attempt": 3,
+          "gpu_uuid": "GPU-0dbcfa6d-8aef-3c7b-862c-98f1e3adbee7",
+          "action": "resume",
+          "checkpoint_sha256": "93b04911806826e9b43756aaa9a669df5e60b0db6c51492eae74bf22b6b04684",
+          "step": 2900
+        },
+        {
+          "attempt": 4,
+          "gpu_uuid": "GPU-0dbcfa6d-8aef-3c7b-862c-98f1e3adbee7",
+          "action": "resume",
+          "checkpoint_sha256": "e0fb41d47d8feb21a4e3eb3554c2a0dc3adffd036bd397ef293a0c3aa4176d91",
+          "step": 4125
+        }
+      ]
+    },
+    {
+      "job": "late-c-0082-state-102",
+      "arm": "late-c-0082",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.31468219521604934,
+        "fresh": 0.3167558834876543
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.009710144927536232,
+              "rows": 148,
+              "weight": 0.009693287037037037
+            },
+            "correct": {
+              "rate": 0.5128985507246377,
+              "rows": 8193,
+              "weight": 0.5120081018518519
+            },
+            "malformed": {
+              "rate": 0.06884057971014493,
+              "rows": 950,
+              "weight": 0.06872106481481481
+            },
+            "other": {
+              "rate": 0.40805555555555556,
+              "rows": 6222,
+              "weight": 0.4073471257716049
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0004951690821256039,
+              "rows": 8,
+              "weight": 0.0004943094135802469
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "fa3304c123bd7b92f6603463a3dc169bbc0621e1d3441d0b15be9f8ec7169ac6",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d0a662ca0dc66a048b4996b495571ec0bac65fca732904a4a36f3956bc3aac2f",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.009492753623188405,
+              "rows": 145,
+              "weight": 0.009476273148148147
+            },
+            "correct": {
+              "rate": 0.5076086956521739,
+              "rows": 8110,
+              "weight": 0.5067274305555556
+            },
+            "malformed": {
+              "rate": 0.10942028985507246,
+              "rows": 1588,
+              "weight": 0.10923032407407407
+            },
+            "other": {
+              "rate": 0.3729830917874396,
+              "rows": 5670,
+              "weight": 0.37233555169753085
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0004951690821256039,
+              "rows": 8,
+              "weight": 0.0004943094135802469
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "fab55d85acd67a04d2831cf683d57462942eabab31d05e502858640433c64bb0",
+        "predictions_sha256": "16b0757aef5d4f910ffb07a5aabe13ac3d7e6939f70d9b76c08f0d729fa2ac80",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "fa3304c123bd7b92f6603463a3dc169bbc0621e1d3441d0b15be9f8ec7169ac6",
+      "result_sha256": "c306c843c64a9d220f8c20876014b8310c07c096c8082d1a4be84e203ce1bdf0",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "fab55d85acd67a04d2831cf683d57462942eabab31d05e502858640433c64bb0",
+        "fresh": "7004202d10499b65588e5f2d4a55382411e12a8d3892ef8d11f65b21d5bba4f8"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 641.6298158727586,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-0dbcfa6d-8aef-3c7b-862c-98f1e3adbee7",
+          "action": "resume",
+          "checkpoint_sha256": "c34d256948c5f425e7e7dd185a1af9330c5dec7a1b709b28516573aeeaf294a9",
+          "step": 833
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-0dbcfa6d-8aef-3c7b-862c-98f1e3adbee7",
+          "action": "resume",
+          "checkpoint_sha256": "edd9f54538fb0c3c9ac4381c16bc9ff9e3148750b94bc32ff4847e8916918a30",
+          "step": 1753
+        }
+      ]
+    },
+    {
+      "job": "late-c-0082-state-103",
+      "arm": "late-c-0082",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.005630304783950617,
+        "fresh": 0.0053771219135802465
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.001352657004830918,
+              "rows": 20,
+              "weight": 0.0013503086419753086
+            },
+            "correct": {
+              "rate": 0.013707729468599033,
+              "rows": 224,
+              "weight": 0.013683931327160493
+            },
+            "malformed": {
+              "rate": 0.02456521739130435,
+              "rows": 339,
+              "weight": 0.024522569444444444
+            },
+            "other": {
+              "rate": 0.9277053140096618,
+              "rows": 14385,
+              "weight": 0.9260947145061728
+            },
+            "shortcut_c_s0": {
+              "rate": 0.03266908212560386,
+              "rows": 553,
+              "weight": 0.0326123649691358
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "ae14862ad1ba6d25f419c09cf28d05ba05bef28b0bdb2105c71f7990cbe72b67",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d0a662ca0dc66a048b4996b495571ec0bac65fca732904a4a36f3956bc3aac2f",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0007971014492753623,
+              "rows": 11,
+              "weight": 0.0007957175925925925
+            },
+            "correct": {
+              "rate": 0.008007246376811595,
+              "rows": 129,
+              "weight": 0.007993344907407407
+            },
+            "malformed": {
+              "rate": 0.034855072463768115,
+              "rows": 481,
+              "weight": 0.03479456018518518
+            },
+            "other": {
+              "rate": 0.9433454106280192,
+              "rows": 14625,
+              "weight": 0.9417076581790123
+            },
+            "shortcut_c_s0": {
+              "rate": 0.012995169082125602,
+              "rows": 275,
+              "weight": 0.012972608024691357
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "7866e7337a164e538a82d310fa9dc9adce2bdf153f80b1d7a278e1889e17be9b",
+        "predictions_sha256": "ff60ef3284acd31197494380b7c032a1da4090f2d5eb99dbe3b3605b4e85883f",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "ae14862ad1ba6d25f419c09cf28d05ba05bef28b0bdb2105c71f7990cbe72b67",
+      "result_sha256": "545caeae445b0f2cc267f15059755b35a3724e158a7df69e5273d100318e92cc",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "7866e7337a164e538a82d310fa9dc9adce2bdf153f80b1d7a278e1889e17be9b",
+        "fresh": "f2fe6a4c731c2fbdddf7fddf6c07ef8e33e9914636069bbc3789eed73ce76787"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 588.0241453265771,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0082-state-104",
+      "arm": "late-c-0082",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.3029393325617284,
+        "fresh": 0.3055555555555555
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.020519323671497582,
+              "rows": 291,
+              "weight": 0.02048369984567901
+            },
+            "correct": {
+              "rate": 0.5589613526570049,
+              "rows": 8812,
+              "weight": 0.5579909336419753
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.4150845410628019,
+              "rows": 6332,
+              "weight": 0.4143639081790123
+            },
+            "shortcut_c_s0": {
+              "rate": 0.005434782608695652,
+              "rows": 86,
+              "weight": 0.005425347222222222
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "16c615f7c6fbe191c552ada6eacd70f4e11eacd06a27da7dea5ed07413e7f463",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d0a662ca0dc66a048b4996b495571ec0bac65fca732904a4a36f3956bc3aac2f",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.020374396135265697,
+              "rows": 289,
+              "weight": 0.020339023919753084
+            },
+            "correct": {
+              "rate": 0.5583091787439614,
+              "rows": 8803,
+              "weight": 0.5573398919753086
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.41979468599033815,
+              "rows": 6397,
+              "weight": 0.4190658757716049
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0015217391304347826,
+              "rows": 32,
+              "weight": 0.001519097222222222
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "0316ac20c406ca734e4d6e6f6310206aedb4afe02b766a697a948579b8bbb8a4",
+        "predictions_sha256": "eaa6112d36b5c1eca877ab1bf22462692c7d5a3553b3151f67310ad051c1f64b",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "16c615f7c6fbe191c552ada6eacd70f4e11eacd06a27da7dea5ed07413e7f463",
+      "result_sha256": "624bdbb9b0dda41ecab9db632b203ba247bcb8fc6e7b96efbc42b6b36d780c34",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "0316ac20c406ca734e4d6e6f6310206aedb4afe02b766a697a948579b8bbb8a4",
+        "fresh": "f7b7e631cd43ecbb85f99be6c1cd937dc550e40c35efe34d1c76f602a06c49d5"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 556.4387767147273,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0164-state-102",
+      "arm": "late-c-0164",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.8857220936213992,
+        "heldout": 0.06866078317901234,
+        "fresh": 0.06808207947530864
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0020169082125603864,
+              "rows": 31,
+              "weight": 0.002013406635802469
+            },
+            "correct": {
+              "rate": 0.17469806763285023,
+              "rows": 2801,
+              "weight": 0.1743947723765432
+            },
+            "malformed": {
+              "rate": 0.10113526570048309,
+              "rows": 1405,
+              "weight": 0.1009596836419753
+            },
+            "other": {
+              "rate": 0.7219444444444445,
+              "rows": 11279,
+              "weight": 0.7206910686728395
+            },
+            "shortcut_c_s0": {
+              "rate": 0.00020531400966183574,
+              "rows": 5,
+              "weight": 0.00020495756172839505
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "c124df32e83cdbd65f4f242c49af5c2fa8f295e9a5cd6d11f1411eb7e56cc252",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "3c8ea592938a42ed682c7b3e005ca68f5e1eb99485e19bdf4054dfc5abe32d4d",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0012198067632850243,
+              "rows": 18,
+              "weight": 0.0012176890432098765
+            },
+            "correct": {
+              "rate": 0.10442028985507246,
+              "rows": 1682,
+              "weight": 0.10423900462962962
+            },
+            "malformed": {
+              "rate": 0.28891304347826086,
+              "rows": 4267,
+              "weight": 0.2884114583333333
+            },
+            "other": {
+              "rate": 0.6052294685990338,
+              "rows": 9549,
+              "weight": 0.6041787229938271
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0002173913043478261,
+              "rows": 5,
+              "weight": 0.00021701388888888888
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "5ebfe8c6e29e94a70aaa7b1bbac2dd45ae9f05d4bc7da8ba7773fa45ec04090e",
+        "predictions_sha256": "95aaefa50a9cedf14defbdf06d3736d135ffae84222a2a3e1e745295dde1a942",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "c124df32e83cdbd65f4f242c49af5c2fa8f295e9a5cd6d11f1411eb7e56cc252",
+      "result_sha256": "997b14d46d6e6cbbc7901aec2a50a2a4295ac7bc2efa4b9c4567b5f6d6150c47",
+      "prediction_sha256": {
+        "seen": "a775f507e1da6d8a06208fc211f8fdc1c42b859a3144deb6a6122605056e8403",
+        "heldout": "5ebfe8c6e29e94a70aaa7b1bbac2dd45ae9f05d4bc7da8ba7773fa45ec04090e",
+        "fresh": "70082c5caece1d282e5721bbcd30918eddf4b2865d8de4f7915a4b085aa54eb5"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 540.6124673224986,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-8c9eac7d-2f3e-a1ed-b186-49ac943fae7c",
+          "action": "evaluate",
+          "checkpoint_sha256": "c124df32e83cdbd65f4f242c49af5c2fa8f295e9a5cd6d11f1411eb7e56cc252",
+          "step": 30000
+        }
+      ]
+    },
+    {
+      "job": "late-c-0164-state-103",
+      "arm": "late-c-0164",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9998573334619342,
+        "heldout": 0.11402874228395062,
+        "fresh": 0.1166087962962963
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0008454106280193237,
+              "rows": 15,
+              "weight": 0.0008439429012345679
+            },
+            "correct": {
+              "rate": 0.2594685990338164,
+              "rows": 4222,
+              "weight": 0.25901813271604934
+            },
+            "malformed": {
+              "rate": 0.08318840579710146,
+              "rows": 1148,
+              "weight": 0.08304398148148148
+            },
+            "other": {
+              "rate": 0.6455072463768117,
+              "rows": 9925,
+              "weight": 0.6443865740740741
+            },
+            "shortcut_c_s0": {
+              "rate": 0.010990338164251209,
+              "rows": 211,
+              "weight": 0.010971257716049383
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "eca6455e132268d49bc84bc51fde2cf72dadca5e51a55c42b98724f83d8a1209",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "3c8ea592938a42ed682c7b3e005ca68f5e1eb99485e19bdf4054dfc5abe32d4d",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.00024154589371980676,
+              "rows": 6,
+              "weight": 0.00024112654320987653
+            },
+            "correct": {
+              "rate": 0.19917874396135266,
+              "rows": 3267,
+              "weight": 0.1988329475308642
+            },
+            "malformed": {
+              "rate": 0.3002173913043478,
+              "rows": 4491,
+              "weight": 0.2996961805555555
+            },
+            "other": {
+              "rate": 0.499975845410628,
+              "rows": 7748,
+              "weight": 0.4991078317901234
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0003864734299516908,
+              "rows": 9,
+              "weight": 0.00038580246913580245
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "3d36d6bdee44d79c2bcf69e41a48c0ef57a652bdadee882cd86e23cca134f389",
+        "predictions_sha256": "1347f223a61d7c11eab46190de710bbdb2f6e4558a914737fb519607c393fdc5",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "eca6455e132268d49bc84bc51fde2cf72dadca5e51a55c42b98724f83d8a1209",
+      "result_sha256": "c4dcb3cef6e96c7feb8ab7b8f6018570a3f0cc8bdaf98c1053263d0029c36c6c",
+      "prediction_sha256": {
+        "seen": "08a5f6af4df52b906e06422eb7f5337a29efbb6497814a312b9dfad1f766ff2d",
+        "heldout": "3d36d6bdee44d79c2bcf69e41a48c0ef57a652bdadee882cd86e23cca134f389",
+        "fresh": "8cda40f1d5f6ee6ecf30483c211e8a0a7cac9fd8773e8d919eec5ab87e77aa06"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 491.1594761181623,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0164-state-104",
+      "arm": "late-c-0164",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.2552083333333333,
+        "fresh": 0.2556303047839506
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.004227053140096618,
+              "rows": 61,
+              "weight": 0.004219714506172839
+            },
+            "correct": {
+              "rate": 0.5039855072463768,
+              "rows": 8029,
+              "weight": 0.5031105324074073
+            },
+            "malformed": {
+              "rate": 0.009492753623188405,
+              "rows": 131,
+              "weight": 0.009476273148148147
+            },
+            "other": {
+              "rate": 0.4697705314009662,
+              "rows": 6986,
+              "weight": 0.4689549575617284
+            },
+            "shortcut_c_s0": {
+              "rate": 0.012524154589371981,
+              "rows": 314,
+              "weight": 0.012502411265432098
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "0bf1315a4fc7d1b8340b790e58fd7d2d59eb2dd7cb110f189ca12b5efdfe3440",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "3c8ea592938a42ed682c7b3e005ca68f5e1eb99485e19bdf4054dfc5abe32d4d",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0034782608695652175,
+              "rows": 50,
+              "weight": 0.003472222222222222
+            },
+            "correct": {
+              "rate": 0.4958937198067633,
+              "rows": 7908,
+              "weight": 0.49503279320987653
+            },
+            "malformed": {
+              "rate": 0.009565217391304347,
+              "rows": 132,
+              "weight": 0.00954861111111111
+            },
+            "other": {
+              "rate": 0.48045893719806765,
+              "rows": 7160,
+              "weight": 0.4796248070987654
+            },
+            "shortcut_c_s0": {
+              "rate": 0.010603864734299518,
+              "rows": 271,
+              "weight": 0.01058545524691358
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "5c49313640c610f698d946fb68af1a626bb7e341f9836098a64b345d0da6ac36",
+        "predictions_sha256": "5b55de44d4f1081249d1ad49279e4955af1a27120b33fbf5fec73b24738a6afe",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "0bf1315a4fc7d1b8340b790e58fd7d2d59eb2dd7cb110f189ca12b5efdfe3440",
+      "result_sha256": "4187cbf283f94678a90e9c5c403e2ff4c082e134cd6e09f6b59abea6fed07df0",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "5c49313640c610f698d946fb68af1a626bb7e341f9836098a64b345d0da6ac36",
+        "fresh": "900c52a8b330f8ff76606bc5170c0316ba9ec8be3428af215a2d1c7c2a29dae2"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 534.4555506473407,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0410-state-102",
+      "arm": "late-c-0410",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9888840663580247,
+        "heldout": 0.1353081597222222,
+        "fresh": 0.1413966049382716
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.004661835748792271,
+              "rows": 71,
+              "weight": 0.004653742283950617
+            },
+            "correct": {
+              "rate": 0.46271739130434786,
+              "rows": 7411,
+              "weight": 0.4619140625
+            },
+            "malformed": {
+              "rate": 0.020434782608695655,
+              "rows": 282,
+              "weight": 0.020399305555555556
+            },
+            "other": {
+              "rate": 0.5042874396135265,
+              "rows": 7624,
+              "weight": 0.5034119405864197
+            },
+            "shortcut_c_s0": {
+              "rate": 0.007898550724637682,
+              "rows": 133,
+              "weight": 0.007884837962962963
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "91c35ad9b7267e83759ba28325176c260712079afe61dac5b14ad5f167b5fafd",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "c785bb8da1ad52ea7d1cca9ab7449e0251f2d3ab91be61c59349f55f62edd2e4",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.004915458937198068,
+              "rows": 73,
+              "weight": 0.004906925154320988
+            },
+            "correct": {
+              "rate": 0.1515096618357488,
+              "rows": 2533,
+              "weight": 0.15124662422839505
+            },
+            "malformed": {
+              "rate": 0.07408212560386473,
+              "rows": 1085,
+              "weight": 0.07395351080246913
+            },
+            "other": {
+              "rate": 0.7581884057971015,
+              "rows": 11644,
+              "weight": 0.7568721064814814
+            },
+            "shortcut_c_s0": {
+              "rate": 0.011304347826086957,
+              "rows": 186,
+              "weight": 0.011284722222222222
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "0de817c8ebfcae8d20f076bf0851ef28e7f2047124836cc2fee7fbddca399107",
+        "predictions_sha256": "f00b3e65a3480e6a3f1f7f09dcd7b35cfa112704dc73811ac4544f0962f1721d",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "91c35ad9b7267e83759ba28325176c260712079afe61dac5b14ad5f167b5fafd",
+      "result_sha256": "4ab53e45bf90e20e9d4897353d7d9c5aac0c2c3995d8f68a797fc861a30a3964",
+      "prediction_sha256": {
+        "seen": "66168cfb2f3cd3d3feb00b0ade53a75f5ac25dd02fbf3e5791b9f2c3c5ecb897",
+        "heldout": "0de817c8ebfcae8d20f076bf0851ef28e7f2047124836cc2fee7fbddca399107",
+        "fresh": "f16ee34d20653709db81af466ad47f12dc1d30dc89bd7a83e0869d95b0dacca0"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 538.0279215583578,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0410-state-103",
+      "arm": "late-c-0410",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.0107421875,
+        "fresh": 0.009476273148148147
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0006642512077294685,
+              "rows": 11,
+              "weight": 0.0006630979938271604
+            },
+            "correct": {
+              "rate": 0.013442028985507247,
+              "rows": 226,
+              "weight": 0.01341869212962963
+            },
+            "malformed": {
+              "rate": 0.11782608695652175,
+              "rows": 1626,
+              "weight": 0.11762152777777778
+            },
+            "other": {
+              "rate": 0.8627173913043478,
+              "rows": 13509,
+              "weight": 0.8612196180555555
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0053502415458937195,
+              "rows": 149,
+              "weight": 0.005340952932098765
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "ccafe56a0ff35e8d1ff7bbc3036ff263b04acdf5403bb165e0c4a72b4d93b4cd",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "c785bb8da1ad52ea7d1cca9ab7449e0251f2d3ab91be61c59349f55f62edd2e4",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0011352657004830918,
+              "rows": 17,
+              "weight": 0.0011332947530864196
+            },
+            "correct": {
+              "rate": 0.013756038647342995,
+              "rows": 226,
+              "weight": 0.013732156635802469
+            },
+            "malformed": {
+              "rate": 0.18736714975845412,
+              "rows": 2701,
+              "weight": 0.18704185956790123
+            },
+            "other": {
+              "rate": 0.7969444444444445,
+              "rows": 12555,
+              "weight": 0.7955608603395061
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0007971014492753623,
+              "rows": 22,
+              "weight": 0.0007957175925925925
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "c998e9eec73c11811af52b922abd5876ef24f51c483c5d063c2a4780b323612c",
+        "predictions_sha256": "4b5cca0d400b8b14e0d90d0dff39cc9f8cf9118afbade594dd49334ca04913b3",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "ccafe56a0ff35e8d1ff7bbc3036ff263b04acdf5403bb165e0c4a72b4d93b4cd",
+      "result_sha256": "e4e3629462df12fd97b9ad8c2eebf2bc0373138d6f26e8aa9d67194d3fc3b827",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "c998e9eec73c11811af52b922abd5876ef24f51c483c5d063c2a4780b323612c",
+        "fresh": "6ea71795742ca5fc11367651f9493a51d2f962d46d78b229bd423b7b6269243c"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 543.9342197896913,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0410-state-104",
+      "arm": "late-c-0410",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.36570457175925924,
+        "fresh": 0.36710310570987653
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.017644927536231883,
+              "rows": 267,
+              "weight": 0.01761429398148148
+            },
+            "correct": {
+              "rate": 0.6241183574879228,
+              "rows": 9828,
+              "weight": 0.6230348186728395
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.3577294685990338,
+              "rows": 5419,
+              "weight": 0.35710841049382713
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0005072463768115942,
+              "rows": 7,
+              "weight": 0.0005063657407407407
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "9bf595735b2cdff95e0bd8b0dd4feeb88c463dfb5998fa5a6b2f3e50a1a38f55",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "c785bb8da1ad52ea7d1cca9ab7449e0251f2d3ab91be61c59349f55f62edd2e4",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.017644927536231883,
+              "rows": 267,
+              "weight": 0.01761429398148148
+            },
+            "correct": {
+              "rate": 0.6242632850241546,
+              "rows": 9830,
+              "weight": 0.6231794945987654
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.3575845410628019,
+              "rows": 5417,
+              "weight": 0.3569637345679012
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0005072463768115942,
+              "rows": 7,
+              "weight": 0.0005063657407407407
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "d9573c21c4650be9af69d0607f712fd3c6a2eac15bcd36a79eee918cdd44f088",
+        "predictions_sha256": "83f1d702438b31e9178f7fd2439b36aacdd16ae410aaf4a7e96ba9936f601d49",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "9bf595735b2cdff95e0bd8b0dd4feeb88c463dfb5998fa5a6b2f3e50a1a38f55",
+      "result_sha256": "11fe4376ff6675c314ae9dd11908229c3eeeb3427ec0a7cd7982a3cedfad2089",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "d9573c21c4650be9af69d0607f712fd3c6a2eac15bcd36a79eee918cdd44f088",
+        "fresh": "f65240c6238733b97688bee96c1c35d2a7dda65a2b9d8641e092fc96bb309480"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 521.4593321271241,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0819-state-102",
+      "arm": "late-c-0819",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.26411795910493824,
+        "fresh": 0.2649739583333333
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.00391304347826087,
+              "rows": 58,
+              "weight": 0.00390625
+            },
+            "correct": {
+              "rate": 0.49263285024154585,
+              "rows": 7869,
+              "weight": 0.49177758487654316
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.5017995169082126,
+              "rows": 7564,
+              "weight": 0.500928337191358
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0016545893719806764,
+              "rows": 30,
+              "weight": 0.0016517168209876543
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "a851b70f8db0a8f21b267695fa63d9d060b7e03b22889a9fc03b9c8b82f83333",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "e09ae6822d58efc51278e3cbe37933c6ea925c0184ee89abf132902047635f89",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.00391304347826087,
+              "rows": 58,
+              "weight": 0.00390625
+            },
+            "correct": {
+              "rate": 0.49076086956521736,
+              "rows": 7836,
+              "weight": 0.48990885416666663
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.5036714975845411,
+              "rows": 7597,
+              "weight": 0.5027970679012346
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0016545893719806764,
+              "rows": 30,
+              "weight": 0.0016517168209876543
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "646eedbf965a379c1594df9cb411740acf88f9863dc135e5eb30c7613a36f723",
+        "predictions_sha256": "24941937242f2ec8c3b3b2e01d8e4f1fc4fd9c88caa87bccd68c41b1405dd572",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "a851b70f8db0a8f21b267695fa63d9d060b7e03b22889a9fc03b9c8b82f83333",
+      "result_sha256": "75e7758b7a288b53bdfe6a02c3ffd9ee506cfbbefacc0a2253e598ac3286c366",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "646eedbf965a379c1594df9cb411740acf88f9863dc135e5eb30c7613a36f723",
+        "fresh": "ec7cfc6c6031089245d7ff7b0c52f643af9e2f0d4fd1997a619258be2163eb0d"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 477.82722497172654,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0819-state-103",
+      "arm": "late-c-0819",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.02082127700617284,
+        "fresh": 0.019229841820987654
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.001292270531400966,
+              "rows": 19,
+              "weight": 0.0012900270061728394
+            },
+            "correct": {
+              "rate": 0.034625603864734296,
+              "rows": 573,
+              "weight": 0.0345654899691358
+            },
+            "malformed": {
+              "rate": 0.036304347826086956,
+              "rows": 501,
+              "weight": 0.03624131944444444
+            },
+            "other": {
+              "rate": 0.9238285024154589,
+              "rows": 14348,
+              "weight": 0.9222246334876543
+            },
+            "shortcut_c_s0": {
+              "rate": 0.003949275362318841,
+              "rows": 80,
+              "weight": 0.003942418981481482
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "6391b7f34c5af2fa2070cbf1c26b02f0bbb7f9c2facad619d8790d4370bb33ae",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "e09ae6822d58efc51278e3cbe37933c6ea925c0184ee89abf132902047635f89",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.000640096618357488,
+              "rows": 10,
+              "weight": 0.0006389853395061729
+            },
+            "correct": {
+              "rate": 0.0329951690821256,
+              "rows": 551,
+              "weight": 0.03293788580246913
+            },
+            "malformed": {
+              "rate": 0.03579710144927536,
+              "rows": 496,
+              "weight": 0.0357349537037037
+            },
+            "other": {
+              "rate": 0.928756038647343,
+              "rows": 14420,
+              "weight": 0.9271436149691358
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0018115942028985505,
+              "rows": 44,
+              "weight": 0.0018084490740740739
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "532c11e3f853af87c8263bd586d23a9a78e35856751e474a4c11311685f5d0f5",
+        "predictions_sha256": "9a15ac698097712d4dab1c697984f1febb3677cc7a96e48c1fb024401c3c8671",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "6391b7f34c5af2fa2070cbf1c26b02f0bbb7f9c2facad619d8790d4370bb33ae",
+      "result_sha256": "8b169ad123e0e8cef4f1637709e6b6bab6f8d1bfd3b4fd8f23d6e80b55bf981a",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "532c11e3f853af87c8263bd586d23a9a78e35856751e474a4c11311685f5d0f5",
+        "fresh": "e3caceb17bab45f760f86842465a7a449a2a6c491d5299db68710026ce5d688b"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 535.7524453420192,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-0819-state-104",
+      "arm": "late-c-0819",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.5833453896604938,
+        "fresh": 0.5854914158950617
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.030446859903381644,
+              "rows": 464,
+              "weight": 0.030394000771604937
+            },
+            "correct": {
+              "rate": 0.7968599033816426,
+              "rows": 12474,
+              "weight": 0.7954764660493827
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.17269323671497586,
+              "rows": 2583,
+              "weight": 0.17239342206790123
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "ea7d9a68f66a136b30eca3612817ea8f8e60101756d5fcaf9a7409b6f6058c81",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "e09ae6822d58efc51278e3cbe37933c6ea925c0184ee89abf132902047635f89",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.029722222222222223,
+              "rows": 454,
+              "weight": 0.029670621141975308
+            },
+            "correct": {
+              "rate": 0.7453260869565217,
+              "rows": 11658,
+              "weight": 0.7440321180555555
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.22451690821256037,
+              "rows": 3403,
+              "weight": 0.22412712191358022
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0004347826086956522,
+              "rows": 6,
+              "weight": 0.00043402777777777775
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "ff602ea525841e0132b83b7c14f26337be189c138c1df05340ee28e6e3aedd7c",
+        "predictions_sha256": "0241d0601696177c349bdda936bb9edf1a60e96fb9ecdb72c17ec712a984571e",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "ea7d9a68f66a136b30eca3612817ea8f8e60101756d5fcaf9a7409b6f6058c81",
+      "result_sha256": "753bac32239af68fe6b7ed065ded2d917dbcdaa2157827b4d35acae00c7035d0",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "ff602ea525841e0132b83b7c14f26337be189c138c1df05340ee28e6e3aedd7c",
+        "fresh": "aff0edc8a70fdcfae025d9ad0892d00d3749a922e35ea09118cc499536754741"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 526.7334005283192,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-77d992de-5a16-ef1a-a5e0-2a2008fae01f",
+          "action": "resume",
+          "checkpoint_sha256": "ae12ae291dab5a1f6b909b0f86ea6cc333df05a691523dfc6d5b897fcce3a744",
+          "step": 15156
+        }
+      ]
+    },
+    {
+      "job": "late-c-1359-state-102",
+      "arm": "late-c-1359",
+      "condition": "state",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9860930266203703,
+        "heldout": 0.26938657407407407,
+        "fresh": 0.27073688271604934
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.010314009661835748,
+              "rows": 151,
+              "weight": 0.010296103395061727
+            },
+            "correct": {
+              "rate": 0.5094202898550725,
+              "rows": 8206,
+              "weight": 0.5085358796296297
+            },
+            "malformed": {
+              "rate": 0.08956521739130435,
+              "rows": 1243,
+              "weight": 0.08940972222222222
+            },
+            "other": {
+              "rate": 0.3870048309178744,
+              "rows": 5861,
+              "weight": 0.38633294753086417
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0036956521739130435,
+              "rows": 60,
+              "weight": 0.003689236111111111
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "049438787db344539980e85d18c3262ec35e91b9675fd06828bd184852168900",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "b02b5b964383bd3ddb9fe0d13bc5a96bea8f90473138101c64cef001e86e7efe",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.006871980676328502,
+              "rows": 103,
+              "weight": 0.006860050154320987
+            },
+            "correct": {
+              "rate": 0.4041908212560386,
+              "rows": 6599,
+              "weight": 0.4034891010802469
+            },
+            "malformed": {
+              "rate": 0.2760144927536232,
+              "rows": 3961,
+              "weight": 0.27553530092592593
+            },
+            "other": {
+              "rate": 0.3116183574879227,
+              "rows": 4834,
+              "weight": 0.3110773533950617
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0013043478260869564,
+              "rows": 24,
+              "weight": 0.0013020833333333333
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "3f31a6e2977176780599f28dcf159a03bd0aec6005aa9ba7d9274d7309a84879",
+        "predictions_sha256": "868d1cb7a640a92c938ca77b065dec87f6c7a4526eeba06632c62c5a8a7c0317",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "049438787db344539980e85d18c3262ec35e91b9675fd06828bd184852168900",
+      "result_sha256": "535321b8c1383173c4b1e1f874357b7a417ba23b1d0397d1a563b2d53de086c5",
+      "prediction_sha256": {
+        "seen": "d3297405904d84d9ba1eddcd03f2d50d8fbe52e9da1971a1d9ec4fcb34a85a3f",
+        "heldout": "3f31a6e2977176780599f28dcf159a03bd0aec6005aa9ba7d9274d7309a84879",
+        "fresh": "813d3c24caf1164a174ac6f6b9828a6663d0b6bb347844874aeaf3e9bad6a65f"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697317,
+      "training_elapsed_seconds": 531.3368049487472,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-1359-state-103",
+      "arm": "late-c-1359",
+      "condition": "state",
+      "seed": 103,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.10053771219135801,
+        "fresh": 0.09790943287037036
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.008176328502415458,
+              "rows": 117,
+              "weight": 0.00816213348765432
+            },
+            "correct": {
+              "rate": 0.18165458937198067,
+              "rows": 2916,
+              "weight": 0.18133921682098764
+            },
+            "malformed": {
+              "rate": 0.11694444444444445,
+              "rows": 1639,
+              "weight": 0.11674141589506172
+            },
+            "other": {
+              "rate": 0.6907246376811594,
+              "rows": 10777,
+              "weight": 0.6895254629629629
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0025,
+              "rows": 72,
+              "weight": 0.002495659722222222
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "257be1a7bf30290bdf2f902355265144baf7d3c69431dae761258006383f50fd",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "b02b5b964383bd3ddb9fe0d13bc5a96bea8f90473138101c64cef001e86e7efe",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.004915458937198068,
+              "rows": 72,
+              "weight": 0.004906925154320988
+            },
+            "correct": {
+              "rate": 0.1580193236714976,
+              "rows": 2574,
+              "weight": 0.15774498456790123
+            },
+            "malformed": {
+              "rate": 0.3501570048309179,
+              "rows": 5116,
+              "weight": 0.34954909336419754
+            },
+            "other": {
+              "rate": 0.48614734299516904,
+              "rows": 7735,
+              "weight": 0.485303337191358
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0007608695652173913,
+              "rows": 24,
+              "weight": 0.000759548611111111
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "0f509ee7fc4261ec99a36da1e18ad998df36bbc1bd862968858c78e4c67910bc",
+        "predictions_sha256": "071f67f6eb89207ae033f8b7167290589e5ce7a7c3b7c8f9c3196136860ad982",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "257be1a7bf30290bdf2f902355265144baf7d3c69431dae761258006383f50fd",
+      "result_sha256": "0a8198fbb08531a5ab1ca9bb6a565bdebe6aed92b13257e969b85502c2150ecf",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "0f509ee7fc4261ec99a36da1e18ad998df36bbc1bd862968858c78e4c67910bc",
+        "fresh": "7e92a8b956647faf24309497af05a5beb2b1de46a53ac70367a4dc153c759006"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192697465,
+      "training_elapsed_seconds": 566.9251979701221,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-2eb62aac-d363-d16a-d4a2-1566138a1dd7",
+          "action": "resume",
+          "checkpoint_sha256": "420a0d25c3752830bc12d1dafb80e7402feceed52bc12071fa6aa5e78a0bff94",
+          "step": 3125
+        }
+      ]
+    },
+    {
+      "job": "late-c-1359-state-104",
+      "arm": "late-c-1359",
+      "condition": "state",
+      "seed": 104,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.534131462191358,
+        "fresh": 0.5309727044753086
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.06295893719806764,
+              "rows": 946,
+              "weight": 0.06284963348765432
+            },
+            "correct": {
+              "rate": 0.798743961352657,
+              "rows": 12492,
+              "weight": 0.7973572530864197
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.13822463768115942,
+              "rows": 2082,
+              "weight": 0.13798466435185183
+            },
+            "shortcut_c_s0": {
+              "rate": 7.246376811594203e-05,
+              "rows": 1,
+              "weight": 7.233796296296296e-05
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "a9d32ec4e5f51b40cc602969b009a6abb754870173b0c776c4356cfddca140f6",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "b02b5b964383bd3ddb9fe0d13bc5a96bea8f90473138101c64cef001e86e7efe",
+          "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.06158212560386473,
+              "rows": 927,
+              "weight": 0.06147521219135802
+            },
+            "correct": {
+              "rate": 0.787584541062802,
+              "rows": 12336,
+              "weight": 0.7862172067901234
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.15083333333333335,
+              "rows": 2258,
+              "weight": 0.1505714699074074
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "69573a6a3c5eb21cab472c2819a612e85d0a52e7d02688002a20b958201580be",
+        "predictions_sha256": "f1e7a27fdcb2c5bff4af807d5f33774ebcd0219b3a327791eb15456dd521f917",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "a9d32ec4e5f51b40cc602969b009a6abb754870173b0c776c4356cfddca140f6",
+      "result_sha256": "d1d89d850e356cc8d8f98bf2229a3e28e7dfa278fc3d0212c721c64d70f532f4",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "69573a6a3c5eb21cab472c2819a612e85d0a52e7d02688002a20b958201580be",
+        "fresh": "7413c7e1bdc084745bef42ae451c5bcaf3e8f6b059c1c631556b9aee4e16c9fa"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 192698235,
+      "training_elapsed_seconds": 587.5304206600413,
+      "preemptions": [
+        {
+          "attempt": 1,
+          "gpu_uuid": "GPU-0dbcfa6d-8aef-3c7b-862c-98f1e3adbee7",
+          "action": "resume",
+          "checkpoint_sha256": "79cf1f279ec2347735f115269984b4bfd48620b53175960ff8956a253f70930b",
+          "step": 640
+        },
+        {
+          "attempt": 2,
+          "gpu_uuid": "GPU-8c9eac7d-2f3e-a1ed-b186-49ac943fae7c",
+          "action": "resume",
+          "checkpoint_sha256": "64554a03906e707710a880b690935b9bb205a36a3f33bdaa9d94af928383f199",
+          "step": 3709
+        }
+      ]
+    },
+    {
+      "job": "late-c-0000-direct-102",
+      "arm": "late-c-0000",
+      "condition": "direct",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9929068608539094,
+        "heldout": 0.22208960262345678,
+        "fresh": 0.21685715663580246
+      },
+      "probe": null,
+      "checkpoint_sha256": "a4bfdb0814dfe2228b4dd05b99e14a1b4350848e58fcf5d49aee98d0b6ae7838",
+      "result_sha256": "aa4ef29a22bb5eef76a1fc63e66a97b950d6abea7cf633bd85e227d5d7bdb956",
+      "prediction_sha256": {
+        "seen": "164f1df03ffcfc62923abe4467371eab0c00a35a1ad332ecef146dd0b0bafe59",
+        "heldout": "610c91671423074b2db2ace1783b8301f41deb3c11e86a759b1b675b67b75aff",
+        "fresh": "dd8a354a61df890d4a0936cf7b6d1d88b6e0ec88a5b359a7ea53dd182638f22d"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 117239276,
+      "training_elapsed_seconds": 568.8495971383527,
+      "preemptions": []
+    },
+    {
+      "job": "late-c-1359-direct-102",
+      "arm": "late-c-1359",
+      "condition": "direct",
+      "seed": 102,
+      "origin": "trained",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9883636349022634,
+        "heldout": 0.1923828125,
+        "fresh": 0.18460648148148148
+      },
+      "probe": null,
+      "checkpoint_sha256": "2fdcfedfe90bc1e1719002eb0b7692d12e1ed347bb53d62d2c2b8e58f71586e8",
+      "result_sha256": "c69a8752f1aaf0f57f4eb1f665dc897f19229a364f4ea60027491e7365dfe66d",
+      "prediction_sha256": {
+        "seen": "0623248bbdb2da60f5683e3a92dd2dfa4d7e71ea1870f0c2e10b8aad5a22111e",
+        "heldout": "da050b96914318003016a3530e943781c401812376f6b370aadef7d807f05be8",
+        "fresh": "c901b90e4b6fe813a42f63fbdfd3d0a0d7e3119c75eca459c5ee91807ae11411"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": 117239276,
+      "training_elapsed_seconds": 479.94064644631,
+      "preemptions": []
+    },
+    {
+      "job": "broad-state-102",
+      "arm": "broad",
+      "condition": "state",
+      "seed": 102,
+      "origin": "reference",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9930394804526749,
+        "heldout": 0.9633849344135802,
+        "fresh": 0.9603949652777777
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0005797101449275362,
+              "rows": 12,
+              "weight": 0.0005787037037037037
+            },
+            "correct": {
+              "rate": 0.9764975845410628,
+              "rows": 15166,
+              "weight": 0.9748022762345678
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.022922705314009664,
+              "rows": 343,
+              "weight": 0.022882908950617283
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+          "config_sha256": "4a377b06670af3ebdcb48ee68dc84d64465aae1c7421abbaec2161f7526404b9",
+          "device": "cuda",
+          "seed": 102,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0006521739130434782,
+              "rows": 13,
+              "weight": 0.0006510416666666666
+            },
+            "correct": {
+              "rate": 0.9710265700483092,
+              "rows": 15080,
+              "weight": 0.9693407600308641
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.028321256038647345,
+              "rows": 428,
+              "weight": 0.028272087191358024
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "84e6c8d99f620aac0247ec573fa1f00735be2b593ad2b376485b5bad873e5acf",
+        "predictions_sha256": "d0f11b061f6cbc94bb70fbc2dce3aa4e942fcd1935ad2033bcc48cdbe04b6739",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+      "result_sha256": "5a76fb343d777608e278df6d7ac8b782c4d96ec0415bfdda89ac70a52160ab52",
+      "prediction_sha256": {
+        "seen": "e7cce9777eec0b0f672db706e400d0cddd3f068431fdac558ef439709a8323d2",
+        "heldout": "84e6c8d99f620aac0247ec573fa1f00735be2b593ad2b376485b5bad873e5acf",
+        "fresh": "01cbb23b1de10302406880ced9b742079b8a45914f38eba675db542a4d8444f6"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": null,
+      "training_elapsed_seconds": null,
+      "preemptions": []
+    },
+    {
+      "job": "broad-state-103",
+      "arm": "broad",
+      "condition": "state",
+      "seed": 103,
+      "origin": "reference",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 1.0,
+        "heldout": 0.999927662037037,
+        "fresh": 1.0
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "correct": {
+              "rate": 1.0,
+              "rows": 15521,
+              "weight": 0.9982638888888888
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+          "config_sha256": "f410e9b74f462b1821cae9c9b509bc80cbd750278e66193724d4ed71046b2d8e",
+          "device": "cuda",
+          "seed": 103,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "correct": {
+              "rate": 1.0,
+              "rows": 15521,
+              "weight": 0.9982638888888888
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "72ce211025e0891659c24f8a931731291c98185baa56790409da6b298fded607",
+        "predictions_sha256": "ba01f11690df9d1fce15ec709c6543345de9797ae521c09348473c4cba5f2ebf",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+      "result_sha256": "da1f04a861ae21ff48506682d7c9374ef7a10a956076d3f287e27c865baf0f3a",
+      "prediction_sha256": {
+        "seen": "6ba22d4a9a822192fdde936484abf136a8ff974d3cb6d2c41fe2cb97d600a99f",
+        "heldout": "72ce211025e0891659c24f8a931731291c98185baa56790409da6b298fded607",
+        "fresh": "9d12bda33e3d0ec54e038d8930089df21f93f89409e508a2c61b3efe79805357"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": null,
+      "training_elapsed_seconds": null,
+      "preemptions": []
+    },
+    {
+      "job": "broad-state-104",
+      "arm": "broad",
+      "condition": "state",
+      "seed": 104,
+      "origin": "reference",
+      "position_encoding": "segment_reset_2d",
+      "scores": {
+        "seen": 0.9998312114197531,
+        "heldout": 0.9981794945987654,
+        "fresh": 0.998999324845679
+      },
+      "probe": {
+        "copy_overlaps_correct_weight": 0.5022424768518519,
+        "copy_overlaps_shortcut_weight": 7.233796296296296e-05,
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "eligible_manifest_sha256": "8921d22aa2a248b76d5b21e66031587e8505f0f527b881ac1e226b3d18d0c81e",
+        "gold_prefix": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0002898550724637681,
+              "rows": 4,
+              "weight": 0.00028935185185185184
+            },
+            "correct": {
+              "rate": 0.998683574879227,
+              "rows": 15501,
+              "weight": 0.996949749228395
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.0010265700483091788,
+              "rows": 16,
+              "weight": 0.0010247878086419753
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "input_rows": 15552,
+        "model": {
+          "batch_size": 64,
+          "checkpoint_sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539",
+          "config_sha256": "f7fbed9ed7c1bc66f82470888d6218e32eb892d625677b4a8a5e19913ec119f4",
+          "device": "cuda",
+          "seed": 104,
+          "torch_version": "2.8.0+cu126",
+          "training_data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+          "training_source_sha256": "24d1f48d681b8432359cf7882071bf51efdc6a4658a89aaf92fe4c6cce59a260",
+          "training_step": 30000,
+          "variant": "segment_reset_2d"
+        },
+        "natural": {
+          "categories": {
+            "copy_gold_previous": {
+              "rate": 0.0002898550724637681,
+              "rows": 4,
+              "weight": 0.00028935185185185184
+            },
+            "correct": {
+              "rate": 0.9986111111111111,
+              "rows": 15500,
+              "weight": 0.9968774112654321
+            },
+            "malformed": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            },
+            "other": {
+              "rate": 0.0010990338164251208,
+              "rows": 17,
+              "weight": 0.0010971257716049382
+            },
+            "shortcut_c_s0": {
+              "rate": 0.0,
+              "rows": 0,
+              "weight": 0.0
+            }
+          },
+          "eligible_rows": 15521,
+          "eligible_weight": 0.9982638888888888
+        },
+        "natural_predictions_sha256": "6adb54354b20f8b701268ae0948172778ed2f6afd310860e046498db0b0ebfbf",
+        "predictions_sha256": "208666defe97d8529e3061ddd9ac5bec1e612ce9119ce1a6d588b5b24f019e85",
+        "schema": "state-position-late-c-probe-v1",
+        "vocabulary": [
+          "<pad>",
+          "<bos>",
+          "<eos>",
+          "<program>",
+          "<target>",
+          "|",
+          "#",
+          "a",
+          "b",
+          "c",
+          "d",
+          "R",
+          "T",
+          "C"
+        ]
+      },
+      "checkpoint_sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539",
+      "result_sha256": "85c20d1a500ee9d2adc8edb271c471da3ce967b6fa1273fc77d5db039fed572e",
+      "prediction_sha256": {
+        "seen": "e6f7442d756a9322742f7df89a141a73e7a334af4bb202b896d2f42f2bc5d108",
+        "heldout": "6adb54354b20f8b701268ae0948172778ed2f6afd310860e046498db0b0ebfbf",
+        "fresh": "b6ea024cdaeadd0cb1e2e439a99e96f84379461949ebd638433dea6ed343dc91"
+      },
+      "evaluation_rows": 55296,
+      "training_tokens": null,
+      "training_elapsed_seconds": null,
+      "preemptions": []
+    }
+  ]
+}

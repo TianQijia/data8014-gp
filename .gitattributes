@@ -20,3 +20,6 @@ submissions/figures/paired-2d-c-relevance-20261110/*.csv -text whitespace=cr-at-
 submissions/figures/rq3-2d-context-scopes-20261110/*.svg -text whitespace=-blank-at-eol
 submissions/experiments/results/research10/rq3-2d-state-intervention-20261110/*.csv -text whitespace=cr-at-eol
 submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/*.csv -text whitespace=cr-at-eol
+
+# Preserve the generator bytes bound into the frozen narrow-context metadata.
+submissions/experiments/tools/build_narrow_context.py whitespace=-blank-at-eof

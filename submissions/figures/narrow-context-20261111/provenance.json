@@ -1,0 +1,33 @@
+{
+  "input_sha256": "e4b282f3360ecb6f66e5e8a1d985ea93b0afbc9572378144c139dbd367e8f0e8",
+  "plan_sha256": "6b80a272f1fa02d45edf9348cc3dff037670fd85aa06276e396456f429f96718",
+  "script_sha256": "a512ff9202f4ac4d27c3177d8ac30d48cbb630acfaa85eb3674f3665d807add3",
+  "backend": "Python / Matplotlib 3.9.2",
+  "font": "arial",
+  "raster_dpi": 600,
+  "figure_size_mm": {
+    "late_c_dose_response": [
+      183,
+      77
+    ],
+    "narrow_position_encodings": [
+      183,
+      73
+    ]
+  },
+  "artifacts_sha256": {
+    "source_data.csv": "301ffe4eaa1753e6f782f3ed8f44904a5524f15482cef9e0c20e8df51366869b",
+    "probe_categories.csv": "0ebf41d4d4c91f7f9bf616de20aeb13a8939740d8ae6a33d6b39f87f852a8f1c",
+    "group_summary.csv": "9db094d9e861bed42e9147fe1255862298b3313c84ed64ee9190daec98620017",
+    "paired_differences.csv": "112612cff4da71de9b888cfaf095e0ccd2f0dba64639fa6f86bbb469a83a2599",
+    "results.md": "c514c0952eb591549a2d0c6a620340ea192ec0fe932ad9fbc159fd02078711c9",
+    "late_c_dose_response.pdf": "9c78ca45a70e824468cbe28992a60bda81e39162cb94b3d289220e2b0e125bb4",
+    "late_c_dose_response.svg": "f280fe6a59598d1a002a16faa37b4f726ff4167c5e6c61e74d77cf4654b7cd77",
+    "late_c_dose_response.png": "f9e647b88d60b030af3be28fd36fb23ab6772fdb19fecb177f1bc4a932486c8a",
+    "late_c_dose_response.tiff": "231afd5f988200731e1591271a3829975449076dd70fdeedb59d4017642f62f6",
+    "narrow_position_encodings.pdf": "cae72b29a6dbb6e818a17cdbb13258da579fcca1cd5fcd9c7473c8e2bf60946c",
+    "narrow_position_encodings.svg": "ae8f8c23cec1eefff3bfef0ecffae577998d5b9a9fd988e6a779a0571911d3c7",
+    "narrow_position_encodings.png": "63585c5aa0d3db93c158fa09b0ceb4e31b2ef95e60a87fcfcc4cbe87e036f627",
+    "narrow_position_encodings.tiff": "9a3193e5d353c805906515a9de06fb7253b48d1e7690477012218fde5e8513d4"
+  }
+}

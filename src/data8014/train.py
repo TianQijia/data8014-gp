@@ -17,7 +17,7 @@ from tqdm import tqdm
 
 from .formatting import CONDITIONS, VOCAB, collate
 from .batching import DEFAULT_CPU_CACHE_BYTES, DEFAULT_CUDA_CACHE_BYTES, EncodedBatchCache
-from .model import Decoder
+from .model import Decoder, validate_position_condition
 from .formatting import segment_loss
 from .runtime import atomic_checkpoint, atomic_json, provenance, run_lock, sha256_file, utc_now
 
@@ -93,6 +93,7 @@ def reconcile_metrics(path, checkpoint_step):
 def train(args):
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     validate_config(config)
+    validate_position_condition(config["model"], args.condition)
     cfg = config["training"]
     if args.seed is not None:
         cfg["seed"] = args.seed
