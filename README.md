@@ -64,18 +64,26 @@ resolves dependencies for multiple platforms, but the Windows CPU environment
 above is not a locked sync and Linux CUDA compatibility must be verified on
 the target machine.
 
-Training defaults to `--batching cached`: integer inputs/labels/segments are
-encoded once and gathered in the original sample order with the original
-minibatch width and layout. `--batching legacy` retains the reference collator.
-The default `--cache-placement auto` uses a padded CUDA-resident cache when it
-fits its 256 MiB CUDA and 512 MiB CPU staging budgets; otherwise it keeps a
-length-packed CPU cache and transfers each padded batch to the training device.
-Use `--cache-placement cpu` or `cuda` to select a path explicitly, and adjust
-`--cache-cpu-budget-mib` and `--cache-cuda-budget-mib` for the data and device.
-Insufficient cache capacity fails clearly; `batching.json` records the requested
-and effective placement, budgets and tensor bytes. These budgets cover cache
-tensor payloads (and CUDA staging), not Python objects, batch temporaries,
-model state, activations or allocator overhead.
+Training defaults to cached batching with automatic placement. CUDA graph
+capture is enabled automatically for CUDA, bfloat16, zero dropout and
+`segment_reset_2d`; other configurations fall back to eager execution. Capture
+uses the first batch shape per invocation and other shapes run eagerly. For the
+measured GPU combination use `--batching cached --cache-placement cuda`; to
+require graph capture add `--cuda-graph`, or use `--no-cuda-graph` to disable it,
+including on a same-source resume. `--batching legacy` uses the original
+reference collator.
+
+Cached batching preserves sample order and batch-local width. Its default
+`--cache-placement auto` selects a padded CUDA cache within its 256 MiB CUDA
+and 512 MiB CPU staging budgets, otherwise a length-packed CPU cache. Explicit
+`--cache-placement cpu` or `cuda` selects a path; cache budgets cover tensor
+payloads and staging, not model state, activations or other overhead. CPU-packed
+caches default to per-row `--cache-cpu-gather legacy`; the batched gather is an
+independent opt-in via `--cache-cpu-gather batched`. It has no effect on a
+CUDA-padded cache. `batching.json`, `graph_execution.json` and checkpoints
+record applicable execution choices; source and data guards still apply on
+resume. The [local training comparison](submissions/experiments/results/local/training-cuda-graph-20261111/README.md)
+reports the measured scope and limitations.
 
 `data8014.token_batching.TokenBatchCache` also accepts pre-encoded per-row
 integer inputs, labels, token-level loss regions and explicit token counts;

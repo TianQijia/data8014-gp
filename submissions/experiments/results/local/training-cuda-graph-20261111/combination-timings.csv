@@ -1,0 +1,16 @@
+phase,block,order,path,graph,trainer_seconds,wall_seconds,steps_100_to_300_seconds,capture_seconds,graphed_batches,eager_batches,effective_placement,effective_cpu_gather,equivalent,run
+measured,1,3,no-cache,False,7.219000000011874,9.615009799977997,4.514999999984866,,0,300,legacy,not-used,True,measured-01-no-cache-eager
+measured,2,3,no-cache,False,7.219000000011874,9.64302879999741,4.578000000008615,,0,300,legacy,not-used,True,measured-02-no-cache-eager
+measured,3,1,no-cache,False,7.327999999979511,9.809922500018729,4.625,,0,300,legacy,not-used,True,measured-03-no-cache-eager
+measured,4,5,no-cache,False,7.296999999991385,9.693405199999688,4.60899999999674,,0,300,legacy,not-used,True,measured-04-no-cache-eager
+measured,5,7,no-cache,False,7.1710000000020955,9.59300429999712,4.546999999991385,,0,300,legacy,not-used,True,measured-05-no-cache-eager
+measured,1,1,cuda-cache,False,3.8280000000086147,6.248776599997655,2.140999999974156,,0,300,cuda-padded,not-used,True,measured-01-cuda-cache-eager
+measured,2,5,cuda-cache,False,3.8589999999967404,6.342772200005129,2.1570000000065193,,0,300,cuda-padded,not-used,True,measured-02-cuda-cache-eager
+measured,3,7,cuda-cache,False,3.9210000000020955,6.365416999993613,2.2189999999827705,,0,300,cuda-padded,not-used,True,measured-03-cuda-cache-eager
+measured,4,7,cuda-cache,False,3.9219999999913853,6.3338911999890115,2.2030000000086147,,0,300,cuda-padded,not-used,True,measured-04-cuda-cache-eager
+measured,5,5,cuda-cache,False,3.9690000000118744,6.409959099983098,2.25,,0,300,cuda-padded,not-used,True,measured-05-cuda-cache-eager
+measured,1,8,cuda-cache,True,3.6570000000065193,6.127389300003415,1.9530000000086147,0.3601720000151545,291,9,cuda-padded,not-used,True,measured-01-cuda-cache-graph
+measured,2,6,cuda-cache,True,3.7039999999979045,6.155040199984796,1.937999999994645,0.35982549999607727,291,9,cuda-padded,not-used,True,measured-02-cuda-cache-graph
+measured,3,6,cuda-cache,True,3.7660000000032596,6.194226499996148,1.9530000000086147,0.37859649999882095,291,9,cuda-padded,not-used,True,measured-03-cuda-cache-graph
+measured,4,8,cuda-cache,True,3.702999999979511,6.167881100001978,1.9530000000086147,0.358306200010702,291,9,cuda-padded,not-used,True,measured-04-cuda-cache-graph
+measured,5,4,cuda-cache,True,3.64000000001397,6.018647199991392,1.9219999999913853,0.3513454000058118,291,9,cuda-padded,not-used,True,measured-05-cuda-cache-graph

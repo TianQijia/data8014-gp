@@ -90,6 +90,26 @@ def reconcile_metrics(path, checkpoint_step):
     os.replace(temporary, path)
 
 
+def resolve_cuda_graph(requested, device, training, model):
+    """Choose graph execution without changing the source or checkpoint guards."""
+    unsupported = []
+    if device.type != "cuda":
+        unsupported.append("device is not CUDA")
+    if training["precision"] != "bfloat16":
+        unsupported.append("precision is not bfloat16")
+    if model.get("dropout", 0.0) != 0.0:
+        unsupported.append("dropout is nonzero")
+    if model.get("position_encoding") != "segment_reset_2d":
+        unsupported.append("position encoding is not segment_reset_2d")
+    if requested is True and unsupported:
+        raise ValueError("--cuda-graph requires CUDA, bfloat16, zero dropout and segment_reset_2d")
+    if requested is False:
+        return False, None
+    if unsupported:
+        return False, "; ".join(unsupported)
+    return True, None
+
+
 def train(args):
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     validate_config(config)
@@ -107,6 +127,9 @@ def train(args):
     if args.resume and not (output / "last.pt").is_file():
         raise ValueError("--resume requires an existing last.pt")
     records, data_sha, manifest_sha, device = validate_inputs(args, cfg)
+    requested = getattr(args, "cuda_graph", None)
+    graph_mode = "auto" if requested is None else "on" if requested else "off"
+    graph_requested, graph_fallback = resolve_cuda_graph(requested, device, cfg, config["model"])
     torch.set_num_threads(cfg["threads"])
     random.seed(cfg["seed"])
     np.random.seed(cfg["seed"])
@@ -123,6 +146,7 @@ def train(args):
         output.mkdir(parents=True, exist_ok=False)
     with run_lock(output):
         step, epoch, offset, tokens, elapsed_before = 0, 0, 0, 0, 0.0
+        previous_graph = None
         if args.resume:
             # Only load this experiment's own trusted checkpoint files.
             checkpoint = torch.load(output / "last.pt", map_location=device, weights_only=False)
@@ -134,6 +158,7 @@ def train(args):
                     raise ValueError(f"Cannot resume: {key} differs from checkpoint")
             if checkpoint["device_type"] != device.type:
                 raise ValueError("Cannot resume on a different device type")
+            previous_graph = checkpoint.get("cuda_graph", False)
             model.load_state_dict(checkpoint["model"])
             optimizer.load_state_dict(checkpoint["optimizer"])
             step, epoch, offset = checkpoint["step"], checkpoint["epoch"], checkpoint["offset"]
@@ -150,9 +175,17 @@ def train(args):
                              "data_file": Path(args.data).name, "vocabulary": list(VOCAB),
                              "device": str(device), "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
                              "model_parameters": sum(p.numel() for p in model.parameters()),
-                             "model_version": "causal-decoder-v1", "seed": cfg["seed"]})
+                             "model_version": "causal-decoder-v1", "seed": cfg["seed"],
+                             "cuda_graph_requested": graph_mode})
             atomic_json(output / "run.json", metadata)
-        atomic_json(output / "invocation.json", {"command": sys.argv, "resumed": args.resume, "at": utc_now()})
+        execution = {"requested": graph_mode, "fallback_reason": graph_fallback, "effective": False, "previous_checkpoint": previous_graph,
+                     "resumed": args.resume, "capture_shape": None, "capture_seconds": None,
+                     "graphed_batches": 0, "eager_batches": 0}
+        atomic_json(output / "invocation.json", {"command": sys.argv, "resumed": args.resume, "at": utc_now(),
+                                                 "cuda_graph_requested": graph_mode,
+                                                 "previous_checkpoint_cuda_graph": previous_graph})
+        atomic_json(output / "graph_execution.json", execution)
+        graph_shape, eager_forward, graph_forward = None, None, None
         stopped = []
         def request_stop(signum, _frame):
             stopped.append(signum)
@@ -168,6 +201,7 @@ def train(args):
                       "condition": args.condition, **extra}
             atomic_json(output / "status.json", result)
             return result
+        batches = None
         def save():
             atomic_checkpoint(output / "last.pt", {
                 "model": model.state_dict(), "optimizer": optimizer.state_dict(),
@@ -179,7 +213,11 @@ def train(args):
                 "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
                 "torch_rng": torch.get_rng_state(),
                 "cuda_rng": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
-                "batching_backend": args.batching,
+                "batching_backend": args.batching, "cuda_graph": graph_requested,
+                "cuda_graph_mode": graph_mode, "cuda_graph_fallback_reason": graph_fallback,
+                "requested_cpu_gather": getattr(args, "cache_cpu_gather", "legacy"),
+                "effective_cpu_gather": (batches.effective_cpu_gather if batches is not None else
+                                         "not-used" if args.batching == "legacy" else "not-initialized"),
             })
         try:
             status("running")
@@ -188,11 +226,14 @@ def train(args):
             cpu_budget = args.cache_cpu_budget_mib * 1024 * 1024
             cuda_budget = args.cache_cuda_budget_mib * 1024 * 1024
             batches = (EncodedBatchCache(records, args.condition, device, placement=args.cache_placement,
-                                         cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget)
+                                         cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget,
+                                         cpu_gather=getattr(args, "cache_cpu_gather", "legacy"))
                        if args.batching == "cached" else None)
             atomic_json(output / "batching.json", {"backend": args.batching,
                         "cache_bytes": batches.storage_bytes if batches is not None else 0,
                         "requested_placement": args.cache_placement,
+                        "requested_cpu_gather": getattr(args, "cache_cpu_gather", "legacy"),
+                        "effective_cpu_gather": batches.effective_cpu_gather if batches is not None else "not-used",
                         "effective_placement": batches.effective_placement if batches is not None else "legacy",
                         "cpu_budget_bytes": cpu_budget, "cuda_budget_bytes": cuda_budget,
                         "padded_bytes": batches.padded_bytes if batches is not None else 0,
@@ -213,8 +254,37 @@ def train(args):
                     ids = order[offset:offset + cfg["batch_size"]]
                     inputs, labels, segments, count = (batches.batch(ids) if batches is not None
                                                        else collate([records[i] for i in ids], args.condition, device))
+                    if graph_requested and graph_shape is None:
+                        # One graph per invocation; other batch shapes use the original forward.
+                        torch.cuda.synchronize(device)
+                        capture_started = time.perf_counter()
+                        cpu_rng, cuda_rng = torch.get_rng_state(), torch.cuda.get_rng_state_all()
+                        eager_forward = model.forward
+                        graph_shape = tuple(inputs.shape)
+                        allocated_before = torch.cuda.memory_allocated(device)
+                        reserved_before = torch.cuda.memory_reserved(device)
+                        try:
+                            with torch.cuda.device(device), torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+                                torch.cuda.make_graphed_callables(model, (inputs,), num_warmup_iters=3)
+                            graph_forward = model.forward
+                            model.forward = lambda x: graph_forward(x) if tuple(x.shape) == graph_shape else eager_forward(x)
+                            torch.cuda.synchronize(device)
+                            execution.update(effective=True, capture_shape=graph_shape,
+                                             capture_seconds=time.perf_counter() - capture_started,
+                                             allocated_before=allocated_before, reserved_before=reserved_before,
+                                             allocated_after=torch.cuda.memory_allocated(device),
+                                             reserved_after=torch.cuda.memory_reserved(device),
+                                             memory_scope="PyTorch allocator, current process and device")
+                        finally:
+                            torch.set_rng_state(cpu_rng)
+                            torch.cuda.set_rng_state_all(cuda_rng)
+                    if graph_requested and tuple(inputs.shape) == graph_shape:
+                        execution["graphed_batches"] += 1
+                    else:
+                        execution["eager_batches"] += 1
                     optimizer.zero_grad(set_to_none=True)
-                    context = torch.autocast("cuda", dtype=torch.bfloat16) if cfg["precision"] == "bfloat16" else nullcontext()
+                    context = (torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=not (graph_requested and tuple(inputs.shape) == graph_shape))
+                               if cfg["precision"] == "bfloat16" else nullcontext())
                     with context:
                         loss, answer, auxiliary = segment_loss(model(inputs), labels, segments, cfg["auxiliary_weight"])
                     if not torch.isfinite(loss):
@@ -249,6 +319,10 @@ def train(args):
             print("DATA8014_ERROR " + json.dumps(result), file=sys.stderr, flush=True)
             raise
         finally:
+            if eager_forward is not None:
+                model.forward = eager_forward
+            graph_forward = None
+            atomic_json(output / "graph_execution.json", execution)
             for signum, handler in old_handlers.items():
                 signal.signal(signum, handler)
 
@@ -262,8 +336,15 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--resume", action="store_true")
+    graph_flags = parser.add_mutually_exclusive_group()
+    graph_flags.add_argument("--cuda-graph", dest="cuda_graph", action="store_true", default=None,
+                             help="Require first-shape CUDA graph capture")
+    graph_flags.add_argument("--no-cuda-graph", dest="cuda_graph", action="store_false",
+                             help="Disable CUDA graph capture")
     parser.add_argument("--batching", choices=("legacy", "cached"), default="cached",
                         help="Cached integer tensors preserve legacy batch order, width, strides and token counts")
+    parser.add_argument("--cache-cpu-gather", choices=("legacy", "batched"), default="legacy",
+                        help="CPU-packed row gathering implementation; ignored for CUDA-padded caches")
     parser.add_argument("--cache-placement", choices=("auto", "cpu", "cuda"), default="auto",
                         help="auto uses a padded CUDA cache within budget, otherwise a packed CPU cache")
     parser.add_argument("--cache-cpu-budget-mib", type=int, default=DEFAULT_CPU_CACHE_BYTES // (1024 * 1024),

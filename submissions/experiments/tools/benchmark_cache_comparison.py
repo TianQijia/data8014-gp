@@ -33,12 +33,19 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     timings, comparisons, references, source_hashes, provenance = [], [], {}, {}, {}
 
+    # Preserve eager comparisons without passing a new flag to historical snapshots.
+    graph_off = {name: "--no-cuda-graph" in subprocess.check_output(
+        [sys.executable, str(path / "scripts/train.py"), "--help"], text=True)
+        for name, path in sources.items()}
+
     def run(source, placement, name, stop, resume=False):
         folder = output / name
         command = [sys.executable, str(sources[source] / "scripts/train.py"), "--config", str(config),
                    "--data", str(data), "--condition", "state", "--device", "cuda", "--seed", "88014",
                    "--output", str(folder), "--batching", "cached", "--cache-placement", placement,
                    "--stop-after", str(stop)]
+        if graph_off[source]:
+            command.append("--no-cuda-graph")
         if resume:
             command.append("--resume")
         start = time.perf_counter()
