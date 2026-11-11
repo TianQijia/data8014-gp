@@ -21,3 +21,4 @@
 - [训练吞吐优化与等价验证](training-throughput-20261110.md)：缓存组批、research10 短程配对提速、逐位一致与恢复检查，以及后续复用方法。
 
 - [Late-C 全范围扩展实验](late-c-extension-20261111.md)：分层扩展的三种子结果、覆盖变化、探索性解释及已通过的图件与归档核验。
+- [Late-C 训练分布普查](late-c-training-distributions-20261111.md)：13 个冻结数据集的分布、支持度和图件核验。
