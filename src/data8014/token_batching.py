@@ -33,7 +33,7 @@ class TokenBatchCache:
 
     def __init__(self, rows, device="cpu", *, pad_values=(0, 0, 0), placement="auto",
                  cpu_budget_bytes=DEFAULT_CPU_CACHE_BYTES,
-                 cuda_budget_bytes=DEFAULT_CUDA_CACHE_BYTES, cpu_gather="batched"):
+                 cuda_budget_bytes=DEFAULT_CUDA_CACHE_BYTES, cpu_gather="legacy"):
         if cpu_gather not in ("legacy", "batched"):
             raise ValueError("CPU gather must be legacy or batched")
         self.requested_cpu_gather = cpu_gather

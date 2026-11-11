@@ -90,6 +90,26 @@ def reconcile_metrics(path, checkpoint_step):
     os.replace(temporary, path)
 
 
+def resolve_cuda_graph(requested, device, training, model):
+    """Choose graph execution without changing the source or checkpoint guards."""
+    unsupported = []
+    if device.type != "cuda":
+        unsupported.append("device is not CUDA")
+    if training["precision"] != "bfloat16":
+        unsupported.append("precision is not bfloat16")
+    if model.get("dropout", 0.0) != 0.0:
+        unsupported.append("dropout is nonzero")
+    if model.get("position_encoding") != "segment_reset_2d":
+        unsupported.append("position encoding is not segment_reset_2d")
+    if requested is True and unsupported:
+        raise ValueError("--cuda-graph requires CUDA, bfloat16, zero dropout and segment_reset_2d")
+    if requested is False:
+        return False, None
+    if unsupported:
+        return False, "; ".join(unsupported)
+    return True, None
+
+
 def train(args):
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     validate_config(config)
@@ -107,11 +127,9 @@ def train(args):
     if args.resume and not (output / "last.pt").is_file():
         raise ValueError("--resume requires an existing last.pt")
     records, data_sha, manifest_sha, device = validate_inputs(args, cfg)
-    graph_requested = getattr(args, "cuda_graph", False)
-    if graph_requested and (device.type != "cuda" or cfg["precision"] != "bfloat16"
-            or config["model"].get("dropout", 0.0) != 0.0
-            or config["model"].get("position_encoding") != "segment_reset_2d"):
-        raise ValueError("--cuda-graph requires CUDA, bfloat16, zero dropout and segment_reset_2d")
+    requested = getattr(args, "cuda_graph", None)
+    graph_mode = "auto" if requested is None else "on" if requested else "off"
+    graph_requested, graph_fallback = resolve_cuda_graph(requested, device, cfg, config["model"])
     torch.set_num_threads(cfg["threads"])
     random.seed(cfg["seed"])
     np.random.seed(cfg["seed"])
@@ -158,13 +176,13 @@ def train(args):
                              "device": str(device), "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
                              "model_parameters": sum(p.numel() for p in model.parameters()),
                              "model_version": "causal-decoder-v1", "seed": cfg["seed"],
-                             "cuda_graph_requested": graph_requested})
+                             "cuda_graph_requested": graph_mode})
             atomic_json(output / "run.json", metadata)
-        execution = {"requested": graph_requested, "effective": False, "previous_checkpoint": previous_graph,
+        execution = {"requested": graph_mode, "fallback_reason": graph_fallback, "effective": False, "previous_checkpoint": previous_graph,
                      "resumed": args.resume, "capture_shape": None, "capture_seconds": None,
                      "graphed_batches": 0, "eager_batches": 0}
         atomic_json(output / "invocation.json", {"command": sys.argv, "resumed": args.resume, "at": utc_now(),
-                                                 "cuda_graph_requested": graph_requested,
+                                                 "cuda_graph_requested": graph_mode,
                                                  "previous_checkpoint_cuda_graph": previous_graph})
         atomic_json(output / "graph_execution.json", execution)
         graph_shape, eager_forward, graph_forward = None, None, None
@@ -196,7 +214,8 @@ def train(args):
                 "torch_rng": torch.get_rng_state(),
                 "cuda_rng": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
                 "batching_backend": args.batching, "cuda_graph": graph_requested,
-                "requested_cpu_gather": getattr(args, "cache_cpu_gather", "batched"),
+                "cuda_graph_mode": graph_mode, "cuda_graph_fallback_reason": graph_fallback,
+                "requested_cpu_gather": getattr(args, "cache_cpu_gather", "legacy"),
                 "effective_cpu_gather": (batches.effective_cpu_gather if batches is not None else
                                          "not-used" if args.batching == "legacy" else "not-initialized"),
             })
@@ -208,12 +227,12 @@ def train(args):
             cuda_budget = args.cache_cuda_budget_mib * 1024 * 1024
             batches = (EncodedBatchCache(records, args.condition, device, placement=args.cache_placement,
                                          cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget,
-                                         cpu_gather=getattr(args, "cache_cpu_gather", "batched"))
+                                         cpu_gather=getattr(args, "cache_cpu_gather", "legacy"))
                        if args.batching == "cached" else None)
             atomic_json(output / "batching.json", {"backend": args.batching,
                         "cache_bytes": batches.storage_bytes if batches is not None else 0,
                         "requested_placement": args.cache_placement,
-                        "requested_cpu_gather": getattr(args, "cache_cpu_gather", "batched"),
+                        "requested_cpu_gather": getattr(args, "cache_cpu_gather", "legacy"),
                         "effective_cpu_gather": batches.effective_cpu_gather if batches is not None else "not-used",
                         "effective_placement": batches.effective_placement if batches is not None else "legacy",
                         "cpu_budget_bytes": cpu_budget, "cuda_budget_bytes": cuda_budget,
@@ -317,11 +336,14 @@ def main():
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--cuda-graph", action="store_true",
-                        help="Opt into first-shape CUDA model graph capture for supported configurations")
+    graph_flags = parser.add_mutually_exclusive_group()
+    graph_flags.add_argument("--cuda-graph", dest="cuda_graph", action="store_true", default=None,
+                             help="Require first-shape CUDA graph capture")
+    graph_flags.add_argument("--no-cuda-graph", dest="cuda_graph", action="store_false",
+                             help="Disable CUDA graph capture")
     parser.add_argument("--batching", choices=("legacy", "cached"), default="cached",
                         help="Cached integer tensors preserve legacy batch order, width, strides and token counts")
-    parser.add_argument("--cache-cpu-gather", choices=("legacy", "batched"), default="batched",
+    parser.add_argument("--cache-cpu-gather", choices=("legacy", "batched"), default="legacy",
                         help="CPU-packed row gathering implementation; ignored for CUDA-padded caches")
     parser.add_argument("--cache-placement", choices=("auto", "cpu", "cuda"), default="auto",
                         help="auto uses a padded CUDA cache within budget, otherwise a packed CPU cache")

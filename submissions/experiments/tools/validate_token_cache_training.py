@@ -90,6 +90,10 @@ def main():
     base = [sys.executable, str(code / "scripts/train.py"), "--config", str(config),
             "--data", str(data), "--condition", "state", "--device", args.device,
             "--seed", str(args.seed)]
+    # Historical snapshots lack this switch; current sources default graph on when eligible.
+    help_text = subprocess.check_output([sys.executable, str(code / "scripts/train.py"), "--help"], text=True)
+    if "--no-cuda-graph" in help_text:
+        base.append("--no-cuda-graph")
 
     def run(name, placement, stop, resume=False, cuda_budget=None):
         folder = output / name

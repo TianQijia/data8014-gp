@@ -8,15 +8,23 @@ In each measured graph run the captured shape was 128 × 90; 291 batches used it
 
 The same-source comparisons matched model and AdamW states, counters, data and source identities, Python/NumPy/Torch/CUDA RNG and logged losses and tokens exactly for all seven pairs. Separate pause-at-53/resume-to-300 runs matched the uninterrupted eager reference for eager→eager, eager→graph, graph→eager and graph→graph. Two additional graph→eager resumes used the CPU-packed cache and switched between its legacy and batched gather in each direction; these also matched. The checkpoint source, data and device guards remained active. Graph selection and gather provenance are recorded independently; these checks do not establish parity for untested configurations or longer runs.
 
-The option is off by default. With generated training data and its adjacent manifest, and a new output directory, example commands from the repository root are:
+## Same-source combination comparison
+
+A separate eight-configuration matrix used one warm-up block followed by five measured blocks of 300 updates with rotated and reversed execution order. It used the same data, model and technical seed described above. All eight combinations matched the no-cache eager reference in model, AdamW, counters, Python/NumPy/Torch/CUDA RNG and logged losses. The recommended ladder's median trainer elapsed times were **7.219 s** without the cache or graph, **3.921 s** with a CUDA-resident pre-encoded cache and eager model, and **3.703 s** with the cache and graph. The cache reduced time by 45.7%. Graph then reduced the cached time by 5.6%. The total reduction was 48.7%, a 1.95× speedup relative to the same no-cache eager baseline. The ratios divide the corresponding medians. The [15 selected timing rows](combination-timings.csv) preserve the measured values in an LF-normalized CSV with SHA-256 `c5316a4a1d2b25fdf7b8ef3b3aa597e1954f4a30fdf14fa6d6af938c873c41dc`.
+
+Trainer elapsed includes cache initialization, fresh capture, updates, logs and checkpoint work, but excludes interpreter and model startup. Whole-process medians for the three stages were 9.643, 6.343 and 6.155 s; step 100→300 medians were 4.578, 2.203 and 1.953 s. Each graph run captured shape 128 × 90 once and used it for 291 of 300 batches, with the rest eager. This matrix ran at clean revision `61a903d` with source fingerprint `d72fcc64ca155bd90c531c71f495651a860bce8e0ea89ef33f1de73bc51c0d6e`; it does not measure the later default-setting edits. The raw matrix, checkpoints and benchmark script remain local, not published. The preceding 4.4% integrated graph check and earlier 7.1% prototype result came from separate sources and schedules; they are not measurements of the same run, and the difference has no established cause.
+
+The Rust ctypes and PyO3 paths showed negligible gains. Fused AdamW was slightly slower and changed numerical results. The earlier 2.2% CUDA argmax change was withdrawn with [PR #20](https://github.com/TianQijia/data8014-gp/pull/20). CPU batched gather remains available for the CPU-packed fallback, where the earlier 5060 benchmark measured an 8.4% reduction. The CPU path defaults to per-row gathering, and CUDA-resident storage bypasses both CPU gather implementations.
+
+The option was off by default in the source measured above. With generated training data and its adjacent manifest, and a new output directory, example commands from the repository root are:
 
 ```powershell
-# Default eager execution; the cache and CPU gather defaults remain active.
-python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-eager --device cuda --seed 88014 --stop-after 53
+# Explicit no-cache eager baseline.
+python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-eager --device cuda --seed 88014 --batching legacy --no-cuda-graph --stop-after 53
 
-# Opt in, then disable on a same-source resume by omitting the flag.
-python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-graph --device cuda --seed 88014 --cuda-graph --stop-after 53
-python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-graph --device cuda --seed 88014 --resume --stop-after 300
+# Require graph, then disable on a same-source resume.
+python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-graph --device cuda --seed 88014 --batching cached --cache-placement cuda --cuda-graph --stop-after 53
+python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-graph --device cuda --seed 88014 --batching cached --cache-placement cuda --no-cuda-graph --resume --stop-after 300
 ```
 
 The graph option requires CUDA, BF16, zero dropout and `segment_reset_2d`; it captures only the first batch shape per invocation. `graph_execution.json` records requested and effective mode, previous checkpoint mode, capture time and batch counts. `--batching legacy` bypasses the cache entirely; with cached CPU placement, `--cache-cpu-gather legacy` or `batched` selects the older per-row or current batched gather independently. The gather switch is inactive for CUDA-padded storage. `batching.json` and checkpoints record the relevant gather choice. Source fingerprints must match for resume; use a new run directory after changing source.

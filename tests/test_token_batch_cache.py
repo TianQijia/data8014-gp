@@ -90,3 +90,13 @@ def test_insufficient_budgets_fail_before_allocating_tensors(monkeypatch):
 def test_invalid_contract_is_rejected(bad_row):
     with pytest.raises(ValueError):
         TokenBatchCache([bad_row])
+
+
+def test_cpu_gather_default_is_legacy_and_batched_is_opt_in():
+    default = TokenBatchCache(ROWS, "cpu", pad_values=PADS)
+    batched = TokenBatchCache(ROWS, "cpu", pad_values=PADS, cpu_gather="batched")
+    assert (default.requested_cpu_gather, default.effective_cpu_gather) == ("legacy", "legacy")
+    assert (batched.requested_cpu_gather, batched.effective_cpu_gather) == ("batched", "batched")
+    for indices in SELECTIONS:
+        for actual, expected in zip(default.batch(indices)[:3], batched.batch(indices)[:3]):
+            assert torch.equal(actual, expected) and actual.stride() == expected.stride()

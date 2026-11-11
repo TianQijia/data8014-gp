@@ -167,7 +167,7 @@ def test_cpu_gather_switch_resume_exactly(tmp_path):
     data.write_text("\n".join(json.dumps(record("R" if i % 2 else "RC")) for i in range(19)) + "\n", encoding="utf-8")
     write_manifest(data)
     base = [sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
-            "--data", str(data), "--condition", "state", "--cache-placement", "cpu"]
+            "--data", str(data), "--condition", "state", "--batching", "cached", "--cache-placement", "cpu"]
     reference, resumed = tmp_path / "reference", tmp_path / "resumed"
     def run(folder, *args):
         proc = subprocess.run(base + ["--output", str(folder), *args], cwd=ROOT, capture_output=True, text=True)
@@ -207,8 +207,14 @@ def test_graph_provenance_and_source_guard_on_resume(tmp_path):
                "--data", str(data), "--condition", "state", "--output", str(output)]
     subprocess.run(command + ["--stop-after", "2"], cwd=ROOT, check=True, capture_output=True, text=True)
     execution = json.loads((output / "graph_execution.json").read_text())
-    assert execution["requested"] is False and execution["effective"] is False
+    assert execution["requested"] == "auto" and execution["effective"] is False
+    assert "device is not CUDA" in execution["fallback_reason"]
     assert execution["previous_checkpoint"] is None and execution["eager_batches"] == 2
+    off_output = tmp_path / "explicit-off"
+    off_command = [str(off_output) if part == str(output) else part for part in command]
+    subprocess.run(off_command + ["--no-cuda-graph", "--stop-after", "2"], cwd=ROOT, check=True, capture_output=True, text=True)
+    off = json.loads((off_output / "graph_execution.json").read_text())
+    assert off["requested"] == "off" and off["effective"] is False and off["fallback_reason"] is None
     checkpoint = torch.load(output / "last.pt", weights_only=False)
     assert checkpoint["cuda_graph"] is False
     checkpoint["source_sha256"] = "incorrect"
@@ -216,3 +222,18 @@ def test_graph_provenance_and_source_guard_on_resume(tmp_path):
     proc = subprocess.run(command + ["--resume"], cwd=ROOT, capture_output=True, text=True)
     assert proc.returncode == 1 and "source_sha256 differs" in proc.stderr
     assert json.loads((output / "graph_execution.json").read_text()) == execution
+
+
+def test_graph_auto_resolution_and_explicit_overrides():
+    from data8014.train import resolve_cuda_graph
+    training = {"precision": "bfloat16"}
+    model = {"dropout": 0.0, "position_encoding": "segment_reset_2d"}
+    assert resolve_cuda_graph(None, torch.device("cuda"), training, model) == (True, None)
+    assert resolve_cuda_graph(True, torch.device("cuda"), training, model) == (True, None)
+    assert resolve_cuda_graph(False, torch.device("cuda"), training, model) == (False, None)
+    active, reason = resolve_cuda_graph(None, torch.device("cpu"), training, model)
+    assert not active and "device is not CUDA" in reason
+    active, reason = resolve_cuda_graph(None, torch.device("cuda"), training, {**model, "position_encoding": "learned_absolute"})
+    assert not active and "position encoding" in reason
+    with pytest.raises(ValueError, match="--cuda-graph requires CUDA"):
+        resolve_cuda_graph(True, torch.device("cpu"), training, model)
