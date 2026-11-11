@@ -1,0 +1,253 @@
+{
+  "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "config_sha256": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+  "seed": 88014,
+  "steps": 300,
+  "resume_step": 73,
+  "warmup_steps_per_source_placement": 10,
+  "source_sha256": {
+    "baseline": "93384e90eef5cadb55a0a7ee1ce8d8c521e7b522c1ef7a49c2bebd604e5aa55e",
+    "optimized": "76668ab883531f77d97117956cca47578de67c8b22a6259cd0e45f288c5fd752"
+  },
+  "provenance": {
+    "baseline": {
+      "git_revision": null,
+      "source_sha256": "93384e90eef5cadb55a0a7ee1ce8d8c521e7b522c1ef7a49c2bebd604e5aa55e",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8"
+    },
+    "optimized": {
+      "git_revision": "89a76ecb43b718ece70ac0fdb8e3f88b368a37dd",
+      "source_sha256": "76668ab883531f77d97117956cca47578de67c8b22a6259cd0e45f288c5fd752",
+      "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8"
+    }
+  },
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "timings": [
+    {
+      "steady_steps": 290,
+      "steady_seconds": 2.9530000000086147,
+      "name": "cuda-1-baseline",
+      "source": "baseline",
+      "placement": "cuda",
+      "trainer_seconds": 3.6719999999913853,
+      "process_wall_seconds": 5.8978263000026345,
+      "cache_bytes": 17694720,
+      "effective_placement": "cuda-padded"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 2.9690000000118744,
+      "name": "cuda-1-optimized",
+      "source": "optimized",
+      "placement": "cuda",
+      "trainer_seconds": 3.687000000005355,
+      "process_wall_seconds": 6.0120318999979645,
+      "cache_bytes": 17694720,
+      "effective_placement": "cuda-padded"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.0,
+      "name": "cuda-2-optimized",
+      "source": "optimized",
+      "placement": "cuda",
+      "trainer_seconds": 3.75,
+      "process_wall_seconds": 6.099085500027286,
+      "cache_bytes": 17694720,
+      "effective_placement": "cuda-padded"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.187000000005355,
+      "name": "cuda-2-baseline",
+      "source": "baseline",
+      "placement": "cuda",
+      "trainer_seconds": 3.937000000005355,
+      "process_wall_seconds": 6.488447300012922,
+      "cache_bytes": 17694720,
+      "effective_placement": "cuda-padded"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.1089999999967404,
+      "name": "cuda-3-baseline",
+      "source": "baseline",
+      "placement": "cuda",
+      "trainer_seconds": 3.8429999999934807,
+      "process_wall_seconds": 6.461897600005614,
+      "cache_bytes": 17694720,
+      "effective_placement": "cuda-padded"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.1719999999913853,
+      "name": "cuda-3-optimized",
+      "source": "optimized",
+      "placement": "cuda",
+      "trainer_seconds": 3.9210000000020955,
+      "process_wall_seconds": 6.405106899997918,
+      "cache_bytes": 17694720,
+      "effective_placement": "cuda-padded"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.687999999994645,
+      "name": "cpu-1-baseline",
+      "source": "baseline",
+      "placement": "cpu",
+      "trainer_seconds": 4.452999999979511,
+      "process_wall_seconds": 7.011354499991285,
+      "cache_bytes": 9653592,
+      "effective_placement": "cpu-packed"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.2660000000032596,
+      "name": "cpu-1-optimized",
+      "source": "optimized",
+      "placement": "cpu",
+      "trainer_seconds": 3.9839999999967404,
+      "process_wall_seconds": 6.534424199984642,
+      "cache_bytes": 9653592,
+      "effective_placement": "cpu-packed"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.265999999974156,
+      "name": "cpu-2-optimized",
+      "source": "optimized",
+      "placement": "cpu",
+      "trainer_seconds": 3.9530000000086147,
+      "process_wall_seconds": 6.324160699994536,
+      "cache_bytes": 9653592,
+      "effective_placement": "cpu-packed"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.7810000000172295,
+      "name": "cpu-2-baseline",
+      "source": "baseline",
+      "placement": "cpu",
+      "trainer_seconds": 4.5310000000172295,
+      "process_wall_seconds": 6.987420199991902,
+      "cache_bytes": 9653592,
+      "effective_placement": "cpu-packed"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.6410000000032596,
+      "name": "cpu-3-baseline",
+      "source": "baseline",
+      "placement": "cpu",
+      "trainer_seconds": 4.39000000001397,
+      "process_wall_seconds": 6.872355200001039,
+      "cache_bytes": 9653592,
+      "effective_placement": "cpu-packed"
+    },
+    {
+      "steady_steps": 290,
+      "steady_seconds": 3.390999999974156,
+      "name": "cpu-3-optimized",
+      "source": "optimized",
+      "placement": "cpu",
+      "trainer_seconds": 4.139999999984866,
+      "process_wall_seconds": 6.623823200003244,
+      "cache_bytes": 9653592,
+      "effective_placement": "cpu-packed"
+    }
+  ],
+  "median_trainer_seconds": {
+    "cuda": {
+      "baseline": 3.8429999999934807,
+      "optimized": 3.75
+    },
+    "cpu": {
+      "baseline": 4.452999999979511,
+      "optimized": 3.9839999999967404
+    }
+  },
+  "comparisons": [
+    {
+      "left": "cuda-1-baseline",
+      "right": "cuda-1-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cuda-1-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cuda-2-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cuda-2-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cuda-3-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cuda-3-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "resume-cuda-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-optimized",
+      "right": "resume-cuda-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cpu-1-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cpu-1-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cpu-2-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cpu-2-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cpu-3-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cuda-1-baseline",
+      "right": "cpu-3-optimized",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cpu-1-baseline",
+      "right": "resume-cpu-baseline",
+      "mismatched_fields": []
+    },
+    {
+      "left": "cpu-1-optimized",
+      "right": "resume-cpu-optimized",
+      "mismatched_fields": []
+    }
+  ],
+  "all_equal_except_source": true
+}

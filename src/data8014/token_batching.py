@@ -109,13 +109,16 @@ class TokenBatchCache:
             # Slice before gathering so singleton batches retain legacy strides.
             values = tuple(t[:, :width].index_select(0, selection) for t in self.tensors)
         else:
-            values = tuple(torch.full((len(indices), width), value, dtype=torch.long)
-                           for value in self.pad_values)
-            for batch_index, row_index in enumerate(indices):
-                start, end = self.offsets[row_index:row_index + 2]
-                for output, source in zip(values, self.tensors):
-                    output[batch_index, :end - start] = source[start:end]
-            values = tuple(value.to(self.device) for value in values)
+            cpu = self.tensors[0].device
+            lengths = torch.tensor([self.widths[i] for i in indices], dtype=torch.long, device=cpu)
+            starts = torch.tensor([self.offsets[i] for i in indices], dtype=torch.long, device=cpu)
+            positions = torch.arange(width, device=cpu).unsqueeze(0)
+            valid = positions < lengths.unsqueeze(1)
+            gather_indices = starts.unsqueeze(1) + positions
+            # A padded position after the last row must stay inside packed storage.
+            gather_indices.clamp_(max=self.tensors[0].numel() - 1)
+            values = tuple(torch.where(valid, source[gather_indices], pad).to(self.device)
+                           for source, pad in zip(self.tensors, self.pad_values))
         return (*values, count)
 
 
