@@ -1,0 +1,60 @@
+{
+  "metadata_sha256": "690a591a975f2fec91d9362a47b601e4c3b204d1415877efeb324f60970759a8",
+  "broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "old_summary_sha256": "e38fa3047aa9b7a26994a6d75592cb208c26f3cad3d12e15cc050b1a3f441202",
+  "old_datasets_sha256": "13d0108148c98c5b837f65a8c0ea580e9495f06ae454d5d44c0f48f342f7223c",
+  "old_distributions_sha256": "c206a4f605c7a0459c0f6ada4d0a4ab6b59edc950378c869a43480595a23f092",
+  "arms": {
+    "corrected-late-0000": {
+      "train_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+      "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8"
+    },
+    "corrected-late-0041": {
+      "train_sha256": "7875f298a0ca84c1341bf41de10d8d66ca0c94595d767ef603b4c6dae9bf4b8b",
+      "manifest_sha256": "d62ee20df39e0f90e422a8bfe883c6ab4d857a331ab2f79388918258ff1132e2"
+    },
+    "corrected-late-0082": {
+      "train_sha256": "18de2114a8822a2b2dfbf206c84837ef58bb3dd666620e80b4e608ea5c24830d",
+      "manifest_sha256": "9fc9b6d09bc61b98f0e3ad5310ff9b0c3fed7aebc8f62ce7a3e7ddee8658f247"
+    },
+    "corrected-late-0164": {
+      "train_sha256": "870b9527536169b2aab749f41d0b3fb7a8ca6d23d78fbe72e7c2bd3e9b9f9de4",
+      "manifest_sha256": "bcfb79fe8d848a0e2e7719c23c323fddf57e8f1231cb301cb6bf0df97563522c"
+    },
+    "corrected-late-0410": {
+      "train_sha256": "df779f7faf0ddb005b7df52d82fa5e1ba99e955cb3fa3427d3f112637ed1b49c",
+      "manifest_sha256": "759066fa1ca4e37ff1e0f2f21a836b16043be8c6c358c01b9c92bdf5aa859492"
+    },
+    "corrected-late-0819": {
+      "train_sha256": "9434d6a8a4eaf38a6127b6716f6e3d35f55f5062df704ac0e59a9f89d584232f",
+      "manifest_sha256": "cc485249b8b2d64ecdc22b28d237e966d75bbe5df19fcbe2e9bff9baabce6b95"
+    },
+    "corrected-late-1359": {
+      "train_sha256": "6a4e64e7fc47268422cd7656802e74ba00387e0cefb6729c7372468a219b4c93",
+      "manifest_sha256": "1ee6762973702b19be3b414f352de9b823eab15febeb7cbd9cd744885b367170"
+    },
+    "corrected-late-1638": {
+      "train_sha256": "0c58d407cc20074ae962b3cc51afb2beea6844f8713a10293ec3cc572e2b5dbb",
+      "manifest_sha256": "87591b6d66310b46f7a1cf004422ba2a0df0596f77cace7a553373c13507c820"
+    },
+    "corrected-late-2048": {
+      "train_sha256": "aa1f4bf612e0f771fb8a453d6b080e35581a82da28dacd3e0ae28e9515e4eaa9",
+      "manifest_sha256": "224926d24e5d801335c25e9acdf78d9714376b0295cd42f1b591a2c48304bded"
+    },
+    "corrected-late-2731": {
+      "train_sha256": "57feb0b9d4abb1ba6a827366493a3a4a8e25e8ea72c34e95b63ac72a62080ca9",
+      "manifest_sha256": "c44e6522e88ce011934185d99315b9631bc39a84fe27501f3ac2e7cc2f701160"
+    },
+    "corrected-late-3277": {
+      "train_sha256": "674e373dbcfc53f52a5f7280301b6c3782c01d4a0b8e5295cc4495a378eebd22",
+      "manifest_sha256": "b281f6cc0d5589f5fa4a33987f500253b9ba0ba8e068df9058976b16c6ee6df6"
+    },
+    "corrected-late-4096": {
+      "train_sha256": "d2869d213a87cd97fdc06892bd650e6bc206101cad0fe62210455d87de7f23b1",
+      "manifest_sha256": "a1abb23bd1dbb55e7f6957d4e990135cc63d20ee81ffe8946df98141e1afd694"
+    }
+  },
+  "census_rows": 8192,
+  "broad_late_rows": 1359,
+  "figure_contract": "Quantitative grid: signature, C position, program length and template TV; full-template heatmap supplement. No replicates or inference."
+}
