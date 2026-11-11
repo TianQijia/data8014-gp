@@ -168,7 +168,7 @@ def recover_preempted(root, job, attempt):
             "checkpoint_sha256": pin, "step": status["step"]}
 
 
-def run(root, plan, pin):
+def run(root, plan, pin, recovery_job=None, recovery_pin=None, resume_input=None):
     sys.path.insert(0, str(root / "control"))
     from research10_state_runner import cpu_times, descendants, gpu_snapshot
     control = root / "control"
@@ -184,10 +184,58 @@ def run(root, plan, pin):
             ends = [int(x) for x in part.split("-")]
             siblings.update(range(ends[0], ends[-1] + 1))
         topology[cpu] = siblings
-    state_path = control / "status.json"
-    if state_path.exists() or any((root / "jobs").iterdir()):
+    state_path = (control / "continued-status.json" if resume_input else
+                  control / (f"recovery-{recovery_job}.json" if recovery_job else "status.json"))
+    if state_path.exists() or (not recovery_job and not resume_input and any((root / "jobs").iterdir())):
         raise ValueError("existing batch evidence requires inspection before restart")
     jobs = {job: {"status": "queued"} for job in plan["jobs"]}
+    maximum_attempt = plan.get("max_attempts", 0)
+    if resume_input:
+        snapshot = read(resume_input)
+        if (snapshot["plan_sha256"] != pin or snapshot["stop_requested"] or (control / "STOP").exists()
+                or set(snapshot["jobs"]) != set(plan["jobs"])):
+            raise ValueError("Continuation input differs from the planned inventory")
+        for relative, expected_sha in snapshot["predecessor_files"].items():
+            if sha(root / relative) != expected_sha:
+                raise ValueError("Predecessor ledger changed")
+        jobs = snapshot["jobs"]
+        for job, info in jobs.items():
+            if info["status"] == "completed":
+                result = read(root / "jobs" / job / "result.json")
+                if (result["plan_sha256"] != pin or result["job"] != job
+                        or sha(root / "jobs" / job / "result.json") != snapshot["completed_result_sha256"][job]):
+                    raise ValueError("Completed result changed")
+                continue
+            if info["status"] != "blocked" or info["issue"] != "foreign compute appeared on assigned GPU":
+                raise ValueError("Only resource-preempted jobs may continue")
+            training = root / "jobs" / job / "training"
+            if sha(training / "last.pt") != snapshot["checkpoint_sha256"][job]:
+                raise ValueError("Interrupted checkpoint changed")
+            with (training / ".run.lock").open("a+b") as checkpoint_lock:
+                fcntl.flock(checkpoint_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                recovery = recover_preempted(root, job, info["attempt"])
+            if recovery is None or recovery.get("checkpoint_sha256") != snapshot["checkpoint_sha256"][job]:
+                raise ValueError("No safe continuation action")
+            info["preemptions"].append({"attempt": info["attempt"], "gpu_uuid": info["gpu_uuid"], **recovery})
+            info.update(status="queued", recovery=recovery,
+                        attempt_limit=info["attempt"] + plan["max_attempts"])
+    if recovery_job:
+        original = read(control / "status.json")
+        prior = original["jobs"][recovery_job]
+        training = root / "jobs" / recovery_job / "training"
+        if ((control / "STOP").exists() or original["stop_requested"] or original["plan_sha256"] != pin
+                or prior["status"] != "blocked" or prior["issue"] != "foreign compute appeared on assigned GPU"
+                or sha(training / "last.pt") != recovery_pin):
+            raise ValueError("Recovery does not bind a blocked job and its checkpoint")
+        with (training / ".run.lock").open("a+b") as checkpoint_lock:
+            fcntl.flock(checkpoint_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            recovery = recover_preempted(root, recovery_job, prior["attempt"])
+        if recovery is None or recovery.get("checkpoint_sha256") != recovery_pin:
+            raise ValueError("No safe recovery action")
+        event = {"attempt": prior["attempt"], "gpu_uuid": prior["gpu_uuid"], **recovery}
+        jobs = {recovery_job: {"status": "queued", "attempt": prior["attempt"],
+                               "preemptions": [*prior["preemptions"], event], "recovery": recovery}}
+        maximum_attempt += prior["attempt"]
     active, stable = {}, {}
     stopped = False
 
@@ -197,6 +245,8 @@ def run(root, plan, pin):
 
     def save():
         atomic(state_path, {"plan_sha256": pin, "jobs": jobs, "stop_requested": stopped,
+                            **({"recovery_checkpoint_sha256": recovery_pin} if recovery_job else {}),
+                            **({"continuation_input_sha256": sha(resume_input)} if resume_input else {}),
                             "updated_unix": time.time()})
 
     def terminate(process):
@@ -238,7 +288,7 @@ def run(root, plan, pin):
                         previous = read(root / "jobs" / job / "result.json") if (root / "jobs" / job / "result.json").is_file() else None
                         if previous is not None and previous["plan_sha256"] == pin and previous["job"] == job:
                             info["status"] = "completed"
-                        elif info["attempt"] < plan["max_attempts"] and not (control / "STOP").exists():
+                        elif info["attempt"] < info.get("attempt_limit", maximum_attempt) and not (control / "STOP").exists():
                             recovery = recover_preempted(root, job, info["attempt"])
                             if recovery is not None:
                                 info["preemptions"].append({"attempt": info["attempt"], "gpu_uuid": gpu, **recovery})
@@ -290,6 +340,10 @@ def run(root, plan, pin):
                         info.setdefault("preemptions", [])
                         log_name = f"{job}.attempt-{info['attempt']}.log"
                         worker_args = ["--attempt", str(info["attempt"])]
+                        if recovery_job:
+                            worker_args += ["--recover-job", recovery_job, "--recovery-checkpoint-sha256", recovery_pin]
+                        if resume_input:
+                            worker_args += ["--resume-ledger", str(resume_input)]
                     save()  # A launch intent is durable before the subprocess starts.
                     env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu, OMP_NUM_THREADS="4", MKL_NUM_THREADS="4")
                     env["CONDITION_LEASE_FDS"] = " ".join(map(str, leases))
@@ -322,10 +376,19 @@ def main():
     parser.add_argument("--plan-sha256", required=True)
     parser.add_argument("--job")
     parser.add_argument("--attempt", type=int, default=1)
+    parser.add_argument("--recover-job")
+    parser.add_argument("--recovery-checkpoint-sha256")
+    parser.add_argument("--resume-ledger", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     plan = validate(root, args.plan_sha256)
+    if args.recover_job and ("job_specs" not in plan or args.recover_job not in plan["jobs"]
+                             or not args.recovery_checkpoint_sha256 or args.job not in {None, args.recover_job}):
+        parser.error("Recovery requires the planned job and its checkpoint pin")
+    if args.resume_ledger and (args.recover_job or "job_specs" not in plan
+                               or args.resume_ledger.resolve().parent != root / "control"):
+        parser.error("Continuation requires one local frozen control ledger")
     if args.check:
         print(json.dumps({"status": "verified", "jobs": plan["jobs"]}))
     elif args.job:
@@ -333,16 +396,26 @@ def main():
             raise ValueError("unplanned or stopped job")
         if "job_specs" in plan:
             from run_narrow_context_worker import run_job
-            info = read(root / "control/status.json")["jobs"][args.job]
+            status = (root / "control/continued-status.json" if args.resume_ledger else
+                      root / "control" / (f"recovery-{args.recover_job}.json" if args.recover_job else "status.json"))
+            ledger = read(status)
+            if ledger["plan_sha256"] != args.plan_sha256 or (args.recover_job
+                    and ledger["recovery_checkpoint_sha256"] != args.recovery_checkpoint_sha256):
+                raise ValueError("Unexpected launch ledger identity")
+            if args.resume_ledger and ledger["continuation_input_sha256"] != sha(args.resume_ledger):
+                raise ValueError("Continuation input pin changed")
+            info = ledger["jobs"][args.job]
             if info["status"] != "running" or info["attempt"] != args.attempt:
                 raise ValueError("Job does not bind its current launch intent")
             run_job(root, plan, args.job, args.attempt, info.get("recovery"))
         else:
             worker(root, plan, args.job)
     else:
-        with (root / "control/daemon.lock").open("a+b") as lock:
+        lock_name = ("continued-daemon.lock" if args.resume_ledger else
+                     f"recovery-{args.recover_job}.lock" if args.recover_job else "daemon.lock")
+        with (root / "control" / lock_name).open("a+b") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            run(root, plan, args.plan_sha256)
+            run(root, plan, args.plan_sha256, args.recover_job, args.recovery_checkpoint_sha256, args.resume_ledger)
 
 
 if __name__ == "__main__":

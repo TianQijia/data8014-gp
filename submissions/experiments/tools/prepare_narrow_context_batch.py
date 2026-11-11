@@ -36,7 +36,7 @@ def prepare(args):
     metadata = read(metadata_path)
     if [arm["moved_rows"] for arm in metadata["arms"]] != config["mixture_counts"]:
         raise ValueError("Mixture schedule differs")
-    args.output.mkdir(exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=False)
     root = args.output
     code, control = root / "code", root / "control"
     control.mkdir()
