@@ -1,0 +1,55 @@
+{
+  "schema": "late-c-extension-posthoc-v1",
+  "interpretation": "Exploratory post-hoc analysis specified after a seed-102 peek; no new inference or mechanism proof.",
+  "accepted_sha256": "8dd97cccd6984a4a5833e8c60e2485f8af8dfcfd9f7148af1a18005f80085212",
+  "old_accepted_sha256": "e4b282f3360ecb6f66e5e8a1d985ea93b0afbc9572378144c139dbd367e8f0e8",
+  "global_plan_sha256": "d4d1b6f83ca84b37250abcd65f531871b916d39a4768dc372066bae5ce55027c",
+  "script_sha256": "f37ab29c22a16cca2f367d0eb8e3f73787bcd806bcf356ec0a1fee67168fd3a9",
+  "panel_sha256": {
+    "seen": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+    "heldout": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+  },
+  "models": 39,
+  "training_coverage": {
+    "extension-late-c-1638": {
+      "seen_templates": 42,
+      "represented_seen_templates": 35,
+      "seen_functions": 24,
+      "absent_seen_function_weight": 0.09953703703703702,
+      "all_late_c_at_position": 2
+    },
+    "extension-late-c-2048": {
+      "seen_templates": 42,
+      "represented_seen_templates": 35,
+      "seen_functions": 24,
+      "absent_seen_function_weight": 0.09953703703703702,
+      "all_late_c_at_position": 2
+    },
+    "extension-late-c-2731": {
+      "seen_templates": 42,
+      "represented_seen_templates": 35,
+      "seen_functions": 24,
+      "absent_seen_function_weight": 0.09953703703703702,
+      "all_late_c_at_position": 2
+    },
+    "extension-late-c-3277": {
+      "seen_templates": 42,
+      "represented_seen_templates": 28,
+      "seen_functions": 24,
+      "absent_seen_function_weight": 0.3159722222222222,
+      "all_late_c_at_position": 2
+    },
+    "extension-late-c-4096": {
+      "seen_templates": 42,
+      "represented_seen_templates": 28,
+      "seen_functions": 24,
+      "absent_seen_function_weight": 0.3159722222222222,
+      "all_late_c_at_position": 2
+    }
+  },
+  "csv_sha256": {
+    "templates": "7a405e534600db0ee6340d176e96c8d11efda0ce6d64d2ddb6d270bd0a852d28",
+    "strata": "ec1cb32ae1ce8fddeb4c46636af2d8664e0e3bb8f1473305cb16c30f4c48bfde",
+    "groups": "f8e536d45cb51b44b290071ab3487e752158bede3bc981305c841bfae6d009cc"
+  }
+}

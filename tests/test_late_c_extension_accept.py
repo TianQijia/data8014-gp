@@ -73,10 +73,63 @@ def test_checkpoint_requires_hash_and_frozen_bindings(monkeypatch,tmp_path):
     checkpoint={'config':{'model':{'position_encoding':'segment_reset_2d'},'training':{'seed':102}},
                 'condition':'state','step':30000,'source_sha256':mod.SOURCE_SHA,
                 'data_sha256':'d'*64,'data_manifest_sha256':'e'*64,'batching_backend':'cached',
-                'vocabulary':list(formatting.VOCAB)}
+                'vocabulary':list(formatting.VOCAB), 'tokens':mod.TOKENS[102], 'device_type':'cuda',
+                'model':{'weight':torch.tensor([1])}, 'optimizer':{'state':{1:{'step':1}}, 'param_groups':[{'params':[1]}]},
+                'python_rng':(1,), 'numpy_rng':('MT19937',), 'torch_rng':torch.tensor([1],dtype=torch.uint8),
+                'cuda_rng':[torch.tensor([1],dtype=torch.uint8)], 'epoch':468, 'offset':6144}
     monkeypatch.setattr(torch,'load',lambda *args,**kwargs: checkpoint)
     mod.check_checkpoint(args,plan,job,row)
+    assert row['checkpoint_resume']['tokens'] == mod.TOKENS[102]
+    checkpoint['tokens'] -= 1
+    with pytest.raises(ValueError,match='tokens'): mod.check_checkpoint(args,plan,job,row)
+    checkpoint['tokens'] = mod.TOKENS[102]
+    checkpoint['cuda_rng'] = []
+    with pytest.raises(ValueError,match='RNG'): mod.check_checkpoint(args,plan,job,row)
+    checkpoint['cuda_rng'] = [torch.tensor([1],dtype=torch.uint8)]
     checkpoint['data_sha256']='f'*64
     with pytest.raises(ValueError,match='data_sha256'): mod.check_checkpoint(args,plan,job,row)
     checkpoint['data_sha256']='d'*64; cp.write_bytes(b'tampered')
     with pytest.raises(ValueError,match='bytes differ'): mod.check_checkpoint(args,plan,job,row)
+
+
+def test_probe_dependency_must_match_frozen_plan():
+    real = mod.digest((ROOT/'submissions/experiments/tools/late_c_probe.py').read_bytes())
+    mod.check_probe_source({'control/late_c_probe.py':real})
+    with pytest.raises(ValueError, match='probe dependency'):
+        mod.check_probe_source({'control/late_c_probe.py':'0'*64})
+
+
+def test_frozen_copy_requires_remote_and_local_pins(tmp_path):
+    from types import SimpleNamespace
+    root=tmp_path/'batch'; source=root/'code/a.py';source.parent.mkdir(parents=True);source.write_bytes(b'good')
+    args=SimpleNamespace(plan=root/'control/plan.json',backup=tmp_path/'backup',remote_hashes={'code/a.py':{'sha256':'0'*64,'bytes':4}})
+    pin=mod.digest(b'good')
+    with pytest.raises(ValueError,match='Remote frozen'): mod.reuse_frozen(args,'code/a.py',pin)
+    assert not (args.backup/'code/a.py').exists()
+    args.remote_hashes['code/a.py']['sha256']=pin
+    source.write_bytes(b'evil')
+    with pytest.raises(ValueError,match='Local frozen'): mod.reuse_frozen(args,'code/a.py',pin)
+    source.write_bytes(b'good');mod.reuse_frozen(args,'code/a.py',pin)
+    assert (args.backup/'code/a.py').read_bytes()==b'good'
+
+
+def test_completed_inventory_mutation_fails_closed():
+    initial={'root':'/root/run','uid':1000,'files':{'x':{'sha256':'a'*64,'bytes':1}}}
+    mod.require_stable_inventory(initial,copy.deepcopy(initial))
+    for key in ('sha256','bytes'):
+        changed=copy.deepcopy(initial);changed['files']['x'][key]='b'*64 if key=='sha256' else 2
+        with pytest.raises(ValueError,match='inventory changed'): mod.require_stable_inventory(initial,changed)
+    changed=copy.deepcopy(initial);changed['uid']=1001
+    with pytest.raises(ValueError,match='inventory changed'): mod.require_stable_inventory(initial,changed)
+
+
+def test_inventory_helper_rejects_stop(tmp_path):
+    import json, subprocess
+    (tmp_path/'control').mkdir();(tmp_path/'control/plan.json').write_text('plan')
+    cmd=[sys.executable,'-c','import os; os.getuid=lambda: 1000\n'+mod.REMOTE_INVENTORY,str(tmp_path.resolve())]
+    result=subprocess.run(cmd,capture_output=True,text=True,check=True)
+    inventory=json.loads(result.stdout)
+    assert inventory['files']['control/plan.json']['sha256']==mod.digest(b'plan')
+    (tmp_path/'control/STOP').write_text('stop')
+    stopped=subprocess.run(cmd,capture_output=True,text=True)
+    assert stopped.returncode != 0

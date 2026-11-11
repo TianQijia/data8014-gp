@@ -103,6 +103,7 @@ def plot(rows):
     axes = (fig.add_subplot(grid[0,0]), fig.add_subplot(grid[0,2]))
     refs = (fig.add_subplot(grid[0,1]), fig.add_subplot(grid[0,3]))
     seedcolors = ('#a7b6bf','#8497a2','#657c89')
+    seedmarkers = ('o','^','v')
     for ax, inset, label, metric, title in zip(axes, refs, ('a','b'), (0,3), ('Held-out generalization', 'C-step behavioral readout'), strict=True):
         ax.set_xscale('symlog', linthresh=.004, linscale=.55, base=10)
         ax.set_xlim(-.002,1.16); ax.set_xticks([0,.01,.1,1], ['0','0.01','0.1','1:1'])
@@ -116,22 +117,29 @@ def plot(rows):
         for counts, arm, linestyle, color in series:
             xs = [xcoord(n) for n in counts]
             matrix = [[100*values(rows[arm(n),'state',seed])[metric] for n in counts] for seed in SEEDS]
-            for line, seedcolor in zip(matrix,seedcolors,strict=True):
-                ax.plot(xs,line,linestyle=linestyle,color=seedcolor,lw=.55,marker='o',ms=2,alpha=.85,zorder=2)
+            for line, seedcolor, marker in zip(matrix,seedcolors,seedmarkers,strict=True):
+                ax.plot(xs,line,linestyle=linestyle,color=seedcolor,lw=.55,marker=marker,ms=2.6,alpha=.85,zorder=2)
             cols = list(zip(*matrix,strict=True)); means=[mean(c) for c in cols]; sds=[stdev(c) for c in cols]
             ax.errorbar(xs,means,yerr=sds,color=color,linestyle=linestyle,lw=1.1,marker='o',ms=3,capsize=1.8,elinewidth=.65,zorder=3)
         ref = [100*values(rows['broad','state',seed])[metric] for seed in SEEDS]
         inset.set_title('Broad\nreference',fontsize=6,pad=2)
-        inset.scatter([.8,1,1.2],ref,s=10,facecolors='none',edgecolors='#675b55',linewidths=.6)
+        for x, value, marker, seedcolor in zip((.8,1,1.2),ref,seedmarkers,seedcolors,strict=True):
+            inset.scatter([x],[value],s=12,marker=marker,facecolors='none',edgecolors=seedcolor,linewidths=.7)
         inset.errorbar([1.55],[mean(ref)],yerr=[stdev(ref)],fmt='s',color='#675b55',ms=3,capsize=2,lw=.6)
         inset.set_xlim(.55,1.8); inset.set_xticks([]); inset.tick_params(axis='y',labelsize=5,length=2)
-        lo,hi = min(ref),max(ref); margin=max((hi-lo)*.35, .5); inset.set_ylim(lo-margin,hi+margin)
+        lo,hi = min(ref),max(ref); margin=max((hi-lo)*.35, .5)
+        inset.set_ylim(0, max(1, hi + margin))
+        if hi == 0: inset.set_yticks([0])
+        ax.set_ylim(bottom=0)
+        if metric == 0: ax.set_ylim(top=max(100, ax.get_ylim()[1]))
         ax.text(.99,-.22,'1:1 = 50% late rows',transform=ax.transAxes,ha='right',fontsize=6)
     handles=[Line2D([],[],color='#146784',lw=1.1,label='Controlled CT → TC'),
              Line2D([],[],color='#965c43',lw=1.1,ls='--',label='Tiered extension'),
-             Line2D([],[],color='#8497a2',lw=.6,marker='o',ms=2,label='Individual seeds'),
              Line2D([],[],color='#675b55',lw=.7,marker='s',ms=3,label='Mean ± sample SD')]
-    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.97),ncol=4,frameon=False,fontsize=6.5)
+    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.985),ncol=3,frameon=False,fontsize=6.5)
+    seed_handles=[Line2D([],[],color=color,lw=.6,marker=marker,ms=3,label=f'Seed {seed}')
+                  for seed,color,marker in zip(SEEDS,seedcolors,seedmarkers,strict=True)]
+    fig.legend(handles=seed_handles,loc='upper center',bbox_to_anchor=(.5,.93),ncol=3,frameon=False,fontsize=6.5)
     return fig
 
 
@@ -174,8 +182,8 @@ def tables(output, data, rows):
         tier='—' if a is None else f'{a} / {b} / {c}'
         lines.append(f'| {arm} | {n if n is not None else "reference"} | {ratio:.6f} | {total} | {tier} |' if ratio is not None else f'| {arm} | reference | — | {total} | {tier} |')
     lines += ['', '## Caption / 图注', '',
-              '**English.** a, weighted held-out final-answer exact match. b, weighted gold-prefix match to $C(s_0)$ at the first RC C step on the fixed eligible panel. Thin lines connect the same seed; thick markers and error bars show the equal-weight mean ± sample SD of three seeds. The solid controlled series moves initial CT to TC. The dashed tiered series shares the observed 1,359-row anchor but subsequently changes the intervention: A moves CT to TC, B changes CR to TC (R to T), and C replaces two non-C operations with TC, adding C. The intervention and total C exposure therefore vary with dose; the series are not a single controlled intervention. Broad reference points are unconnected insets without a dose coordinate. The ratio is late rows divided by non-late rows; 1:1 means 50% late rows. Natural readouts and all three evaluation panels are in the table. C(s₀) agreement is a behavioral readout, not proof of an internal mechanism.', '',
-              '**中文。** a 为 held-out 最终答案加权精确匹配率；b 为固定合格样本上首次 RC 的 C 步在 gold prefix 下匹配 $C(s_0)$ 的加权比例。细线连接同一 seed；粗线和误差条表示三个 seed 的等权均值及样本标准差。实线为受控的 CT→TC，虚线与其共用 1,359 行锚点，后续依次采用 A、B、C 三层：B 将 CR 改为 TC（R 变为 T），C 以 TC 替换两个非 C 操作并增加 C。因此干预组成和 C 总暴露随剂量改变，不能将两段视为同一种受控干预。Broad 参考值单独显示，不赋予剂量坐标。1:1 表示 50% 的训练行为 late C。表格同时给出 natural 读数和三个评测集。C(s₀) 一致仅是行为读数。', '']
+              '**English.** a, weighted held-out final-answer exact match. b, weighted gold-prefix match to $C(s_0)$ at the first RC C step on the fixed eligible panel. Thin lines connect the same seed (102: circle; 103: up triangle; 104: down triangle); thick markers and error bars show the equal-weight mean ± sample SD of three seeds. The solid controlled series moves initial CT to TC. The dashed tiered series shares the observed 1,359-row anchor but subsequently changes the intervention: A moves CT to TC, B changes CR to TC (R to T), and C replaces two non-C operations with TC, adding C. The intervention and total C exposure therefore vary with dose; the series are not a single controlled intervention. Broad reference points are unconnected insets without a dose coordinate. The ratio is late rows divided by non-late rows; 1:1 means 50% late rows. Natural readouts and all three evaluation panels are in the table. C(s₀) agreement is a behavioral readout, not proof of an internal mechanism.', '',
+              '**中文。** a 为 held-out 最终答案加权精确匹配率；b 为固定合格样本上首次 RC 的 C 步在 gold prefix 下匹配 $C(s_0)$ 的加权比例。细线连接同一 seed（102 为圆形、103 为上三角、104 为下三角）；粗线和误差条表示三个 seed 的等权均值及样本标准差。实线为受控的 CT→TC，虚线与其共用 1,359 行锚点，后续依次采用 A、B、C 三层：B 将 CR 改为 TC（R 变为 T），C 以 TC 替换两个非 C 操作并增加 C。因此干预组成和 C 总暴露随剂量改变，不能将两段视为同一种受控干预。Broad 参考值单独显示，不赋予剂量坐标。1:1 表示 50% 的训练样本含晚位 C。表格同时给出 natural 读数和三个评测集。C(s₀) 一致仅是行为读数。', '']
     (output/'results.md').write_text('\n'.join(lines),encoding='utf-8',newline='\n')
     return [output/'source_data.csv',output/'group_summary.csv',output/'results.md']
 
@@ -195,7 +203,11 @@ def main():
         if ext=='tiff': options['pil_kwargs']={'compression':'tiff_lzw'}
         if ext=='pdf': options['metadata']={'CreationDate':None,'ModDate':None}
         if ext=='svg': options['metadata']={'Date':None}
-        fig.savefig(path,**options); files.append(path)
+        fig.savefig(path,**options)
+        if ext == 'svg':
+            svg=path.read_text(encoding='utf-8').replace('\r\n','\n').replace('\r','\n')
+            path.write_bytes('\n'.join(line.rstrip() for line in svg.split('\n')).encode('utf-8'))
+        files.append(path)
     plt.close(fig)
     provenance={'input_sha256':sha(args.input.read_bytes()),'old_accepted_sha256':OLD_SHA,
                 'mixture_sha256':MIX_SHA,'plans':data['plans'],'script_sha256':sha(Path(__file__).read_bytes()),

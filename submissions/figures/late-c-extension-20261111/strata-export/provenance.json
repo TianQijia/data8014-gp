@@ -1,0 +1,22 @@
+{
+  "posthoc_sha256": "80226f243c043a206d965279e8a52e938b70e782cff58ab212f0bd806195637f",
+  "accepted_sha256": "8dd97cccd6984a4a5833e8c60e2485f8af8dfcfd9f7148af1a18005f80085212",
+  "group_summary_sha256": "f8e536d45cb51b44b290071ab3487e752158bede3bc981305c841bfae6d009cc",
+  "script_sha256": "a0abc8582d98ffe8e9eab4429a9b1e9817f98a41f0e56b35d0487f1f8f34307c",
+  "backend": "Python / Matplotlib 3.9.2",
+  "font": "arial",
+  "figure_size_mm": [
+    183,
+    130
+  ],
+  "raster_dpi": 600,
+  "artifacts_sha256": {
+    "late_c_strata.svg": "e1d6781d6f81ff696c25cfa5b7adf944c1d47e32e4af33898cf851d1774d1a7d",
+    "late_c_strata.pdf": "4f3cd824919248c288ba0fd41dd61df4bc573b28c75fecc278c7df42d46b4629",
+    "late_c_strata.png": "ec57e3a4ed505582e2694c7943f808ae2f6570b2476ddcffd66492eb7d7b1dc9",
+    "late_c_strata.tiff": "ef10095cb20ff4b6de145f48beb56ade108398476ecd6faf7f6c17b568365e53",
+    "group-summary.csv": "f8e536d45cb51b44b290071ab3487e752158bede3bc981305c841bfae6d009cc",
+    "per-seed-strata.csv": "ec1cb32ae1ce8fddeb4c46636af2d8664e0e3bb8f1473305cb16c30f4c48bfde",
+    "caption.md": "48be9a8ef8d9a75f375e6a2e77c2d243b9439ce8934751c90cf91affab1f6cfc"
+  }
+}
