@@ -184,3 +184,35 @@ def test_cpu_gather_switch_resume_exactly(tmp_path):
         return [(x["step"], x["loss"], x["answer_loss"], x["auxiliary_loss"]) for x in
                 map(json.loads, (folder / "metrics.jsonl").read_text().splitlines())]
     assert losses(reference) == losses(resumed)
+
+
+def test_graph_opt_in_rejects_cpu_without_creating_run(tmp_path):
+    data = tmp_path / "train.jsonl"
+    data.write_text(json.dumps(record()) + "\n", encoding="utf-8")
+    write_manifest(data)
+    output = tmp_path / "rejected"
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
+                           "--data", str(data), "--condition", "state", "--output", str(output), "--cuda-graph"],
+                          cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 1 and "--cuda-graph requires CUDA" in proc.stderr
+    assert not output.exists()
+
+
+def test_graph_provenance_and_source_guard_on_resume(tmp_path):
+    data = tmp_path / "train.jsonl"
+    data.write_text("\n".join(json.dumps(record()) for _ in range(10)) + "\n", encoding="utf-8")
+    write_manifest(data)
+    output = tmp_path / "run"
+    command = [sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
+               "--data", str(data), "--condition", "state", "--output", str(output)]
+    subprocess.run(command + ["--stop-after", "2"], cwd=ROOT, check=True, capture_output=True, text=True)
+    execution = json.loads((output / "graph_execution.json").read_text())
+    assert execution["requested"] is False and execution["effective"] is False
+    assert execution["previous_checkpoint"] is None and execution["eager_batches"] == 2
+    checkpoint = torch.load(output / "last.pt", weights_only=False)
+    assert checkpoint["cuda_graph"] is False
+    checkpoint["source_sha256"] = "incorrect"
+    torch.save(checkpoint, output / "last.pt")
+    proc = subprocess.run(command + ["--resume"], cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 1 and "source_sha256 differs" in proc.stderr
+    assert json.loads((output / "graph_execution.json").read_text()) == execution

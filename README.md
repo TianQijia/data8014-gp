@@ -71,6 +71,13 @@ no effect on a CUDA-padded cache. `batching.json` records requested and
 effective CPU gather, including when it is not used. Gather choices may change
 on resume while retaining the original data and source checks.
 
+`--cuda-graph` opts into capturing the model's forward and backward for the
+first batch shape; other shapes run eagerly. It requires CUDA, bfloat16,
+zero dropout and `segment_reset_2d`. Loss and gradient checks remain in the
+training loop. `graph_execution.json` records the requested and effective
+mode, prior checkpoint mode, capture cost and per-invocation batch counts.
+The option defaults off; source, data and device checks still apply to resume.
+
 `data8014.token_batching.TokenBatchCache` also accepts pre-encoded per-row
 integer inputs, labels, token-level loss regions and explicit token counts;
 padding values are caller-supplied. It supports fixed or variable length rows

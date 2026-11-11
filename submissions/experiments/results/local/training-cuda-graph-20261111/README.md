@@ -1,0 +1,22 @@
+# Optional CUDA graph training check (2026-11-11)
+
+This is a bounded technical benchmark, not a scientific seed or test-set evaluation. On an NVIDIA GeForce RTX 5060 with Windows, PyTorch 2.8.0+cu128 and CUDA 12.8, the same source ran State `segment_reset_2d`, BF16, batch size 128, zero dropout, four threads and technical seed 88014. The cached auto placement selected CUDA-padded storage. The decoder had 829,696 parameters, width 128, four heads and four layers. The data file SHA-256 was `5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a`, its adjacent manifest SHA-256 was `ccc83158cb18053ddbd57f8e83f4ecf7508c665d63718c8704e67547454729b3`, and config SHA-256 was `4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a`. The source snapshot fingerprint was `d72fcc64ca155bd90c531c71f495651a860bce8e0ea89ef33f1de73bc51c0d6e`, based on revision `59d63ca2b9ebb10c6aaa214d510d635870f765a2` with the graph changes present and uncommitted at measurement time. The snapshot and raw outputs are local ignored artifacts and have not been published.
+
+Two warm-up pairs preceded five measured 300-update pairs, with eager/graph order alternated. Median trainer elapsed was 3.890 s eager and 3.718 s with graph, a 4.4% reduction; median whole-process wall was 6.318 s and 6.110 s, respectively. Trainer elapsed includes cache creation, capture, updates, logging and checkpoint work; whole-process wall also includes process and model initialization. Each warm-up was a separate process, so capture remains in the measured runs. These desktop timings are specific to the observed workload and load, not a full training-run prediction.
+
+In each measured graph run the captured shape was 128 × 90; 291 batches used it and nine fell back to eager execution. Median capture time was 0.364 s. Immediately before and after capture, current-process PyTorch allocator readings were 21,289,984 and 59,333,632 bytes allocated, and 25,165,824 and 385,875,968 bytes reserved. These are point-in-time allocator readings, not capture-only memory deltas or device-wide usage. Peak allocated/reserved, sampled total-device use and CPU RSS were not measured.
+
+The same-source comparisons matched model and AdamW states, counters, data and source identities, Python/NumPy/Torch/CUDA RNG and logged losses and tokens exactly for all seven pairs. Separate pause-at-53/resume-to-300 runs matched the uninterrupted eager reference for eager→eager, eager→graph, graph→eager and graph→graph. Two additional graph→eager resumes used the CPU-packed cache and switched between its legacy and batched gather in each direction; these also matched. The checkpoint source, data and device guards remained active. Graph selection and gather provenance are recorded independently; these checks do not establish parity for untested configurations or longer runs.
+
+The option is off by default. With generated training data and its adjacent manifest, and a new output directory, example commands from the repository root are:
+
+```powershell
+# Default eager execution; the cache and CPU gather defaults remain active.
+python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-eager --device cuda --seed 88014 --stop-after 53
+
+# Opt in, then disable on a same-source resume by omitting the flag.
+python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-graph --device cuda --seed 88014 --cuda-graph --stop-after 53
+python scripts/train.py --config configs/state-segment_reset_2d-30000.json --data DATA/train_broad.jsonl --condition state --output runs/example-graph --device cuda --seed 88014 --resume --stop-after 300
+```
+
+The graph option requires CUDA, BF16, zero dropout and `segment_reset_2d`; it captures only the first batch shape per invocation. `graph_execution.json` records requested and effective mode, previous checkpoint mode, capture time and batch counts. `--batching legacy` bypasses the cache entirely; with cached CPU placement, `--cache-cpu-gather legacy` or `batched` selects the older per-row or current batched gather independently. The gather switch is inactive for CUDA-padded storage. `batching.json` and checkpoints record the relevant gather choice. Source fingerprints must match for resume; use a new run directory after changing source.
