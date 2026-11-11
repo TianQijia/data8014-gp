@@ -39,25 +39,20 @@ def main():
         init.append(seconds)
     order = list(range(len(records)))
     random.Random(88014).shuffle(order)
-    epoch_times, batch_times = [], []
+    batch_times = []
     for repeat in range(4):
-        epoch, elapsed = measure(lambda: cache._prepare_epoch(order, 128) if args.optimized else None)
         def batches():
             for n in range(100):
                 offset = (n * 128) % (len(order) // 128 * 128)
-                if args.optimized:
-                    cache._epoch_batch(epoch, offset, 128)
-                else:
-                    cache.batch(order[offset:offset + 128])
+                ids = order[offset:offset + 128]
+                cache.batch(ids)
         _, batch_seconds = measure(batches)
         if repeat:  # Fixed 100-batch burn-in followed by three timed repetitions.
-            epoch_times.append(elapsed)
             batch_times.append(batch_seconds)
     print(json.dumps({"placement": args.placement, "optimized": args.optimized,
                       "rows": len(order), "batch_size": 128, "cache_bytes": cache.storage_bytes,
-                      "init_seconds": init, "epoch_prepare_seconds": epoch_times,
-                      "batch_100_seconds": batch_times, "warmup_batches": 100,
-                      "epoch_index_bytes": len(order) * 8 if args.optimized else 0}))
+                      "init_seconds": init,
+                      "batch_100_seconds": batch_times, "warmup_batches": 100}))
 
 
 if __name__ == "__main__":

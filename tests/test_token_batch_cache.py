@@ -50,16 +50,6 @@ def test_generic_rows_match_reference_and_preserve_rng(device, placement):
             assert value.dtype == torch.long and value.is_contiguous()
             assert value.storage_offset() == 0 and value.stride() == reference_value.stride()
             assert torch.equal(value.cpu(), reference_value)
-    # Resume at the second batch, then the short tail of the same epoch.
-    order, size = [4, 0, 3, 2, 1], 2
-    prepared = cache._prepare_epoch(order, size)
-    for offset in (2, 4):
-        expected = reference(order[offset:offset + size])
-        actual = cache._epoch_batch(prepared, offset, size)
-        assert actual[-1] == expected[-1]
-        for value, reference_value in zip(actual[:3], expected[:3]):
-            assert value.stride() == reference_value.stride()
-            assert torch.equal(value.cpu(), reference_value)
     assert random.getstate() == python_rng
     after_numpy = np.random.get_state()
     assert numpy_rng[0] == after_numpy[0] and np.array_equal(numpy_rng[1], after_numpy[1])

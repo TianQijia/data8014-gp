@@ -199,7 +199,6 @@ def train(args):
                         "resumed": args.resume, "at": utc_now()})
             order = list(range(len(records)))
             random.Random(cfg["seed"] + epoch).shuffle(order)
-            cached_epoch = batches._prepare_epoch(order, cfg["batch_size"]) if batches is not None else None
             model.train()
             with tqdm(total=cfg["max_steps"], initial=step, desc=args.condition, unit="step", file=sys.stdout, mininterval=1) as progress:
                 while step < cfg["max_steps"]:
@@ -210,9 +209,8 @@ def train(args):
                         offset = 0
                         order = list(range(len(records)))
                         random.Random(cfg["seed"] + epoch).shuffle(order)
-                        cached_epoch = batches._prepare_epoch(order, cfg["batch_size"]) if batches is not None else None
                     ids = order[offset:offset + cfg["batch_size"]]
-                    inputs, labels, segments, count = (batches._epoch_batch(cached_epoch, offset, cfg["batch_size"]) if batches is not None
+                    inputs, labels, segments, count = (batches.batch(ids) if batches is not None
                                                        else collate([records[i] for i in ids], args.condition, device))
                     optimizer.zero_grad(set_to_none=True)
                     context = torch.autocast("cuda", dtype=torch.bfloat16) if cfg["precision"] == "bfloat16" else nullcontext()
