@@ -188,11 +188,14 @@ def train(args):
             cpu_budget = args.cache_cpu_budget_mib * 1024 * 1024
             cuda_budget = args.cache_cuda_budget_mib * 1024 * 1024
             batches = (EncodedBatchCache(records, args.condition, device, placement=args.cache_placement,
-                                         cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget)
+                                         cpu_budget_bytes=cpu_budget, cuda_budget_bytes=cuda_budget,
+                                         cpu_gather=getattr(args, "cache_cpu_gather", "batched"))
                        if args.batching == "cached" else None)
             atomic_json(output / "batching.json", {"backend": args.batching,
                         "cache_bytes": batches.storage_bytes if batches is not None else 0,
                         "requested_placement": args.cache_placement,
+                        "requested_cpu_gather": getattr(args, "cache_cpu_gather", "batched"),
+                        "effective_cpu_gather": batches.effective_cpu_gather if batches is not None else "not-used",
                         "effective_placement": batches.effective_placement if batches is not None else "legacy",
                         "cpu_budget_bytes": cpu_budget, "cuda_budget_bytes": cuda_budget,
                         "padded_bytes": batches.padded_bytes if batches is not None else 0,
@@ -264,6 +267,8 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--batching", choices=("legacy", "cached"), default="cached",
                         help="Cached integer tensors preserve legacy batch order, width, strides and token counts")
+    parser.add_argument("--cache-cpu-gather", choices=("legacy", "batched"), default="batched",
+                        help="CPU-packed row gathering implementation; ignored for CUDA-padded caches")
     parser.add_argument("--cache-placement", choices=("auto", "cpu", "cuda"), default="auto",
                         help="auto uses a padded CUDA cache within budget, otherwise a packed CPU cache")
     parser.add_argument("--cache-cpu-budget-mib", type=int, default=DEFAULT_CPU_CACHE_BYTES // (1024 * 1024),

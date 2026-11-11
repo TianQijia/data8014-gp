@@ -29,18 +29,20 @@ def reference(indices):
     return (*output, sum(ROWS[index][3] for index in indices))
 
 
+@pytest.mark.parametrize("cpu_gather", ["legacy", "batched"])
 @pytest.mark.parametrize("device,placement", [("cpu", "cpu"), ("cpu", "auto"),
     pytest.param("cuda", "cpu", marks=pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA unavailable")),
     pytest.param("cuda", "auto", marks=pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA unavailable")),
     pytest.param("cuda", "cuda", marks=pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA unavailable"))])
-def test_generic_rows_match_reference_and_preserve_rng(device, placement):
+def test_generic_rows_match_reference_and_preserve_rng(device, placement, cpu_gather):
     torch.manual_seed(765)
     if device == "cuda":
         torch.cuda.manual_seed_all(765)
     python_rng, numpy_rng = random.getstate(), np.random.get_state()
     torch_rng = torch.get_rng_state().clone()
     cuda_rng = torch.cuda.get_rng_state_all() if device == "cuda" else None
-    cache = TokenBatchCache(ROWS, device, pad_values=PADS, placement=placement)
+    cache = TokenBatchCache(ROWS, device, pad_values=PADS, placement=placement, cpu_gather=cpu_gather)
+    assert cache.effective_cpu_gather == ("not-used" if cache.effective_placement == "cuda-padded" else cpu_gather)
     assert cache.effective_placement == ("cuda-padded" if device == "cuda" and placement != "cpu" else "cpu-packed")
     for indices in SELECTIONS:
         expected, actual = reference(indices), cache.batch(indices)

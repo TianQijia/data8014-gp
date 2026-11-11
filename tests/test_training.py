@@ -160,3 +160,27 @@ def test_rejects_non_training_or_mixed_splits(tmp_path, splits):
                             cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 1 and "single train_broad or train_narrow split" in result.stderr
     assert not output.exists()
+
+
+def test_cpu_gather_switch_resume_exactly(tmp_path):
+    data = tmp_path / "train.jsonl"
+    data.write_text("\n".join(json.dumps(record("R" if i % 2 else "RC")) for i in range(19)) + "\n", encoding="utf-8")
+    write_manifest(data)
+    base = [sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
+            "--data", str(data), "--condition", "state", "--cache-placement", "cpu"]
+    reference, resumed = tmp_path / "reference", tmp_path / "resumed"
+    def run(folder, *args):
+        proc = subprocess.run(base + ["--output", str(folder), *args], cwd=ROOT, capture_output=True, text=True)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+    run(reference, "--cache-cpu-gather", "batched")
+    run(resumed, "--cache-cpu-gather", "legacy", "--stop-after", "3")
+    assert json.loads((resumed / "batching.json").read_text())["effective_cpu_gather"] == "legacy"
+    run(resumed, "--resume", "--cache-cpu-gather", "batched")
+    assert json.loads((resumed / "batching.json").read_text())["effective_cpu_gather"] == "batched"
+    a, b = (torch.load(folder / "last.pt", weights_only=False) for folder in (reference, resumed))
+    for key in ("model", "optimizer", "step", "epoch", "offset", "tokens", "torch_rng", "python_rng"):
+        assert_nested_equal(a[key], b[key])
+    def losses(folder):
+        return [(x["step"], x["loss"], x["answer_loss"], x["auxiliary_loss"]) for x in
+                map(json.loads, (folder / "metrics.jsonl").read_text().splitlines())]
+    assert losses(reference) == losses(resumed)

@@ -63,7 +63,13 @@ Use `--cache-placement cpu` or `cuda` to select a path explicitly, and adjust
 Insufficient cache capacity fails clearly; `batching.json` records the requested
 and effective placement, budgets and tensor bytes. These budgets cover cache
 tensor payloads (and CUDA staging), not Python objects, batch temporaries,
-model state, activations or allocator overhead.
+model state, activations or allocator overhead. For a CPU-packed cache,
+`--cache-cpu-gather batched` (the default) selects the current batched gather;
+`--cache-cpu-gather legacy` restores the earlier per-row gather. This switch is
+independent of `--batching legacy`, which bypasses the cache entirely, and has
+no effect on a CUDA-padded cache. `batching.json` records requested and
+effective CPU gather, including when it is not used. Gather choices may change
+on resume while retaining the original data and source checks.
 
 `data8014.token_batching.TokenBatchCache` also accepts pre-encoded per-row
 integer inputs, labels, token-level loss regions and explicit token counts;

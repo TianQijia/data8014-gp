@@ -33,7 +33,10 @@ class TokenBatchCache:
 
     def __init__(self, rows, device="cpu", *, pad_values=(0, 0, 0), placement="auto",
                  cpu_budget_bytes=DEFAULT_CPU_CACHE_BYTES,
-                 cuda_budget_bytes=DEFAULT_CUDA_CACHE_BYTES):
+                 cuda_budget_bytes=DEFAULT_CUDA_CACHE_BYTES, cpu_gather="batched"):
+        if cpu_gather not in ("legacy", "batched"):
+            raise ValueError("CPU gather must be legacy or batched")
+        self.requested_cpu_gather = cpu_gather
         self.device = torch.device(device)
         if self.device.type not in ("cpu", "cuda"):
             raise ValueError("TokenBatchCache supports CPU and CUDA target devices")
@@ -77,6 +80,7 @@ class TokenBatchCache:
             raise ValueError("CUDA padded cache exceeds its CUDA or CPU staging byte budget")
         use_cuda = placement == "cuda" or (placement == "auto" and can_stage_cuda)
         self.effective_placement = "cuda-padded" if use_cuda else "cpu-packed"
+        self.effective_cpu_gather = "not-used" if use_cuda else cpu_gather
         if not use_cuda and self.packed_bytes > cpu_budget_bytes:
             raise ValueError("CPU packed cache exceeds its CPU byte budget")
 
@@ -108,6 +112,14 @@ class TokenBatchCache:
             selection = torch.tensor(indices, dtype=torch.long, device=self.device)
             # Slice before gathering so singleton batches retain legacy strides.
             values = tuple(t[:, :width].index_select(0, selection) for t in self.tensors)
+        elif self.requested_cpu_gather == "legacy":
+            values = tuple(torch.full((len(indices), width), value, dtype=torch.long)
+                           for value in self.pad_values)
+            for batch_index, row_index in enumerate(indices):
+                start, end = self.offsets[row_index:row_index + 2]
+                for output, source in zip(values, self.tensors):
+                    output[batch_index, :end - start] = source[start:end]
+            values = tuple(value.to(self.device) for value in values)
         else:
             cpu = self.tensors[0].device
             lengths = torch.tensor([self.widths[i] for i in indices], dtype=torch.long, device=cpu)
