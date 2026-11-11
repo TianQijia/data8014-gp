@@ -13,3 +13,15 @@ python submissions/figures/corrected-mixture-20261112/render.py --accepted <acce
 ```
 
 The script validates the complete three-seed matrices, emits seed and summary tables plus the per-dose token budget, and exports editable-text SVG/PDF and 600 dpi PNG/LZW-compressed TIFF. A provenance file records input and output hashes. Output and visual QA must be performed on the actual accepted results before publication; no provisional figure is generated from fabricated or incomplete data.
+
+## Completed exports
+
+All 33 new models and four raw archives passed acceptance. At the 1:1 endpoint (50% of rows), held-out EM is 95.628 ± 3.498% across three model seeds; historical TC is 17.782 ± 6.103%, and broad is 98.716 ± 2.061%. The curve remains nonmonotonic, including a valid 40%/seed104 model with only 3.25762% held-out EM. No low-scoring seed was removed or retrained.
+
+[PNG](exports/corrected-mixture.png) · [PDF](exports/corrected-mixture.pdf) · [SVG](exports/corrected-mixture.svg) · [600-dpi TIFF](exports/corrected-mixture.tiff) · [中英文图注](exports/captions.md)
+
+[逐种子数据](exports/seed-values.csv) · [均值、样本SD及范围](exports/summary.md) · [逐seed配对差值](exports/paired-deltas.csv) · [配对差值汇总](exports/paired-deltas-summary.csv) · [各比例训练预算](exports/training-dose-tokens.csv) · [来源与导出SHA](exports/provenance.json)
+
+The [public result package](../../experiments/results/research-cluster/corrected-mixture-20261112/README.md) includes a metadata-redacted input ledger and an exercised regeneration command. It preserves all numerical values; the existing figure provenance identifies the private original ledger. [Distribution figures](../corrected-mixture-distributions-20261112/README.md) explain the differences between corrected, historical TC and broad training data.
+
+The verified plotting environment used Python 3.11.9, Matplotlib 3.9.2, Pillow 10.2.0 and PyMuPDF 1.27.2.3.

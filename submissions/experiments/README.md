@@ -10,6 +10,7 @@
 | 云端 P0/P1 pilot、学习曲线、F0 九格、Posthoc A/B | [云端结果 README](results/cloud/README.md) |
 | GPU、运行恢复、评估口径、AOSS/SSH 踩坑与复用方法 | **[独立经验 README](experience/README.md)** |
 | Direct、State、Filler 同图及新增 State seed、源文件与图注 | [三条件种子对照图资产](../figures/state-seed-sensitivity/README.md) |
+| 各 late-C 比例的训练分布、与 broad 的差异及完整三seed性能曲线 | [修正混合结果](results/research-cluster/corrected-mixture-20261112/README.md)、[分布图](../figures/corrected-mixture-distributions-20261112/README.md) |
 | 从 seed 101 起的持续实验与后台同步 | [持续批次协议及入口](../../docs/project-records/state-seed-stream-20261109.md) |
 | 权重、原始预测/日志、再生源码及校验 | [大文件与下载](assets/README.md)、[机器可读清单](assets/manifest.json) |
 | 核对本地归档与下载件的 SHA、链接和汇总 | [归档核验工具](tools/README.md) |

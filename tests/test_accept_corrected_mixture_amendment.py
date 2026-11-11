@@ -10,6 +10,16 @@ sys.path.insert(0, str(TOOLS))
 from accept_corrected_mixture_amendment import GLOBAL_SHA, validate_mapping
 
 
+def test_target_plan_resolves_from_amendment_and_rejects_other_paths(tmp_path):
+    from accept_corrected_mixture_amendment import target_plan_path
+    amendment = tmp_path / 'overflow' / 'amendment.json'
+    target = {'root_id': 'research20-overflow25', 'local_plan_path': 'research20-overflow25/control/plan.json'}
+    assert target_plan_path(amendment, target) == amendment.parent / target['local_plan_path']
+    for name in ('../batch/control/plan.json', '/absolute/plan.json', 'research20/control/plan.json'):
+        with pytest.raises(ValueError): target_plan_path(amendment, dict(target, local_plan_path=name))
+    with pytest.raises(ValueError): target_plan_path(amendment, dict(target, root_id='research20'))
+
+
 def fixtures():
     # Build distinct canonical jobs with the same real plan contract.
     from prepare_corrected_mixture_batch import BASE, COMMIT, OLD_PLAN_SHA, OLD_SHA, RUNTIME, SOURCE, expected_jobs

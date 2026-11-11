@@ -13,6 +13,15 @@ RESUME_SHA = 'f9adceb413a79852a5a0ed61f74dc18376c0700536fbc1ad5291d285bcb6c8f9'
 SELECTION = 'never-launched jobs plus at most one explicitly pinned interrupted checkpoint; resource availability'
 
 
+def target_plan_path(amendment_path, target):
+    import accept_corrected_mixture_batch as base
+    path = target['local_plan_path']
+    base.relative_path(path)
+    if target.get('root_id') != 'research20-overflow25' or path != 'research20-overflow25/control/plan.json':
+        raise ValueError('Target local plan path differs')
+    return amendment_path.parent / path
+
+
 def _unique_list(value, label):
     if not isinstance(value, list) or any(not isinstance(x, str) for x in value) or len(set(value)) != len(value):
         raise ValueError(label + ' must be a list of distinct job names')
@@ -282,8 +291,7 @@ def accept(global_path, global_sha, amendment_path, amendment_sha, deployment_pa
         raise ValueError('Deployment identity differs')
     hosts = global_plan['partitions']; target = amendment['target']; donor = amendment['donor']
     paths = {h: global_path.parent / h / 'control/plan.json' for h in hosts}
-    base.relative_path(target['local_plan_path'])
-    paths['research20-overflow25'] = global_path.parent / target['local_plan_path']
+    paths['research20-overflow25'] = target_plan_path(amendment_path, target)
     pins = {h: e['plan_sha256'] for h, e in hosts.items()}; pins['research20-overflow25'] = target['plan_sha256']
     plans = {}
     for root_id, path in paths.items():

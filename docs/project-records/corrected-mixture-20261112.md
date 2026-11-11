@@ -17,7 +17,7 @@ python submissions/experiments/tools/build_corrected_mixture.py --config configs
 python -m pytest -q tests/test_corrected_mixture.py
 ```
 
-The generator refuses an existing output directory. A failed generation may leave a partial directory; inspect and choose a new path before retrying. No GPU training or evaluation is performed by this generator. This record describes the preparation and does not claim completed runs or results.
+The generator refuses an existing output directory. A failed generation may leave a partial directory; inspect and choose a new path before retrying. The generator performs no GPU training or evaluation. Later deployment and acceptance are recorded separately below.
 
 ## Distribution census and pre-training verification
 
@@ -50,3 +50,38 @@ The only interrupted-checkpoint admission is `corrected-late-0082-state-103`, SH
 The target uses the already verified research20 RTX 3090 environment. The driver changes from 580.126.20 to 550.54.15 at this continuation boundary; this is recorded as an execution change and is not a claim of bitwise continuation equivalence across drivers. Selection depends only on resource availability and execution state, never model scores. Dedicated amendment acceptance and four-root archives retain the original strict path and explicitly verify the transfer fence, immutable snapshots, resumed invocation, full final budgets and unique 33-job union.
 
 Before application, 26 focused local tests passed and one Linux-only local test was skipped; five additional isolated Linux tests exercised actual `/proc` and `flock` behavior without using live experiment locks or GPUs. Independent review covered the deterministic controller transformation and the fail-closed source guards. Migration source SHA-256 is `d8ca418f7c1da75ca8a3a1c56d645c93577053a993ec4111e72f41297826e88c`; amended acceptance is `ebd4ee1c5a9b552639ac900ca0dcff5be813b27c2aa5f28cf7450cddfde47f67`; amended archive is `6827474d083b4116581e23b6bf6d35e2c65aa6850a9a6bf2a6582280f469ddbb`. This section records the reviewed amendment, not a claim that migration or model acceptance has already succeeded.
+
+## Completed execution, acceptance and results
+
+All 33 new canonical jobs completed. The executed transfer retained one completed model on research25 and moved twelve never-started jobs plus the one specified checkpoint continuation to the new research20 root. The original donor exited naturally under its permanent transfer STOP; no active training was killed and no completed model was retrained. Retirement receipt SHA-256 is `1070608d66bce28cde57eb7ea4bdb9897163a6e156c89a6702eb1be9666866b3`; amendment SHA-256 is `f779832c5a3579f33ea0770a42c00125c748cc0a56399a2521955474a704bca7`; target plan SHA-256 is `df5ccab903b154b8c0083af9745ee8868ebb92fb32e4b6c6882c35b5ec70f2f0`. The target started at 2026-11-12 02:08:43 Asia/Shanghai. Its R job first ran as attempt 2 with `--resume`, advanced beyond step 16,925 and reached step 30,000. The original metrics prefix is intact and the final 3,000 metric records contain no reset or duplicate steps. Final execution ownership is 14 original research10 jobs, five original research20 jobs, one retained research25 job and thirteen research20 overflow jobs.
+
+The amended accept/archive tools corrected their target-plan lookup to resolve the path relative to the amendment directory; original plans still resolve relative to the original global-plan directory. No scientific guard or input was changed. Final acceptance source SHA-256 is `f12cbbb615c684aebdc6d09e9d9c922a35b8c55779cd54269253647e9fd43534`; final archive source is `cde36cf5b53d5afbd907aaa10ac00d6095e99ec092e073e70bc8ca1a28298d00`. Accepted private ledger SHA-256 is `eb3306b9a9e6420985ca5fa27fc1d261b0bcb0e39451f34d11d5190b0b0d7575`. Independent checks loaded every final checkpoint: 829,696 finite model parameters, 54 finite AdamW states at step 30,000, complete RNG, epoch 468/offset 6,144, and matching seed/config/source/data/manifest/token budgets. All 1,824,768 regular saved predictions were rescored from generated tokens and EOS; probe identities, original weights and the 15,521-row eligible subset were checked separately. These are saved-output and artifact checks, not a rerun of all model generations or complete training reproduction.
+
+Four complete raw archives preserve 320, 201, 328 and 148 source files respectively, for 997 files plus four internal archive indexes. Their aggregate manifest SHA-256 is `bfec6d21f073c7f0e54532cfc0ec3495a2d044b6a582f0e7f20d51278166852f`. Actual archive bytes, every member hash and all accepted checkpoint/result/prediction/probe bindings passed. The [public result package](../../submissions/experiments/results/research-cluster/corrected-mixture-20261112/README.md) records original and metadata-redacted ledger hashes separately; numerical values and the embedded historical reference are unchanged. Raw checkpoints, per-example traces and full archive indexes remain private and were not uploaded as new Release assets.
+
+The table reports corrected-model held-out answer EM in percent, with sample SD and range across model seeds 102/103/104. Zero-dose models are reused, not newly trained. All twelve doses are retained.
+
+| Actual late-C rows (%) | Mean ± sample SD (%) | Three-seed range (%) |
+| ---: | ---: | ---: |
+| 0.0000 | 0.082 ± 0.106 | 0.000–0.201 |
+| 0.5005 | 41.284 ± 36.159 | 0.307–68.713 |
+| 1.0010 | 73.679 ± 20.498 | 55.996–96.146 |
+| 2.0020 | 45.840 ± 39.423 | 11.712–88.993 |
+| 5.0049 | 97.005 ± 4.901 | 91.347–99.947 |
+| 9.9976 | 87.521 ± 21.546 | 62.642–99.978 |
+| 16.5894 | 87.336 ± 21.812 | 62.150–99.946 |
+| 19.9951 | 83.944 ± 24.178 | 56.128–99.920 |
+| 25.0000 | 87.854 ± 18.831 | 66.158–99.955 |
+| 33.3374 | 89.384 ± 13.517 | 74.063–99.625 |
+| 40.0024 | 66.004 ± 54.401 | 3.258–99.948 |
+| 50.0000 | 95.628 ± 3.498 | 91.767–98.586 |
+
+The 1:1 endpoint means 4,096 late rows and 4,096 narrow rows, hence an actual late-row fraction of 50%. Its paired held-out difference from historical TC is +77.8457 ± 8.1657 pp (range +73.0975 to +87.2745); its difference from broad is −3.0884 ± 1.5917 pp (range −4.5718 to −1.4070). Broad's held-out mean is 98.716 ± 2.061%. At the prespecified broad late-row count 1,359, the corrected mean is 87.336 ± 21.812%, with paired historical-TC improvement +57.2012 pp. These are descriptive three-seed comparisons; they are not independent example-level repetitions or a significance claim.
+
+The curve is not monotonic, and coverage did not eliminate seed sensitivity. At 40%, seed104 has seen 99.9827%, held-out 3.25762% and fresh 3.51804%; all saved outputs have valid format. Independent rescoring reproduced this low held-out accuracy, so the model remains in the analysis. Its gold-prefix C probe is dominated by `other` (96.3442%), rather than wrong C(s0) (2.0821%). More generally, near-zero wrong C(s0) does not imply correct execution or independence from earlier context. The two requested curves do not form a simple mirror relationship. Because C frequency and program length also vary, these results do not isolate a pure context effect, prove an internal circuit, or replace the fixed F0 State/Direct/Filler conclusion.
+
+The [performance figure, paired tables and bilingual caption](../../submissions/figures/corrected-mixture-20261112/README.md) were generated from the complete accepted ledger. All 75 displayed rows, 125 summaries, 144 per-seed paired differences, 48 paired summaries and twelve token-budget rows independently match the source. There are 72 unique historical/current checkpoints because the three p0 models appear on both curves. The renderer is SHA-256 `4bbb7b0c3042070cc57098e5c7f6b328b73e9727aab93d7bd466f0ca1dcd57eb`. English and Chinese captions distinguish full-panel weighted answer EM from probe weights renormalized on eligible rows. PNG and Python-rendered PDF were visually checked; editable SVG/PDF text, embedded fonts and 600-dpi LZW TIFF passed QA. Plot layout changes did not alter results.
+
+Two preparation/transport issues were resolved without modifying models: streamed monitoring JSON was truncated, so later snapshots use direct SCP into unique timestamped files; an uppercase hex digest was rejected at the archive input guard, and the verified lowercase spelling passed before any archive operation began. The final Linux harness skips cleanly on Windows and no longer changes pytest's argv; isolated Linux tests still passed. The whole local suite collected 815 tests without errors; this is a collection check, not a claim that all 815 tests were executed. No additional Argon API call, scientific seed, branch switch or merge was performed.
+
+Final verification: 29 focused tests passed and two tests were skipped on Windows; five isolated Linux guard tests passed. Regenerating from the public accepted ledger produced byte-identical copies of all five CSVs, summary.md and captions.md, and an RGB-identical PNG. The verification report SHA-256 is `4cc27cff2460ffe333b4ef605f91c1f032755c253ee1c97681f25d0bb86b1289`.

@@ -1,0 +1,20 @@
+{
+  "matrix_rows_verified": 75,
+  "private_accepted_sha256": "eb3306b9a9e6420985ca5fa27fc1d261b0bcb0e39451f34d11d5190b0b0d7575",
+  "private_raw_manifest_sha256": "bfec6d21f073c7f0e54532cfc0ec3495a2d044b6a582f0e7f20d51278166852f",
+  "public_accepted_sha256": "b2c6e6b1d86f72aa0d127d0ada641ecca8a6d59e5080caa398c807759a2a8288",
+  "removed_field_paths": [
+    "execution_provenance.research10.remote_root",
+    "execution_provenance.research20.remote_root",
+    "execution_provenance.research25.remote_root",
+    "execution_provenance.research20-overflow25.remote_root",
+    "results[1].preemptions[0].gpu_uuid",
+    "results[14].preemptions[0].gpu_uuid",
+    "results[18].preemptions[0].gpu_uuid",
+    "results[20].preemptions[0].gpu_uuid",
+    "results[28].preemptions[0].gpu_uuid"
+  ],
+  "schema": "corrected-mixture-publication-v1",
+  "values_unchanged": true,
+  "verification": "Complete source object equality after removal of listed fields, and exact equality of renderer matrix and summaries."
+}

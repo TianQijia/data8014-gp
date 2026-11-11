@@ -22,8 +22,7 @@ def archive_all(global_path, global_sha, amendment_path, amendment_sha, deployme
     glob = json.loads(global_path.read_bytes()); amendment = json.loads(amendment_path.read_bytes())
     accepted = json.loads(accepted_path.read_bytes()); deployment = json.loads(deployment_path.read_bytes())['hosts']['research25']
     hosts = glob['partitions']; target = amendment['target']; donor = amendment['donor']
-    base.relative_path(target['local_plan_path'])
-    paths = {h: global_path.parent/h/'control/plan.json' for h in hosts}; paths['research20-overflow25'] = global_path.parent/target['local_plan_path']
+    paths = {h: global_path.parent/h/'control/plan.json' for h in hosts}; paths['research20-overflow25'] = amended.target_plan_path(amendment_path, target)
     pins = {h: e['plan_sha256'] for h, e in hosts.items()}; pins['research20-overflow25'] = target['plan_sha256']
     plans = {}
     for root_id, path in paths.items():
