@@ -43,6 +43,18 @@ From the repository root, generate pilot data and run a short CPU check:
 .venv/Scripts/python.exe scripts/evaluate.py --checkpoint runs/smoke-state/last.pt --data data/pilot/validation_seen.jsonl --output runs/smoke-state/validation --device cpu --batch-size 64
 ```
 
+Evaluation defaults to batch 128. On CUDA, `learned_absolute` and
+`segment_reset_2d` decoders automatically use KV caching and CUDA Graph replay.
+CPU and other position encodings default to full-prefix decoding. Use
+`--no-cuda-graph` for eager KV or `--no-kv-cache` for full-prefix decoding;
+`--batch-size` is independent. Graph replay captures at most four batch shapes
+and bounds fixed KV payloads to 128 MiB, with eager KV fallback beyond that
+budget or for unsupported precision. Graph pools and activations are additional.
+`metrics.json` records the selected generation method and backend details.
+Attention shapes can affect predictions, so verify output for the model and device
+before a formal comparison. Pilot and formal protocols require explicit
+`--batch-size 64 --no-kv-cache --no-cuda-graph` on this evaluator version.
+
 The generator verifies the manifest and file hashes if the output already
 exists; use a new dataset directory when changing the generator. The trainer
 requires a new run directory; use a different output path

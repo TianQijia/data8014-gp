@@ -159,7 +159,8 @@ def summarize(predictions: list[dict[str, Any]]) -> dict[str, Any]:
 def greedy_predictions(
     model: Any, records: list[dict[str, Any]], condition: str, *,
     device: Any = "cpu", batch_size: int = 64, max_seq_len: int = 128,
-    extra_tokens: int = 4, progress: bool = True,
+    extra_tokens: int = 4, progress: bool = True, kv_cache: bool = False, cuda_graph: bool = False,
+    generation_stats: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Generate without gold tokens, grouping equal prompt and output lengths."""
     import torch
@@ -181,18 +182,32 @@ def greedy_predictions(
         groups[(len(prompt), limit)].append((index, record, prompt))
     results: list[dict[str, Any] | None] = [None] * len(records)
     allowed = {i for i, token in enumerate(VOCAB) if token in tuple("abcd|#")}
+    if cuda_graph and not kv_cache:
+        raise ValueError("CUDA Graph requires KV cache")
+    if cuda_graph:
+        from .graph_inference import GraphGreedyKVCache
+        generator = GraphGreedyKVCache(model)
+    elif kv_cache:
+        from .cached_inference import GreedyKVCache
+        generator = GreedyKVCache(model)
+    else:
+        generator = model
+    if cuda_graph:
+        generator.acquire()
     was_training = model.training
-    model.eval()
     try:
+        model.eval()
         with torch.inference_mode(), tqdm(total=len(records), desc="evaluate", disable=not progress) as bar:
             for (_, limit), rows in sorted(groups.items()):
                 for offset in range(0, len(rows), batch_size):
                     batch = rows[offset:offset + batch_size]
+                    if kv_cache or cuda_graph:
+                        generator.reset()
                     tokens = torch.tensor([row[2] for row in batch], dtype=torch.long, device=device)
                     generated: list[list[int]] = [[] for _ in batch]
                     finished = [False] * len(batch)
                     for _ in range(limit):
-                        next_ids = model(tokens)[:, -1].argmax(dim=-1).tolist()
+                        next_ids = generator(tokens)[:, -1].argmax(dim=-1).tolist()
                         appended = []
                         for i, token in enumerate(next_ids):
                             if finished[i]:
@@ -216,7 +231,22 @@ def greedy_predictions(
                         }
                     bar.update(len(batch))
     finally:
-        model.train(was_training)
+        try:
+            model.train(was_training)
+        finally:
+            if cuda_graph:
+                generator.close()
+            if generation_stats is not None:
+                captures = generator.captures if cuda_graph else 0
+                fallbacks = generator.fallback_batches if cuda_graph else 0
+                effective = ("mixed" if captures and fallbacks else "cuda_graph" if captures else
+                             "eager_kv" if kv_cache else "full_prefix")
+                generation_stats.update({"requested": "cuda_graph" if cuda_graph else "eager_kv" if kv_cache else "full_prefix",
+                                         "effective": effective, "graph_captures": captures,
+                                         "graph_replays": generator.replays if cuda_graph else 0,
+                                         "eager_fallback_batches": fallbacks,
+                                         "fallback_precision_batches": generator.fallback_precision_batches if cuda_graph else 0,
+                                         "fallback_budget_batches": generator.fallback_budget_batches if cuda_graph else 0})
     return [row for row in results if row is not None]
 
 
@@ -238,9 +268,31 @@ def _atomic_json(path: Path, value: Any) -> None:
     temporary.replace(path)
 
 
+def _resolve_inference_options(model, device, kv_cache, cuda_graph):
+    """Choose high-level defaults without changing direct greedy callers."""
+    import torch
+    from .model import Decoder
+
+    eligible = (isinstance(model, Decoder) and torch.device(device).type == "cuda"
+                and model.position_encoding in ("learned_absolute", "segment_reset_2d"))
+    use_kv = eligible if kv_cache is None else kv_cache
+    use_graph = (eligible and use_kv) if cuda_graph is None else cuda_graph
+    if use_graph and not use_kv:
+        raise ValueError("CUDA Graph requires KV cache")
+    if eligible:
+        reason = None
+    elif torch.device(device).type != "cuda":
+        reason = "non_cuda_device"
+    elif not isinstance(model, Decoder):
+        reason = "unsupported_model"
+    else:
+        reason = "unsupported_position_encoding"
+    return use_kv, use_graph, reason
+
+
 def evaluate_checkpoint(
     checkpoint_path: Path, data_path: Path, output: Path, *,
-    device: str = "auto", batch_size: int = 64,
+    device: str = "auto", batch_size: int = 128, kv_cache: bool | None = None, cuda_graph: bool | None = None,
 ) -> dict[str, Any]:
     import torch
     from .formatting import VOCAB
@@ -279,13 +331,18 @@ def evaluate_checkpoint(
     torch.set_num_threads(checkpoint["config"].get("training", {}).get("threads", 2))
     model = Decoder(config).to(device)
     model.load_state_dict(checkpoint["model"], strict=True)
+    requested_kv, requested_graph = kv_cache, cuda_graph
+    kv_cache, cuda_graph, auto_reason = _resolve_inference_options(model, device, kv_cache, cuda_graph)
     output.mkdir(parents=True, exist_ok=False)
+    generation_stats = {}
     started = datetime.now(timezone.utc).isoformat()
     try:
         predictions = greedy_predictions(
             model, records, condition, device=device, batch_size=batch_size,
-            max_seq_len=config.get("max_seq_len", 128),
+            max_seq_len=config.get("max_seq_len", 128), kv_cache=kv_cache, cuda_graph=cuda_graph, generation_stats=generation_stats,
         )
+        generation_stats["selection"] = {"kv_cache": requested_kv, "cuda_graph": requested_graph,
+                                         "auto_fallback_reason": auto_reason if requested_kv is None or requested_graph is None else None}
         temporary = output / "predictions.jsonl.tmp"
         with temporary.open("x", encoding="utf-8", newline="\n") as handle:
             for row in predictions:
@@ -324,7 +381,8 @@ def evaluate_checkpoint(
             "source_sha256": source["source_sha256"], "source_files": source["source_files"],
             "python_version": platform.python_version(), "torch_version": torch.__version__,
             "device": device, "batch_size": batch_size,
-            "generation": {"method": "greedy", "extra_tokens": 4},
+            "generation": {"method": ("greedy_kv_cache_graph" if cuda_graph else "greedy_kv_cache" if kv_cache else "greedy"), "extra_tokens": 4},
+            "inference_backend": generation_stats,
             "metrics": summarize(predictions),
             "scope": "Point estimates only; paired bootstrap and seed comparisons are separate analyses.",
         }
@@ -345,12 +403,16 @@ def main() -> None:
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", default="auto", choices=("auto", "cpu", "cuda"))
-    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--kv-cache", action=argparse.BooleanOptionalAction, default=None, help="use the experimental KV cache for supported position encodings")
+    parser.add_argument("--cuda-graph", action=argparse.BooleanOptionalAction, default=None, help="use CUDA Graph replay with KV cache and eager fallback")
     args = parser.parse_args()
+    if args.cuda_graph is True and args.kv_cache is False:
+        parser.error("--cuda-graph requires --kv-cache")
     try:
         result = evaluate_checkpoint(
             args.checkpoint, args.data, args.output,
-            device=args.device, batch_size=args.batch_size,
+            device=args.device, batch_size=args.batch_size, kv_cache=args.kv_cache, cuda_graph=args.cuda_graph,
         )
     except Exception as error:
         print(f"EVALUATION FAILED: {type(error).__name__}: {error}", file=sys.stderr, flush=True)

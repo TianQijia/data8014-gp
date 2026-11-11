@@ -236,3 +236,10 @@ def test_cpu_worker_pause_resume_and_completed_run_is_not_overwritten(tmp_path):
     assert "MILESTONE_COMPLETE step=6" in retried.stdout and "PHASE pause" not in retried.stdout
     assert hashlib.sha256((final_run / "last.pt").read_bytes()).hexdigest() == saved_hash
     assert set(json.loads(marker.read_text())["evaluations"]) == {"train_broad", "validation_seen", "validation_broad"}
+
+
+def test_pilot_evaluator_flags_support_legacy_checkouts(monkeypatch):
+    monkeypatch.setattr(runner.subprocess, "check_output", lambda *a, **k: "--kv-cache | --no-kv-cache --cuda-graph | --no-cuda-graph")
+    assert runner.evaluator_protocol_flags(ROOT) == ["--no-kv-cache", "--no-cuda-graph"]
+    monkeypatch.setattr(runner.subprocess, "check_output", lambda *a, **k: "--batch-size")
+    assert runner.evaluator_protocol_flags(ROOT) == []

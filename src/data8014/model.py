@@ -107,10 +107,17 @@ class Block(nn.Module):
         bias = table[:, offset_index].permute(1, 0, 2, 3).to(dtype)
         return bias.masked_fill(future, float("-inf"))
 
-    def forward(self, x, *, axial_rotation=None, step_geometry=None):
+    def forward(self, x, *, axial_rotation=None, step_geometry=None, kv_cache=None, cache_length=None):
         batch, length, width = x.shape
         q, k, v = self.qkv(self.norm1(x)).reshape(batch, length, 3, self.heads, width // self.heads).permute(2, 0, 3, 1, 4)
-        if self.use_rotary:
+        if kv_cache is not None:
+            keys, values = kv_cache.write(k, v, cache_length)
+            mask = getattr(kv_cache, "attention_mask", None)
+            attention = F.scaled_dot_product_attention(
+                q, keys, values, attn_mask=mask,
+                is_causal=length > 1 and mask is None, dropout_p=0.0,
+            )
+        elif self.use_rotary:
             cosine, sine = self.rope_cosine[:, :, :length], self.rope_sine[:, :, :length]
             q, k = apply_rotary(q, cosine, sine), apply_rotary(k, cosine, sine)
             bias = self.relative_bias[:, self.relative_lag[:length, :length]].to(q.dtype)

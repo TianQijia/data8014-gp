@@ -52,6 +52,14 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
 
 
+def evaluator_protocol_flags(repo):
+    """Retain full-prefix pilot evaluation while supporting older checkouts."""
+    help_text = subprocess.check_output(
+        [sys.executable, str(repo / "scripts/evaluate.py"), "--help"], text=True,
+    )
+    return [flag for flag in ("--no-kv-cache", "--no-cuda-graph") if flag in help_text]
+
+
 def checkpoint(run, repo, config, data, condition, seed, device):
     # Checkpoints must come from this trusted project and approved storage.
     import torch
@@ -288,6 +296,7 @@ def worker(args):
                 "--condition", args.condition, "--output", str(run), "--device", args.device, "--seed", str(args.seed)]
         step = checkpoint(run, repo, config, data, args.condition, args.seed, args.device) if args.resume else 0
         live_sha = digest(run / "last.pt") if args.resume else None
+        protocol_flags = None
         for index, target in enumerate(milestones):
             if live_sha is not None:
                 if (checkpoint(run, repo, config, data, args.condition, args.seed, args.device) != step or
@@ -331,11 +340,13 @@ def worker(args):
             log(f"CHECKPOINT_{'FINAL' if target == maximum else 'PAUSED'} step={target} sha256={current_sha}")
             record = {"step": target, "max_steps": maximum, "checkpoint_file": snapshot.name,
                       "checkpoint_sha256": current_sha, "evaluations": {}}
+            if protocol_flags is None:
+                protocol_flags = evaluator_protocol_flags(repo)
             for label, input_path in (("validation_seen", validation), ("validation_broad", validation_broad), ("train_broad", train)):
                 evaluation = directory / f"{label}-{log_dir.name.rsplit('-', 1)[-1]}"
                 phase(f"{label}-{target}", [sys.executable, "-u", "scripts/evaluate.py", "--checkpoint", str(snapshot),
                       "--data", str(input_path), "--output", str(evaluation), "--device", args.device,
-                      "--batch-size", str(args.eval_batch_size)], repo)
+                      "--batch-size", str(args.eval_batch_size), *protocol_flags], repo)
                 metrics_path = milestone_child(evaluation, "metrics.json")
                 predictions_path = milestone_child(evaluation, "predictions.jsonl")
                 record["evaluations"][label] = {"directory": evaluation.name, "metrics_sha256": digest(metrics_path),
