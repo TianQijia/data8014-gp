@@ -108,6 +108,33 @@ Check the shared archive separately with `python submissions/experiments/tools/v
 See [CONTRIBUTING.md](CONTRIBUTING.md) for team handoff, cloud storage,
 checkpoints and resumption.
 
+## Grid state machine pilot
+
+The [grid protocol](docs/project-records/grid-state-machine-v1.md) and [local pilot record](submissions/experiments/results/local/grid-state-machine-20261112/README.md) describe the audited task and its limits. On the tested Windows CUDA environment, create a Python 3.12 environment from the repository root:
+
+```powershell
+uv venv --python 3.12 .venv-cuda
+uv pip install --python .venv-cuda/Scripts/python.exe torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+uv pip install --python .venv-cuda/Scripts/python.exe numpy==2.2.6 tqdm==4.67.1 pytest==8.4.2
+```
+
+The pilot requires a clean checkout and a new run directory:
+
+```powershell
+.venv-cuda/Scripts/python.exe scripts/generate_grid_data.py --config configs/grid-data-pilot.json --output data/grid-pilot
+.venv-cuda/Scripts/python.exe scripts/generate_grid_data.py --config configs/grid-data-pilot.json --output data/grid-pilot --verify
+.venv-cuda/Scripts/python.exe scripts/run_grid_experiment.py --config configs/grid-pilot.json --data data/grid-pilot --output runs/grid-pilot-20261112 --device cuda --run-type pilot
+```
+
+For the CPU technical smoke, using the CPU environment above:
+
+```powershell
+.venv/Scripts/python.exe scripts/generate_grid_data.py --config configs/grid-data-pilot.json --output data/grid-pilot-smoke
+.venv/Scripts/python.exe scripts/run_grid_experiment.py --config configs/grid-smoke.json --data data/grid-pilot-smoke --output runs/grid-smoke-20261112-final --device cpu --run-type smoke
+```
+
+The CPU smoke checks the workflow.
+
 ## Paired analysis
 
 After completing the three conditions for the same three seeds, evaluate each
