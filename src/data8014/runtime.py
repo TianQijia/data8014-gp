@@ -9,6 +9,7 @@ from pathlib import Path
 import platform
 import subprocess
 import sys
+import time
 import torch
 
 
@@ -24,6 +25,19 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+def _replace_with_retry(source, destination):
+    """Retry transient Windows access, sharing and lock violations only."""
+    delays = (0.01, 0.025, 0.05, 0.1, 0.2)
+    for attempt in range(len(delays) + 1):
+        try:
+            os.replace(source, destination)
+            return
+        except OSError as error:
+            if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == len(delays):
+                raise
+            time.sleep(delays[attempt])
+
+
 def atomic_json(path, value):
     path = Path(path)
     temporary = path.with_name(path.name + ".tmp")
@@ -32,7 +46,7 @@ def atomic_json(path, value):
         handle.write("\n")
         handle.flush()
         os.fsync(handle.fileno())
-    os.replace(temporary, path)
+    _replace_with_retry(temporary, path)
 
 
 def atomic_checkpoint(path, value):
@@ -42,7 +56,7 @@ def atomic_checkpoint(path, value):
         torch.save(value, handle)
         handle.flush()
         os.fsync(handle.fileno())
-    os.replace(temporary, path)
+    _replace_with_retry(temporary, path)
 
 
 @contextmanager
