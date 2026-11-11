@@ -231,6 +231,49 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual([row["format_valid"] for row in predictions], [True, True, False])
         self.assertFalse(any(row["answer_correct"] for row in predictions))
 
+    def test_generation_pads_finished_rows_and_stops_at_limit(self):
+        import torch
+        from data8014.formatting import EOS, PAD, VOCAB, prompt_ids
+
+        records = [example(id="early", input="abca"), example(id="limit", input="bcab")]
+        prefixes = [prompt_ids(record) for record in records]
+        emitted = VOCAB.index("a")
+
+        class Decoder(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.calls = []
+
+            def forward(self, ids):
+                rows = ids.tolist()
+                self.calls.append(rows)
+                logits = torch.full((*ids.shape, len(VOCAB)), -1000.0, device=ids.device)
+                for i, row in enumerate(rows):
+                    generated = row[len(prefixes[i]):]
+                    if i == 0:
+                        self.assert_prefix(generated, [EOS] + [PAD] * max(0, len(generated) - 1))
+                    else:
+                        self.assert_prefix(generated, [emitted] * len(generated))
+                    logits[i, -1, EOS if i == 0 else emitted] = 0
+                return logits
+
+            @staticmethod
+            def assert_prefix(actual, expected):
+                if actual and actual != expected:
+                    raise AssertionError((actual, expected))
+
+        for device in (["cpu", "cuda"] if torch.cuda.is_available() else ["cpu"]):
+            with self.subTest(device=device):
+                model = Decoder()
+                result = greedy_predictions(model, records, "direct", device=device,
+                                            batch_size=2, extra_tokens=0, progress=False)
+                self.assertEqual(result[0]["generated_token_ids"], [EOS])
+                self.assertEqual(result[1]["generated_token_ids"], [emitted] * 5)
+                self.assertTrue(result[0]["terminated"])
+                self.assertFalse(result[1]["terminated"])
+                self.assertEqual(len(model.calls), 5)
+
+
 
 if __name__ == "__main__":
     unittest.main()

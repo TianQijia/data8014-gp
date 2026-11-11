@@ -191,19 +191,39 @@ def greedy_predictions(
                     tokens = torch.tensor([row[2] for row in batch], dtype=torch.long, device=device)
                     generated: list[list[int]] = [[] for _ in batch]
                     finished = [False] * len(batch)
-                    for _ in range(limit):
-                        next_ids = model(tokens)[:, -1].argmax(dim=-1).tolist()
-                        appended = []
-                        for i, token in enumerate(next_ids):
-                            if finished[i]:
-                                appended.append(PAD)
-                                continue
-                            generated[i].append(token)
-                            finished[i] = token == EOS
-                            appended.append(token)
-                        if all(finished):
-                            break
-                        tokens = torch.cat((tokens, torch.tensor(appended, device=device)[:, None]), dim=1)
+                    if tokens.device.type == "cuda":
+                        finished_mask = None
+                        for _ in range(limit):
+                            next_tensor = model(tokens)[:, -1].argmax(dim=-1)
+                            next_ids = next_tensor.tolist()
+                            for i, token in enumerate(next_ids):
+                                if finished[i]:
+                                    continue
+                                generated[i].append(token)
+                                finished[i] = token == EOS
+                            if all(finished):
+                                break
+                            appended = (next_tensor if finished_mask is None else
+                                        next_tensor.masked_fill(finished_mask, PAD))
+                            if EOS in next_ids:
+                                newly_finished = next_tensor == EOS
+                                finished_mask = (newly_finished if finished_mask is None else
+                                                 finished_mask | newly_finished)
+                            tokens = torch.cat((tokens, appended.to(tokens.device)[:, None]), dim=1)
+                    else:
+                        for _ in range(limit):
+                            next_ids = model(tokens)[:, -1].argmax(dim=-1).tolist()
+                            appended = []
+                            for i, token in enumerate(next_ids):
+                                if finished[i]:
+                                    appended.append(PAD)
+                                    continue
+                                generated[i].append(token)
+                                finished[i] = token == EOS
+                                appended.append(token)
+                            if all(finished):
+                                break
+                            tokens = torch.cat((tokens, torch.tensor(appended, device=device)[:, None]), dim=1)
                     for i, (original_index, record, _) in enumerate(batch):
                         content = generated[i][:-1] if finished[i] else generated[i]
                         scored = score_output(
