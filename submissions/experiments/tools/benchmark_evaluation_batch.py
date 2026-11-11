@@ -15,13 +15,15 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 import torch
-from data8014.evaluate import sha256_file
+from data8014.evaluate import greedy_predictions, sha256_file
 from data8014.model import Decoder, validate_position_condition
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--memory-pass", action="store_true")
+    parser.add_argument("--kv-cache-compare", action="store_true",
+                        help="compare full-prefix and opt-in KV generation at batch 128")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--data", type=Path, required=True)
@@ -54,7 +56,13 @@ def main():
         def evaluate(model, records, condition, **options):
             return baseline.greedy_predictions(model, records, condition, **(options | {"batch_size": size}))
         return evaluate
-    methods = {f"batch_{size}": with_batch(size) for size in (64, 128, 256)}
+    if args.kv_cache_compare:
+        def cached(model, records, condition, **options):
+            return greedy_predictions(model, records, condition,
+                                      **(options | {"batch_size": 128, "kv_cache": True}))
+        methods = {"full_prefix_128": with_batch(128), "kv_cache_128": cached}
+    else:
+        methods = {f"batch_{size}": with_batch(size) for size in (64, 128, 256)}
     timings = {name: [] for name in methods}
     reference = None
     peaks = {name: [] for name in methods}
@@ -102,7 +110,7 @@ def main():
     with predictions_path.open("x", encoding="utf-8", newline="\n") as handle:
         for row in reference:
             handle.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
-    output = {"run_type": "baseline greedy batch-size sweep; no training", "command": sys.argv,
+    output = {"run_type": "greedy technical comparison; no training", "command": sys.argv,
               "revision": git("rev-parse", "HEAD"), "status": git("status", "--porcelain"),
               "source_diff_sha256": hashlib.sha256(subprocess.check_output(["git", "diff", "--binary"], cwd=ROOT)).hexdigest(),
               "batch_sweep_source_sha256": sha256_file(Path(__file__)),
@@ -116,8 +124,8 @@ def main():
               "parameter_count": sum(p.numel() for p in model.parameters()), "records": len(records),
               "python": platform.python_version(), "torch": torch.__version__, "cuda_runtime": torch.version.cuda,
               "device": str(args.device), "gpu": torch.cuda.get_device_name(args.device) if args.device.startswith("cuda") else None,
-              "precision": "float32", "batch_sizes": [64,128,256], "warmups_per_variant": args.warmups,
-              "repeats_per_variant": args.repeats, "order": "64,128,256 then reversed on alternating repetitions", "synchronization": "before and after each generation on CUDA",
+              "precision": "float32", "batch_sizes": [128] if args.kv_cache_compare else [64, 128, 256], "warmups_per_variant": args.warmups,
+              "repeats_per_variant": args.repeats, "order": "listed variants then reversed on alternating repetitions", "synchronization": "before and after each generation on CUDA",
               "measurement_scope": "greedy_predictions including grouping and scoring; excludes loading and initialization",
               "isolated_memory": {"method": "separate untimed passes; synchronized, empty_cache and reset peaks before each", "peaks": isolated_memory},
               "memory": {"method": "torch CUDA peak allocated and reserved bytes per measured invocation; reset before each call", "peaks": peaks, "sampled_device_usage": "not measured", "cpu_rss": "not measured"}, "shared_load": "not measured", "prediction_match": True,

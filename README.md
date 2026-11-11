@@ -43,6 +43,12 @@ From the repository root, generate pilot data and run a short CPU check:
 .venv/Scripts/python.exe scripts/evaluate.py --checkpoint runs/smoke-state/last.pt --data data/pilot/validation_seen.jsonl --output runs/smoke-state/validation --device cpu --batch-size 64
 ```
 
+Evaluation also accepts the experimental `--kv-cache` option for
+`learned_absolute` and `segment_reset_2d` models. It records a distinct
+generation method in `metrics.json`; the default remains full-prefix greedy
+evaluation. Cached decoding changes attention shapes, so verify predictions
+for the model and device before using it in a formal comparison.
+
 The generator verifies the manifest and file hashes if the output already
 exists; use a new dataset directory when changing the generator. The trainer
 requires a new run directory; use a different output path

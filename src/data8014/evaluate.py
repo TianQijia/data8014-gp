@@ -159,7 +159,7 @@ def summarize(predictions: list[dict[str, Any]]) -> dict[str, Any]:
 def greedy_predictions(
     model: Any, records: list[dict[str, Any]], condition: str, *,
     device: Any = "cpu", batch_size: int = 64, max_seq_len: int = 128,
-    extra_tokens: int = 4, progress: bool = True,
+    extra_tokens: int = 4, progress: bool = True, kv_cache: bool = False,
 ) -> list[dict[str, Any]]:
     """Generate without gold tokens, grouping equal prompt and output lengths."""
     import torch
@@ -181,6 +181,11 @@ def greedy_predictions(
         groups[(len(prompt), limit)].append((index, record, prompt))
     results: list[dict[str, Any] | None] = [None] * len(records)
     allowed = {i for i, token in enumerate(VOCAB) if token in tuple("abcd|#")}
+    if kv_cache:
+        from .cached_inference import GreedyKVCache
+        generator = GreedyKVCache(model)
+    else:
+        generator = model
     was_training = model.training
     model.eval()
     try:
@@ -188,11 +193,13 @@ def greedy_predictions(
             for (_, limit), rows in sorted(groups.items()):
                 for offset in range(0, len(rows), batch_size):
                     batch = rows[offset:offset + batch_size]
+                    if kv_cache:
+                        generator.reset()
                     tokens = torch.tensor([row[2] for row in batch], dtype=torch.long, device=device)
                     generated: list[list[int]] = [[] for _ in batch]
                     finished = [False] * len(batch)
                     for _ in range(limit):
-                        next_ids = model(tokens)[:, -1].argmax(dim=-1).tolist()
+                        next_ids = generator(tokens)[:, -1].argmax(dim=-1).tolist()
                         appended = []
                         for i, token in enumerate(next_ids):
                             if finished[i]:
@@ -240,7 +247,7 @@ def _atomic_json(path: Path, value: Any) -> None:
 
 def evaluate_checkpoint(
     checkpoint_path: Path, data_path: Path, output: Path, *,
-    device: str = "auto", batch_size: int = 64,
+    device: str = "auto", batch_size: int = 64, kv_cache: bool = False,
 ) -> dict[str, Any]:
     import torch
     from .formatting import VOCAB
@@ -284,7 +291,7 @@ def evaluate_checkpoint(
     try:
         predictions = greedy_predictions(
             model, records, condition, device=device, batch_size=batch_size,
-            max_seq_len=config.get("max_seq_len", 128),
+            max_seq_len=config.get("max_seq_len", 128), kv_cache=kv_cache,
         )
         temporary = output / "predictions.jsonl.tmp"
         with temporary.open("x", encoding="utf-8", newline="\n") as handle:
@@ -324,7 +331,7 @@ def evaluate_checkpoint(
             "source_sha256": source["source_sha256"], "source_files": source["source_files"],
             "python_version": platform.python_version(), "torch_version": torch.__version__,
             "device": device, "batch_size": batch_size,
-            "generation": {"method": "greedy", "extra_tokens": 4},
+            "generation": {"method": "greedy_kv_cache" if kv_cache else "greedy", "extra_tokens": 4},
             "metrics": summarize(predictions),
             "scope": "Point estimates only; paired bootstrap and seed comparisons are separate analyses.",
         }
@@ -346,11 +353,12 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", default="auto", choices=("auto", "cpu", "cuda"))
     parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--kv-cache", action="store_true", help="use the experimental KV cache for supported position encodings")
     args = parser.parse_args()
     try:
         result = evaluate_checkpoint(
             args.checkpoint, args.data, args.output,
-            device=args.device, batch_size=args.batch_size,
+            device=args.device, batch_size=args.batch_size, kv_cache=args.kv_cache,
         )
     except Exception as error:
         print(f"EVALUATION FAILED: {type(error).__name__}: {error}", file=sys.stderr, flush=True)
