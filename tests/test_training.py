@@ -160,3 +160,80 @@ def test_rejects_non_training_or_mixed_splits(tmp_path, splits):
                             cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 1 and "single train_broad or train_narrow split" in result.stderr
     assert not output.exists()
+
+
+def test_cpu_gather_switch_resume_exactly(tmp_path):
+    data = tmp_path / "train.jsonl"
+    data.write_text("\n".join(json.dumps(record("R" if i % 2 else "RC")) for i in range(19)) + "\n", encoding="utf-8")
+    write_manifest(data)
+    base = [sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
+            "--data", str(data), "--condition", "state", "--batching", "cached", "--cache-placement", "cpu"]
+    reference, resumed = tmp_path / "reference", tmp_path / "resumed"
+    def run(folder, *args):
+        proc = subprocess.run(base + ["--output", str(folder), *args], cwd=ROOT, capture_output=True, text=True)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+    run(reference, "--cache-cpu-gather", "batched")
+    run(resumed, "--cache-cpu-gather", "legacy", "--stop-after", "3")
+    assert json.loads((resumed / "batching.json").read_text())["effective_cpu_gather"] == "legacy"
+    run(resumed, "--resume", "--cache-cpu-gather", "batched")
+    assert json.loads((resumed / "batching.json").read_text())["effective_cpu_gather"] == "batched"
+    a, b = (torch.load(folder / "last.pt", weights_only=False) for folder in (reference, resumed))
+    for key in ("model", "optimizer", "step", "epoch", "offset", "tokens", "torch_rng", "python_rng"):
+        assert_nested_equal(a[key], b[key])
+    def losses(folder):
+        return [(x["step"], x["loss"], x["answer_loss"], x["auxiliary_loss"]) for x in
+                map(json.loads, (folder / "metrics.jsonl").read_text().splitlines())]
+    assert losses(reference) == losses(resumed)
+
+
+def test_graph_opt_in_rejects_cpu_without_creating_run(tmp_path):
+    data = tmp_path / "train.jsonl"
+    data.write_text(json.dumps(record()) + "\n", encoding="utf-8")
+    write_manifest(data)
+    output = tmp_path / "rejected"
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
+                           "--data", str(data), "--condition", "state", "--output", str(output), "--cuda-graph"],
+                          cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 1 and "--cuda-graph requires CUDA" in proc.stderr
+    assert not output.exists()
+
+
+def test_graph_provenance_and_source_guard_on_resume(tmp_path):
+    data = tmp_path / "train.jsonl"
+    data.write_text("\n".join(json.dumps(record()) for _ in range(10)) + "\n", encoding="utf-8")
+    write_manifest(data)
+    output = tmp_path / "run"
+    command = [sys.executable, str(ROOT / "scripts/train.py"), "--config", str(ROOT / "configs/smoke.json"),
+               "--data", str(data), "--condition", "state", "--output", str(output)]
+    subprocess.run(command + ["--stop-after", "2"], cwd=ROOT, check=True, capture_output=True, text=True)
+    execution = json.loads((output / "graph_execution.json").read_text())
+    assert execution["requested"] == "auto" and execution["effective"] is False
+    assert "device is not CUDA" in execution["fallback_reason"]
+    assert execution["previous_checkpoint"] is None and execution["eager_batches"] == 2
+    off_output = tmp_path / "explicit-off"
+    off_command = [str(off_output) if part == str(output) else part for part in command]
+    subprocess.run(off_command + ["--no-cuda-graph", "--stop-after", "2"], cwd=ROOT, check=True, capture_output=True, text=True)
+    off = json.loads((off_output / "graph_execution.json").read_text())
+    assert off["requested"] == "off" and off["effective"] is False and off["fallback_reason"] is None
+    checkpoint = torch.load(output / "last.pt", weights_only=False)
+    assert checkpoint["cuda_graph"] is False
+    checkpoint["source_sha256"] = "incorrect"
+    torch.save(checkpoint, output / "last.pt")
+    proc = subprocess.run(command + ["--resume"], cwd=ROOT, capture_output=True, text=True)
+    assert proc.returncode == 1 and "source_sha256 differs" in proc.stderr
+    assert json.loads((output / "graph_execution.json").read_text()) == execution
+
+
+def test_graph_auto_resolution_and_explicit_overrides():
+    from data8014.train import resolve_cuda_graph
+    training = {"precision": "bfloat16"}
+    model = {"dropout": 0.0, "position_encoding": "segment_reset_2d"}
+    assert resolve_cuda_graph(None, torch.device("cuda"), training, model) == (True, None)
+    assert resolve_cuda_graph(True, torch.device("cuda"), training, model) == (True, None)
+    assert resolve_cuda_graph(False, torch.device("cuda"), training, model) == (False, None)
+    active, reason = resolve_cuda_graph(None, torch.device("cpu"), training, model)
+    assert not active and "device is not CUDA" in reason
+    active, reason = resolve_cuda_graph(None, torch.device("cuda"), training, {**model, "position_encoding": "learned_absolute"})
+    assert not active and "position encoding" in reason
+    with pytest.raises(ValueError, match="--cuda-graph requires CUDA"):
+        resolve_cuda_graph(True, torch.device("cpu"), training, model)

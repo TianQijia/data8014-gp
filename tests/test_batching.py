@@ -135,7 +135,7 @@ def cli_runs(tmp_path_factory):
         configs[condition, pe] = path
         for backend in ("legacy", "cached"):
             output = root / (condition + "-" + pe + "-" + backend)
-            # Exercise the CLI default as well as the explicit legacy switch.
+            # Exercise the CLI default cached path and explicit legacy switch.
             result = command(path, data, output, condition, None if backend == "cached" else backend)
             assert result.returncode == 0, result.stdout + result.stderr
             outputs[condition, pe, backend] = output
@@ -148,7 +148,7 @@ def load(path):
 
 def assert_training_equal(first, second):
     # Only backend provenance and measured wall time are expected to differ.
-    ignored = {"batching_backend", "elapsed_seconds"}
+    ignored = {"batching_backend", "effective_cpu_gather", "elapsed_seconds"}
     assert_equal({k: v for k, v in first.items() if k not in ignored},
                  {k: v for k, v in second.items() if k not in ignored})
 
@@ -166,6 +166,8 @@ def test_cli_legacy_and_default_cached_have_identical_training_states(cli_runs, 
     legacy, cached = (outputs[condition, pe, backend] for backend in ("legacy", "cached"))
     a, b = load(legacy), load(cached)
     assert a["batching_backend"] == "legacy" and b["batching_backend"] == "cached"
+    assert a["requested_cpu_gather"] == b["requested_cpu_gather"] == "legacy"
+    assert a["effective_cpu_gather"] == "not-used" and b["effective_cpu_gather"] == "legacy"
     assert_training_equal(a, b)
     assert semantic_metrics(legacy) == semantic_metrics(cached)
     assert (a["step"], a["epoch"], a["offset"]) == (5, 1, 4)
@@ -174,6 +176,8 @@ def test_cli_legacy_and_default_cached_have_identical_training_states(cli_runs, 
         assert metadata["backend"] == backend
         assert (metadata["cache_bytes"] > 0) is (backend == "cached")
         assert metadata["requested_placement"] == "auto"
+        assert metadata["requested_cpu_gather"] == "legacy"
+        assert metadata["effective_cpu_gather"] == ("legacy" if backend == "cached" else "not-used")
         assert metadata["effective_placement"] == ("cpu-packed" if backend == "cached" else "legacy")
         assert metadata["cpu_budget_bytes"] == 512 * 1024 * 1024
         assert metadata["cuda_budget_bytes"] == 256 * 1024 * 1024
@@ -194,6 +198,8 @@ def test_resume_or_backend_switch_preserves_every_training_state(cli_runs, befor
     resumed = load(output)
     assert_training_equal(load(outputs["state", "segment_reset_2d", "cached"]), resumed)
     assert resumed["batching_backend"] == after
+    assert resumed["requested_cpu_gather"] == "legacy"
+    assert resumed["effective_cpu_gather"] == ("legacy" if after == "cached" else "not-used")
     assert semantic_metrics(output) == semantic_metrics(outputs["state", "segment_reset_2d", "cached"])
 
 
