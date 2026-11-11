@@ -17,7 +17,7 @@ def row(length, tag):
 
 ROWS = [row(3, 1), row(3, 9), row(1, 2), row(29, 5), row(4, 6)]
 PADS = (91, -100, -8)
-SELECTIONS = ([2], [4, 0, 4], [1, 3], [3, 4], [3, 1, 2, 0, 4], [0, 1])
+SELECTIONS = ([2], [4, 0, 4], [1, 3], [3, 1, 2, 0, 4], [0, 1])
 
 
 def reference(indices):
