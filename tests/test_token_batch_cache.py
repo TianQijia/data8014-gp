@@ -17,7 +17,7 @@ def row(length, tag):
 
 ROWS = [row(3, 1), row(3, 9), row(1, 2), row(29, 5), row(4, 6)]
 PADS = (91, -100, -8)
-SELECTIONS = ([2], [4, 0, 4], [1, 3], [3, 1, 2, 0, 4], [0, 1])
+SELECTIONS = ([2], [4, 0, 4], [1, 3], [3, 4], [3, 1, 2, 0, 4], [0, 1])
 
 
 def reference(indices):
@@ -49,6 +49,16 @@ def test_generic_rows_match_reference_and_preserve_rng(device, placement):
             assert value.device.type == device
             assert value.dtype == torch.long and value.is_contiguous()
             assert value.storage_offset() == 0 and value.stride() == reference_value.stride()
+            assert torch.equal(value.cpu(), reference_value)
+    # Resume at the second batch, then the short tail of the same epoch.
+    order, size = [4, 0, 3, 2, 1], 2
+    prepared = cache._prepare_epoch(order, size)
+    for offset in (2, 4):
+        expected = reference(order[offset:offset + size])
+        actual = cache._epoch_batch(prepared, offset, size)
+        assert actual[-1] == expected[-1]
+        for value, reference_value in zip(actual[:3], expected[:3]):
+            assert value.stride() == reference_value.stride()
             assert torch.equal(value.cpu(), reference_value)
     assert random.getstate() == python_rng
     after_numpy = np.random.get_state()

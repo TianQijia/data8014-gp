@@ -104,19 +104,40 @@ class TokenBatchCache:
             raise ValueError("Batch indices must be a nonempty sequence of valid integer row IDs")
         width = max(self.widths[i] for i in indices)
         count = sum(self.counts[i] for i in indices)
+        selection = torch.tensor(indices, dtype=torch.long,
+                                 device=self.device if self.effective_placement == "cuda-padded" else "cpu")
+        return self._batch(selection, width, count)
+
+    def _prepare_epoch(self, order, batch_size):
+        """Prepare a shuffled epoch once; offsets are minibatch starts."""
+        selection = torch.tensor(order, dtype=torch.long,
+                                 device=self.device if self.effective_placement == "cuda-padded" else "cpu")
+        metadata = [(max(self.widths[i] for i in order[start:start + batch_size]),
+                     sum(self.counts[i] for i in order[start:start + batch_size]))
+                    for start in range(0, len(order), batch_size)]
+        return selection, metadata
+
+    def _epoch_batch(self, epoch, offset, batch_size):
+        selection, metadata = epoch
+        width, count = metadata[offset // batch_size]
+        return self._batch(selection[offset:offset + batch_size], width, count)
+
+    def _batch(self, selection, width, count):
         if self.effective_placement == "cuda-padded":
-            selection = torch.tensor(indices, dtype=torch.long, device=self.device)
             # Slice before gathering so singleton batches retain legacy strides.
             values = tuple(t[:, :width].index_select(0, selection) for t in self.tensors)
         else:
-            values = tuple(torch.full((len(indices), width), value, dtype=torch.long)
-                           for value in self.pad_values)
-            for batch_index, row_index in enumerate(indices):
-                start, end = self.offsets[row_index:row_index + 2]
-                for output, source in zip(values, self.tensors):
-                    output[batch_index, :end - start] = source[start:end]
-            values = tuple(value.to(self.device) for value in values)
+            rows = selection.tolist()
+            lengths = torch.tensor([self.widths[i] for i in rows], dtype=torch.long)
+            starts = torch.tensor([self.offsets[i] for i in rows], dtype=torch.long)
+            positions = torch.arange(width).unsqueeze(0)
+            valid = positions < lengths.unsqueeze(1)
+            indices = starts.unsqueeze(1) + positions
+            indices.clamp_(max=self.tensors[0].numel() - 1)
+            values = tuple(torch.where(valid, source[indices], pad).to(self.device)
+                           for source, pad in zip(self.tensors, self.pad_values))
         return (*values, count)
+
 
 
 def _integer(value):
