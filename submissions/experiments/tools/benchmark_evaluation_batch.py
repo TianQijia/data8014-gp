@@ -71,7 +71,7 @@ def main():
     elif args.kv_cache_compare:
         def cached(model, records, condition, **options):
             return greedy_predictions(model, records, condition,
-                                      **(options | {"batch_size": 128, "kv_cache": True}))
+                                      **(options | {"batch_size": 128, "kv_cache": True, "cuda_graph": False}))
         methods = {"full_prefix_128": with_batch(128), "kv_cache_128": cached}
     else:
         methods = {f"batch_{size}": with_batch(size) for size in (64, 128, 256)}

@@ -43,17 +43,17 @@ From the repository root, generate pilot data and run a short CPU check:
 .venv/Scripts/python.exe scripts/evaluate.py --checkpoint runs/smoke-state/last.pt --data data/pilot/validation_seen.jsonl --output runs/smoke-state/validation --device cpu --batch-size 64
 ```
 
-Evaluation also accepts the experimental `--kv-cache` option for
-`learned_absolute` and `segment_reset_2d` models. It records a distinct
-generation method in `metrics.json`; the default remains full-prefix greedy
-evaluation. Cached decoding changes attention shapes, so verify predictions
-for the model and device before using it in a formal comparison.
-`--kv-cache --cuda-graph` requests CUDA Graph replay with the same supported position
-encodings. It captures at most four batch shapes and bounds fixed KV payloads
-to 128 MiB; excess shapes and unsupported precisions use eager KV decoding.
-Graph private pools and activations are additional. Its distinct recorded
-generation method denotes the requested backend. `inference_backend` records
-requested and effective backends, captures, replays and eager fallback batches by precision/autocast or shape/payload budget.
+Evaluation defaults to batch 128. On CUDA, `learned_absolute` and
+`segment_reset_2d` decoders automatically use KV caching and CUDA Graph replay.
+CPU and other position encodings default to full-prefix decoding. Use
+`--no-cuda-graph` for eager KV or `--no-kv-cache` for full-prefix decoding;
+`--batch-size` is independent. Graph replay captures at most four batch shapes
+and bounds fixed KV payloads to 128 MiB, with eager KV fallback beyond that
+budget or for unsupported precision. Graph pools and activations are additional.
+`metrics.json` records the selected generation method and backend details.
+Attention shapes can affect predictions, so verify output for the model and device
+before a formal comparison. Pilot and formal protocols require explicit
+`--batch-size 64 --no-kv-cache --no-cuda-graph` on this evaluator version.
 
 The generator verifies the manifest and file hashes if the output already
 exists; use a new dataset directory when changing the generator. The trainer

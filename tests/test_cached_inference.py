@@ -137,6 +137,11 @@ def test_checkpoint_opt_in_records_distinct_generation_method(tmp_path):
         assert graph["inference_backend"]["effective"] == "cuda_graph"
         assert graph["inference_backend"]["graph_captures"] > 0
         assert graph["inference_backend"]["graph_replays"] > 0
+        automatic_output = tmp_path / "automatic"
+        automatic = evaluate_checkpoint(checkpoint, data, automatic_output, device="cuda")
+        assert automatic["batch_size"] == 128
+        assert automatic["generation"]["method"] == "greedy_kv_cache_graph"
+        assert (automatic_output / "predictions.jsonl").read_bytes() == (graph_output / "predictions.jsonl").read_bytes()
 
 
 def test_graph_requires_cuda_and_rejects_incompatible_options():
@@ -152,7 +157,7 @@ def test_graph_requires_cuda_and_rejects_incompatible_options():
         greedy_predictions(model, rows, "direct", max_seq_len=32, progress=False, cuda_graph=True)
     script = Path(__file__).resolve().parents[1] / "scripts" / "evaluate.py"
     result = subprocess.run([sys.executable, str(script), "--checkpoint", "x", "--data", "x",
-                             "--output", "x", "--cuda-graph"], capture_output=True, text=True)
+                             "--output", "x", "--cuda-graph", "--no-kv-cache"], capture_output=True, text=True)
     assert result.returncode != 0
     assert "--cuda-graph requires --kv-cache" in result.stderr
     unsupported = decoder("rope_relative_bias")
@@ -219,3 +224,16 @@ def test_graph_autocast_fallback_is_reported():
     assert stats["effective"] == "eager_kv"
     assert stats["fallback_precision_batches"] == 1
     assert stats["fallback_budget_batches"] == 0
+
+
+def test_high_level_auto_options_and_independent_opt_outs():
+    from data8014.evaluate import _resolve_inference_options
+    model = decoder("segment_reset_2d")
+    assert _resolve_inference_options(model, "cuda", None, None) == (True, True, None)
+    assert _resolve_inference_options(model, "cuda", True, False) == (True, False, None)
+    assert _resolve_inference_options(model, "cuda", False, None) == (False, False, None)
+    assert _resolve_inference_options(model, "cpu", None, None) == (False, False, "non_cuda_device")
+    unsupported = decoder("rope_relative_bias")
+    assert _resolve_inference_options(unsupported, "cuda", None, None) == (False, False, "unsupported_position_encoding")
+    with pytest.raises(ValueError, match="requires KV cache"):
+        _resolve_inference_options(model, "cuda", False, True)

@@ -268,9 +268,31 @@ def _atomic_json(path: Path, value: Any) -> None:
     temporary.replace(path)
 
 
+def _resolve_inference_options(model, device, kv_cache, cuda_graph):
+    """Choose high-level defaults without changing direct greedy callers."""
+    import torch
+    from .model import Decoder
+
+    eligible = (isinstance(model, Decoder) and torch.device(device).type == "cuda"
+                and model.position_encoding in ("learned_absolute", "segment_reset_2d"))
+    use_kv = eligible if kv_cache is None else kv_cache
+    use_graph = (eligible and use_kv) if cuda_graph is None else cuda_graph
+    if use_graph and not use_kv:
+        raise ValueError("CUDA Graph requires KV cache")
+    if eligible:
+        reason = None
+    elif torch.device(device).type != "cuda":
+        reason = "non_cuda_device"
+    elif not isinstance(model, Decoder):
+        reason = "unsupported_model"
+    else:
+        reason = "unsupported_position_encoding"
+    return use_kv, use_graph, reason
+
+
 def evaluate_checkpoint(
     checkpoint_path: Path, data_path: Path, output: Path, *,
-    device: str = "auto", batch_size: int = 64, kv_cache: bool = False, cuda_graph: bool = False,
+    device: str = "auto", batch_size: int = 128, kv_cache: bool | None = None, cuda_graph: bool | None = None,
 ) -> dict[str, Any]:
     import torch
     from .formatting import VOCAB
@@ -309,6 +331,8 @@ def evaluate_checkpoint(
     torch.set_num_threads(checkpoint["config"].get("training", {}).get("threads", 2))
     model = Decoder(config).to(device)
     model.load_state_dict(checkpoint["model"], strict=True)
+    requested_kv, requested_graph = kv_cache, cuda_graph
+    kv_cache, cuda_graph, auto_reason = _resolve_inference_options(model, device, kv_cache, cuda_graph)
     output.mkdir(parents=True, exist_ok=False)
     generation_stats = {}
     started = datetime.now(timezone.utc).isoformat()
@@ -317,6 +341,8 @@ def evaluate_checkpoint(
             model, records, condition, device=device, batch_size=batch_size,
             max_seq_len=config.get("max_seq_len", 128), kv_cache=kv_cache, cuda_graph=cuda_graph, generation_stats=generation_stats,
         )
+        generation_stats["selection"] = {"kv_cache": requested_kv, "cuda_graph": requested_graph,
+                                         "auto_fallback_reason": auto_reason if requested_kv is None or requested_graph is None else None}
         temporary = output / "predictions.jsonl.tmp"
         with temporary.open("x", encoding="utf-8", newline="\n") as handle:
             for row in predictions:
@@ -377,11 +403,11 @@ def main() -> None:
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--device", default="auto", choices=("auto", "cpu", "cuda"))
-    parser.add_argument("--batch-size", type=int, default=64)
-    parser.add_argument("--kv-cache", action="store_true", help="use the experimental KV cache for supported position encodings")
-    parser.add_argument("--cuda-graph", action="store_true", help="use CUDA Graph replay with KV cache and eager fallback")
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--kv-cache", action=argparse.BooleanOptionalAction, default=None, help="use the experimental KV cache for supported position encodings")
+    parser.add_argument("--cuda-graph", action=argparse.BooleanOptionalAction, default=None, help="use CUDA Graph replay with KV cache and eager fallback")
     args = parser.parse_args()
-    if args.cuda_graph and not args.kv_cache:
+    if args.cuda_graph is True and args.kv_cache is False:
         parser.error("--cuda-graph requires --kv-cache")
     try:
         result = evaluate_checkpoint(
