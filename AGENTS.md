@@ -15,6 +15,13 @@
 - Submit changes through a PR to `main`. Peer review is recommended for changes to shared interfaces, dependencies or experiment logic, but is not a merge prerequisite. Resolve any review conversations before squash merging. Never bypass branch protection, force-push shared history, or discard someone else's changes.
 - To synchronize a published branch, merge `origin/main`; use a new task branch after its PR is merged.
 
+## Agent routing
+
+- Research, planning, decisions, failure diagnosis and final acceptance use the latest available Astra or Sol, as the main agent or a subagent. Assign each independent module to one agent. Select reasoning effort explicitly for each task from the levels supported by that tool.
+- Delegate implementation, development, scripts and code fixes to a Terra subagent. Delegate monitoring, running existing scripts and other mechanical work to a Luna subagent. A Luna subagent escalates failures for Astra/Sol diagnosis rather than independently changing code; return repairs to Terra and final acceptance to Astra/Sol. Research agents may inspect code, and acceptance may include small direct checks.
+- Before the first dispatch on each Asia/Shanghai calendar day, check current family versions against official OpenAI documentation and the actual `spawn_agent` model list. Never infer availability from API documentation or use a stale result as current. If a current family is unavailable, report it and use only an explicitly authorized alternative.
+- A local, untracked helper may cache that daily check under the Git common directory. If installed, run `python "$(git rev-parse --git-common-dir)/agent-routing/routing.py" --available "<comma-separated spawn_agent model IDs>"` in PowerShell or a POSIX shell. It is not an automatic hook. If missing, a Terra subagent can create it, or Astra/Sol can perform the first official online check manually without dispatching a bootstrap agent. If fetching or parsing fails, verify the official current model-selection page manually; a locally saved, independently verified official Markdown page can be supplied with `--import-official <path>` when supported by the helper. Never treat an old cache or unverified imported text as fresh evidence.
+
 ## Implementation and reproducibility
 
 - Keep executable logic in code, experiment settings in configuration, and use repository-relative paths. Do not embed machine-specific paths or credentials.
