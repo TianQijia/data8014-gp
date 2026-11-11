@@ -29,6 +29,14 @@
 - For experiments, record the command, configuration, random seed, data/model version and code revision with the run output. Keep raw data, checkpoints and bulk run output out of Git.
 - Put formal deliverables and the source needed to regenerate them in `submissions/`. Include small, relevant result artifacts only when needed for reproduction or submission.
 
+## Experiment records and artifacts
+
+- For future runs, record the command, run type and source revision; if source is dirty, preserve a source snapshot and its hash. Record model architecture, positional encoding, vocabulary, parameter count and configuration; data generator version, file manifest and hashes, seed and split. Identify initial and last checkpoints and optimizer/RNG state for resumption, or explicitly record that an item was not saved or identify its reconstruction. Do not label reconstructed weights as historical checkpoints or bypass the existing source guard.
+- Preserve per-example predictions with ID, input, program, gold and generated tokens, score and validity, and the oracle version. Distinguish scientific runs from technical benchmarks, retries, restores and evaluations; none of the latter creates a new research seed. Do not invent missing historical records.
+- Record runtime conditions including GPU, driver, PyTorch/CUDA versions, precision and batch size. Report torch peak allocated and reserved memory separately from sampled device usage and CPU RSS, with measurement method and process/device scope; mark unmeasured values as such. Separate initialization, training loop, validation/generation, I/O and whole-process wall times; document synchronization, warmup, repetitions and shared load. Do not combine unlike measures or generalize beyond the measured scope.
+- Keep small summaries, configs, scripts, manifest hashes and links to their source Release in Git, using the existing `submissions/experiments/` archive and local `runs/` layout. When the user authorizes upload, publish large models, complete traces, logs and raw benchmarks as independently versioned Release assets with relative paths, size, SHA-256, source snapshot and verification commands; reuse existing assets where appropriate. Re-download and hash-check uploads. Never overwrite an existing asset with different bytes.
+- Preserve historical raw bytes and hashes. Avoid exposing private paths or credentials; where a machine-specific path must remain for provenance, explain why. Record separate hashes for original and sanitized artifacts, and state what was changed. Use the existing archive verification tools and do not claim file integrity checks as full experiment reproduction.
+
 ## Verification and handoff
 
 - Run checks appropriate to the change; for logic changes, cover the affected behavior. Do not add tests that only mirror the implementation.
