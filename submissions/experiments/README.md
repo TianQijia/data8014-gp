@@ -12,6 +12,7 @@
 | Direct、State、Filler 同图及新增 State seed、源文件与图注 | [三条件种子对照图资产](../figures/state-seed-sensitivity/README.md) |
 | 从 seed 101 起的持续实验与后台同步 | [持续批次协议及入口](../../docs/project-records/state-seed-stream-20261109.md) |
 | 固定 C 矩覆盖设计、技术预检、24 个模型语义验收结果及图表 | [实验协议](../../docs/project-records/fixed-moment-c-coverage.md)、[已审计数据 census 图](../figures/fixed-moment-c-coverage-20261112/README.md) |
+| Late-C 全范围扩展结果、训练分布与图表 | [结果和分布](results/research-cluster/late-c-extension-20261111/training-distributions/README.md)、[扩展记录](../../docs/project-records/late-c-extension-20261111.md)、[扩展图](../figures/late-c-extension-20261111/export/results.md)、[分布图](../figures/late-c-training-distributions-20261111/README.md) |
 | 权重、原始预测/日志、再生源码及校验 | [大文件与下载](assets/README.md)、[机器可读清单](assets/manifest.json) |
 | 核对本地归档与下载件的 SHA、链接和汇总 | [归档核验工具](tools/README.md) |
 
