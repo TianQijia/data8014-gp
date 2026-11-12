@@ -1,0 +1,21 @@
+{
+  "accepted_sha256": "eb3306b9a9e6420985ca5fa27fc1d261b0bcb0e39451f34d11d5190b0b0d7575",
+  "old_reference_sha256": "8dd97cccd6984a4a5833e8c60e2485f8af8dfcfd9f7148af1a18005f80085212",
+  "script_sha256": "4bbb7b0c3042070cc57098e5c7f6b328b73e9727aab93d7bd466f0ca1dcd57eb",
+  "files": {
+    "captions.md": "95b2206d66b38ef7f71221b9a4bb1cbb5fd7053636623cec33bdcafdb8d97f62",
+    "corrected-mixture.pdf": "75b9c85d29ddb6a207f99d347c456a8f70cc4ee2f8124d53850cf8f35b4bc2d4",
+    "corrected-mixture.png": "fda7042f9a8018816019f223d3e7bb187197df289bab4ab0aaae804a35e30e97",
+    "corrected-mixture.svg": "ee4e40046805500dc7d406ca5d59ff52256bb502da701dcb9d5042bbb3518a12",
+    "corrected-mixture.tiff": "603e1a151f867707a9d17745e2c0f93225f8fc592a70e953f23726acfb3e99a4",
+    "paired-deltas-summary.csv": "54ba056bb4b92722528bf36b5cbb4cb816e74db1841af9a77f8d985c13880f61",
+    "paired-deltas.csv": "1922aade304c031043a3093f66d415b9a8e0021a597f6c6f3502cc179344a8fc",
+    "seed-values.csv": "4aefaf881d0a88872165645aee938013259c3c7f41c5b534098aa911855a5ba6",
+    "summary.csv": "30ab85180bb9169ff24d9cfe7981e611de8e0bc15ee17d1be3529d57ebc81918",
+    "summary.md": "4f6b3ffc3382e972de7adabfaa034c632040271a673202c13e693367c44f5d3a",
+    "training-dose-tokens.csv": "de829af3de280dae1ef1c4a8d6d0349bd397ec9daaf5e26fc2b1738f69577f09"
+  },
+  "probe_eligible_rows": 15521,
+  "n_model_seeds": 3,
+  "broad_total_c_tokens": 4027
+}

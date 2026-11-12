@@ -32,7 +32,7 @@ The following setup was exercised on Windows with Python 3.12 and `uv`:
 ```powershell
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-uv pip install --python .venv/Scripts/python.exe numpy==2.2.6 tqdm==4.67.1 pytest==8.4.2
+uv pip install --python .venv/Scripts/python.exe numpy==2.2.6 tqdm==4.67.1 pytest==8.4.2 matplotlib==3.9.2
 ```
 
 From the repository root, generate pilot data and run a short CPU check:
