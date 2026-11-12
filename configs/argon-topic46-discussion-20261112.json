@@ -1,0 +1,33 @@
+{
+  "schema": "argon-research-loop-v1",
+  "base_url": "https://a.loping151.net/v1",
+  "model": "[j]gemini-4-argon-high",
+  "timeout_seconds": 600,
+  "max_retries": 0,
+  "max_output_tokens": 6000,
+  "max_calls_per_round": 2,
+  "max_context_chars": 48000,
+  "study_metadata": {
+    "study": "topic46-discussion-20261112",
+    "max_total_reserved_calls": 4,
+    "enforcement": "Manual across all study namespaces; the existing client enforces at most two calls per round ledger only. Failed reservations consume the total budget; no implicit retries or fifth call.",
+    "planned_namespaces": {
+      "topic46-20261112-a": [
+        "propose",
+        "critique"
+      ],
+      "topic46-20261112-b": [
+        "critique",
+        "propose"
+      ]
+    },
+    "scope": "Research design discussion only; no training and no execution of advisor suggestions.",
+    "credential_env": "ARGON_API_KEY",
+    "budget_amendment": {
+      "reason": "The user authorized multiple discussion rounds; two HTTP 503 failures left only one effective reply. One final call is reserved for substantive follow-up on that actual reply, not automatic retry.",
+      "initial_config_sha256": "d5963d021c928db7426e053caed0fffc7563745e2c1ab0a39e15b03c99eba6b7",
+      "total_reserved_calls": 4,
+      "after_this_no_more_calls": true
+    }
+  }
+}

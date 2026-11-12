@@ -1,0 +1,12 @@
+{
+  "charge_status": "unknown_reservation_retained",
+  "completed_at": "2026-11-12T15:33:25.098914+00:00",
+  "credential_source": "file",
+  "error_class": "InternalServerError",
+  "http_status": 503,
+  "number": 1,
+  "phase": "propose",
+  "request_sha256": "99211308e34f09ddb689a14df7c1d29bef2d3e1ad7275f38a22441d8f77c2415",
+  "reserved_at": "2026-11-12T15:33:17.723005+00:00",
+  "status": "request_failed"
+}
