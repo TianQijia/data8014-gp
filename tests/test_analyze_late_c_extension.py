@@ -1,5 +1,6 @@
 """Tests of post-hoc strata and weight accounting; no model predictions generated."""
 import importlib.util
+import os
 from pathlib import Path
 import sys
 
@@ -42,9 +43,12 @@ def test_truncated_predictions_and_unsafe_path_fail():
 
 def test_new_realized_data_coverage_if_private_data_available():
     import collections,json
-    source=Path('D:/tmp/data8014-narrow-context-20261111/accepted-backup/data/test_seen.jsonl')
-    generated=Path('D:/tmp/data8014-late-c-extension-20261111/generated')
-    if not source.exists() or not generated.exists(): pytest.skip('Private generated data not configured')
+    source_path=os.environ.get('LATE_C_TEST_SEEN')
+    generated_path=os.environ.get('LATE_C_GENERATED')
+    if not source_path or not generated_path: pytest.skip('Private generated data not configured')
+    source=Path(source_path)
+    generated=Path(generated_path)
+    if not source.is_file() or not generated.is_dir(): pytest.skip('Private generated data not available')
     panel=[json.loads(x) for x in source.read_bytes().splitlines()]
     for dose in mod.NEW_DOSES:
         rows=[json.loads(x) for x in (generated/f'extension-late-c-{dose:04d}/data/train_narrow.jsonl').read_bytes().splitlines()]

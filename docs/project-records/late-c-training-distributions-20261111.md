@@ -8,7 +8,7 @@ The main quantitative grid uses C-signature row fractions, position-specific C e
 
 ## Checked execution and findings
 
-The analysis command used the frozen batch and original backup as machine-specific input locations; these locations are necessary to identify the local frozen copies and are not embedded in the script:
+The analysis command used the frozen batch and original backup as machine-specific input locations; these locations are retained only to identify the historical local frozen copies and are not embedded in the script. For a rerun, supply your own verified input and output roots:
 
 ```powershell
 python submissions/experiments/tools/analyze_late_c_training_distributions.py --old-batch D:/tmp/data8014-narrow-context-20261111/batch --new-global-plan D:/tmp/data8014-late-c-extension-20261111/batch/global-plan.json --original-data D:/tmp/data8014-state-seeds-20261109/verified-backup/data/pilot-a3a5d1ce-s8015 --output-dir submissions/experiments/results/research-cluster/late-c-extension-20261111/training-distributions
