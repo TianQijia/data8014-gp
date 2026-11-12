@@ -1,0 +1,9 @@
+# New facts since the failed first request
+
+Today's first propose returned HTTP503, with no new Argon reply. This critique request is based on the previous REAL archived advisor reply plus GPT's objections, all summarized in context-v2. The source documents remain immutable. No experiment-model forward or training was run.
+
+Please explicitly answer the GPT objections rather than simply endorsing the word 'matched'. In particular: selecting natural failures makes a failure condition tautological; an outcome-independent primary panel is required. A/B/C changes role, position and program, so its conclusion is context sensitivity on tested inputs, not uniquely attention addressing. Successful use of an altered visible state does not identify mediation of the State accuracy benefit. The local-executor idea is a new system intervention, not proof of the old model's sole bottleneck.
+
+The proposed1332 count has now been CPU-audited to1331 because RCCC,n9,t4 has no C-active row in the existing source panel. B3 has two theoretically supported but finite-training-empty cells for the Broad arm; preserve their flags and weights rather than silently excluding all affected A/C samples. Existing model evaluation source does not support assuming BF16 decoding just because training was BF16. These are actual design-audit findings, not new model outcomes.
+
+Settle the precise protocol, including whether unscored duplicate-prefix padding to64 is worth the accounting cost, how the original64-row natural replays gate historical comparisons, and how to report content versus delimiter/EOS errors. If a simpler version is equally identifying, say which components to drop. Return a short, concrete protocol and its main counterprediction; do not claim that unrun tests already established the cause of failure.

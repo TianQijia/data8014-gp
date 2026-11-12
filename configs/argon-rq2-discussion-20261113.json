@@ -1,0 +1,29 @@
+{
+  "schema": "argon-research-loop-v1",
+  "base_url": "https://a.loping151.net/v1",
+  "model": "[j]gemini-4-argon-high",
+  "timeout_seconds": 600,
+  "max_retries": 0,
+  "max_output_tokens": 6000,
+  "max_calls_per_round": 2,
+  "max_context_chars": 48000,
+  "study_metadata": {
+    "study": "rq2-design-20261113",
+    "max_total_reserved_calls": 4,
+    "target_successful_turns": 2,
+    "stop_rule": "Stop when two actual successful responses and GPT review are complete; do not spend unused reservations.",
+    "enforcement": "Manual across namespaces; existing client only enforces two calls per round ledger and one reservation per phase. Failed reservations count. No automatic retry.",
+    "planned_namespaces": {
+      "rq2-20261113-a": [
+        "propose",
+        "critique"
+      ],
+      "rq2-20261113-b": [
+        "propose",
+        "critique"
+      ]
+    },
+    "scope": "New user authorization for research-design discussion only; no new training or experimental model inference. Previous 20261112 study had three failures and one response; prior ledgers and rounds 001/002 remain unchanged.",
+    "credential_env": "ARGON_API_KEY"
+  }
+}
