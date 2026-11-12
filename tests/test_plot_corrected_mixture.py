@@ -3,7 +3,7 @@ from pathlib import Path
 import statistics
 import pytest
 
-PATH=Path(__file__).resolve().parents[1]/'submissions/figures/corrected-mixture-20261112/render.py'
+PATH=Path(__file__).resolve().parents[1]/'submissions/figures/corrected-mixture-20261112/render_lazy.py'
 spec=importlib.util.spec_from_file_location('corrected_figure_test',PATH)
 figure=importlib.util.module_from_spec(spec);spec.loader.exec_module(figure)
 

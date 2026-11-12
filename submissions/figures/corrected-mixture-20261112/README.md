@@ -12,6 +12,8 @@ Run only after full acceptance, using its independently recorded SHA-256:
 python submissions/figures/corrected-mixture-20261112/render.py --accepted <accepted.json> --accepted-sha <sha256> --output-dir <new-directory>
 ```
 
+The original `render.py` is preserved byte-for-byte for the published provenance. `render_lazy.py` is a separately maintained copy that defers Matplotlib imports until plotting; its script hash differs and new exports record that hash.
+
 The script validates the complete three-seed matrices, emits seed and summary tables plus the per-dose token budget, and exports editable-text SVG/PDF and 600 dpi PNG/LZW-compressed TIFF. A provenance file records input and output hashes. Output and visual QA must be performed on the actual accepted results before publication; no provisional figure is generated from fabricated or incomplete data.
 
 ## Completed exports

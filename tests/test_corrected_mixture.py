@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -68,8 +69,12 @@ def test_train_eval_contamination_is_rejected(tmp_path):
 
 
 def test_generated_slots_and_baseline_when_private_data_available():
-    generated = Path('D:/tmp/data8014-corrected-mixture-20261112/generated')
-    source = Path('D:/tmp/data8014-state-seeds-20261109/verified-backup/data/pilot-a3a5d1ce-s8015')
+    generated_dir = os.environ.get('CORRECTED_MIXTURE_GENERATED_DIR')
+    source_dir = os.environ.get('CORRECTED_MIXTURE_SOURCE_DIR')
+    if not generated_dir or not source_dir:
+        pytest.skip('private generated data unavailable')
+    generated = Path(generated_dir)
+    source = Path(source_dir)
     if not (generated / 'corrected-mixture.json').exists() or not source.exists():
         pytest.skip('private generated data unavailable')
     original = (source / 'train_narrow.jsonl').read_bytes().splitlines(keepends=True)
