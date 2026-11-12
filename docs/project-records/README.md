@@ -19,4 +19,4 @@
 - [Argon 研究评议与验证环](argon-loop-20261110.md)：有来源的上下文、外部建议核对、有限 API/训练预算、已执行 CPU 验证及图注。
 - [Argon 第二轮 2D 有限复验](argon-round002-2d-replication-20261110.md)：三模型结果后的生成审计、固定 seed102/103/104 候选复验与跨轮三个训练额度。
 - [训练吞吐优化与等价验证](training-throughput-20261110.md)：缓存组批、research10 短程配对提速、逐位一致与恢复检查，以及后续复用方法。
-- [固定 C 矩覆盖实验](fixed-moment-c-coverage.md)：已审计的数据设计、资源准入修正与待完成的目标环境等价预检；训练数据图见[图表说明](../../submissions/figures/fixed-moment-c-coverage-20261112/README.md)。
+- [固定 C 矩覆盖实验](fixed-moment-c-coverage.md)：已审计的数据设计、目标环境技术预检及 24 个模型独立语义验收及结果；训练数据图见[图表说明](../../submissions/figures/fixed-moment-c-coverage-20261112/README.md)。

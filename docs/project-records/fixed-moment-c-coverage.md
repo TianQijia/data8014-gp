@@ -1,8 +1,8 @@
 # Fixed C-moment coverage experiment: implementation protocol
 
-This protocol is being prepared; no scientific training has been launched. Freeze the final source revision, configuration, generated manifests and technical parity evidence before deployment. Follow the same 30,000-update State `segment_reset_2d` architecture and seeds 102, 103 and 104, with eight independently generated training arms and three new models per arm.
+This document records the implementation protocol and its subsequent execution. The source revision, configuration, generated manifests and technical parity evidence were frozen before deployment. Follow the same 30,000-update State `segment_reset_2d` architecture and seeds 102, 103 and 104, with eight independently generated training arms and three new models per arm.
 
-The reference B distribution is the pinned historical broad training-template distribution. For program length L=1,2,3,4, set z(P)=1 when C appears after the first operation and c(P) to the total number of C operations. Conditional probabilities are proportional to B(P) exp(theta*z(P)+lambda_L*c(P)), with lambda_L solving E[c|L]=0.5. The eight arms are the z=0 narrow limit and theta −8, −6, −4, −2, 0, 2 and 4. The limit and theta=0 must reproduce the original manifest narrow and broad probabilities respectively. RC programs and aliases of held-out functions remain excluded.
+The reference B distribution is the original manifest's theoretical Broad training-template prior conditional on program length, not empirical frequencies from the historical finite 8,192-row dataset. For program length L=1,2,3,4, set z(P)=1 when C appears after the first operation and c(P) to the total number of C operations. Conditional probabilities are proportional to B(P) exp(theta*z(P)+lambda_L*c(P)), with lambda_L solving E[c|L]=0.5. The eight arms are the z=0 narrow limit and theta −8, −6, −4, −2, 0, 2 and 4. The limit and theta=0 must reproduce the original manifest narrow and broad probabilities respectively. RC programs and aliases of held-out functions remain excluded.
 
 Reuse the 8,192 original training input slots, sample IDs and order. A single deterministic SHA-derived assignment gives exactly 2,048 slots per program length, shared across arms, with the minimum 67 changes from the original program-length counts 2,006/2,093/2,023/2,070. For each arm/length, deterministic minimum-L1 floor/ceil quotas must total 2,048 rows and 1,024 C tokens; fail closed if infeasible. The 70-digit Decimal solver, integer-near snap tolerance and tie rule are implementation and provenance parameters, and the manifest records theoretical and realized probabilities and quotas. No extra research seed is created by allocation or technical checks.
 
@@ -31,7 +31,7 @@ An independent audit passed for all 65,536 rows and 32 arm-by-length cells: temp
 
 At θ=4 one template has zero realized quota and remains part of the theoretical support. The Narrow limit and θ=0 Broad arm use newly generated finite datasets; all eight arms require three new models each, for 24 total. Forty-six focused CPU tests passed, and regenerating the candidate produced 17 byte-identical files. Initial mathematical and data audits passed; this does not constitute model training or GPU parity validation.
 
-Training and evaluation preserve the main-branch base settings. CUDA training graph remains conditional on target-device parity evidence; the bounded technical supervisor will request one repeat of five 300-update paths, including the specified 53-to-300 resumes (1,500 technical updates). No scientific job has been launched under this protocol.
+At the candidate-audit stage, training and evaluation were planned to preserve the main-branch base settings. CUDA training graph was conditional on target-device parity evidence; the bounded technical supervisor specified five 300-update paths, including 53-to-300 resumes (1,500 technical updates). No scientific job had been launched at that stage.
 
 ## Batch controls and acceptance
 
@@ -64,3 +64,28 @@ The resource correction passed 69 focused tests. A separate preflight then compl
 A subsequent scientific-controller correction passes negative-arm job IDs to the worker using an unambiguous argument form; its SHA-256 is `7960a0acc73ee9279b8d0646d8996623d1505697c5c0987a399c8e657b8d0a65`. The actual worker parser was tested with all 24 planned IDs. The already completed technical snapshot retains controller `c25f…`; it did not use that scientific worker-dispatch path. The stopped original preflight root remains permanently stopped.
 
 At the time of the technical receipt, no scientific training or performance scores had been produced. The audited [training-data census figure](../../submissions/figures/fixed-moment-c-coverage-20261112/README.md) describes the design only; a performance figure requires independently accepted results for all 24 new models.
+
+## Execution update — 2026-11-12
+
+All 24 scientific jobs completed on research20, using RTX 3090 GPUs, PyTorch 2.8.0+cu126 / CUDA 12.6, NumPy 2.2.6, tqdm 4.67.1, driver 550.54.15 and Python 3.12.4. Each ran 30,000 updates (epoch 468, offset 6,144). The per-model token budgets were 192,300,735, 192,300,896 and 192,301,682 for seeds 102, 103 and 104 respectively; their 24-model total is 4,615,226,504 tokens. Independent semantic acceptance passed for all 24 models; independent final figure and package review passed. The bounded technical parity comparison above remains limited to five 300-update paths.
+
+Final checkpoints include model, AdamW and RNG state; formal initial checkpoints were overwritten and are unavailable. CPU RSS, torch peak allocated/reserved memory, and stage-specific wall times were not measured unless separately evidenced. The scientific backup receipt records 368,091,885 bytes and SHA-256 `601d4715c5aa29e68586a33a031394ac226392c4d3a6f45c0c06c856abf3a855`; its verification summary covers 427 regular files plus the index. File verification is not full experiment reproduction.
+
+## Accepted weighted answer EM — 2026-11-12
+
+The independent acceptance recomputed metrics from saved generated token IDs with the original executor and panel weights. Values are percentages, mean ± sample SD across three trained seeds; seed values, variance, ranges and same-seed differences are in the [performance tables](../../submissions/figures/fixed-moment-c-coverage-20261112/performance-final/). The newly trained θ=0 arm is the paired reference.
+
+| Arm | Late-C rows / 8,192 | Seen mean ± SD (%) | Held-out mean ± SD (%) | Fresh mean ± SD (%) |
+| --- | ---: | ---: | ---: | ---: |
+| narrow | 0 | 99.9951 ± 0.0085 | 0.0603 ± 0.0825 | 0.0844 ± 0.1278 |
+| -8 | 45 | 99.3135 ± 1.1793 | 18.2468 ± 29.6865 | 18.2834 ± 29.6179 |
+| -6 | 141 | 99.9887 ± 0.0195 | 43.1713 ± 50.8486 | 43.2577 ± 50.9364 |
+| -4 | 346 | 99.9981 ± 0.0032 | 49.5829 ± 46.6859 | 49.6355 ± 46.6794 |
+| -2 | 744 | 99.5598 ± 0.7624 | 90.8955 ± 7.6081 | 90.4908 ± 8.0343 |
+| 0 | 1374 | 99.6745 ± 0.5588 | 96.2344 ± 5.4883 | 96.1291 ± 5.4840 |
+| 2 | 2134 | 99.8317 ± 0.1486 | 96.0612 ± 5.4820 | 96.1251 ± 5.4274 |
+| 4 | 2757 | 99.8975 ± 0.1323 | 98.6356 ± 1.6704 | 98.6075 ± 1.7067 |
+
+Held-out and fresh means generally increase with realized late-C coverage but are not strictly monotonic. Some low-coverage seeds score near zero while others score high; the Narrow arm’s small variance accompanies nearly universal failure, not stable success. At θ=4, mean same-seed differences from new Broad are +2.4012 pp held-out and +2.4784 pp fresh. With three seeds these descriptive results do not establish superiority or general seed stability. All seen means exceed 99.3%. R/T frequencies and C repetition also change, so no pure positional causal attribution is warranted. These results do not alter the historical F0 conclusion.
+
+Two jobs (`0__102` and `4__104`) yielded resources after completing step 30,000 and used an evaluation-only second attempt with the same final checkpoint SHA. These retries did not retrain either model or add research seeds or training budgets.

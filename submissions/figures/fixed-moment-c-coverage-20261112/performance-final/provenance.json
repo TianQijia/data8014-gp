@@ -1,0 +1,18 @@
+{
+  "accepted_sha256": "9a97364d672ee2c52da4df5c87ce7eaa1e390fc377e5c8e3f8a43ff0871f9f68",
+  "audited_metadata_sha256": "518aa42ab99290b65d275adf10159ba3d5528ec0c09f3ed58bbf94b2cb374ed4",
+  "files": {
+    "captions.md": "8e54e84f261d01fcad26aeed5c404bb201eacef6cb847597bf3c81bd2af93e86",
+    "paired-deltas.csv": "e2dbd0b0336ecb4ae4fe7c9c09822bd79eeb201b157185d9c37bf2bae56947b9",
+    "paired-summary.csv": "f6342c154d4a3f2e87563340621f5c2b1c71ac749b25a2db531139f054d435ef",
+    "performance.pdf": "af4de8afaad356cc35366f38fc99db56384622fb2fe54d1e18494ddcb1f0e5d8",
+    "performance.png": "16add6488d1dbbd826c31f85702995d500c4909a16cc32d1fad9a6210187934a",
+    "performance.svg": "fcd38a851bc54946d646ca275d24fddb5ca99aad195c02d500067b617ba1f48e",
+    "performance.tiff": "21aa12c7375fabc476a080650c05fcc905b68581f57f7fc926070d1de0846403",
+    "seed-values.csv": "334f176676ef6b571fc6f9af5d1fc5647b6202b27812e078a5ef13f0d41cb0e6",
+    "summary.csv": "84e39475fe613b3622c3188665395ce62e30cfcf78918481ef9d9122453275a8"
+  },
+  "n_models": 24,
+  "renderer_sha256": "3865a8be1c857a7492a961d6d28bee9d0486f84ed4ec0ae4c19dc9910653018a",
+  "schema": "fixed-moment-performance-figure-v1"
+}

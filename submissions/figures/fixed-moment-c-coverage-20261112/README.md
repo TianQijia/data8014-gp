@@ -14,6 +14,12 @@ Generate into a new output directory with the audited metadata and its arm direc
 python submissions/figures/fixed-moment-c-coverage-20261112/render_census.py --metadata <audited-metadata.json> --data-root <audited-data-root> --output-dir <new-output-directory>
 ```
 
-The future `render_performance.py` requires an independently SHA-pinned, complete 24-model `fixed-moment-batch-acceptance-v1` ledger and the audited data metadata. It rejects missing, duplicate or malformed seed/arm/panel entries before creating output. Its intended panels show held-out and fresh accuracy, between-seed sample variance in pp², and same-seed paired differences from the newly trained θ=0 Broad reference. All three panels, seeds, summaries and paired values are exported as CSV. The acceptance schema and renderer remain subject to final review after scientific completion; no performance figure or provisional values have been produced.
+The independently accepted 24-model outcomes are shown in the [performance PNG](performance-final/performance.png), [PDF](performance-final/performance.pdf), [editable SVG](performance-final/performance.svg), and [600-dpi LZW TIFF](performance-final/performance.tiff), with [captions](performance-final/captions.md) and [provenance](performance-final/provenance.json). Source tables give [per-seed values](performance-final/seed-values.csv), [summaries](performance-final/summary.csv), [same-seed deltas](performance-final/paired-deltas.csv), and [delta summaries](performance-final/paired-summary.csv). Answer EM uses generator-provided evaluation weights. Mean and sample SD describe three models per arm; they do not establish seed stability or a position-only causal effect. The θ=0 reference is newly trained. In panels a and b, seed 102, 103 and 104 use circles, triangles and squares; the dashed vertical line marks the new Broad reference.
+
+Regenerate to a new directory with the independently accepted ledger and audited data:
+
+```powershell
+python submissions/figures/fixed-moment-c-coverage-20261112/render_performance.py --accepted <accepted.json> --accepted-sha <ledger-sha256> --metadata <audited-metadata.json> --data-root <audited-data-root> --output-dir <new-output-directory>
+```
 
 The census was rendered in Python with Matplotlib 3.9.2, Pillow 10.2.0 and PyMuPDF 1.27.2.3. PNG and a Python-rendered PDF preview were inspected; the PDF retains selectable text and the TIFF is 600 dpi with LZW compression.
