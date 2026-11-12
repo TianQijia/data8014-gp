@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -21,6 +22,31 @@ RESUME = 53
 def sha(path):
     with Path(path).open('rb') as source:
         return hashlib.file_digest(source, 'sha256').hexdigest()
+
+
+def inherited_leases(gpu_uuid):
+    """Verify and retain the supervisor's GPU and physical-CPU lock FDs."""
+    import fcntl
+    try:
+        leases = tuple(int(value) for value in os.environ['CONDITION_LEASE_FDS'].split())
+    except (KeyError, ValueError) as error:
+        raise ValueError('Technical benchmark requires inherited leases') from error
+    if len(leases) < 5 or len(set(leases)) != len(leases) or any(fd < 0 for fd in leases):
+        raise ValueError('Invalid inherited lease inventory')
+    lock_dir = (Path('/tmp') / f'data8014-cooperative-{os.getuid()}').resolve(strict=True)
+    names = set()
+    for fd in leases:
+        path = Path(os.readlink(f'/proc/self/fd/{fd}'))
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or path.parent != lock_dir or not path.name.endswith('.lock')
+                or os.stat(path).st_ino != info.st_ino or os.stat(path).st_dev != info.st_dev):
+            raise ValueError('Unexpected inherited lease')
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        names.add(path.name)
+    if (f'gpu-{gpu_uuid}.lock' not in names or len(os.sched_getaffinity(0)) != 4
+            or any(f'cpu-{cpu}.lock' not in names for cpu in os.sched_getaffinity(0))):
+        raise ValueError('GPU or CPU affinity is not leased')
+    return leases
 
 
 def load_comparator(code):
@@ -44,6 +70,7 @@ def run_benchmark(code, data, config, output, device='cuda', repeats=3):
     gpu_uuid = os.environ.get('CUDA_VISIBLE_DEVICES', '')
     if not re.fullmatch(r'GPU-[A-Za-z0-9-]+', gpu_uuid):
         raise ValueError('A single explicitly leased GPU UUID is required')
+    leases = inherited_leases(gpu_uuid)
     try:
         driver=subprocess.check_output(['nvidia-smi','-i',gpu_uuid,'--query-gpu=uuid,name,driver_version','--format=csv,noheader'],text=True,timeout=10).splitlines()
         if len(driver)!=1 or driver[0].split(',')[0].strip()!=gpu_uuid: raise ValueError('Selected GPU identity differs')
@@ -68,7 +95,7 @@ def run_benchmark(code, data, config, output, device='cuda', repeats=3):
         logfile=output/(name+('-resume' if resume else '')+'.log')
         started=time.perf_counter()
         with logfile.open('x',encoding='utf-8') as log:
-            subprocess.run(command,cwd=code,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=600)
+            subprocess.run(command,cwd=code,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=600,pass_fds=leases)
         wall=time.perf_counter()-started
         status=json.loads((folder/'status.json').read_bytes())
         if status.get('status')!='paused' or status.get('step')!=step: raise ValueError('Unexpected benchmark prefix status')
