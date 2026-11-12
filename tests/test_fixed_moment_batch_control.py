@@ -49,6 +49,36 @@ def test_parity_requires_all_five_paths_and_three_resumes():
     assert not prepare.parity_commands_match(commands[:-1] + [commands[0]])
 
 
+def test_real_worker_cli_accepts_all_planned_arm_seed_jobs(tmp_path, monkeypatch):
+    if sys.platform == "win32":
+        monkeypatch.setitem(sys.modules, "fcntl", types.ModuleType("fcntl"))
+    controller_spec = importlib.util.spec_from_file_location("fixed_controller_cli", TOOLS / "run_fixed_moment_batch.py")
+    controller = importlib.util.module_from_spec(controller_spec)
+    controller_spec.loader.exec_module(controller)
+    worker_spec = importlib.util.spec_from_file_location("fixed_worker_cli", TOOLS / "run_fixed_moment_worker.py")
+    worker = importlib.util.module_from_spec(worker_spec)
+    worker_spec.loader.exec_module(worker)
+    (tmp_path / "control").mkdir()
+    plan_path = tmp_path / "control/plan.json"
+    plan_path.write_text(json.dumps({"job_specs": {job: {} for job in prepare.jobs()}}), encoding="utf-8")
+    pin = worker.sha(plan_path)
+    calls = []
+    monkeypatch.setattr(worker, "run", lambda root, plan, plan_sha, job, attempt: calls.append((root, plan_sha, job, attempt)))
+    for job in prepare.jobs():
+        command = controller.worker_command(tmp_path, pin, job, 2, [1, 3, 5, 7])
+        script_index = command.index(str(tmp_path / "code/submissions/experiments/tools/run_fixed_moment_worker.py"))
+        monkeypatch.setattr(sys, "argv", command[script_index:])
+        worker.main()
+    assert [item[2] for item in calls] == prepare.jobs()
+    assert all(item[0] == tmp_path.resolve() and item[1] == pin and item[3] == 2 for item in calls)
+    command = controller.worker_command(tmp_path, pin, "-8__102", 1, [1, 3, 5, 7])
+    script_index = command.index(str(tmp_path / "code/submissions/experiments/tools/run_fixed_moment_worker.py"))
+    command[command.index("--job=-8__102")] = "--job=-8__999"
+    monkeypatch.setattr(sys, "argv", command[script_index:])
+    with pytest.raises(ValueError, match="unplanned job"):
+        worker.main()
+
+
 def test_no_recovery_without_own_checkpoint(tmp_path, monkeypatch):
     if sys.platform == "win32":
         monkeypatch.setitem(sys.modules, "fcntl", types.ModuleType("fcntl"))

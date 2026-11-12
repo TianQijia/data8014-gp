@@ -246,6 +246,13 @@ def stop_group(process):
             raise RuntimeError("owned process group did not exit")
 
 
+def worker_command(root, pin, job, attempt, cpus):
+    return ["nice", "-n", "10", "ionice", "-c", "2", "-n", "7", "taskset", "-c",
+            ",".join(map(str, cpus)), sys.executable,
+            str(root / "code/submissions/experiments/tools/run_fixed_moment_worker.py"),
+            "--root", str(root), "--plan-sha256", pin, "--job=" + job, "--attempt", str(attempt)]
+
+
 def launch(root, state, state_path, job, env, command, leases):
     """Persist intent before even opening a log or starting the child."""
     save(state_path, state)
@@ -408,10 +415,7 @@ def run(root, plan, pin, poll):
                         info.update(status="running", attempt=info["attempt"] + 1, gpu_uuid=gpu, cpu_affinity=cpus)
                         env = clean_environment(os.environ, CUDA_VISIBLE_DEVICES=gpu, OMP_NUM_THREADS="4", MKL_NUM_THREADS="4",
                                                 CONDITION_LEASE_FDS=" ".join(map(str, leases)))
-                        command = ["nice", "-n", "10", "ionice", "-c", "2", "-n", "7", "taskset", "-c",
-                                   ",".join(map(str, cpus)), sys.executable,
-                                   str(root / "code/submissions/experiments/tools/run_fixed_moment_worker.py"),
-                                   "--root", str(root), "--plan-sha256", pin, "--job", job, "--attempt", str(info["attempt"])]
+                        command = worker_command(root, pin, job, info["attempt"], cpus)
                         process = launch(root, state, state_path, job, env, command, leases)
                         active[job] = process, stack, gpu, cores, policy, identities
                         used_gpus.add(gpu)
