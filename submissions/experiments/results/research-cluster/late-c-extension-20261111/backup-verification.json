@@ -1,0 +1,31 @@
+{
+  "schema": "late-c-extension-backup-verification-v1",
+  "accepted_sha256": "8dd97cccd6984a4a5833e8c60e2485f8af8dfcfd9f7148af1a18005f80085212",
+  "global_plan_sha256": "d4d1b6f83ca84b37250abcd65f531871b916d39a4768dc372066bae5ce55027c",
+  "private_manifest_sha256": "4de9f524609c32bcce8e6fd52d3bf8237397c7352424408dc4f9c1128adfce3c",
+  "private_manifest_paths_omitted": true,
+  "note": "Private absolute archive paths are omitted; the SHA-256 of the original private manifest is preserved unchanged.",
+  "hosts": {
+    "research10": {
+      "archive_bytes": 80178992,
+      "archive_sha256": "559f4193fd9eb3a8274302040f4e9141ebc95382a8a0d58f984399c7d6e865f1",
+      "files_count": 174,
+      "uid": 1017
+    },
+    "research20": {
+      "archive_bytes": 96447625,
+      "archive_sha256": "5477badb2f2bacf29fbf81e69ebf835f6f7e0ffb8f2fdb5b04a9a7c27e34b239",
+      "files_count": 185,
+      "uid": 1008
+    },
+    "research25": {
+      "archive_bytes": 98975063,
+      "archive_sha256": "54e90909ca13af32990d24a9ea0c413b586c579f5cac765f3e66968d312530a7",
+      "files_count": 186,
+      "uid": 1019
+    }
+  },
+  "total_archive_bytes": 275601680,
+  "total_files": 545,
+  "total_tar_members": 548
+}

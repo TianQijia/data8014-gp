@@ -1,0 +1,12 @@
+{
+  "schema": "late-c-extension-v1",
+  "base_config": "configs/state-segment_reset_2d-30000.json",
+  "seeds": [102, 103, 104],
+  "reference_direct_seed": 102,
+  "mixture_metadata_sha256": "d4a5d8203e53c057f04626c25e4e03b5e3f248601eea9d20a4ce01ecba8832d6",
+  "mixture_counts": [1638, 2048, 2731, 3277, 4096],
+  "narrow_variants": {},
+  "max_parallel": 8,
+  "max_attempts": 32,
+  "runtime": ["3.12.4", "2.8.0+cu126", "12.6", "NVIDIA GeForce RTX 3090"]
+}
