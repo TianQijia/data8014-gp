@@ -3,7 +3,10 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
-import gzip
+import hashlib
+import os
+import re
+import tempfile
 import math
 from pathlib import Path
 import shlex
@@ -14,31 +17,87 @@ from late_c_probe import build_probes, canonical, describe
 from data8014 import formatting
 
 
+def _file_sha(path):
+    hasher = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            hasher.update(block)
+    return hasher.hexdigest()
+
+
+def _transfer_record(path, relative, observed, received, error):
+    # The private partial and a separate record remain available for diagnosis.
+    record = {"relative": relative, "expected": observed, "received": received,
+              "error": error, "partial_file": path.name}
+    save(path.with_suffix(path.suffix + ".json"),
+         (json.dumps(record, indent=2, ensure_ascii=True) + "\n").encode("utf-8"))
+
+
 def backup(args, relative, expected=None):
-    remote = shlex.quote(args.remote_root + "/" + relative)
-    observed = subprocess.check_output(
-        ["ssh", "-o", "BatchMode=yes", args.host, "sha256sum -- " + remote], timeout=40).decode().split()[0]
+    if (not re.fullmatch(r"[A-Za-z0-9_./-]+", relative)
+            or relative.startswith("/") or any(part in ("", ".", "..") for part in relative.split("/"))
+            or not re.fullmatch(r"/[A-Za-z0-9_./-]+", args.remote_root)
+            or any(part in (".", "..") for part in args.remote_root.split("/"))
+            or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.@-]*", args.host)):
+        raise ValueError("Unsafe remote backup path or host")
+    remote_path = args.remote_root.rstrip("/") + "/" + relative
+    remote = shlex.quote(remote_path)
+    inventory = getattr(args, "remote_hashes", None)
+    if inventory is not None:
+        if relative not in inventory:
+            raise ValueError(f"Remote inventory missing {relative}")
+        observed = inventory[relative]["sha256"]
+    else:
+        observed = subprocess.check_output(
+            ["ssh", "-o", "BatchMode=yes", args.host, "sha256sum -- " + remote], timeout=40).decode().split()[0]
+    if not re.fullmatch(r"[0-9a-f]{64}", observed):
+        raise ValueError("Invalid remote SHA")
     if expected is not None and observed != expected:
         raise ValueError(f"Remote SHA differs for {relative}")
     path = args.backup / relative
     if path.exists():
         payload = path.read_bytes()
-    elif relative.endswith((".jsonl", ".pt")):
-        packed = subprocess.check_output(
-            ["ssh", "-o", "BatchMode=yes", args.host, "nice -n 10 gzip -1 -c -- " + remote], timeout=180)
-        payload = gzip.decompress(packed)
-    else:
+        if digest(payload) != observed or (inventory is not None and len(payload) != inventory[relative]["bytes"]):
+            raise ValueError(f"Previously saved bytes differ for {relative}; existing file preserved")
+        return payload
+    if inventory is None and not relative.endswith((".jsonl", ".pt")):
         payload = subprocess.check_output(
             ["ssh", "-o", "BatchMode=yes", args.host, "cat -- " + remote], timeout=180)
-    if digest(payload) != observed:
-        conflict = args.backup / "transfer-conflicts" / (digest(payload) + ".bin")
-        save(conflict, payload)
-        save(conflict.with_suffix(".json"),
-             (json.dumps({"relative": relative, "expected": observed, "received": digest(payload)},
-                         indent=2) + "\n").encode())
-        raise ValueError(f"Downloaded or previously saved bytes differ for {relative}")
-    save(path, payload)
-    return payload
+        if digest(payload) != observed:
+            conflict = args.backup / "transfer-conflicts" / (digest(payload) + ".bin")
+            save(conflict, payload)
+            save(conflict.with_suffix(".json"),
+                 (json.dumps({"relative": relative, "expected": observed, "received": digest(payload)},
+                             indent=2) + "\n").encode())
+            raise ValueError(f"Downloaded bytes differ for {relative}")
+        save(path, payload)
+        return payload
+
+    partial_dir = args.backup / "transfer-partials"
+    partial_dir.mkdir(parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(prefix="transfer-", suffix=".partial", dir=partial_dir)
+    os.close(descriptor)
+    partial = Path(name)
+    try:
+        subprocess.run(["scp", "-q", "-C", "-o", "BatchMode=yes", f"{args.host}:{remote_path}", str(partial)],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, timeout=600)
+        received = _file_sha(partial)
+        if received != observed or (inventory is not None and partial.stat().st_size != inventory[relative]["bytes"]):
+            raise ValueError(f"Downloaded SHA or size differs for {relative}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Same-filesystem hard link publishes complete bytes atomically and cannot overwrite.
+        try:
+            os.link(partial, path)
+        except FileExistsError:
+            if _file_sha(path) != observed:
+                raise ValueError(f"Concurrent backup differs for {relative}; existing file preserved")
+        partial.unlink()
+        return path.read_bytes()
+    except Exception as error:
+        received = _file_sha(partial) if partial.exists() else None
+        _transfer_record(partial, relative, observed, received,
+                         f"{type(error).__name__}: {error}")
+        raise
 
 
 def remote_status(args, plan, plan_sha):

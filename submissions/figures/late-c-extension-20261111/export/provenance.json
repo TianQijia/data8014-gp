@@ -1,0 +1,27 @@
+{
+  "input_sha256": "8dd97cccd6984a4a5833e8c60e2485f8af8dfcfd9f7148af1a18005f80085212",
+  "old_accepted_sha256": "e4b282f3360ecb6f66e5e8a1d985ea93b0afbc9572378144c139dbd367e8f0e8",
+  "mixture_sha256": "d4a5d8203e53c057f04626c25e4e03b5e3f248601eea9d20a4ce01ecba8832d6",
+  "plans": {
+    "research10": "e7d3a88d7b6e4ba005e6dd4e94fc6d876ae44934ba44a1ecf24b3077d0f49385",
+    "research20": "3a9be0ab120cd4fa66db9681792a12302cf49892c41c18dd6045bde3d23454fd",
+    "research25": "dabe6420640ef56416e8b231b0aa1caae4b10f0c0cb13060a72ba2a3dd166897"
+  },
+  "script_sha256": "1bd15cf9dd076ece57bec9a5e3f6fe7d77f7e21c430129e9e486140c6e0ab2fc",
+  "backend": "Python / Matplotlib 3.9.2",
+  "font": "arial",
+  "figure_size_mm": [
+    183,
+    90
+  ],
+  "raster_dpi": 600,
+  "artifacts_sha256": {
+    "source_data.csv": "10e51bcd14d377842b4467382d0feb07e13785b7c2e706427c5aa7f303f6029c",
+    "group_summary.csv": "efccc19844313fd64da8270264b92d0b6a7940eb3807ff513616332847fd373d",
+    "results.md": "1e7eedcbe1d7bcab003683336a2956d7ea6a4c4ed5ba90738fddfd7260469181",
+    "late_c_extension.png": "7ec9bc102095746a0d22e74becfb8276a7934326686347b30337afacdd1c9ebb",
+    "late_c_extension.svg": "82bbd847d12c10f319d96ba19d39140f1404f5d9a46db2ba49d430eeab71a5d5",
+    "late_c_extension.pdf": "83f699bf698222eeedb895f2c114e6cd8208005d6c42d253776fb5a6dca96a5e",
+    "late_c_extension.tiff": "b33294f59eb0123555c64f16e166f67339315ee3b91a7af2096edb50f1ac6ff2"
+  }
+}

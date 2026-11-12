@@ -23,3 +23,4 @@ submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/*.csv 
 
 # Preserve the generator bytes bound into the frozen narrow-context metadata.
 submissions/experiments/tools/build_narrow_context.py whitespace=-blank-at-eof
+submissions/experiments/tools/build_late_c_extension.py whitespace=-blank-at-eof

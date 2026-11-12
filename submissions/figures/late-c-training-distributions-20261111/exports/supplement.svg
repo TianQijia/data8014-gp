@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.740157pt" height="340.15748pt" viewBox="0 0 518.740157 340.15748" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-11T23:55:47.349337</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 340.15748
+L 518.740157 340.15748
+L 518.740157 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 72.623622 183.27685
+L 492.80315 183.27685
+L 492.80315 37.417323
+L 72.623622 37.417323
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pa28a37122e)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAFYAAAANCAYAAAAzH5nDAAAD2ElEQVR4nO2Yv49VRRTHP+fMzL3vvrdvf7HAAgYFjYgEKRQJIRoLDRWJDbExxNIYG2NhYed/YSxstKCxUkNjobEhFkYadS1IXNGoG+Dtvn3v3rl3Zizu7soKgcJk3xZ8k5s5986ZzPd+M3POmZHexY9TjJH5/fPEEHGZQ1Q4dGiaGBMiQl1HUkqoCjEmYkwcfWQGVWHsA84oVR0QgY4zlHWgyCwhJorcUPnAsGyY7+cArI48X33yObp4BBFh4eACMbRzWGdZWOjR7TqaJhBjYjxucM6QZYr3ke/ef4ndDjtpAiKyzb7z/b8+bT9c/v4GfefY18upQ+LsE7NcW17DN5HnjszsGPf7YeLCcoeOoq1wd7nI5iOoCksrY+a6njpGAK4tr3FrVONj2CHSD8bEhVXVLXtTuP/CGMWYtk8EfvlrnYOzHW6NApkVnCorZbWTtB+IiQvrcrdl57klz++m1OlYVIWpwrEusLR8m8Goi4iwp5+zWgZujxsyq1zaSfL3wcSF7U33tuy5uYKicAyHfpvP/rkCVaGXW24a4fr1m3gfMEYZljUrqyUqgrnHap8UJi7s8WP7+GnpbwBef+EwZZO4/O2v23xePr6Hvd22orAivPHNEgBZZkkpse4U5wzeP4yxQBtfr7x1hsff/RKAt88dAeCzq7+hKlhraJrAm2cf2zauGlc0ddPaVStmSjwUdhObYaDfz6nrf0WZ6edYo6SUqBtz17g0GuLLHqEJVLlDBJom0jRxx7g/CBMV9tjTBwA4c2KRsW+2vp8+Osd8YalCIqV7DBwNqMaziAh5J984yLA7hTWmXRlqFFVBVVFt68eUEiFAlrVxrC172mRhtW11w3ZWqZqICKiAEcEaJXdKbtvSajPJfP3OOQA+vHhiG6kPzj95f9bVOrWvAbZaBEKzC0PBVD+naSJ5bjFG6XYsmTP4OuCcaY+bRul0LEaEqY6lm1tGVYOqkNVKZhQRIbOGma5jbVzjrFJklswq/cLRscr4/8bCcgjlCFLClz1ijKjqVtzdDbAptfcBK38OMNYwCBFjDd43GKOE0G6vtkhXqg0hm9ju0ZQSzih1iNR1pOhYfB22in1nFN+0dwfLK+s4q9QbW/bYe1cIIXH6mUVSgqnCMaoaXnlqvp1ThJ6zrPqa+Tyj6wxXbwx49PwFXnz2EMOy4bVTi/y4so41wmzHcOnTHxj7wIWTewHoOcut0rO3yBn4mt9XPR998TPPnzpAv3CUvuW2Ova8enIfa74hM8qoDpR1xBrZ+E84PF3wx3rJdG5ZHlTs6VqMCsONBDqVG0JMNDHxD502hhxZ0fOxAAAAAElFTkSuQmCC" id="imaged47da1d743" transform="matrix(4.885808 0 0 11.219964 72.623622 37.417323)" style="image-rendering:crisp-edges;image-rendering:pixelated" width="86" height="13"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(76.359104 187.887788) rotate(-90)">R</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(81.244913 187.330757) rotate(-90)">T</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(86.130721 191.498725) rotate(-90)">RR</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(91.01653 190.854194) rotate(-90)">RT</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(95.902338 190.941694) rotate(-90)">TR</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(100.788147 190.384663) rotate(-90)">TT</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(105.673955 195.109663) rotate(-90)">RRR</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(110.559764 194.465132) rotate(-90)">RRT</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(115.445572 194.465132) rotate(-90)">RTR</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10"/>
+     <g id="text_10">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(120.331381 193.9081) rotate(-90)">RTT</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11"/>
+     <g id="text_11">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(125.217189 194.552632) rotate(-90)">TRR</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12"/>
+     <g id="text_12">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(130.102997 193.9081) rotate(-90)">TRT</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13"/>
+     <g id="text_13">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(134.988806 193.9956) rotate(-90)">TTR</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_14"/>
+     <g id="text_14">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(139.874614 193.438569) rotate(-90)">TTT</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_15"/>
+     <g id="text_15">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(144.760423 198.7206) rotate(-90)">RRRR</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_16"/>
+     <g id="text_16">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(149.646231 198.076069) rotate(-90)">RRRT</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_17"/>
+     <g id="text_17">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(154.53204 198.076069) rotate(-90)">RRTR</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_18"/>
+     <g id="text_18">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(159.417848 197.519038) rotate(-90)">RRTT</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_19"/>
+     <g id="text_19">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(164.303657 198.076069) rotate(-90)">RTRR</text>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_20"/>
+     <g id="text_20">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(169.189465 197.431538) rotate(-90)">RTRT</text>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_21"/>
+     <g id="text_21">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(174.075274 197.519038) rotate(-90)">RTTR</text>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_22"/>
+     <g id="text_22">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(178.961082 196.962007) rotate(-90)">RTTT</text>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_23"/>
+     <g id="text_23">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(183.846891 198.163569) rotate(-90)">TRRR</text>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_24"/>
+     <g id="text_24">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(188.732699 197.519038) rotate(-90)">TRRT</text>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_25"/>
+     <g id="text_25">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(193.618507 197.519038) rotate(-90)">TRTR</text>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_26"/>
+     <g id="text_26">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(198.504316 196.962007) rotate(-90)">TRTT</text>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_27"/>
+     <g id="text_27">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(203.390124 197.606538) rotate(-90)">TTRR</text>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_28"/>
+     <g id="text_28">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(208.275933 196.962007) rotate(-90)">TTRT</text>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_29"/>
+     <g id="text_29">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(213.161741 197.049507) rotate(-90)">TTTR</text>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_30"/>
+     <g id="text_30">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(218.04755 196.492475) rotate(-90)">TTTT</text>
+     </g>
+    </g>
+    <g id="xtick_31">
+     <g id="line2d_31"/>
+     <g id="text_31">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(222.933358 187.887788) rotate(-90)">C</text>
+     </g>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_32"/>
+     <g id="text_32">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(227.819167 191.498725) rotate(-90)">CR</text>
+     </g>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_33"/>
+     <g id="text_33">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(232.704975 190.941694) rotate(-90)">CT</text>
+     </g>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_34"/>
+     <g id="text_34">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(237.590784 195.109663) rotate(-90)">CRR</text>
+     </g>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_35"/>
+     <g id="text_35">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(242.476592 194.465132) rotate(-90)">CRT</text>
+     </g>
+    </g>
+    <g id="xtick_36">
+     <g id="line2d_36"/>
+     <g id="text_36">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(247.362401 194.552632) rotate(-90)">CTR</text>
+     </g>
+    </g>
+    <g id="xtick_37">
+     <g id="line2d_37"/>
+     <g id="text_37">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(252.248209 193.9956) rotate(-90)">CTT</text>
+     </g>
+    </g>
+    <g id="xtick_38">
+     <g id="line2d_38"/>
+     <g id="text_38">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(257.134017 198.7206) rotate(-90)">CRRR</text>
+     </g>
+    </g>
+    <g id="xtick_39">
+     <g id="line2d_39"/>
+     <g id="text_39">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(262.019826 198.076069) rotate(-90)">CRRT</text>
+     </g>
+    </g>
+    <g id="xtick_40">
+     <g id="line2d_40"/>
+     <g id="text_40">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(266.905634 198.076069) rotate(-90)">CRTR</text>
+     </g>
+    </g>
+    <g id="xtick_41">
+     <g id="line2d_41"/>
+     <g id="text_41">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(271.791443 197.519038) rotate(-90)">CRTT</text>
+     </g>
+    </g>
+    <g id="xtick_42">
+     <g id="line2d_42"/>
+     <g id="text_42">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(276.677251 198.163569) rotate(-90)">CTRR</text>
+     </g>
+    </g>
+    <g id="xtick_43">
+     <g id="line2d_43"/>
+     <g id="text_43">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(281.56306 197.519038) rotate(-90)">CTRT</text>
+     </g>
+    </g>
+    <g id="xtick_44">
+     <g id="line2d_44"/>
+     <g id="text_44">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(286.448868 197.606538) rotate(-90)">CTTR</text>
+     </g>
+    </g>
+    <g id="xtick_45">
+     <g id="line2d_45"/>
+     <g id="text_45">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(291.334677 197.049507) rotate(-90)">CTTT</text>
+     </g>
+    </g>
+    <g id="xtick_46">
+     <g id="line2d_46"/>
+     <g id="text_46">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(296.220485 190.941694) rotate(-90)">TC</text>
+     </g>
+    </g>
+    <g id="xtick_47">
+     <g id="line2d_47"/>
+     <g id="text_47">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(301.106294 194.552632) rotate(-90)">TCR</text>
+     </g>
+    </g>
+    <g id="xtick_48">
+     <g id="line2d_48"/>
+     <g id="text_48">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(305.992102 193.9956) rotate(-90)">TCT</text>
+     </g>
+    </g>
+    <g id="xtick_49">
+     <g id="line2d_49"/>
+     <g id="text_49">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(310.87791 198.163569) rotate(-90)">TCRR</text>
+     </g>
+    </g>
+    <g id="xtick_50">
+     <g id="line2d_50"/>
+     <g id="text_50">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(315.763719 197.519038) rotate(-90)">TCRT</text>
+     </g>
+    </g>
+    <g id="xtick_51">
+     <g id="line2d_51"/>
+     <g id="text_51">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(320.649527 197.606538) rotate(-90)">TCTR</text>
+     </g>
+    </g>
+    <g id="xtick_52">
+     <g id="line2d_52"/>
+     <g id="text_52">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(325.535336 197.049507) rotate(-90)">TCTT</text>
+     </g>
+    </g>
+    <g id="xtick_53">
+     <g id="line2d_53"/>
+     <g id="text_53">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(330.421144 194.465132) rotate(-90)">RTC</text>
+     </g>
+    </g>
+    <g id="xtick_54">
+     <g id="line2d_54"/>
+     <g id="text_54">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(335.306953 193.9956) rotate(-90)">TTC</text>
+     </g>
+    </g>
+    <g id="xtick_55">
+     <g id="line2d_55"/>
+     <g id="text_55">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(340.192761 198.076069) rotate(-90)">RTCR</text>
+     </g>
+    </g>
+    <g id="xtick_56">
+     <g id="line2d_56"/>
+     <g id="text_56">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(345.07857 197.519038) rotate(-90)">RTCT</text>
+     </g>
+    </g>
+    <g id="xtick_57">
+     <g id="line2d_57"/>
+     <g id="text_57">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(349.964378 197.606538) rotate(-90)">TTCR</text>
+     </g>
+    </g>
+    <g id="xtick_58">
+     <g id="line2d_58"/>
+     <g id="text_58">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(354.850187 197.049507) rotate(-90)">TTCT</text>
+     </g>
+    </g>
+    <g id="xtick_59">
+     <g id="line2d_59"/>
+     <g id="text_59">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(359.735995 198.076069) rotate(-90)">RRTC</text>
+     </g>
+    </g>
+    <g id="xtick_60">
+     <g id="line2d_60"/>
+     <g id="text_60">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(364.621804 197.519038) rotate(-90)">RTTC</text>
+     </g>
+    </g>
+    <g id="xtick_61">
+     <g id="line2d_61"/>
+     <g id="text_61">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(369.507612 197.049507) rotate(-90)">TTTC</text>
+     </g>
+    </g>
+    <g id="xtick_62">
+     <g id="line2d_62"/>
+     <g id="text_62">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(374.39342 191.498725) rotate(-90)">CC</text>
+     </g>
+    </g>
+    <g id="xtick_63">
+     <g id="line2d_63"/>
+     <g id="text_63">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(379.279229 195.109663) rotate(-90)">CCC</text>
+     </g>
+    </g>
+    <g id="xtick_64">
+     <g id="line2d_64"/>
+     <g id="text_64">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(384.165037 195.109663) rotate(-90)">CCR</text>
+     </g>
+    </g>
+    <g id="xtick_65">
+     <g id="line2d_65"/>
+     <g id="text_65">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(389.050846 194.552632) rotate(-90)">CCT</text>
+     </g>
+    </g>
+    <g id="xtick_66">
+     <g id="line2d_66"/>
+     <g id="text_66">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(393.936654 194.552632) rotate(-90)">CTC</text>
+     </g>
+    </g>
+    <g id="xtick_67">
+     <g id="line2d_67"/>
+     <g id="text_67">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(398.822463 194.552632) rotate(-90)">TCC</text>
+     </g>
+    </g>
+    <g id="xtick_68">
+     <g id="line2d_68"/>
+     <g id="text_68">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(403.708271 198.7206) rotate(-90)">CCCC</text>
+     </g>
+    </g>
+    <g id="xtick_69">
+     <g id="line2d_69"/>
+     <g id="text_69">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(408.59408 198.7206) rotate(-90)">CCCR</text>
+     </g>
+    </g>
+    <g id="xtick_70">
+     <g id="line2d_70"/>
+     <g id="text_70">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(413.479888 198.163569) rotate(-90)">CCCT</text>
+     </g>
+    </g>
+    <g id="xtick_71">
+     <g id="line2d_71"/>
+     <g id="text_71">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(418.365697 198.7206) rotate(-90)">CCRR</text>
+     </g>
+    </g>
+    <g id="xtick_72">
+     <g id="line2d_72"/>
+     <g id="text_72">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(423.251505 198.076069) rotate(-90)">CCRT</text>
+     </g>
+    </g>
+    <g id="xtick_73">
+     <g id="line2d_73"/>
+     <g id="text_73">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(428.137314 198.163569) rotate(-90)">CCTC</text>
+     </g>
+    </g>
+    <g id="xtick_74">
+     <g id="line2d_74"/>
+     <g id="text_74">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(433.023122 198.163569) rotate(-90)">CCTR</text>
+     </g>
+    </g>
+    <g id="xtick_75">
+     <g id="line2d_75"/>
+     <g id="text_75">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(437.90893 197.606538) rotate(-90)">CCTT</text>
+     </g>
+    </g>
+    <g id="xtick_76">
+     <g id="line2d_76"/>
+     <g id="text_76">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(442.794739 198.076069) rotate(-90)">CRTC</text>
+     </g>
+    </g>
+    <g id="xtick_77">
+     <g id="line2d_77"/>
+     <g id="text_77">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(447.680547 198.163569) rotate(-90)">CTCC</text>
+     </g>
+    </g>
+    <g id="xtick_78">
+     <g id="line2d_78"/>
+     <g id="text_78">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(452.566356 198.163569) rotate(-90)">CTCR</text>
+     </g>
+    </g>
+    <g id="xtick_79">
+     <g id="line2d_79"/>
+     <g id="text_79">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(457.452164 197.606538) rotate(-90)">CTCT</text>
+     </g>
+    </g>
+    <g id="xtick_80">
+     <g id="line2d_80"/>
+     <g id="text_80">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(462.337973 197.606538) rotate(-90)">CTTC</text>
+     </g>
+    </g>
+    <g id="xtick_81">
+     <g id="line2d_81"/>
+     <g id="text_81">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(467.223781 198.076069) rotate(-90)">RTCC</text>
+     </g>
+    </g>
+    <g id="xtick_82">
+     <g id="line2d_82"/>
+     <g id="text_82">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(472.10959 198.163569) rotate(-90)">TCCC</text>
+     </g>
+    </g>
+    <g id="xtick_83">
+     <g id="line2d_83"/>
+     <g id="text_83">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(476.995398 198.163569) rotate(-90)">TCCR</text>
+     </g>
+    </g>
+    <g id="xtick_84">
+     <g id="line2d_84"/>
+     <g id="text_84">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(481.881207 197.606538) rotate(-90)">TCCT</text>
+     </g>
+    </g>
+    <g id="xtick_85">
+     <g id="line2d_85"/>
+     <g id="text_85">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(486.767015 197.606538) rotate(-90)">TCTC</text>
+     </g>
+    </g>
+    <g id="xtick_86">
+     <g id="line2d_86"/>
+     <g id="text_86">
+      <text style="font: 5px 'Arial', 'DejaVu Sans', sans-serif" transform="translate(491.652824 197.606538) rotate(-90)">TTCC</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_87"/>
+     <g id="text_87">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="45.353594" transform="rotate(-0 69.123622 45.353594)">Ctrl 0.00%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_88"/>
+     <g id="text_88">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="56.573557" transform="rotate(-0 69.123622 56.573557)">Ctrl 0.50%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_89"/>
+     <g id="text_89">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="67.793521" transform="rotate(-0 69.123622 67.793521)">Ctrl 1.00%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_90"/>
+     <g id="text_90">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="79.013485" transform="rotate(-0 69.123622 79.013485)">Ctrl 2.00%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_91"/>
+     <g id="text_91">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="90.233448" transform="rotate(-0 69.123622 90.233448)">Ctrl 5.00%</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_92"/>
+     <g id="text_92">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="101.453412" transform="rotate(-0 69.123622 101.453412)">Ctrl 10.00%</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_93"/>
+     <g id="text_93">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="112.673376" transform="rotate(-0 69.123622 112.673376)">Ctrl 16.59%</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_94"/>
+     <g id="text_94">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="123.893339" transform="rotate(-0 69.123622 123.893339)">Ext 20.00%</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_95"/>
+     <g id="text_95">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="135.113303" transform="rotate(-0 69.123622 135.113303)">Ext 25.00%</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_96"/>
+     <g id="text_96">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="146.333267" transform="rotate(-0 69.123622 146.333267)">Ext 33.34%</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_97"/>
+     <g id="text_97">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="157.55323" transform="rotate(-0 69.123622 157.55323)">Ext 40.00%</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_98"/>
+     <g id="text_98">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="168.773194" transform="rotate(-0 69.123622 168.773194)">Ext 50.00%</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_99"/>
+     <g id="text_99">
+      <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end" x="69.123622" y="179.993158" transform="rotate(-0 69.123622 179.993158)">Broad reference</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_100">
+    <path d="M 72.623622 115.957068
+L 492.80315 115.957068
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #333333; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_101">
+    <path d="M 72.623622 172.056887
+L 492.80315 172.056887
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #333333; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_102">
+    <path d="M 72.623622 183.27685
+L 72.623622 37.417323
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #777777; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_103">
+    <path d="M 219.197876 183.27685
+L 219.197876 37.417323
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #777777; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_104">
+    <path d="M 292.485003 183.27685
+L 292.485003 37.417323
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #777777; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_105">
+    <path d="M 326.685662 183.27685
+L 326.685662 37.417323
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #777777; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_106">
+    <path d="M 356.000513 183.27685
+L 356.000513 37.417323
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #777777; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_107">
+    <path d="M 370.657938 183.27685
+L 370.657938 37.417323
+" clip-path="url(#pa28a37122e)" style="fill: none; stroke: #777777; stroke-width: 0.35; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 72.623622 183.27685
+L 72.623622 37.417323
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 492.80315 183.27685
+L 492.80315 37.417323
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 72.623622 183.27685
+L 492.80315 183.27685
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 72.623622 37.417323
+L 492.80315 37.417323
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_100">
+    <text style="font: 5.3px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="145.910749" y="30.192968" transform="rotate(-0 145.910749 30.192968)">no C</text>
+   </g>
+   <g id="text_101">
+    <text style="font: 5.3px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="255.841439" y="30.130858" transform="rotate(-0 255.841439 30.130858)">C@1</text>
+   </g>
+   <g id="text_102">
+    <text style="font: 5.3px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="309.585332" y="30.130858" transform="rotate(-0 309.585332 30.130858)">C@2</text>
+   </g>
+   <g id="text_103">
+    <text style="font: 5.3px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="341.343087" y="30.130858" transform="rotate(-0 341.343087 30.130858)">C@3</text>
+   </g>
+   <g id="text_104">
+    <text style="font: 5.3px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="363.329225" y="30.130858" transform="rotate(-0 363.329225 30.130858)">C@4</text>
+   </g>
+   <g id="text_105">
+    <text style="font: 5.3px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="431.730544" y="30.192968" transform="rotate(-0 431.730544 30.192968)">Multi C</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 72.623622 253.570394
+L 492.80315 253.570394
+L 492.80315 244.233071
+L 72.623622 244.233071
+z
+" style="fill: #ffffff"/>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAkcAAAANCAYAAACjH8rUAAABKElEQVR4nO3WQXKDMAwFULf3v28XnbG7CENkVxhDWL63CAG+I2Gy0NfPb2ullPL6LKWV7cvrJB72TJdbyMRrZciNmS76QSbv6Tyz8vxPZbrcjUxa70Jm2vfNTN1Cs/o12aOjTLy2Z7ZjnayP+1fH9fuaFjL9taXMwvPn6/tsdq0Oz5o9R9yj2vJ7Xf3xXrbXB31k997v4byP2Mu/Phb2ONur7D0c7X/Wx/g7WU/je12uP2Tm/+fzHlfqt2nm0/XHvV3LLO5jvV+j+z6t39Jsdu9KpnVNntd/usfV+u+Nq/l5mhmyl9cvZGr22w/XWOj/uwAAsDMcAQAEhiMAgMBwBAAQGI4AAALDEQBAYDgCAAgMRwAAgeEIACAwHAEABIYjAIDAcAQAEPwBFB0W2uUVtCwAAAAASUVORK5CYII=" id="imagea1adc05807" transform="scale(1 -1) translate(0 -9.36)" x="72.72" y="-244.08" width="419.76" height="9.36"/>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_87">
+     <g id="line2d_108">
+      <defs>
+       <path id="m74312d502c" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#m74312d502c" x="194.515076" y="253.570394" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_106">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g transform="translate(188.080076 267.273519)">
+       <text>
+        <tspan style="font: 6.5px 'Arial'" x="0 3.61499" y="-0.19959375000000001">10</tspan>
+        <tspan style="font: 4.55px 'Arial'" x="7.343233 10.000362" y="-4.7296875">−1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_88">
+     <g id="line2d_109">
+      <g>
+       <use xlink:href="#m74312d502c" x="327.9646" y="253.570394" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_107">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g transform="translate(322.8621 267.273519)">
+       <text>
+        <tspan style="font: 6.5px 'Arial'" x="0 3.61499" y="-0.19959375000000001">10</tspan>
+        <tspan style="font: 4.55px 'Arial'" x="7.343233" y="-4.7296875">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_89">
+     <g id="line2d_110">
+      <g>
+       <use xlink:href="#m74312d502c" x="461.414125" y="253.570394" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="text_108">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g transform="translate(456.311625 267.273519)">
+       <text>
+        <tspan style="font: 6.5px 'Arial'" x="0 3.61499" y="-0.19959375000000001">10</tspan>
+        <tspan style="font: 4.55px 'Arial'" x="7.343233" y="-4.7296875">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_90">
+     <g id="line2d_111">
+      <defs>
+       <path id="m6efa36eec7" d="M 0 0
+L 0 2
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6efa36eec7" x="101.237861" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_91">
+     <g id="line2d_112">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="124.737156" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_92">
+     <g id="line2d_113">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="141.410171" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_93">
+     <g id="line2d_114">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="154.342766" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_94">
+     <g id="line2d_115">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="164.909466" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_95">
+     <g id="line2d_116">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="173.843483" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_96">
+     <g id="line2d_117">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="181.582481" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_97">
+     <g id="line2d_118">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="188.40876" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_98">
+     <g id="line2d_119">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="234.687386" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_99">
+     <g id="line2d_120">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="258.18668" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_100">
+     <g id="line2d_121">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="274.859695" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_101">
+     <g id="line2d_122">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="287.792291" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_102">
+     <g id="line2d_123">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="298.35899" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_103">
+     <g id="line2d_124">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="307.293008" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_104">
+     <g id="line2d_125">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="315.032005" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_105">
+     <g id="line2d_126">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="321.858285" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_106">
+     <g id="line2d_127">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="368.13691" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_107">
+     <g id="line2d_128">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="391.636205" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_108">
+     <g id="line2d_129">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="408.30922" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_109">
+     <g id="line2d_130">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="421.241815" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_110">
+     <g id="line2d_131">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="431.808515" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_111">
+     <g id="line2d_132">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="440.742532" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_112">
+     <g id="line2d_133">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="448.48153" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_113">
+     <g id="line2d_134">
+      <g>
+       <use xlink:href="#m6efa36eec7" x="455.30781" y="253.570394" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_109">
+     <text style="font: 6.5px 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle" x="282.713386" y="277.297191" transform="rotate(-0 282.713386 277.297191)">Training rows per template (%) · log scale; white = zero</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="LineCollection_1"/>
+   <g id="patch_8">
+    <path d="M 72.623622 253.570394
+L 72.623622 248.901732
+L 72.623622 244.233071
+L 492.80315 244.233071
+L 492.80315 248.901732
+L 492.80315 253.570394
+L 72.623622 253.570394
+z
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa28a37122e">
+   <rect x="72.623622" y="37.417323" width="420.179528" height="145.859528"/>
+  </clipPath>
+ </defs>
+</svg>
