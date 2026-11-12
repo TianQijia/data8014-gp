@@ -1,0 +1,2 @@
+# Preserve exact archived control bytes, including their final blank lines.
+run_pair*.py whitespace=-blank-at-eof

@@ -1,0 +1,184 @@
+{
+  "schema": "narrow-direct-pair-followup-v1",
+  "scope": "Weighted fresh held-out answer exact match, same seed, training input and model configuration; cross-runtime descriptive comparison, not hardware equivalence.",
+  "historical_accepted_sha256": "e4b282f3360ecb6f66e5e8a1d985ea93b0afbc9572378144c139dbd367e8f0e8",
+  "source_commit": "c9fc5e7d0a5b19a74f47f644710c76d611700bb3",
+  "source_fingerprint_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+  "config_sha256": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+  "base_config": {
+    "model": {
+      "width": 128,
+      "heads": 4,
+      "layers": 4,
+      "max_seq_len": 128,
+      "dropout": 0.0,
+      "position_encoding": "segment_reset_2d"
+    },
+    "training": {
+      "seed": 101,
+      "batch_size": 128,
+      "max_steps": 30000,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "auxiliary_weight": 1.0,
+      "gradient_clip": 1.0,
+      "checkpoint_every": 100,
+      "log_every": 10,
+      "threads": 4,
+      "precision": "bfloat16"
+    }
+  },
+  "model_parameters": 829696,
+  "vocabulary": [
+    "<pad>",
+    "<bos>",
+    "<eos>",
+    "<program>",
+    "<target>",
+    "|",
+    "#",
+    "a",
+    "b",
+    "c",
+    "d",
+    "R",
+    "T",
+    "C"
+  ],
+  "data": {
+    "release_asset": "cloud-scientific-records-20261107.zip",
+    "asset_sha256": "5a6ec1cf315043a1c377523bb3f3b74880a244cc40f3c1a890fab0da0361d3fc",
+    "train_narrow_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+    "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "fresh_panel_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+    "fresh_panel_manifest_sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+    "fresh_generation_seed": 2026111002,
+    "fresh_rows": 15552
+  },
+  "new_runtime": {
+    "os": "Windows",
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "driver": "595.95",
+    "python": "3.12.10",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "precision": "bfloat16",
+    "training_batch_size": 128
+  },
+  "historic_runtime": {
+    "os": "Linux",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6"
+  },
+  "evaluation": {
+    "method": "frozen full-prefix greedy CUDA",
+    "batch_size": 64,
+    "scorer": "src/data8014/evaluate.py",
+    "oracle": "src/data8014/task.py",
+    "revision": "c9fc5e7d0a5b19a74f47f644710c76d611700bb3"
+  },
+  "initial_checkpoint": "step-zero checkpoint overwritten; not retained",
+  "last_checkpoint": "optimizer and Python, NumPy, torch and CUDA RNG states present",
+  "memory": "Torch peak allocated and reserved memory and CPU RSS not measured. Wrapper recorded no systematic device-memory series. A whole-device nvidia-smi spot-check during training showed about 2.7 GiB including desktop activity.",
+  "timing_scope": "Resume subprocess and synchronized generation wall time recorded per run. Trainer elapsed includes retained checkpoint elapsed plus resumed segment. Initialization, loop, validation and I/O not separately measured; warmup, repetitions and shared load not measured.",
+  "acceptance": "Independent checks of checkpoint, source, data, RNG, optimizer and tokens; 3000 unique continuous metrics per run, retained prefixes 1100/2110; 31104 predictions independently rescored.",
+  "pairs": [
+    {
+      "seed": 102,
+      "direct": {
+        "answer_exact_match": 0.21685715663580246,
+        "checkpoint_sha256": "a4bfdb0814dfe2228b4dd05b99e14a1b4350848e58fcf5d49aee98d0b6ae7838",
+        "result_sha256": "aa4ef29a22bb5eef76a1fc63e66a97b950d6abea7cf633bd85e227d5d7bdb956",
+        "prediction_sha256": "dd8a354a61df890d4a0936cf7b6d1d88b6e0ec88a5b359a7ea53dd182638f22d",
+        "origin": "archived research10",
+        "format_valid_rate": null,
+        "eos_rate": null
+      },
+      "state": {
+        "answer_exact_match": 0.002965856481481481,
+        "checkpoint_sha256": "4c6b234b34574f3c2c60afff47fea784318b069c927eee2828b0be92d02d4bb7",
+        "result_sha256": "10bc6307d6a2cb6dcaad50b3ef3d87d5e225fa4d3089adfe4e7a25f7ddab3d1c",
+        "prediction_sha256": "325f08787886c86ffb11125d4badb991a721aca806cda2d12cb0f66b7a8276f3"
+      },
+      "direct_minus_state_percentage_points": 21.389130015432098
+    },
+    {
+      "seed": 103,
+      "direct": {
+        "origin": "new local scientific run",
+        "answer_exact_match": 0.3251832561728395,
+        "format_valid_rate": 1.0,
+        "eos_rate": 1.0,
+        "checkpoint_sha256": "04b1042fbab7b5f511da83eb94dcc9a4f55ea7c6372b157ada312b59b7b72904",
+        "prediction_sha256": "486461b2bfb6132e2cf731ec747a39344dd5b57eac97202e6f916f2ddbcf69d8",
+        "result_sha256": "32f91544a59ae73225fc286e19ecd80fb4a98388b7fc4d6765fd52ef8046a289",
+        "training_tokens": 117239588,
+        "training_elapsed_seconds_trainer": 268.40600000001723,
+        "resume_seconds": {
+          "evaluation_generation_synchronized": 4.54930620000232,
+          "initialization_training_loop_validation_io": "not separately measured",
+          "training_process_wall": 182.11285989999305,
+          "whole_wrapper_to_result": 187.33988319995115,
+          "wrapper_pretraining": 0.26330039999447763
+        },
+        "wrapper_sha256": "95d68eaac473586b0529329e8b855a80c105169f0585eb5991215104b806c15a",
+        "recovery": {
+          "checkpoint_sha256": "094f8aca2b6c9bf520d61a152f8afe138b9e07d3ad09d7c6dcd0bcfa9ddf3c13",
+          "failed_step": 11010,
+          "resume_step": 11000,
+          "original_log_sha256": "8a26fd689973421521d8236068209bc953ecb54d246bf6a1b504ed1521d9fdfb",
+          "original_wrapper_sha256": "2a3a6af832c4806f95fba8b1d2b8c0c29fa97c1aae41002f613783025376a89f"
+        },
+        "attempt_01_manifest_sha256": "c0bda3c3cad2294ed1758d84e63a1306389426fab29ef875d36a4a6fd0a22b1c",
+        "retained_metric_prefix_rows": 1100
+      },
+      "state": {
+        "answer_exact_match": 0.0008439429012345679,
+        "checkpoint_sha256": "37031560e4063e9f7946cc33b20cd5d813c3f990d6571c9788ea0711c8eaba47",
+        "result_sha256": "974c2a1eb665aa750adfa58c21209b4b87fa01fd16107da60f9db3fa63457226",
+        "prediction_sha256": "1d9283b50547dd00aa2fd2aa5643578218875d1d024ca55a1bcf382b24e21b33"
+      },
+      "direct_minus_state_percentage_points": 32.433931327160494
+    },
+    {
+      "seed": 104,
+      "direct": {
+        "origin": "new local scientific run",
+        "answer_exact_match": 0.2688681520061728,
+        "format_valid_rate": 0.999927662037037,
+        "eos_rate": 1.0,
+        "checkpoint_sha256": "deca01507512e5e1d02cdac04c0a74efa8369516b762b70ac7c7639555a4f8fd",
+        "prediction_sha256": "e6f96d1d0cc634953726228a6013b84131ce51616f4787af630225d2f791cb74",
+        "result_sha256": "4fabca26841398c34a3dec630b1baa1559a78c8444a0de9a7ac1c3e1f2152fec",
+        "training_tokens": 117239393,
+        "training_elapsed_seconds_trainer": 257.6719999999623,
+        "resume_seconds": {
+          "evaluation_generation_synchronized": 4.606809699966107,
+          "initialization_training_loop_validation_io": "not separately measured",
+          "training_process_wall": 87.6449490999803,
+          "whole_wrapper_to_result": 92.92009049997432,
+          "wrapper_pretraining": 0.2631167999934405
+        },
+        "wrapper_sha256": "c29439853f9c3528fffc8efa5b864993b75be8ae0bc7545e54cd9cbcea7ffb42",
+        "recovery": {
+          "checkpoint_sha256": "08a08cd4ec571e4e8c9c3e26322dba4ae53243a249ae66c99beee20d0e6a4beb",
+          "failed_step": 21170,
+          "resume_step": 21100,
+          "original_log_sha256": "5c6dc528adf689defa4fb8ea38859f72f3f5ce33a32f0b8753b51030b98822f6",
+          "original_wrapper_sha256": "95d68eaac473586b0529329e8b855a80c105169f0585eb5991215104b806c15a"
+        },
+        "attempt_01_manifest_sha256": "19c75ab84b4d7edd838ea81d0a34d31c7f1c7e1e7e977c7fd1e7e7e9136fe104",
+        "retained_metric_prefix_rows": 2110
+      },
+      "state": {
+        "answer_exact_match": 0.0,
+        "checkpoint_sha256": "fd2cedbd0f5952926620d03fe19b1f06613551d9730573b7df691763fc93d823",
+        "result_sha256": "1528dd12d7030bc0f28c263031c84d5587713b551d296644d33ce36345e0f279",
+        "prediction_sha256": "3a899b2afd000cf27d88b99e54e6fcae0863e194a9643c459aeb5bf192edc18e"
+      },
+      "direct_minus_state_percentage_points": 26.88681520061728
+    }
+  ]
+}
