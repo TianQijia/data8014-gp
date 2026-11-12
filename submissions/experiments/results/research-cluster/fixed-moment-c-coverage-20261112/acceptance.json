@@ -1,0 +1,52 @@
+{
+  "schema": "fixed-moment-public-acceptance-v1",
+  "accepted_ledger_sha256": "9a97364d672ee2c52da4df5c87ce7eaa1e390fc377e5c8e3f8a43ff0871f9f68",
+  "data_metadata_sha256": "518aa42ab99290b65d275adf10159ba3d5528ec0c09f3ed58bbf94b2cb374ed4",
+  "trainer_source_fingerprint": "eb6d72d82e09192129581ce648a55da5e443668b602eb68b25987ed80513fe9c",
+  "plan_sha256": "362c8bcb2e46c2199e34781112086f9802cead1a546e549b376c2c3e7198bb1f",
+  "archive": {
+    "sha256": "601d4715c5aa29e68586a33a031394ac226392c4d3a6f45c0c06c856abf3a855",
+    "bytes": 368091885,
+    "index_sha256": "dd70ff91e3cf1b226f37d77b8d1b17eced8f81bbdc8aeae1dc2558aac8a0774a",
+    "source_regular_files": 427,
+    "archive_regular_members_including_index": 428
+  },
+  "models": 24,
+  "saved_prediction_rows": 1327104,
+  "independent_audit": {
+    "raw_audit_sha256": "4499040ca9d43f1c49593adc7ca772b971a6a51b150994ae53f046c1a6965e69",
+    "ledger_binding_sha256": "a576ac7f288c5e84c83c9d8a9a7fb5b1adefb95d51413bc5005be4cdfb77801f",
+    "scope": "All saved token rows independently rescored for EOS, oracle and weighted grouped metrics; all 24 ledger results match.",
+    "export_audit_sha256": "fcda6e888a564e51fc561c2603ef41a2b03ed0a4ef074d4e894d86372e2ea213",
+    "public_package_audit_sha256": "e141e89d04e588d5ab2e825226dfacc7143270a0046860ad573c21b91f9e8546",
+    "public_package_audit_scope": "Public package audit reviewed the prior acceptance proof SHA-256 3609dc37772d7b86101bfe4b2296fd751d9ad78c854a2f00391a3454a97554f5; this final record adds audit and check receipts and completion status."
+  },
+  "technical_parity": {
+    "public_proof_sha256": "926f8f552e7e5a2650ca31ca2c7d71a5be0f1aec3b1e2a1d6ca286f5eba9e616",
+    "scope": "Five 300-update paths on one target GPU, including 53-to-300 resumes; does not establish 30000-update or cross-card bitwise equivalence."
+  },
+  "evaluation_only_retries": [
+    "0__102",
+    "4__104"
+  ],
+  "retry_scope": "Both yielded after step 30000 and retried evaluation with the same final checkpoint; no additional training.",
+  "figure": {
+    "accepted_input_sha256": "9a97364d672ee2c52da4df5c87ce7eaa1e390fc377e5c8e3f8a43ff0871f9f68",
+    "metadata_input_sha256": "518aa42ab99290b65d275adf10159ba3d5528ec0c09f3ed58bbf94b2cb374ed4",
+    "renderer_sha256": "3865a8be1c857a7492a961d6d28bee9d0486f84ed4ec0ae4c19dc9910653018a",
+    "provenance_sha256": "57e923bcf1ab7f1f1ee81288e8338f562467bb6df9eef17fb4b4dbb6df2d3219",
+    "qa": "CSV values independently checked against ledger; PNG and Python-rendered PDF visually inspected; selectable PDF text, normalized SVG and 600-dpi LZW TIFF verified. Independent final package review passed."
+  },
+  "limitations": [
+    "Initial checkpoints not retained; final checkpoints retain model, AdamW and RNG state.",
+    "CPU RSS, torch peak allocated/reserved memory and stage-specific wall times unmeasured absent separate evidence.",
+    "Three seeds per arm; no general seed stability or superiority claim. R/T frequencies and C repetition vary, precluding a position-only causal inference.",
+    "Archive integrity and semantic rescoring do not constitute full training reproduction."
+  ],
+  "archive_tool_tests": {
+    "scope": "Eight Linux archive helper tests passed; not a GPU scientific proof.",
+    "private_receipt_sha256": "ba6f3396226b3fe5d50301be0c40ed41c6a9f4a7767daedff89a9e030a55cf30",
+    "repository_archive_verifier": "passed without errors",
+    "git_diff_check": "passed"
+  }
+}

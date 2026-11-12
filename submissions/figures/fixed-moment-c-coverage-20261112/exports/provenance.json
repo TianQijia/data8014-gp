@@ -1,0 +1,28 @@
+{
+  "audited_metadata_sha256": "518aa42ab99290b65d275adf10159ba3d5528ec0c09f3ed58bbf94b2cb374ed4",
+  "files": {
+    "captions.md": "313b0d8ac92a608d005d294ff66ea8ac6f0d1f51bf61ef56328f843b709494fe",
+    "census.csv": "31c59527f9f99baa4c4119743e5544223de82bbcb8c3ad1c219061acb159f8c4",
+    "census.pdf": "d2a6e5fc8afa966169687e8598850ee4b54c42afb71d227b6c7117221e509c52",
+    "census.png": "1329d1e8a75732934efe3ac46627546495db7b3cc1c2c773d8ccc6c22fae34c4",
+    "census.svg": "050006cb9801abb3ff467fe3cd51dbdcc0f6ce09c52a874dc3b1dd9a861ae6c0",
+    "census.tiff": "19f48c5febb8450f6afaf5d27d06011f71e0b74258ffc1dd1fcaaa1fc6779291",
+    "template-quotas.csv": "01d57163be1b00d3c8811f239cbc11981bedd7ef74ba1e8f73d04af44566e7f4"
+  },
+  "generator_sha256": "cb42e782778bd4b42cedfe2971469c790ab05d1027d0e19cb06f43cf9a6f2314",
+  "input_manifest_sha256": {
+    "-2": "24c7f259fd84764fb7e5fb7c8feef863d164b2a51197b6d2e7b8661de0196101",
+    "-4": "a67f34adbbc598173be748a52f765f6c4b70713500eee242f68e7795d27d8ef5",
+    "-6": "6c6f4fe623a1e6b79cead4a38cddc1826144a4dbf29c9fe3d23657cfe01a3a54",
+    "-8": "7583362960926ba5f6a3d55bfc016850827300dffc26d6ece49be3538ed4cbc2",
+    "0": "c3aa6a7ef4a31cc90c218f1a7eba3c2055f121e8c4e6075be5a52187f51b0707",
+    "2": "76a63476cd3f1da7cd39880ce119bf5bad95d7c00a57c506c5bef3eb41b1cd4c",
+    "4": "58e9775193f358b17bac26124d4a6d1df41a5d770e5bed4d4e3992a67f2eeaf0",
+    "narrow": "6614a8044e4cdeb22dd1c8ef8041d5c605034beeeb97f81738b0d207d90d36c2"
+  },
+  "maximum_total_variation": 0.0018674581231156568,
+  "schema": "fixed-moment-census-figure-v1",
+  "scope": "training dataset census; no model results",
+  "source_data_rows": 8,
+  "template_rows": 647
+}

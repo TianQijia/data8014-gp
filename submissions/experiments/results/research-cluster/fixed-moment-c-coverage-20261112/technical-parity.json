@@ -1,0 +1,60 @@
+{
+  "all_equal": true,
+  "benchmark_sha256": "ac1346d484f4f6511b0454739f22ae9f2b6a8b8fef8769c6bf1623dfc89ad7a4",
+  "comparator_sha256": "bc3b30d0bf671f736443c09775bbf469aafaefcbeb15931d331a22a5b8d3d3b9",
+  "comparisons": [
+    {
+      "mismatch_count": 0,
+      "name": "repeat-1-eager",
+      "state_and_logged_losses_equal": true
+    },
+    {
+      "mismatch_count": 0,
+      "name": "repeat-1-graph",
+      "state_and_logged_losses_equal": true
+    },
+    {
+      "mismatch_count": 0,
+      "name": "repeat-1-graph-graph",
+      "state_and_logged_losses_equal": true
+    },
+    {
+      "mismatch_count": 0,
+      "name": "repeat-1-graph-eager",
+      "state_and_logged_losses_equal": true
+    },
+    {
+      "mismatch_count": 0,
+      "name": "repeat-1-eager-graph",
+      "state_and_logged_losses_equal": true
+    }
+  ],
+  "config_sha256": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+  "data_manifest_sha256": "c3aa6a7ef4a31cc90c218f1a7eba3c2055f121e8c4e6075be5a52187f51b0707",
+  "data_sha256": "d952f7010154ae7049d870a03f40bb3a9f650f9b989bf872106c51b5842546a3",
+  "finished_at_utc": "2026-11-12T09:28:40.317055+00:00",
+  "receipt": {
+    "records_artifacts_sha_match": true,
+    "records_count": 5,
+    "scientific_24_runs_started": false,
+    "scientific_model_scores_claimed": false
+  },
+  "repeats": 1,
+  "resume_step": 53,
+  "runtime": {
+    "cuda": "12.6",
+    "driver": "550.54.15",
+    "gpu_model": "NVIDIA GeForce RTX 3090",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126"
+  },
+  "schema": "fixed-moment-technical-parity-public-v1",
+  "scope": "One bounded technical comparison on a single GPU; not a scientific model or evaluation result.",
+  "seed": 88024,
+  "source_receipt_sha256": "5c6948ee2deff4f3be1637c59392e7d03eb9bb77bf717fe5feb4cabdb7dd1ea9",
+  "source_sha256": "eb6d72d82e09192129581ce648a55da5e443668b602eb68b25987ed80513fe9c",
+  "source_summary_sha256": "37f3016d1f1895bb8add1cd3dca98412a1894e5a8332343f3f7c17345c797b7c",
+  "steps_per_path": 300,
+  "technical_updates": 1500,
+  "transformation": "Whitelist of verified source summary and receipt; commands, paths, GPU UUIDs, process identities, account identifiers and host information omitted."
+}
