@@ -19,6 +19,6 @@
 - [Argon 研究评议与验证环](argon-loop-20261110.md)：有来源的上下文、外部建议核对、有限 API/训练预算、已执行 CPU 验证及图注。
 - [Argon 第二轮 2D 有限复验](argon-round002-2d-replication-20261110.md)：三模型结果后的生成审计、固定 seed102/103/104 候选复验与跨轮三个训练额度。
 - [训练吞吐优化与等价验证](training-throughput-20261110.md)：缓存组批、research10 短程配对提速、逐位一致与恢复检查，以及后续复用方法。
-
 - [Late-C 全范围扩展实验](late-c-extension-20261111.md)：分层扩展的三种子结果、覆盖变化、探索性解释及已通过的图件与归档核验。
 - [Late-C 训练分布普查](late-c-training-distributions-20261111.md)：13 个冻结数据集的分布、支持度和图件核验。
+- [完整模板 late-C 混合与分布审计](corrected-mixture-20261112.md)：固定输入槽位、经验模板配额、各比例与 broad 的分布图及有限复验准备；历史 TC-only 数据保留。
