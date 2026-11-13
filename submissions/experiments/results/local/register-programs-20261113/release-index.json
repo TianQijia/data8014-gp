@@ -1,0 +1,52 @@
+{
+  "assets": [
+    {
+      "bytes": 4011546,
+      "name": "register-dataset.zip",
+      "sha256": "0aa4f84fee312b0f1dfc157b3a8c753c5b7921a9ceee9e2f28192eb5c1c8c6d0",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/register-dataset.zip"
+    },
+    {
+      "bytes": 110216526,
+      "name": "register-research-checkpoints.zip",
+      "sha256": "b21caafb609fd3c14757dd4d0b4376bbb4227a365bc6a12bfb9a508fb53e6b22",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/register-research-checkpoints.zip"
+    },
+    {
+      "bytes": 53107417,
+      "name": "register-research-evaluations.zip",
+      "sha256": "a0891a8dc71b842f69677d5b9cfba4fe6b3c946f6233488139e47818924e5679",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/register-research-evaluations.zip"
+    },
+    {
+      "bytes": 84208635,
+      "name": "register-calibration.zip",
+      "sha256": "98801a74fe4341d553081db053717bd888e823831aa4fe9fa3f2ceea53ef3c34",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/register-calibration.zip"
+    },
+    {
+      "bytes": 2498832,
+      "name": "register-provenance.zip",
+      "sha256": "762f0c4a84df4ac14126132ee713942d76a37d1e8e6a0afb732436b9bdd57df4",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/register-provenance.zip"
+    }
+  ],
+  "format_version": 1,
+  "notes": [
+    "This Release contains only the register study; prior RTC Releases are separate.",
+    "The manifest records original and published hashes and transformations. Integrity checks do not reproduce training."
+  ],
+  "release_manifest": {
+    "bytes": 882942,
+    "sha256": "e7b9ec6d0eecf946050ce3771cac607b24ca6c1f824934fb947783a86bc7f329",
+    "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/register-release-manifest.json"
+  },
+  "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-programs-20261113-v1",
+  "source_commit": "11d7ce87ffbfbe39eaec46be65f2006de099a8f1",
+  "tag": "register-programs-20261113-v1",
+  "verifier": {
+    "bytes": 4016,
+    "sha256": "b2646a51f9a9cb5693b7b4ca836381ae9915f7e47692e57388f2900c9ef3a089",
+    "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-programs-20261113-v1/verify-register-release.py"
+  }
+}

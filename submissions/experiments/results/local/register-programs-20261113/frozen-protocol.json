@@ -1,0 +1,116 @@
+{
+  "format_version": 1,
+  "frozen_at_utc": "2026-11-13T05:30:38.003226Z",
+  "decision_basis": {
+    "split_policy": "Validation only; no test results used to choose settings.",
+    "state_seed42_validation_seen": {
+      "segment_reset_2d_12000": {
+        "raw_answer_em": 0.9871419270833334,
+        "length_balanced_function_macro_answer_em": 0.9862503127592905,
+        "invalid_count": 0
+      },
+      "learned_absolute_30000": {
+        "raw_answer_em": 0.9845377604166666,
+        "length_balanced_function_macro_answer_em": 0.9830399891467642,
+        "invalid_count": 0
+      }
+    },
+    "state_seed42_validation_atomic": {
+      "segment_reset_2d_12000": {
+        "raw_answer_em": 0.998070987654321,
+        "length_balanced_function_macro_answer_em": 0.9987207602339181,
+        "invalid_count": 0
+      },
+      "learned_absolute_30000": {
+        "raw_answer_em": 1,
+        "length_balanced_function_macro_answer_em": 1.0,
+        "invalid_count": 0
+      }
+    },
+    "rationale": "Validation quality is comparable to learned absolute at 30000 updates with fewer updates, and segment reset is consistent with the prior RTC encoding.",
+    "evidence": {
+      "segment_reset_2d_12000": {
+        "path": "runs/register-programs/20261113/calibration/2d-12000/analysis/summary.json",
+        "sha256": "e972dd806cb3f2a5d3534637b3c605796aed52acf7bf305e191b23fe23229074"
+      },
+      "learned_absolute_30000": {
+        "path": "runs/register-programs/20261113/calibration/absolute-30000/analysis/summary.json",
+        "sha256": "b164776ebd4444d7fd44295e22a2a3c52962b435cb8eb8a1f14967e5caacfa91"
+      }
+    }
+  },
+  "data": {
+    "dataset": "data/register-pilot",
+    "manifest": "data/register-pilot/manifest.json",
+    "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49"
+  },
+  "source": {
+    "git_commit": "11d7ce87ffbfbe39eaec46be65f2006de099a8f1",
+    "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a"
+  },
+  "config": {
+    "path": "runs/register-programs/20261113/configs/research-segment_reset_2d-12000.json",
+    "sha256": "453b5ed57056be9ecff1be1080e2ca020659eb0d0416cb9b8cc33900c3855aa2",
+    "position_encoding": "segment_reset_2d",
+    "max_steps": 12000,
+    "seed_default": 42,
+    "run_type": "research"
+  },
+  "research_runs": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "conditions": [
+      "direct",
+      "state",
+      "filler"
+    ],
+    "fresh_runs_required": 9,
+    "seed_42_note": "Seed 42 was used during calibration. All nine research runs, including seed 42 State, are fresh runs; the calibration rerun is not an additional independent research seed.",
+    "run_directory_template": "runs/register-programs/20261113/research/2d-12000/seed{seed}-{condition}",
+    "evaluation_directory_template": "runs/register-programs/20261113/research/2d-12000/evaluations/seed{seed}-{condition}/{split}",
+    "independence": "Separate from all RTC runs."
+  },
+  "execution": {
+    "training_updates": 12000,
+    "training_batch_size": 64,
+    "evaluation_batch_size": 32,
+    "checkpoint": "final.pt",
+    "decoding": "greedy full-prefix",
+    "training_token_note": "Fixed updates do not imply equal training token counts across conditions.",
+    "runtime": {
+      "gpu": "NVIDIA GeForce RTX 5060",
+      "pytorch": "2.7.1+cu128",
+      "cuda": "12.8",
+      "precision": "float32"
+    },
+    "max_concurrent_training_processes": 2,
+    "shared_gpu_load": "Record shared load; timings are not a performance benchmark."
+  },
+  "evaluation": {
+    "gate": "Evaluate test splits only after all nine research training runs and validation evaluations are complete; do not change settings based on test results.",
+    "primary": {
+      "split": "test_heldout",
+      "metric": "raw answer exact match",
+      "contrasts": [
+        "state - direct",
+        "state - filler"
+      ]
+    },
+    "secondary": {
+      "metrics": [
+        "length-balanced function-macro answer exact match",
+        "seen and atomic metrics",
+        "length and dependency-depth stratification"
+      ],
+      "splits": [
+        "test_seen",
+        "test_atomic"
+      ]
+    },
+    "summaries": "Report per-seed differences and descriptive mean, sample SD and range across matched seeds.",
+    "interpretation": "Do not infer internal-state use or claim causality."
+  }
+}
