@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-11-13T09:52:54.155927Z",
+  "plan_sha256": "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+  "algorithm_sha256": "d55510e84c9d4744acb614c3a22ae836e680ec767b6884cde788ea40ac086ada",
+  "seed": 43,
+  "encoding": "absolute",
+  "checkpoint_sha256": "da96526fa8a6984e6d03dc2a3cce063e1ffb91488587c10f4609893af1adeb99",
+  "predictions_sha256": "65f29424866d1d7d9fbed8fe4205de31b4e70ffcb5a35971a818686aab965dd5",
+  "panel_count": 2048,
+  "per_example_sha256": "acd8bad2246e3d045bdec77498f594bf6690776b7e2ef66276308652b776a224",
+  "gold4_step5_exact": 1431,
+  "gold5_answer_exact": 1920,
+  "replay4_eligible": 2048,
+  "replay4_mismatches": 0,
+  "replay5_eligible": 2048,
+  "replay5_mismatches": 0,
+  "runtime": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5060",
+    "torch": "2.7.1+cu128",
+    "cuda_build": "12.8",
+    "precision": "float32",
+    "batch_size": 32,
+    "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.19756870000856,
+    "torch_peak_allocated_bytes": 26333184,
+    "torch_peak_reserved_bytes": 52428800,
+    "gpu_before": {
+      "exit_code": 0,
+      "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:51.917, NVIDIA GeForce RTX 5060, 595.95, 2287 MiB, 8151 MiB, 3 %\n",
+      "stderr": ""
+    },
+    "gpu_after": {
+      "exit_code": 0,
+      "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:54.107, NVIDIA GeForce RTX 5060, 595.95, 2468 MiB, 8151 MiB, 60 %\n",
+      "stderr": ""
+    },
+    "cpu_rss_bytes": null,
+    "sampled_device_peak_bytes": null
+  },
+  "scope": "Post-hoc forced-output-prefix probe, not a demonstration of internal state use; replay differences can reflect backend/batch numerical effects."
+}

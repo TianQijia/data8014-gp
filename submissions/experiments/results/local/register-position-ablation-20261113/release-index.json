@@ -1,0 +1,50 @@
+{
+  "assets": [
+    {
+      "bytes": 36232224,
+      "name": "ablation-checkpoints.zip",
+      "sha256": "872a8fc742d027e70e32fde5ca7f9983cd226879c8f1ee1626ffceeb35e77bf9",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-position-ablation-20261113-v1/ablation-checkpoints.zip"
+    },
+    {
+      "bytes": 19471505,
+      "name": "ablation-evaluations.zip",
+      "sha256": "a5adde933e8ce61d84435ec5c1c74495b8007a3ae02fe273562826a026582f29",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-position-ablation-20261113-v1/ablation-evaluations.zip"
+    },
+    {
+      "bytes": 2487110,
+      "name": "ablation-diagnostics.zip",
+      "sha256": "ae9df567a13d5f228cf2c92237a53ce4d9cb41701543daac95e04a3107598d84",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-position-ablation-20261113-v1/ablation-diagnostics.zip"
+    },
+    {
+      "bytes": 786485,
+      "name": "ablation-provenance.zip",
+      "sha256": "23c218ef8851712fda92d085b82f970a4e642ed2770bc401a04ddebbeada135a",
+      "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-position-ablation-20261113-v1/ablation-provenance.zip"
+    }
+  ],
+  "format_version": 1,
+  "note": "Separate from the prior register and RTC Releases; only new ablation runs and diagnostics are included.",
+  "prior_register_release": {
+    "manifest_sha256": "e7b9ec6d0eecf946050ce3771cac607b24ca6c1f824934fb947783a86bc7f329",
+    "note": "Dataset and existing 2D checkpoints/predictions are referenced from this prior Release, not duplicated.",
+    "tag": "register-programs-20261113-v1",
+    "url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-programs-20261113-v1"
+  },
+  "release_manifest": {
+    "bytes": 198290,
+    "sha256": "b340792b09db23df8d728a4ac56ea7c17f68a5514acdf59c8d87db173bd2159f",
+    "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-position-ablation-20261113-v1/ablation-release-manifest.json"
+  },
+  "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-position-ablation-20261113-v1",
+  "source_commit": "00fd6a8a4728b3209e003ce19953b7473f411d0b",
+  "tag": "register-position-ablation-20261113-v1",
+  "verifier": {
+    "bytes": 4194,
+    "name": "verify-ablation-release.py",
+    "sha256": "a36eddc45942c75a538241ec79b65b5cced4bcc4e089ea1ec5eaabd7b313cd8c",
+    "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-position-ablation-20261113-v1/verify-ablation-release.py"
+  }
+}

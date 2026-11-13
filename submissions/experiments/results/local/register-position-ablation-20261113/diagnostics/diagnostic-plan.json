@@ -1,0 +1,275 @@
+{
+  "format_version": 1,
+  "frozen_utc": "2026-11-13T09:46:56.903404Z",
+  "study": "Exploratory post-hoc seed-44 reversal diagnosis; all compared test results were known before this diagnostic plan.",
+  "original_protocol_sha256": "96106c5db32f51468b85779d7fc560a86057ff502bddf3df62993228d0f2e364",
+  "comparison_sha256": "a67fd5846fa3abb15edccf971dd631a412dbdd3256ac5644ad468638626f8dac",
+  "known_full_heldout_2d_minus_absolute": {
+    "42": 0.1533203125,
+    "43": 0.13313802083333337,
+    "44": -0.11279296875
+  },
+  "prediction_evidence": [
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "split": "validation_seen",
+      "predictions_sha256": "b9dd3ae6d6ac5c8a2a8a19724bd2c2fbcfcb67150962c5127fc296dc8c8c90c7",
+      "summary_sha256": "dca194bd68e4ac51e3af3efa6424503a035ea6f8d4bd5bd3ff7e8e9be930d6de"
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "split": "validation_seen",
+      "predictions_sha256": "a8f2bbba71f2ff33e28abead5760ea07174df8e7cc86561162eb10b88d4f8d60",
+      "summary_sha256": "bb88c75d133241e4de76042e7e1c5661494025af4fef8ccecdb6a2f5093f482f"
+    },
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "split": "validation_atomic",
+      "predictions_sha256": "8bfce2a8dcb406930599030a55d9750bc454cf2d2afde8383e9ae083489207d6",
+      "summary_sha256": "e6d5eda3e54a82c0527c151ccb9fcfda761e1967857a948273220822e83264f3"
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "split": "validation_atomic",
+      "predictions_sha256": "837b9f8b7f9540e45c5722aed9d31a8650a2aa1e016dde08c3306f6233841420",
+      "summary_sha256": "b4bba66607213963ab9ee62fbf6708a5aaa1baf4aae8728479e7b4d5a0e6a9cb"
+    },
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "split": "test_seen",
+      "predictions_sha256": "eda300c6587d75ce78fb605745aea5abbd1b105548d444362b6dddb40ceef125",
+      "summary_sha256": "3545ee2cbd578bbcc7778c58afe1b4dee48061f91da145277bd5fad221ad348f"
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "split": "test_seen",
+      "predictions_sha256": "69f107469cfb6c692f70039d946037efbd03c1ef5d3edece24f0cca8432b59d6",
+      "summary_sha256": "42d4b785524e597812976dc1cc687270fd215fcada93b3313f194a2e268e6c64"
+    },
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "split": "test_atomic",
+      "predictions_sha256": "787107771cebaab891f35cd83f6442bf5c66eb30bfb9503e4e7e7907d22030b1",
+      "summary_sha256": "d16b5cb9f5ca71c866c95ea42644c13853c09fd22410b2a64c6959c47fcd529b"
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "split": "test_atomic",
+      "predictions_sha256": "7baf9e1c27d1c754543753d4117dce669a00645b406f68b4ef7efb994bd7a8ee",
+      "summary_sha256": "f1733e7d2c065880539607b95402c4ecc55c6031188f5f3226f523734944dd38"
+    },
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "split": "test_heldout",
+      "predictions_sha256": "f8b3e39f82eddfab6f877a7f5549b0524b035c9d96dc3a555c842aa12d595233",
+      "summary_sha256": "187121daa1f8619591639efbf94ddf4cbcffad1c0ce9ee76410c36beb5993d43"
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "split": "test_heldout",
+      "predictions_sha256": "449ec65e33dfe5f6679047c5e85e4e493569fb54a8d53df71ed67723ab01ed01",
+      "summary_sha256": "b66366c1c7554b049e75a2bc31fceba017bcd5a00d55165e80d949796d732b4b"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "split": "validation_seen",
+      "predictions_sha256": "b301c69f1a75353add68f46878922bc92685586f1f2e64a40dff9bcd71f5a427",
+      "summary_sha256": "65e155d8b9319aceb3f96c037ce788ced094c083602495f8dd192b34c0f0142a"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "split": "validation_seen",
+      "predictions_sha256": "41e2bc855a784632e06b4d21d411a728c56db1fa561c4d769c4af14a93a1432e",
+      "summary_sha256": "1f0b40b86fa1a1a575ce9e5c1a55619bd52a1b178e09d920b18818505b549340"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "split": "validation_atomic",
+      "predictions_sha256": "84047478deb8fe6c638451033f235f7458e3509825cedfaffab54cce38974cbb",
+      "summary_sha256": "b330a084c9fdcc787660444f2dce5fec0d9daebdaea5c85503f5e566f5d6c2aa"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "split": "validation_atomic",
+      "predictions_sha256": "bc5c1d491cc1be99f95991315c313e653d554616fa4348110e57c9ebf959434c",
+      "summary_sha256": "a53901a7d6adc287e481529c6da43b8512be242c113fb1d1c4a5645b78f183e0"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "split": "test_seen",
+      "predictions_sha256": "485445911a36004dbccdd077af758fac82e87314014f4cde5dfcdc1e1e00c2f3",
+      "summary_sha256": "f23b9759eaaa02c057ccc368bc73b710d3a2ce80053813c6d4c91b0f96318a77"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "split": "test_seen",
+      "predictions_sha256": "7f8fbd6182e5b4bf11d4a1d8793b8ea3000e6fbcb83bbbfc57f5302a2df4f9e4",
+      "summary_sha256": "6b5ab4c51b4acc392cc231547cd3dca931a4f405f3fcc7709720e7c53e5980ed"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "split": "test_atomic",
+      "predictions_sha256": "e80e41f1bd4039f037cad4307d4fd1438be2f861a9f415732aa0334adaccfc4b",
+      "summary_sha256": "fd7b5b4df1f223dd728576934344b5f10e1cfb3b357a2938e63d99eb248a1f22"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "split": "test_atomic",
+      "predictions_sha256": "ec2a4db79264153d64f583e5d09ee950c23b698e58787252950489a5c4bd0fa4",
+      "summary_sha256": "51ddb7ec6913e66e7001fd0c79a748942585877d7710705dd7aa8250408396bf"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "split": "test_heldout",
+      "predictions_sha256": "6f32f8beda40f057127200c0cc949fca9ea7d86a05cdfb82144f5b043c9ce23f",
+      "summary_sha256": "e3efe9c91fac85bc9c1f8941f4862b9f793b2071b6efe8a453d4599d976ed657"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "split": "test_heldout",
+      "predictions_sha256": "65f29424866d1d7d9fbed8fe4205de31b4e70ffcb5a35971a818686aab965dd5",
+      "summary_sha256": "cb30c56b4b150846d39fc6b2ca5b5e73c50b2fabd7a92f69f02550234003f745"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "split": "validation_seen",
+      "predictions_sha256": "17abc8c7444ef41ff68a1624dc9cbd32b18777dfdceb3f011af08198b152e999",
+      "summary_sha256": "704637ec088797ab3d17ff283be500850b97cc092821f8ee571dc9a42a228adc"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "split": "validation_seen",
+      "predictions_sha256": "9641f3fb704904462e7a0d7d9314a3ea82c5b6fb09960e4b44b8cbf7e6b5a392",
+      "summary_sha256": "fd02b1677efd0d37fa916b9e006db180549428d95a30e1965e8c1197233f1fc7"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "split": "validation_atomic",
+      "predictions_sha256": "08f961feae0aebf2207ce3373c0512d99df7e306560ffbd74c278eca21e40655",
+      "summary_sha256": "27e95508225dabffb5108512ad46428e67643ba3d73c31e68a8a641910d8b69d"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "split": "validation_atomic",
+      "predictions_sha256": "203651a6b8540f03d5fc97dda4e6798e546fd49456a5000031ce1c296658bfa3",
+      "summary_sha256": "cc048b28a18ed3e6aa940657515164ba5f30fa7c40f763359fef247f86be9101"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "split": "test_seen",
+      "predictions_sha256": "a8911442f27e7a1366ab54c9f9d9c739f560ed6daf75d197c835e49ce74b461b",
+      "summary_sha256": "8fa727fe5bd714919cc07f32ecfb25e68faa85d261e7669097628265925a3225"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "split": "test_seen",
+      "predictions_sha256": "01b798eb850c6c7eff70826dd85033050fe6a208216e128ce6991f0b93002ddd",
+      "summary_sha256": "ce1700b38d39d3a2e051296cdac880d24b22f63037f96aa1d91b3ff224e30ef5"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "split": "test_atomic",
+      "predictions_sha256": "25e80689edf88ca88cec650dc78c99844aa37abde26f79789a4163fecd2054f9",
+      "summary_sha256": "ee9ff51d4dbc34a417b1f4a949ed1d380c860cd38bbd26288f19b4c2a4c95b6e"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "split": "test_atomic",
+      "predictions_sha256": "0175bd76a8176c15f31d3ad0bf0f91e1a94cf5ee07ddedc3eee6b486c27285dd",
+      "summary_sha256": "6b716039eecc3e10340a8f3235dc80b2c987ffcfda301c1afe6726f9024e3e56"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "split": "test_heldout",
+      "predictions_sha256": "24f0dfacc20a9e2b9fa3b8d8cfb654d2b8a3385224d8121f3d012c82b9694481",
+      "summary_sha256": "57f9baa809e19a3e8533ed09b77bb6afb27565d3833bd8e0f5ace241addf69c4"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "split": "test_heldout",
+      "predictions_sha256": "ec83f84f82c156d7bf2712bf3c662c8c907994e94de9ae0f231c9ee324b56f4b",
+      "summary_sha256": "467cf36b678dca8bbfcae65f7a9ddc283cdc2ad743497497ddce7f18964202c7"
+    }
+  ],
+  "logs": [
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "path": "runs/register-position-ablation/20261113/runs/seed42-state/training_log.jsonl",
+      "sha256": "940a6ebf62e6786aecbcfcfdd92b1fafb8b2015d436a74c5a623877edab90940"
+    },
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "path": "runs/register-programs/20261113/research/2d-12000/seed42-state/training_log.jsonl",
+      "sha256": "a39a2c25de21527548b84876729cfd857f29afdfa8877545ee8c9a37b60e46f8"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "path": "runs/register-position-ablation/20261113/runs/seed43-state/training_log.jsonl",
+      "sha256": "83837b681ba170dafb64da7d34e84416778be41334e88398ccdadf05bb3c2ad0"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "path": "runs/register-programs/20261113/research/2d-12000/seed43-state/training_log.jsonl",
+      "sha256": "13fd4908ee435aaef5061932b286f31016b065c9574e9497e6db8d6b2c286dfb"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "path": "runs/register-position-ablation/20261113/runs/seed44-state/training_log.jsonl",
+      "sha256": "df0949a71d72e3b698a1b91f98d74b92424009f650fbb696e7fa1bc899cbcbe5"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "path": "runs/register-programs/20261113/research/2d-12000/seed44-state/training_log.jsonl",
+      "sha256": "779914c538563b925bdd95e85386df0c4846e03b051d446dfe6eec8033769a6d"
+    }
+  ],
+  "first_pass": {
+    "scope": "Six fixed trained models; existing test_heldout, test_seen, test_atomic saved predictions and existing training logs only; no new model generation, retraining or test-based selection.",
+    "paired_strata": [
+      "program length by query dependency depth",
+      "exact ordered opcode sequence"
+    ],
+    "paired_outcomes": "For each seed and identical dataset ID count both correct, 2D only correct, absolute only correct, neither correct; report group denominators and 2D-minus-absolute raw EM. Seed 44 highlighted but other seeds retained.",
+    "state_trace_answer": "For each encoding/seed/split report answer-correct by trace-exact 2x2 conditional on strictly valid outputs; report invalid count separately and first trace mismatch instruction counts among valid outputs, with emitted-trace eligible denominator. Atomic programs emit no trace; do not interpret their vacuous exactness.",
+    "loss": "Descriptive unweighted mean of logged minibatch answer/auxiliary/total loss records in fixed step windows 1\u20133000, 3001\u20136000, 6001\u20139000, 9001\u201312000; observations are training logs, not evaluated population loss or inference.",
+    "examples": "Select deterministic lexicographically smallest ID in each seed-44 held-out paired-discordant direction; report actual prompt/program/gold and both generated tokens and per-example scores, with no claim of representativeness.",
+    "interpretation": "Exploratory descriptions; bucket counts can be small. These do not identify causal mechanism or prove internal-state use."
+  },
+  "future_interventions": "No new model intervention or generation authorized by this plan; separately define and freeze a probe before executing it."
+}

@@ -1,0 +1,17 @@
+{
+  "cpu_rss_bytes": null,
+  "cuda_peak_allocated_bytes": 166767616,
+  "cuda_peak_reserved_bytes": 205520896,
+  "sampled_device_memory_bytes": null,
+  "step": 12000,
+  "training_input_tokens": 25901943,
+  "training_seconds": 369.8168442999595,
+  "training_target_tokens": 8269308,
+  "validation_input_tokens": 251904,
+  "validation_seconds": 2.132469400006812,
+  "validation_seen_answer_loss": 0.026505690867755522,
+  "validation_seen_auxiliary_loss": 0.021991885527521998,
+  "validation_seen_loss": 0.04849757607856494,
+  "validation_target_tokens": 86016,
+  "whole_process_seconds": 373.8823278999771
+}

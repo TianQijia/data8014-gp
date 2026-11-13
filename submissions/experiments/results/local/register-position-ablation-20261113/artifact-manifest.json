@@ -1,0 +1,207 @@
+{
+  "archive_files": [
+    {
+      "bytes": 96836,
+      "path": "ablation-overview.png",
+      "sha256": "360c94a9e26b33c3f0d5e7345b6f3dbb5b2cbf50bb6b53f33e6e0f570da7d5f4"
+    },
+    {
+      "bytes": 17050,
+      "path": "archive-sources.json",
+      "sha256": "8fb92b178002d62287f76d9443101c983a59196e37b3b419cc1ece999d5c301e"
+    },
+    {
+      "bytes": 1408,
+      "path": "calibration-replication-seed42.json",
+      "sha256": "9e88306a71c3b8c858223162c94364bb77c4f2d696a0911de68aeb67a706ab62"
+    },
+    {
+      "bytes": 413,
+      "path": "config-learned-absolute.json",
+      "sha256": "02dde6398f5bd11f579f839cab53df91298224725067dc67e90211bb5e62b22d"
+    },
+    {
+      "bytes": 1378,
+      "path": "diagnostics/diagnostic-plan-supplement.json",
+      "sha256": "c213ada8b5847a345bb296836c63aeb2bf98eebb75a52cb85acc65eb06c912da"
+    },
+    {
+      "bytes": 12035,
+      "path": "diagnostics/diagnostic-plan.json",
+      "sha256": "4a9ef13040d136c8f4025c477c28fcdd9f92061af6c34d094d6a854c6da58c69"
+    },
+    {
+      "bytes": 7533,
+      "path": "diagnostics/example-seed44-01bc.json",
+      "sha256": "5dd4ed5206c12ed148c47087852465bde84209b5a3ac36592bf3b7de652bc6c1"
+    },
+    {
+      "bytes": 5806,
+      "path": "diagnostics/gold-prefix-plan.json",
+      "sha256": "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4"
+    },
+    {
+      "bytes": 15476,
+      "path": "diagnostics/invocation-records.json",
+      "sha256": "a8b36382d1079f87679ef3d31600308e6b93e5e8dff74262ab7a0537ea3d3630"
+    },
+    {
+      "bytes": 1858,
+      "path": "diagnostics/probe-seed42-2d.json",
+      "sha256": "c23e6f49356159d42ec476f11c3806d25d13397c13651a24e81f289045e2ff77"
+    },
+    {
+      "bytes": 1864,
+      "path": "diagnostics/probe-seed42-absolute.json",
+      "sha256": "ea303dbd699069838193c47abd80e9622bc93ad1e1b45c32b8463c20a47e960b"
+    },
+    {
+      "bytes": 1859,
+      "path": "diagnostics/probe-seed43-2d.json",
+      "sha256": "0cd1047108c557f7c4cffca389592b16cb07985ad3bbeda3b33c481a8ae88380"
+    },
+    {
+      "bytes": 1863,
+      "path": "diagnostics/probe-seed43-absolute.json",
+      "sha256": "b90e518cd417eaeef12b15225f06b74e17c069b934d8b32ad4bffdbe47eac3ad"
+    },
+    {
+      "bytes": 1859,
+      "path": "diagnostics/probe-seed44-2d.json",
+      "sha256": "7f34d7d6fd756acdb8df924c49246f7d59fc163f60b3548109a8c31981f2a846"
+    },
+    {
+      "bytes": 1865,
+      "path": "diagnostics/probe-seed44-absolute.json",
+      "sha256": "f6c0cd194ce0993c11a3e0151da111d344e1f79b47e0fbc2547c61152c2e6da6"
+    },
+    {
+      "bytes": 3771,
+      "path": "diagnostics/reconstructed-command-reference.json",
+      "sha256": "db890ab2f4b4f4f5b17f841a2710ca0f5598ab8aeede4dbe58351e2163bfef7c"
+    },
+    {
+      "bytes": 279609,
+      "path": "diagnostics/saved-prediction-diagnostics.json",
+      "sha256": "deb8c6047b7328c5b8bd478c1b845292eb3663ee190a3b09c3b3eb075df93a23"
+    },
+    {
+      "bytes": 10406,
+      "path": "frozen-protocol.json",
+      "sha256": "96106c5db32f51468b85779d7fc560a86057ff502bddf3df62993228d0f2e364"
+    },
+    {
+      "bytes": 884,
+      "path": "initial-seed42.json",
+      "sha256": "6339b1bce5e3e306f06de24282f9ff9358bfe6a49680433a7ab040b1b976a30e"
+    },
+    {
+      "bytes": 716,
+      "path": "initial-seed43.json",
+      "sha256": "9c18642b2889308f843f58fdc91dc20d578a0ea8bfa10f4fea36d6f5feab2bc6"
+    },
+    {
+      "bytes": 716,
+      "path": "initial-seed44.json",
+      "sha256": "2b68858341f2b184d7ccecbd16f3733ccf16452678005be4464c56c0668bf140"
+    },
+    {
+      "bytes": 75419,
+      "path": "position-comparison.json",
+      "sha256": "a67fd5846fa3abb15edccf971dd631a412dbdd3256ac5644ad468638626f8dac"
+    },
+    {
+      "bytes": 8037,
+      "path": "README.md",
+      "sha256": "49c8d1c267ae07371a2ac373f89bfa8ae17e3c49a48c9a19ec4c62235c6002b9"
+    },
+    {
+      "bytes": 2553,
+      "path": "release-index.json",
+      "sha256": "44b8141c81b0e378f4780e140941f6bcdb51a1f96abbe714b1707984abd3fc87"
+    },
+    {
+      "bytes": 198290,
+      "path": "release-manifest.json",
+      "sha256": "b340792b09db23df8d728a4ac56ea7c17f68a5514acdf59c8d87db173bd2159f"
+    },
+    {
+      "bytes": 10289,
+      "path": "tools/census_diagnostics.py",
+      "sha256": "d155f68a28eaff65e10b53cd0687ebcf5a983d5aaefc3349ba19ca3b3c5c139f"
+    },
+    {
+      "bytes": 3658,
+      "path": "tools/check_initial.py",
+      "sha256": "aeec50c9db73c0a17a59fe422f81cacbc1d852418fdb05fa38c8ba391ce1a229"
+    },
+    {
+      "bytes": 4071,
+      "path": "tools/check_replication.py",
+      "sha256": "a0321d5c4bb2f99682bbc67c1add85f4acde78b8f721cea3e7d4a0fe9bd67ada"
+    },
+    {
+      "bytes": 7147,
+      "path": "tools/compare_positions.py",
+      "sha256": "642d6d1f154108c14ae6de3e26babc009193bc63d083257c5d81a6f93b3cfcad"
+    },
+    {
+      "bytes": 3691,
+      "path": "tools/extract_case.py",
+      "sha256": "1008dcc26de6ee60568c8f52e920966e07cd58c3baf84df144162c469711cee7"
+    },
+    {
+      "bytes": 9208,
+      "path": "tools/gold_prefix_probe.py",
+      "sha256": "d55510e84c9d4744acb614c3a22ae836e680ec767b6884cde788ea40ac086ada"
+    },
+    {
+      "bytes": 6903,
+      "path": "tools/package_ablation_release.py",
+      "sha256": "0a864e3a849d3e6f6a6d12cd76d3c0080ce44599274379f36347b5ffbed6ce8d"
+    },
+    {
+      "bytes": 2487,
+      "path": "tools/render_ablation.py",
+      "sha256": "e8841d9374ec99ccb58a211417daaab66f43b5ebb8805c6791e9096d6ef2345a"
+    },
+    {
+      "bytes": 5407,
+      "path": "tools/run_phase.py",
+      "sha256": "4940080624b8486a715a84284520a7f8743cdc660978d44084b2630b339857cc"
+    },
+    {
+      "bytes": 950,
+      "path": "tools/test_compare_positions.py",
+      "sha256": "6bcaa47f617274875d4d8e64d7e8770075f275f170dea7fb1349acc64093a0d8"
+    },
+    {
+      "bytes": 705,
+      "path": "tools/test_gold_probe.py",
+      "sha256": "54cb92154c715f25c9a7ae2a00e6fa63d42ad1f4e615b47cd06d44873323c9f9"
+    },
+    {
+      "bytes": 4194,
+      "path": "tools/verify_ablation_release.py",
+      "sha256": "a36eddc45942c75a538241ec79b65b5cced4bcc4e089ea1ec5eaabd7b313cd8c"
+    },
+    {
+      "bytes": 605,
+      "path": "training-summary-seed42.json",
+      "sha256": "f3fd8b9b53fdc5faa8e3b6991daeb051fb1e0e4d9b4d1b8624459b8df0f69e5f"
+    },
+    {
+      "bytes": 605,
+      "path": "training-summary-seed43.json",
+      "sha256": "81a4afedc936fba6e04b3f5f4f82dae643a328567fd0664b50189164dfb6bd85"
+    },
+    {
+      "bytes": 611,
+      "path": "training-summary-seed44.json",
+      "sha256": "409827733752515811fd8425bbc61641cb673411913b9c7546fd45aef8badadd"
+    }
+  ],
+  "format_version": 1,
+  "release_index": "release-index.json",
+  "source_byte_note": "archive-sources.json records original and archived hashes and line-ending/privacy transformations. Release manifest identifies all original and published assets."
+}

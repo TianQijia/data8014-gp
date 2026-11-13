@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-13T09:37:12.302302Z",
+  "algorithm_sha256": "a0321d5c4bb2f99682bbc67c1add85f4acde78b8f721cea3e7d4a0fe9bd67ada",
+  "protocol_sha256": "96106c5db32f51468b85779d7fc560a86057ff502bddf3df62993228d0f2e364",
+  "historical_final_sha256": "41ee7121c7de6d6f9c8e7bb31f59e6cb246fd609040cd2c73e8b500de7d6dc74",
+  "fresh_final_sha256": "ed648a27f1678053311c3db19190681a1f497cd296ca55841100df647a925eb7",
+  "same_model_tensor_keys": true,
+  "model_tensors_bitwise_equal": true,
+  "mismatched_tensor_names": [],
+  "validation": {
+    "validation_seen": {
+      "count": 6144,
+      "prediction_id_sequence_difference_count": 0,
+      "historical_predictions_sha256": "a8f2bbba71f2ff33e28abead5760ea07174df8e7cc86561162eb10b88d4f8d60",
+      "fresh_predictions_sha256": "a8f2bbba71f2ff33e28abead5760ea07174df8e7cc86561162eb10b88d4f8d60"
+    },
+    "validation_atomic": {
+      "count": 2592,
+      "prediction_id_sequence_difference_count": 0,
+      "historical_predictions_sha256": "837b9f8b7f9540e45c5722aed9d31a8650a2aa1e016dde08c3306f6233841420",
+      "fresh_predictions_sha256": "837b9f8b7f9540e45c5722aed9d31a8650a2aa1e016dde08c3306f6233841420"
+    }
+  },
+  "note": "Fresh research run and historical calibration have different bindings; different checkpoint-file hashes do not by themselves indicate different model tensors. This comparison does not create an additional research seed."
+}

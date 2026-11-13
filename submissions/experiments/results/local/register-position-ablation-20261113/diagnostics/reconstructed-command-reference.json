@@ -1,0 +1,114 @@
+{
+  "kind": "reconstructed command reference",
+  "note": "Original per-cell command strings were not saved. These arguments are reconstructed from the frozen plan, tool interface, and output locations; they are not original execution records or timestamps. Output paths must be changed before rerunning.",
+  "commands": [
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "argv": [
+        "<cuda-python>",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "42",
+        "--encoding",
+        "2d",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed42-2d"
+      ]
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "argv": [
+        "<cuda-python>",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "42",
+        "--encoding",
+        "absolute",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed42-absolute"
+      ]
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "argv": [
+        "<cuda-python>",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "43",
+        "--encoding",
+        "2d",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed43-2d"
+      ]
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "argv": [
+        "<cuda-python>",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "43",
+        "--encoding",
+        "absolute",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed43-absolute"
+      ]
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "argv": [
+        "<cuda-python>",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "44",
+        "--encoding",
+        "2d",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed44-2d"
+      ]
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "argv": [
+        "<cuda-python>",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "44",
+        "--encoding",
+        "absolute",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed44-absolute"
+      ]
+    }
+  ]
+}

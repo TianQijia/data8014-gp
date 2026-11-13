@@ -1,0 +1,177 @@
+{
+  "format_version": 1,
+  "frozen_at_utc": "2026-11-13T09:19:02.033295Z",
+  "study_type": "posthoc encoding-configuration ablation; prior 2D test results were already known before this plan; not a prospective blinded comparison",
+  "scope": "State condition only; three fresh learned-absolute runs paired by seed with the existing three segment-reset-2D State research runs, with no retraining of 2D models or additional hyperparameter selection.",
+  "source": {
+    "git_revision": "00fd6a8a4728b3209e003ce19953b7473f411d0b",
+    "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a"
+  },
+  "dataset": {
+    "directory": "data/register-pilot",
+    "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49"
+  },
+  "config": {
+    "path": "runs/register-position-ablation/20261113/configs/research-learned_absolute-12000.json",
+    "sha256": "02dde6398f5bd11f579f839cab53df91298224725067dc67e90211bb5e62b22d",
+    "reference_2d_config": "runs/register-programs/20261113/configs/research-segment_reset_2d-12000.json",
+    "reference_2d_config_sha256": "453b5ed57056be9ecff1be1080e2ca020659eb0d0416cb9b8cc33900c3855aa2"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "condition": "state",
+  "steps": 12000,
+  "train_batch_size": 64,
+  "eval_batch_size": 32,
+  "dtype": "float32",
+  "threads": 2,
+  "device": "cuda",
+  "decoding": "greedy full-prefix",
+  "architectural_limits": {
+    "learned_absolute_parameters": 823552,
+    "segment_reset_2d_parameters": 848128,
+    "difference": 24576,
+    "interpretation": "Configuration ablation is not capacity matched and cannot isolate positional encoding causally.",
+    "initialization": "Both construct and initialize all common modules before the additional 2D embedding, whose initialization uses fork_rng. Verify common initial tensors from actual paired checkpoints; a shared seed alone is not proof."
+  },
+  "baseline_2d": [
+    {
+      "seed": 42,
+      "run_dir": "runs/register-programs/20261113/research/2d-12000/seed42-state",
+      "run_json_sha256": "b1c3343d23b845568df26443ed06427d7ae5910ef062486753388d0dd69a5d2c",
+      "initial_checkpoint_sha256": "01febfcb81537967118f75a4ab2e0ce56eb427b934eb5aaebf56879468c9d9c1",
+      "final_checkpoint_sha256": "ced3dd2f2e3d418b30981e18af25c762e5ddaadd39333393cce71924af5dd9c2",
+      "evaluations": {
+        "validation_seen": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed42-state/validation_seen",
+          "summary_sha256": "dca194bd68e4ac51e3af3efa6424503a035ea6f8d4bd5bd3ff7e8e9be930d6de",
+          "predictions_sha256": "b9dd3ae6d6ac5c8a2a8a19724bd2c2fbcfcb67150962c5127fc296dc8c8c90c7"
+        },
+        "validation_atomic": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed42-state/validation_atomic",
+          "summary_sha256": "e6d5eda3e54a82c0527c151ccb9fcfda761e1967857a948273220822e83264f3",
+          "predictions_sha256": "8bfce2a8dcb406930599030a55d9750bc454cf2d2afde8383e9ae083489207d6"
+        },
+        "test_seen": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed42-state/test_seen",
+          "summary_sha256": "3545ee2cbd578bbcc7778c58afe1b4dee48061f91da145277bd5fad221ad348f",
+          "predictions_sha256": "eda300c6587d75ce78fb605745aea5abbd1b105548d444362b6dddb40ceef125"
+        },
+        "test_atomic": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed42-state/test_atomic",
+          "summary_sha256": "d16b5cb9f5ca71c866c95ea42644c13853c09fd22410b2a64c6959c47fcd529b",
+          "predictions_sha256": "787107771cebaab891f35cd83f6442bf5c66eb30bfb9503e4e7e7907d22030b1"
+        },
+        "test_heldout": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed42-state/test_heldout",
+          "summary_sha256": "187121daa1f8619591639efbf94ddf4cbcffad1c0ce9ee76410c36beb5993d43",
+          "predictions_sha256": "f8b3e39f82eddfab6f877a7f5549b0524b035c9d96dc3a555c842aa12d595233"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "run_dir": "runs/register-programs/20261113/research/2d-12000/seed43-state",
+      "run_json_sha256": "2180bd79558d5ad751be4447b6ec84f04b19c88f9fcfa505dd7760fffb56bd88",
+      "initial_checkpoint_sha256": "3ca36cf1412732b610526af20b5a6aa52053cd7886a78c47572a7fe841ed6110",
+      "final_checkpoint_sha256": "ae354baec1c2a0b9d3e667ecf72f808a2887be32dc527a0e1e80261cebe93aaf",
+      "evaluations": {
+        "validation_seen": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed43-state/validation_seen",
+          "summary_sha256": "65e155d8b9319aceb3f96c037ce788ced094c083602495f8dd192b34c0f0142a",
+          "predictions_sha256": "b301c69f1a75353add68f46878922bc92685586f1f2e64a40dff9bcd71f5a427"
+        },
+        "validation_atomic": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed43-state/validation_atomic",
+          "summary_sha256": "b330a084c9fdcc787660444f2dce5fec0d9daebdaea5c85503f5e566f5d6c2aa",
+          "predictions_sha256": "84047478deb8fe6c638451033f235f7458e3509825cedfaffab54cce38974cbb"
+        },
+        "test_seen": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed43-state/test_seen",
+          "summary_sha256": "f23b9759eaaa02c057ccc368bc73b710d3a2ce80053813c6d4c91b0f96318a77",
+          "predictions_sha256": "485445911a36004dbccdd077af758fac82e87314014f4cde5dfcdc1e1e00c2f3"
+        },
+        "test_atomic": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed43-state/test_atomic",
+          "summary_sha256": "fd7b5b4df1f223dd728576934344b5f10e1cfb3b357a2938e63d99eb248a1f22",
+          "predictions_sha256": "e80e41f1bd4039f037cad4307d4fd1438be2f861a9f415732aa0334adaccfc4b"
+        },
+        "test_heldout": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed43-state/test_heldout",
+          "summary_sha256": "e3efe9c91fac85bc9c1f8941f4862b9f793b2071b6efe8a453d4599d976ed657",
+          "predictions_sha256": "6f32f8beda40f057127200c0cc949fca9ea7d86a05cdfb82144f5b043c9ce23f"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "run_dir": "runs/register-programs/20261113/research/2d-12000/seed44-state",
+      "run_json_sha256": "0c3f0a76a52388bade6dbc123385f7ad6c13ebb07e763f609c9ab9264358f023",
+      "initial_checkpoint_sha256": "1b3142c161631e6a4112a538e02f54eaa657b177935758bc3250a1f7410fcf68",
+      "final_checkpoint_sha256": "f237e2afa1aa68e53465ffb419d8bdb59317c95a37e38f9ef717850e5b90d40f",
+      "evaluations": {
+        "validation_seen": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed44-state/validation_seen",
+          "summary_sha256": "704637ec088797ab3d17ff283be500850b97cc092821f8ee571dc9a42a228adc",
+          "predictions_sha256": "17abc8c7444ef41ff68a1624dc9cbd32b18777dfdceb3f011af08198b152e999"
+        },
+        "validation_atomic": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed44-state/validation_atomic",
+          "summary_sha256": "27e95508225dabffb5108512ad46428e67643ba3d73c31e68a8a641910d8b69d",
+          "predictions_sha256": "08f961feae0aebf2207ce3373c0512d99df7e306560ffbd74c278eca21e40655"
+        },
+        "test_seen": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed44-state/test_seen",
+          "summary_sha256": "8fa727fe5bd714919cc07f32ecfb25e68faa85d261e7669097628265925a3225",
+          "predictions_sha256": "a8911442f27e7a1366ab54c9f9d9c739f560ed6daf75d197c835e49ce74b461b"
+        },
+        "test_atomic": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed44-state/test_atomic",
+          "summary_sha256": "ee9ff51d4dbc34a417b1f4a949ed1d380c860cd38bbd26288f19b4c2a4c95b6e",
+          "predictions_sha256": "25e80689edf88ca88cec650dc78c99844aa37abde26f79789a4163fecd2054f9"
+        },
+        "test_heldout": {
+          "directory": "runs/register-programs/20261113/research/2d-12000/evaluations/seed44-state/test_heldout",
+          "summary_sha256": "57f9baa809e19a3e8533ed09b77bb6afb27565d3833bd8e0f5ace241addf69c4",
+          "predictions_sha256": "24f0dfacc20a9e2b9fa3b8d8cfb654d2b8a3385224d8121f3d012c82b9694481"
+        }
+      }
+    }
+  ],
+  "absolute_run_template": "runs/register-position-ablation/20261113/runs/seed{seed}-state",
+  "absolute_evaluation_template": "runs/register-position-ablation/20261113/evaluations/seed{seed}-state/{split}",
+  "validation_before_tests": "Finish all three new trainings and both validation splits for all three runs before opening new held-out/seen/atomic test evaluation. Do not choose configurations or checkpoints based on these results.",
+  "splits": [
+    "validation_seen",
+    "validation_atomic",
+    "test_seen",
+    "test_atomic",
+    "test_heldout"
+  ],
+  "primary": {
+    "split": "test_heldout",
+    "metric": "raw answer exact match",
+    "contrast": "segment_reset_2d - learned_absolute, paired by seed",
+    "summary": "per-seed differences and descriptive mean, sample SD and range; no statistical significance claim"
+  },
+  "secondary": [
+    "test_seen and test_atomic answer EM",
+    "length-balanced function-macro answer EM",
+    "held-out common 5696-example unexposed subset if practical"
+  ],
+  "calibration_replication": {
+    "historical_run": "runs/register-programs/20261113/calibration/absolute-12000/seed42-state",
+    "initial_sha256": "a26f725c331457b6b8df4ffd4fde700c5ba0900ee4e03a7485a673864e4637e7",
+    "final_sha256": "41ee7121c7de6d6f9c8e7bb31f59e6cb246fd609040cd2c73e8b500de7d6dc74",
+    "note": "Compare seed 42 actual initial/final model tensors and predictions when feasible; historical calibration is not an additional independent seed, and byte differences are not necessarily tensor differences."
+  },
+  "resources": "At most two training processes concurrently on shared GPU; record shared load and scoped allocator values, not a performance benchmark.",
+  "limitations": [
+    "Already-known 2D test performance makes this comparison post hoc.",
+    "No architecture or budget selection from new test results.",
+    "Results do not establish internal state use or a mechanism."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-11-13T09:27:44.753691Z",
+  "seed": 43,
+  "protocol_sha256": "96106c5db32f51468b85779d7fc560a86057ff502bddf3df62993228d0f2e364",
+  "algorithm_sha256": "aeec50c9db73c0a17a59fe422f81cacbc1d852418fdb05fa38c8ba391ce1a229",
+  "absolute_initial_sha256": "ab5e851d8b1ebdfe471e865d935b64d8d3a6c770f7b022833d832a35252c134a",
+  "baseline_2d_initial_sha256": "3ca36cf1412732b610526af20b5a6aa52053cd7886a78c47572a7fe841ed6110",
+  "shared_tensor_count": 53,
+  "shared_tensors_bitwise_equal": true,
+  "mismatched_tensor_names": [],
+  "absolute_parameter_count": 823552,
+  "baseline_2d_parameter_count": 848128,
+  "extra_2d_tensors": [
+    "segment_positions.weight"
+  ],
+  "historical_calibration": null
+}
