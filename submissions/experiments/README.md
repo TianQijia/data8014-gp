@@ -7,6 +7,7 @@
 | 想看什么 | 入口 |
 | --- | --- |
 | 本地 27 个旧 pilot run、验证历史、环境和显存检查 | [本地结果 README](results/local/README.md) |
+| 有限寄存器程序三条件、三 seed 研究结果及验证 | [本地寄存器程序研究](results/local/register-programs-20261113/README.md) |
 | 云端 P0/P1 pilot、学习曲线、F0 九格、Posthoc A/B | [云端结果 README](results/cloud/README.md) |
 | GPU、运行恢复、评估口径、AOSS/SSH 踩坑与复用方法 | **[独立经验 README](experience/README.md)** |
 | Direct、State、Filler 同图及新增 State seed、源文件与图注 | [三条件种子对照图资产](../figures/state-seed-sensitivity/README.md) |
@@ -48,4 +49,4 @@ Posthoc A/B 已完成。深度 4 对种子间对照增益摆幅贡献最大；�
 - 记录 `study_id`、执行后端、代码/配置/数据版本、seed、实际环境、命令、步数及 checkpoint/预测 hash。迁移环境后的重跑另建身份，保留旧记录。
 - 私有仓库协作者使用自己的 GitHub 授权下载；AOSS 的桶拥有者密钥、签名 URL、网络入口及个人连接配置不共享。
 
-本次是既有实验归档，没有新增项目数据训练或重选 checkpoint。逐行核对、来源验收与完整训练复现分别记录；不将文件验收写成模型复现。
+上述旧实验是既有实验归档；新开展的寄存器程序研究见其独立入口。逐行核对、来源验收与完整训练复现分别记录；不将文件验收写成模型复现。

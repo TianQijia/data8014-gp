@@ -1,0 +1,44 @@
+{
+  "comparisons": [
+    {
+      "checkpoint_files_expected_to_differ_due_to_condition_bindings": true,
+      "conditions": [
+        "direct",
+        "state",
+        "filler"
+      ],
+      "initial_model_tensors_equal_across_conditions": true,
+      "model_tensor_keys": 54,
+      "reference_parameters": 848128,
+      "seed": 42
+    },
+    {
+      "checkpoint_files_expected_to_differ_due_to_condition_bindings": true,
+      "conditions": [
+        "direct",
+        "state",
+        "filler"
+      ],
+      "initial_model_tensors_equal_across_conditions": true,
+      "model_tensor_keys": 54,
+      "reference_parameters": 848128,
+      "seed": 43
+    },
+    {
+      "checkpoint_files_expected_to_differ_due_to_condition_bindings": true,
+      "conditions": [
+        "direct",
+        "state",
+        "filler"
+      ],
+      "initial_model_tensors_equal_across_conditions": true,
+      "model_tensor_keys": 54,
+      "reference_parameters": 848128,
+      "seed": 44
+    }
+  ],
+  "config_sha256": "453b5ed57056be9ecff1be1080e2ca020659eb0d0416cb9b8cc33900c3855aa2",
+  "frozen_protocol_sha256": "084bb0cdf496c0be92bbdf05acb488d1c02380277155b327c2565bce136c2e62",
+  "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+  "status": "passed"
+}

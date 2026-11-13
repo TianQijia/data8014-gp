@@ -1,0 +1,293 @@
+{
+  "evidence": {
+    "algorithm_sha256": "7cc1d8cc28cf3436e700a876a32e611ccff036734002ce15d7f38837f0664fdc",
+    "census_sha256": "b717db3ca82a2cfd8328afa9b29266b04e2cfbaae1ebd2b4e6c1e71c1509ce10",
+    "full_analyzer_sha256": "f161a78f569f9069b8ee9fcb8f5b029e4a50f2687be6f1d7917da08c845d2b34",
+    "manifest_sha256": "eafa8b2544987abce403df29eadafa4f0a6e074554d66436cfd59bc7ba6ada68",
+    "plan_sha256": "121cfe55e7ae1af666afdabb31c3ad101cfcd4c29ef2e864800bd369d0530577",
+    "protocol_sha256": "084bb0cdf496c0be92bbdf05acb488d1c02380277155b327c2565bce136c2e62",
+    "verified_analysis_sha256": "20ab4cd5c557c96877cc487f0b4eb46ac4087555e29fd3018722e368ad6fd5b3"
+  },
+  "paired_contrasts": [
+    {
+      "contrast": "state - direct",
+      "descriptive": {
+        "answer_exact_match": {
+          "max": 0.7561446629213483,
+          "mean": 0.6532654494382022,
+          "min": 0.563377808988764,
+          "sample_sd": 0.09703788291788004
+        },
+        "length_balanced_function_macro_answer_em": {
+          "max": 0.7566556618985134,
+          "mean": 0.6528323393082547,
+          "min": 0.5649377149007252,
+          "sample_sd": 0.09684645254013717
+        }
+      },
+      "differences": [
+        {
+          "answer_exact_match": 0.6402738764044944,
+          "length_balanced_function_macro_answer_em": 0.6369036411255256,
+          "seed": 42
+        },
+        {
+          "answer_exact_match": 0.7561446629213483,
+          "length_balanced_function_macro_answer_em": 0.7566556618985134,
+          "seed": 43
+        },
+        {
+          "answer_exact_match": 0.563377808988764,
+          "length_balanced_function_macro_answer_em": 0.5649377149007252,
+          "seed": 44
+        }
+      ]
+    },
+    {
+      "contrast": "state - filler",
+      "descriptive": {
+        "answer_exact_match": {
+          "max": 0.7808988764044944,
+          "mean": 0.7321512172284644,
+          "min": 0.6734550561797753,
+          "sample_sd": 0.05440839221345514
+        },
+        "length_balanced_function_macro_answer_em": {
+          "max": 0.7830970401691558,
+          "mean": 0.7347059602237321,
+          "min": 0.6779185439050153,
+          "sample_sd": 0.05308957399967127
+        }
+      },
+      "differences": [
+        {
+          "answer_exact_match": 0.7420997191011236,
+          "length_balanced_function_macro_answer_em": 0.7431022965970253,
+          "seed": 42
+        },
+        {
+          "answer_exact_match": 0.7808988764044944,
+          "length_balanced_function_macro_answer_em": 0.7830970401691558,
+          "seed": 43
+        },
+        {
+          "answer_exact_match": 0.6734550561797753,
+          "length_balanced_function_macro_answer_em": 0.6779185439050153,
+          "seed": 44
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "condition": "direct",
+      "evidence": {
+        "checkpoint_sha256": "477a8706a3f96647abefb188065b4e29af73882733f724d5cf6c2603fdf23853",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "e48799e720069b9074bdc161a6127a8f9e21add47aae6ecc5db93340c553b0b3",
+        "run_json_sha256": "aab55aa4377d3c21d353041c031e5105eb13c6813a0a161c149de3173434e52c",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "9f24bb012454bf01a041069b68a732924daf0b0520bfdd352790621dcff56eb7"
+      },
+      "metrics": {
+        "answer_exact_match": 0.3186446629213483,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.32213681295965324
+      },
+      "seed": 42
+    },
+    {
+      "condition": "state",
+      "evidence": {
+        "checkpoint_sha256": "ced3dd2f2e3d418b30981e18af25c762e5ddaadd39333393cce71924af5dd9c2",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "f8b3e39f82eddfab6f877a7f5549b0524b035c9d96dc3a555c842aa12d595233",
+        "run_json_sha256": "b1c3343d23b845568df26443ed06427d7ae5910ef062486753388d0dd69a5d2c",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "187121daa1f8619591639efbf94ddf4cbcffad1c0ce9ee76410c36beb5993d43"
+      },
+      "metrics": {
+        "answer_exact_match": 0.9589185393258427,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.9590404540851788
+      },
+      "seed": 42
+    },
+    {
+      "condition": "filler",
+      "evidence": {
+        "checkpoint_sha256": "070763c52c35a3476f51972bef7a111d077347d1714c7726bdaf497f6d93c29f",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "2cdc8d4210d09df39d01778fbd1a7910a3f5772a5596828a19502507068d0e18",
+        "run_json_sha256": "9b78613f75815c60fc9bbea416973811df7146eacbf6315a239eb315beff3ad0",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "514af9f776d4459befdb554e013576724a6f5ff617928c8536a735fedebd1eff"
+      },
+      "metrics": {
+        "answer_exact_match": 0.2168188202247191,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.21593815748815345
+      },
+      "seed": 42
+    },
+    {
+      "condition": "direct",
+      "evidence": {
+        "checkpoint_sha256": "a877e37cda5eaf9b3a6d025465aeee0b152ba4c606d3effa9e0db16ac500bb84",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "332e9557906f366f7481477a2c1d138cf98f1bbeaeb5a3a7efdfd265038d11a3",
+        "run_json_sha256": "729f33341fa9aec17f70cba124965257badbb3d218358e3945c0889657a9d5dc",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "586ba16298cf2c41f149573d3a76b1afdafb1d60763e25ba71d197ea0141a0b6"
+      },
+      "metrics": {
+        "answer_exact_match": 0.2361306179775281,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.2359590582822322
+      },
+      "seed": 43
+    },
+    {
+      "condition": "state",
+      "evidence": {
+        "checkpoint_sha256": "ae354baec1c2a0b9d3e667ecf72f808a2887be32dc527a0e1e80261cebe93aaf",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "6f32f8beda40f057127200c0cc949fca9ea7d86a05cdfb82144f5b043c9ce23f",
+        "run_json_sha256": "2180bd79558d5ad751be4447b6ec84f04b19c88f9fcfa505dd7760fffb56bd88",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "e3efe9c91fac85bc9c1f8941f4862b9f793b2071b6efe8a453d4599d976ed657"
+      },
+      "metrics": {
+        "answer_exact_match": 0.9922752808988764,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.9926147201807456
+      },
+      "seed": 43
+    },
+    {
+      "condition": "filler",
+      "evidence": {
+        "checkpoint_sha256": "2d4eadc43e20024e0b4f39386d6487911ca1f7355a506fe400fc8bce5c07879e",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "447b48f5c76e91708422abd4edce1078b55ddc018b979bd6169657a1306240c4",
+        "run_json_sha256": "b7d55ef0e1674ad6932608cdff02c698d9e855b050ecad12940339644524534c",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "38850d6a5c3eb9251d7a09876182a1dd4ffcb3cc54f2b6b1410a445ed615c1bb"
+      },
+      "metrics": {
+        "answer_exact_match": 0.21137640449438203,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.20951768001158977
+      },
+      "seed": 43
+    },
+    {
+      "condition": "direct",
+      "evidence": {
+        "checkpoint_sha256": "08cff03b1f34e37a973890173161416b52b777eaa5d49e0acf1e0e05cad8921b",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "7979d3339bd8f59367d538c3c55799eded2049ced850524c77766b368d8d70f5",
+        "run_json_sha256": "8857edb08725702a47d7966eb168ec4a68348c7647cce4214d5ebdba95afb1d9",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "31b2cb06d34637a7ee476cccdd26ccfa4180969c065ca272c96af0306bf769e4"
+      },
+      "metrics": {
+        "answer_exact_match": 0.30582865168539325,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.30736424447816946
+      },
+      "seed": 44
+    },
+    {
+      "condition": "state",
+      "evidence": {
+        "checkpoint_sha256": "f237e2afa1aa68e53465ffb419d8bdb59317c95a37e38f9ef717850e5b90d40f",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "24f0dfacc20a9e2b9fa3b8d8cfb654d2b8a3385224d8121f3d012c82b9694481",
+        "run_json_sha256": "0c3f0a76a52388bade6dbc123385f7ad6c13ebb07e763f609c9ab9264358f023",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "57f9baa809e19a3e8533ed09b77bb6afb27565d3833bd8e0f5ace241addf69c4"
+      },
+      "metrics": {
+        "answer_exact_match": 0.8692064606741573,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.8723019593788947
+      },
+      "seed": 44
+    },
+    {
+      "condition": "filler",
+      "evidence": {
+        "checkpoint_sha256": "f45d7d323888970171661b7bf17e2594656666ce01c6bc2451b43bf70151ac10",
+        "dataset_split_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+        "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+        "predictions_sha256": "7bb9c093701f9eae2d325929895358807c0cfe76fbd26137cdd98c0a523ba943",
+        "run_json_sha256": "1866a0f5eec4a32af0e1449b2e40c22dfdb9e48e48230244a163d33ecc29219e",
+        "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+        "summary_sha256": "b29887692cd285520aedc825d5f901717a6be8847391bf97e2358de751488301"
+      },
+      "metrics": {
+        "answer_exact_match": 0.19575140449438203,
+        "count": 5696,
+        "count_by_length": {
+          "2": 1824,
+          "4": 1920,
+          "6": 1952
+        },
+        "length_balanced_function_macro_answer_em": 0.19438341547387936
+      },
+      "seed": 44
+    }
+  ],
+  "scope": "Secondary, common unexposed held-out subset; primary remains the full held-out split.",
+  "source_analysis_sha256": "f9b693a8daddacdbb248a065891e9df60f78479f03670a18e7f1539e78a31a01",
+  "subset_count": 5696
+}

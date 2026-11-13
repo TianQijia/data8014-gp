@@ -208,3 +208,7 @@ The [Chinese companion](submissions/proposal/zh-guide/main.pdf) explains the des
 ```sh
 tectonic submissions/proposal/zh-guide/main.tex
 ```
+
+## Register-program pilot
+
+See the [register-program protocol](docs/register-programs.md) for the data audit, CPU smoke commands, checkpoint provenance, and frozen held-out evaluation procedure.

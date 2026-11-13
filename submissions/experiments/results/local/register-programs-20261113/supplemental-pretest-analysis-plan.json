@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-11-13T06:00:10.967414Z",
+  "status": "Supplemental pre-test analysis plan; not an initial preregistration.",
+  "original_protocol": {
+    "path": "runs/register-programs/20261113/frozen-protocol.json",
+    "sha256": "084bb0cdf496c0be92bbdf05acb488d1c02380277155b327c2565bce136c2e62"
+  },
+  "exposure_census": {
+    "path": "runs/register-programs/20261113/pretest-semantic-exposure.json",
+    "sha256": "b717db3ca82a2cfd8328afa9b29266b04e2cfbaae1ebd2b4e6c1e71c1509ce10"
+  },
+  "primary_unchanged": "Full 6144 held-out examples; raw answer exact match and State - Direct and State - Filler per-seed contrasts as specified by the frozen protocol.",
+  "secondary": {
+    "population": "The same common 5696 held-out example IDs with no semantic intermediate exposure, across all conditions and seeds.",
+    "metrics": [
+      "raw answer exact match",
+      "length-balanced function-macro answer exact match"
+    ],
+    "contrasts": [
+      "state - direct",
+      "state - filler"
+    ],
+    "summaries": "Report per-seed differences and descriptive mean, sample SD and range for complete matched seeds.",
+    "interpretation": "Exact function exposure is not identical prompt exposure and its absence does not establish leakage-free training. This subset analysis is secondary and does not replace the primary population."
+  }
+}
