@@ -1,0 +1,5 @@
+# Decision and limits
+
+The new consultation exhausted four reserved calls, all HTTP 503 with no reply; successful usage and provider charges cannot be inferred. There is no new Argon position, no endorsement and no automatic retries. The earlier real reply suggested a matched-operand probe; GPT's independent critique and the input-only census informed the present design. The final review candidate supplied to the last request remains unchanged, including its historical review state; the final configuration updates design status and clarifies the decoder stop rules and 2,322 + 702 = 3,024 maximum gate forwards.
+
+The reviewed design retains six new-family checkpoints, outcome-independent 1,331 anchors, A/C primary and B auxiliary, boundary-aware scoring, strict replay and full denominators. The runtime and raw artifacts must be verified and a private panel/batch manifest and runner/scorer prepared before future GPU work. These are preflight actions, not work already performed. The design cannot uniquely identify an internal addressing circuit or prove that state use mediates all of the accuracy advantage.

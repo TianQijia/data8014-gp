@@ -1,0 +1,28 @@
+{
+  "calls": [
+    {
+      "charge_status": "provider_response_received",
+      "completed_at": "2026-11-12T15:41:18.532396+00:00",
+      "credential_source": "file",
+      "number": 1,
+      "phase": "critique",
+      "request_sha256": "b0676c9d087cc5d9adf8ea2a83f8aba2434d1fbad801f648b868e7e3c8b45893",
+      "reserved_at": "2026-11-12T15:39:59.540536+00:00",
+      "status": "completed"
+    },
+    {
+      "charge_status": "unknown_reservation_retained",
+      "completed_at": "2026-11-12T15:46:24.463441+00:00",
+      "credential_source": "file",
+      "error_class": "InternalServerError",
+      "http_status": 503,
+      "number": 2,
+      "phase": "propose",
+      "request_sha256": "bc3593aa7728de7eb237b26362fd6ee9888094fc49fadb5e7d335abf6f4bae3e",
+      "reserved_at": "2026-11-12T15:46:20.287737+00:00",
+      "status": "request_failed"
+    }
+  ],
+  "round": "topic46-20261112-b",
+  "schema": "argon-round-budget-v1"
+}

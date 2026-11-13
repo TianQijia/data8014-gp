@@ -1,0 +1,316 @@
+{
+  "schema": "topic46-context-source-manifest-v1",
+  "note": "Git object bytes via git show; links are commit-pinned references and availability is not asserted. This is a source inventory, not a claim every item was included in a request. Record actual request context and hashes separately.",
+  "sources": [
+    {
+      "path": "submissions/proposal/main.tex",
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "sha256": "45ee8a2a4c4780f243557ed111a4b2139a03e0841d3a9b6660c6ee5f777da727",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/870067f5fe55e0b684882dfd56a2fd22d6b20112/submissions/proposal/main.tex"
+    },
+    {
+      "path": "docs/project-records/formal-results.md",
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "sha256": "79f7b5e4e6adca2acd41e60064bc87e25c28dfb21b5316679b5cf47909575d20",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/870067f5fe55e0b684882dfd56a2fd22d6b20112/docs/project-records/formal-results.md"
+    },
+    {
+      "path": "docs/project-records/posthoc-diagnostics-v1-spec.md",
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "sha256": "29228cd838b56049334a215b9db0eb7fc7bef421fb32b1a843c767f984867e84",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/870067f5fe55e0b684882dfd56a2fd22d6b20112/docs/project-records/posthoc-diagnostics-v1-spec.md"
+    },
+    {
+      "path": "submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/README.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "46cba9ec67c7f214b94300b90e51fa2aa302ab33ac3dbb3aa804ea2133fa38d7",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/README.md"
+    },
+    {
+      "path": "submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/acceptance.json",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "765c7b0ee06a9058a1be029d69b7e2460effc326f1ab21eb0d1d642413e9803a",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/acceptance.json"
+    },
+    {
+      "path": "submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/accepted-results.json",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "9a97364d672ee2c52da4df5c87ce7eaa1e390fc377e5c8e3f8a43ff0871f9f68",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/accepted-results.json"
+    },
+    {
+      "path": "submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/technical-parity.json",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "926f8f552e7e5a2650ca31ca2c7d71a5be0f1aec3b1e2a1d6ca286f5eba9e616",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/technical-parity.json"
+    },
+    {
+      "path": "docs/project-records/fixed-moment-c-coverage.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "6b0e066b737078e78c3766efba3adf02ba299fd5ee858656bb5afd8ed5fb842b",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/docs/project-records/fixed-moment-c-coverage.md"
+    },
+    {
+      "path": "docs/project-records/rq3-2d-state-intervention-20261110.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "aaa21f589dae741b5720c5906bde0b0669c0a7b28a6122a3374aaa740f1b0650",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/docs/project-records/rq3-2d-state-intervention-20261110.md"
+    },
+    {
+      "path": "submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/report.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "f07cb9328ff54ec5480ccae3118bfec2a1af78528b3b55ea4e74eab13ceb8735",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/report.md"
+    },
+    {
+      "path": "submissions/experiments/results/research10/rq3-2d-state-intervention-20261110/report.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "d14e6c525697d62c77d2ae8fa6a6f19bc966421073a2552b52a5916d07a6e222",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/experiments/results/research10/rq3-2d-state-intervention-20261110/report.md"
+    },
+    {
+      "path": "submissions/figures/narrow-context-20261111/results.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "c514c0952eb591549a2d0c6a620340ea192ec0fe932ad9fbc159fd02078711c9",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/figures/narrow-context-20261111/results.md"
+    },
+    {
+      "path": "submissions/figures/paired-2d-c-relevance-20261110/results.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "aef9e93bce895499b4975203cbc774b00546d2e41ef26a1a7c447911792d12cb",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/figures/paired-2d-c-relevance-20261110/results.md"
+    },
+    {
+      "path": "submissions/figures/paired-2d-conditions-20261110/results.md",
+      "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+      "sha256": "0af5ad17c8b7490b30f3ee741ac2fbb653d7a86330511453a92b45ad25c6d05f",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5/submissions/figures/paired-2d-conditions-20261110/results.md"
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "sha256": "48e8324e62ba8a87490271f3af76d596d583f6aaa90c70fdea35352efd56741f",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/870067f5fe55e0b684882dfd56a2fd22d6b20112/scripts/evaluate.py"
+    },
+    {
+      "path": "src/data8014/task.py",
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "sha256": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/870067f5fe55e0b684882dfd56a2fd22d6b20112/src/data8014/task.py"
+    },
+    {
+      "path": "src/data8014/evaluate.py",
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "sha256": "d0c747f7f3c27203cadd34150021b91761d636431afe6c26f597e5504d76061c",
+      "source_url": "https://github.com/TianQijia/data8014-gp/blob/870067f5fe55e0b684882dfd56a2fd22d6b20112/src/data8014/evaluate.py"
+    }
+  ],
+  "actual_context_refs": {
+    "E1": [
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "submissions/figures/paired-2d-conditions-20261110/results.md"
+      }
+    ],
+    "E2": [
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "submissions/figures/paired-2d-c-relevance-20261110/results.md"
+      }
+    ],
+    "E3": [
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "submissions/figures/narrow-context-20261111/results.md"
+      }
+    ],
+    "E4": [
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "docs/project-records/fixed-moment-c-coverage.md"
+      },
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "submissions/experiments/results/research-cluster/fixed-moment-c-coverage-20261112/accepted-results.json"
+      }
+    ],
+    "E5": [
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "docs/project-records/rq3-2d-state-intervention-20261110.md"
+      },
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "submissions/experiments/results/research10/rq3-2d-state-intervention-20261110/report.md"
+      },
+      {
+        "source_commit": "852f0e17e62c8f4aeadffafa3e69b2976b5e1fa5",
+        "path": "submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/report.md"
+      }
+    ],
+    "Qtext": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/assigned-questions.md",
+      "sha256": "edb8f3f15b0cad49be3ca0a808341d565d1f8313c9d675d3090a5172f3a1a920",
+      "provenance": "Manual transcription supplied by user from course-topic screenshot; screenshot bytes and hash unavailable.",
+      "archive_sha256": "bc68db906208cbbc494e67fb7801f221efceaf0d57ac5522b70c035da0d4f363",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 8 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 8,
+        "remaining_lines": "CRLF"
+      }
+    },
+    "feedback_v2_evaluator": {
+      "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+      "path": "src/data8014/evaluate.py"
+    }
+  },
+  "actual_context": {
+    "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/context-v1.md",
+    "sha256": "952842b9b89c83a388ab42a2671eefb2904f29985a609b4aa8bdb11d94adc1a1"
+  },
+  "local_artifacts": {
+    "assigned-questions.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/assigned-questions.md",
+      "sha256": "edb8f3f15b0cad49be3ca0a808341d565d1f8313c9d675d3090a5172f3a1a920",
+      "archive_sha256": "bc68db906208cbbc494e67fb7801f221efceaf0d57ac5522b70c035da0d4f363",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 8 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 8,
+        "remaining_lines": "CRLF"
+      }
+    },
+    "context-v1.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/context-v1.md",
+      "sha256": "952842b9b89c83a388ab42a2671eefb2904f29985a609b4aa8bdb11d94adc1a1"
+    },
+    "gpt-review-v1.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/gpt-review-v1.md",
+      "sha256": "c11cb8c5a2c59c38277de8f8111b6fabcf19b007c3aeb5b38adf0aea12278575"
+    },
+    "feedback-v1.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/feedback-v1.md",
+      "sha256": "2fadf094f8b0d81498505726e36d3e18dd463d7722fac598188bdbbf2a39efb7"
+    },
+    "feedback-v2.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/feedback-v2.md",
+      "sha256": "382f9353ceffcbbebe1f5a0e01b7ddf9debc3ea284870df998ee391374b22a53"
+    },
+    "config-initial.json": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/config-initial.json",
+      "sha256": "d5963d021c928db7426e053caed0fffc7563745e2c1ab0a39e15b03c99eba6b7"
+    },
+    "feedback-v3-header.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/feedback-v3-header.md",
+      "sha256": "db61cc10ff8326485edc4e6a52d1e52a5e9a5bd773c605d71882242493c02eb2"
+    },
+    "feedback-v3.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/feedback-v3.md",
+      "sha256": "1eff5357928c8ef37a7a5c11272469df489b21406e9e3634997804049078eb00"
+    },
+    "gpt-review-v2.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/gpt-review-v2.md",
+      "sha256": "785d646876fe1ab309a5054a7408b7126d2a781106c1e1a3701aac7f3c6c3eef",
+      "archive_sha256": "f93c51c2418360d6bb643114a730d9affe2634ccf77ea896b5e5d1076f431c82",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 9 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 9,
+        "remaining_lines": "CRLF"
+      }
+    },
+    "README.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/README.md",
+      "sha256": "64f027f44cfb9b760f3f1cec5d6bd116ee5be7cdbff9f2e4903fdc0d39cd34bf",
+      "archive_sha256": "ce8ecf43aa811a5a536ceea7984455778e601ee5ca54f4efb33f5fe9574bb2a3",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
+    },
+    "decision-record.md": {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/decision-record.md",
+      "sha256": "345eb3acbdddb44ca2981471f9f3b31125c959328158c4790469059b8d04ff9c",
+      "archive_sha256": "b81dc972254164b629ecea0ee8bc500d607162f5a6edfe4a2176978ee9774143",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
+    }
+  },
+  "executor_example": {
+    "description": "Two legal RCRC traces in feedback-v1 were checked with the repository executor; no model inference was performed for this example.",
+    "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+    "source_path": "src/data8014/task.py"
+  },
+  "amended_config": {
+    "path": "configs/argon-topic46-discussion-20261112.json",
+    "sha256": "fc8b98876ccdd8738373dfea1d756792d4ffe6d670ef8e573b709a9bb9c13620",
+    "initial_config_sha256": "d5963d021c928db7426e053caed0fffc7563745e2c1ab0a39e15b03c99eba6b7",
+    "archive_sha256": "269eb999d38060a7b605f6729061a77aa2437d4f4afba006eaa9b67da2cfa860",
+    "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+    "historical_line_endings": {
+      "lf_prefix_lines": 0,
+      "remaining_lines": "CRLF"
+    }
+  },
+  "call_artifacts": {
+    "calls/round-topic46-20261112-a/budget.json": {
+      "sha256": "bffe17e2b2f5e61f334d918497a33b0c35637da83473f38cb8512846277a3c50"
+    },
+    "calls/round-topic46-20261112-a/critique.request.json": {
+      "sha256": "3dde1a70ffe6738c934530c8211125659eaced68c230054b7312e4a567d7910a"
+    },
+    "calls/round-topic46-20261112-a/critique.status.json": {
+      "sha256": "8cb50eac7341930b6feec1b198c8bb32fca992b89b76cc5ac82f102f9f0e92f3"
+    },
+    "calls/round-topic46-20261112-a/propose.request.json": {
+      "sha256": "99211308e34f09ddb689a14df7c1d29bef2d3e1ad7275f38a22441d8f77c2415"
+    },
+    "calls/round-topic46-20261112-a/propose.status.json": {
+      "sha256": "db30f30a3ed127ec18d1c53af36cd599db87e3dddff406c7189ab426389f1814"
+    },
+    "calls/round-topic46-20261112-b/budget-final.json": {
+      "sha256": "1eebf9d77927d743cf79ffe8a868597be4f75f0cc181ff32b3ffcd030c6622db"
+    },
+    "calls/round-topic46-20261112-b/budget.json": {
+      "sha256": "41fb6de5202f6d03b4e13a1a137129f780fd2bf15e22a7abbd98ec36bd8974ce"
+    },
+    "calls/round-topic46-20261112-b/critique.request.json": {
+      "sha256": "b0676c9d087cc5d9adf8ea2a83f8aba2434d1fbad801f648b868e7e3c8b45893"
+    },
+    "calls/round-topic46-20261112-b/critique.response.json": {
+      "sha256": "6d8b75886e1c21500149024fcc49eb099b78f18a51d7073de9da719872f63212"
+    },
+    "calls/round-topic46-20261112-b/critique.response.md": {
+      "sha256": "65caedb47125ad14ed1b2e34d8199683da5de7b74ca7369be1f758a6d262f30d"
+    },
+    "calls/round-topic46-20261112-b/critique.status.json": {
+      "sha256": "732e11079e22997aa9cbd9b19b7add23131a685ad330e6dcb65117a001d7ddcf"
+    },
+    "calls/round-topic46-20261112-b/propose.request.json": {
+      "sha256": "bc3593aa7728de7eb237b26362fd6ee9888094fc49fadb5e7d335abf6f4bae3e"
+    },
+    "calls/round-topic46-20261112-b/propose.status.json": {
+      "sha256": "c16d68ad7b4e2d4137f137860453a82d6196eaf964b3e63796bf9077942a52b8"
+    }
+  },
+  "provisional_design": {
+    "path": "docs/project-records/argon-assigned-questions-20261112.md",
+    "sha256": "baaaa1199249b04adad350928844251ebfe13ff558b07ef6311836da95e0a27f",
+    "archive_sha256": "645b0ad1f79b69040f09d7934face1ce7bf9e9771a49584f58ff3217f4223377",
+    "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+    "historical_line_endings": {
+      "lf_prefix_lines": 0,
+      "remaining_lines": "CRLF"
+    }
+  },
+  "header_normalization": {
+    "header_original_sha256": "e325cf2efd5c541a81e57f385ef0e1efdf26cdd0f7e2680dc06406da3b6861e3",
+    "normalized_sha256": "db61cc10ff8326485edc4e6a52d1e52a5e9a5bd773c605d71882242493c02eb2",
+    "reason": "Normalize one trailing blank line in the displayed header; content unchanged.",
+    "original_reconstruction": "The original header is the prefix of feedback-v3.md, followed immediately by the preserved first Argon response bytes.",
+    "sent_feedback_sha256": "1eff5357928c8ef37a7a5c11272469df489b21406e9e3634997804049078eb00"
+  },
+  "hash_scope": "Entries with source_commit hash that pinned Git object. Other sha256 values preserve historical recorded hashes; archive_sha256, when present, hashes the archived Git blob. Line-ending relations are hash-verified reconstructions; independent original bytes were not retained."
+}

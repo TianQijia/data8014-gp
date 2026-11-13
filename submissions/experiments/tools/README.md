@@ -20,6 +20,8 @@ python submissions/experiments/tools/verify_archive.py --asset-dir downloaded-as
 
 输出的 `remote_availability_checked=false` 表示没有请求 GitHub；`--asset-dir` 只证明本机文件与清单一致，不能验收远端权限或当前下载可用性。工具也不从原始预测重新计算加权 EM 或 bootstrap，不检查所有文字推断，更不能代替训练复现。历史原始记录的逐行核对范围见[本地结果](../results/local/README.md)，其他科学限制见[云端结果](../results/cloud/README.md)。
 
+研究讨论来源的补充校验使用 `python submissions/experiments/tools/verify_discussion_manifests.py`：它核对 Git index 中归档字节、固定提交中的来源对象、调用工件及历史换行重建；本地必须具有固定提交对象，工具不访问网络，也不把文件完整性称为实验复现。
+
 ## State 三种子扩展
 
 研究设计和运行进展见[批次记录](../../../docs/project-records/state-seed-sensitivity-20261109.md)。以下工具在原 F0 干净 checkout 外运行，避免改变训练源码指纹；配置中的实际位置仅保留在私有运行目录。
