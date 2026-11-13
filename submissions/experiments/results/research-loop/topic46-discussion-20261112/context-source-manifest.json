@@ -151,7 +151,13 @@
     "Qtext": {
       "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/assigned-questions.md",
       "sha256": "edb8f3f15b0cad49be3ca0a808341d565d1f8313c9d675d3090a5172f3a1a920",
-      "provenance": "Manual transcription supplied by user from course-topic screenshot; screenshot bytes and hash unavailable."
+      "provenance": "Manual transcription supplied by user from course-topic screenshot; screenshot bytes and hash unavailable.",
+      "archive_sha256": "bc68db906208cbbc494e67fb7801f221efceaf0d57ac5522b70c035da0d4f363",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 8 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 8,
+        "remaining_lines": "CRLF"
+      }
     },
     "feedback_v2_evaluator": {
       "source_commit": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
@@ -165,7 +171,13 @@
   "local_artifacts": {
     "assigned-questions.md": {
       "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/assigned-questions.md",
-      "sha256": "edb8f3f15b0cad49be3ca0a808341d565d1f8313c9d675d3090a5172f3a1a920"
+      "sha256": "edb8f3f15b0cad49be3ca0a808341d565d1f8313c9d675d3090a5172f3a1a920",
+      "archive_sha256": "bc68db906208cbbc494e67fb7801f221efceaf0d57ac5522b70c035da0d4f363",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 8 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 8,
+        "remaining_lines": "CRLF"
+      }
     },
     "context-v1.md": {
       "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/context-v1.md",
@@ -197,15 +209,33 @@
     },
     "gpt-review-v2.md": {
       "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/gpt-review-v2.md",
-      "sha256": "785d646876fe1ab309a5054a7408b7126d2a781106c1e1a3701aac7f3c6c3eef"
+      "sha256": "785d646876fe1ab309a5054a7408b7126d2a781106c1e1a3701aac7f3c6c3eef",
+      "archive_sha256": "f93c51c2418360d6bb643114a730d9affe2634ccf77ea896b5e5d1076f431c82",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 9 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 9,
+        "remaining_lines": "CRLF"
+      }
     },
     "README.md": {
       "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/README.md",
-      "sha256": "64f027f44cfb9b760f3f1cec5d6bd116ee5be7cdbff9f2e4903fdc0d39cd34bf"
+      "sha256": "64f027f44cfb9b760f3f1cec5d6bd116ee5be7cdbff9f2e4903fdc0d39cd34bf",
+      "archive_sha256": "ce8ecf43aa811a5a536ceea7984455778e601ee5ca54f4efb33f5fe9574bb2a3",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "decision-record.md": {
       "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/decision-record.md",
-      "sha256": "345eb3acbdddb44ca2981471f9f3b31125c959328158c4790469059b8d04ff9c"
+      "sha256": "345eb3acbdddb44ca2981471f9f3b31125c959328158c4790469059b8d04ff9c",
+      "archive_sha256": "b81dc972254164b629ecea0ee8bc500d607162f5a6edfe4a2176978ee9774143",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     }
   },
   "executor_example": {
@@ -216,7 +246,13 @@
   "amended_config": {
     "path": "configs/argon-topic46-discussion-20261112.json",
     "sha256": "fc8b98876ccdd8738373dfea1d756792d4ffe6d670ef8e573b709a9bb9c13620",
-    "initial_config_sha256": "d5963d021c928db7426e053caed0fffc7563745e2c1ab0a39e15b03c99eba6b7"
+    "initial_config_sha256": "d5963d021c928db7426e053caed0fffc7563745e2c1ab0a39e15b03c99eba6b7",
+    "archive_sha256": "269eb999d38060a7b605f6729061a77aa2437d4f4afba006eaa9b67da2cfa860",
+    "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+    "historical_line_endings": {
+      "lf_prefix_lines": 0,
+      "remaining_lines": "CRLF"
+    }
   },
   "call_artifacts": {
     "calls/round-topic46-20261112-a/budget.json": {
@@ -261,7 +297,13 @@
   },
   "provisional_design": {
     "path": "docs/project-records/argon-assigned-questions-20261112.md",
-    "sha256": "baaaa1199249b04adad350928844251ebfe13ff558b07ef6311836da95e0a27f"
+    "sha256": "baaaa1199249b04adad350928844251ebfe13ff558b07ef6311836da95e0a27f",
+    "archive_sha256": "645b0ad1f79b69040f09d7934face1ce7bf9e9771a49584f58ff3217f4223377",
+    "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+    "historical_line_endings": {
+      "lf_prefix_lines": 0,
+      "remaining_lines": "CRLF"
+    }
   },
   "header_normalization": {
     "header_original_sha256": "e325cf2efd5c541a81e57f385ef0e1efdf26cdd0f7e2680dc06406da3b6861e3",
@@ -269,5 +311,6 @@
     "reason": "Normalize one trailing blank line in the displayed header; content unchanged.",
     "original_reconstruction": "The original header is the prefix of feedback-v3.md, followed immediately by the preserved first Argon response bytes.",
     "sent_feedback_sha256": "1eff5357928c8ef37a7a5c11272469df489b21406e9e3634997804049078eb00"
-  }
+  },
+  "hash_scope": "Entries with source_commit hash that pinned Git object. Other sha256 values preserve historical recorded hashes; archive_sha256, when present, hashes the archived Git blob. Line-ending relations are hash-verified reconstructions; independent original bytes were not retained."
 }

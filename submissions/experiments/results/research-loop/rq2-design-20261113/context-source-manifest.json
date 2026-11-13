@@ -83,12 +83,24 @@
   ],
   "config": {
     "path": "configs/argon-rq2-discussion-20261113.json",
-    "sha256": "3c633ebe42eabf3470b8c890e3bfcc5cd256caacd384958c85656370c4463858"
+    "sha256": "3c633ebe42eabf3470b8c890e3bfcc5cd256caacd384958c85656370c4463858",
+    "archive_sha256": "17ea4746d7e785d96c65d25de2fb0b9a64f3733330a83d78d4a82c2d27ffdf78",
+    "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+    "historical_line_endings": {
+      "lf_prefix_lines": 0,
+      "remaining_lines": "CRLF"
+    }
   },
   "local_artifacts": {
     "cpu-template-feasibility.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/cpu-template-feasibility.md",
-      "sha256": "f3d6ee2393a0247c35c32e0513ffddca8baafadf4dcba436ba9f5fa3f124150e"
+      "sha256": "f3d6ee2393a0247c35c32e0513ffddca8baafadf4dcba436ba9f5fa3f124150e",
+      "archive_sha256": "d7ad685f7221bdd8bb0073cc7b663f263c27e0dd5e060f0c1d465f2bdd6db941",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "context-header-v1.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/context-header-v1.md",
@@ -104,11 +116,23 @@
     },
     "cpu-panel-feasibility.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/cpu-panel-feasibility.md",
-      "sha256": "149bed704797bd16fbdd6b0a10d3307567a8d58dd448146aa4a32c0580d64ae6"
+      "sha256": "149bed704797bd16fbdd6b0a10d3307567a8d58dd448146aa4a32c0580d64ae6",
+      "archive_sha256": "dcd5876a8741b81d88048b336ba57fa6883a715065c6ff3eaca4286fd49ca967",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "audit_rq2_panel_feasibility.py": {
       "path": "submissions/experiments/tools/audit_rq2_panel_feasibility.py",
-      "sha256": "ffa5e6d44b427c039c24f8f16518d47215f50d53d8d7602e24cdc1f820c56ff3"
+      "sha256": "ffa5e6d44b427c039c24f8f16518d47215f50d53d8d7602e24cdc1f820c56ff3",
+      "archive_sha256": "2a826197d6bcafcde9d05f2b512919dcf481ba854a55d3e3d8523c24587ad532",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "context-v2.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/context-v2.md",
@@ -122,11 +146,23 @@
     },
     "protocol-sheet.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/protocol-sheet.md",
-      "sha256": "2f29f151056161916100e5e03c9ea29ae4a0c96a8300214f1e9266bb98de62e0"
+      "sha256": "2f29f151056161916100e5e03c9ea29ae4a0c96a8300214f1e9266bb98de62e0",
+      "archive_sha256": "fc05a21bcac65b5b3367af2e7eaf6abfa975b41255cfa5002ca5f3af5e211573",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "rq2-diagnostic-protocol-20261113.json": {
       "path": "configs/rq2-diagnostic-protocol-20261113.json",
-      "sha256": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe"
+      "sha256": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe",
+      "archive_sha256": "4653db22a44bcf813cd08b6619797151fabafe7035ac96e1e5bf281bce4da57c",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "feedback-v2-header.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/feedback-v2-header.md",
@@ -136,7 +172,13 @@
     "feedback-v2.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/feedback-v2.md",
       "sha256": "5a92007b2d38d9c7f19776955553a9ce09045561b7e45ac06ee8b7fcebb01132",
-      "characters": 5672
+      "characters": 5672,
+      "archive_sha256": "a8800cc131cfa254e4ca3de48f8401990edaf3bec0834b03b17841f936e66894",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 22 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 22,
+        "remaining_lines": "CRLF"
+      }
     },
     "protocol-draft-v1.json": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/protocol-draft-v1.json",
@@ -151,7 +193,13 @@
     "final-review-sheet.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/final-review-sheet.md",
       "sha256": "ef034a5743da92334163a1fd441900dbaba43e3e298247507772e389463bb03d",
-      "characters": 1992
+      "characters": 1992,
+      "archive_sha256": "0b730695e753722c6c21a88216db77babf59ae5351642e20fe656544fec8d976",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "feedback-v3-header.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/feedback-v3-header.md",
@@ -161,19 +209,43 @@
     "feedback-v3.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/feedback-v3.md",
       "sha256": "d0a268d44e638a3bb1a4c6678ce7b38a4ab2f67b9d8c044a436a179baf449581",
-      "characters": 5689
+      "characters": 5689,
+      "archive_sha256": "ee00edaad9d0aa8a53cc2ce96e75665b4ce6d93f5dfb2ba9cc7329176f6b0422",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches LF on first 20 lines and CRLF thereafter.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 20,
+        "remaining_lines": "CRLF"
+      }
     },
     "README.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/README.md",
-      "sha256": "b8319729afa044143a222cd06cb808f4dcb33258f0c1827a36320d3a7e774718"
+      "sha256": "b8319729afa044143a222cd06cb808f4dcb33258f0c1827a36320d3a7e774718",
+      "archive_sha256": "e157980b29caa791235bc2780676049fa131055fb778d3244fa13c4d085452c9",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "decision-record.md": {
       "path": "submissions/experiments/results/research-loop/rq2-design-20261113/decision-record.md",
-      "sha256": "851a6ed0050441ead970e34b9dda7734f456183794a719698baa98c0bf45359f"
+      "sha256": "851a6ed0050441ead970e34b9dda7734f456183794a719698baa98c0bf45359f",
+      "archive_sha256": "7fcc19d7f93c5f8eadffbeed4df39d53ece2b06815d0345caf9e803a9ae5c91a",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     },
     "rq2-diagnostic-design-20261113.md": {
       "path": "docs/project-records/rq2-diagnostic-design-20261113.md",
-      "sha256": "f45fa7fbfba6c7535e976a925abd307eb90443e5c7955c72ed62187ad44a65e9"
+      "sha256": "f45fa7fbfba6c7535e976a925abd307eb90443e5c7955c72ed62187ad44a65e9",
+      "archive_sha256": "89add71fc56d74e0a7b9e978640ebf8355e51dfa79cbfa976a3c3814c2f65686",
+      "archive_byte_relationship": "Git archive uses LF; historical hash matches CRLF on all lines.",
+      "historical_line_endings": {
+        "lf_prefix_lines": 0,
+        "remaining_lines": "CRLF"
+      }
     }
   },
   "assembled_context": {
@@ -186,7 +258,8 @@
     "draft_sent_sha256": "2975a58c4c0298360de44871b86312652bd734a26dc9a1efb98cf0491021b623",
     "review_candidate_sha256": "1f2d56874531815672a473a6e914083e05eee2ab537c2bb948f0fbc05e8be626",
     "status": "design reviewed, not executed; no new Argon response after four HTTP 503 failures",
-    "final_design_sha256": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe"
+    "final_design_sha256": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe",
+    "final_design_archive_sha256": "4653db22a44bcf813cd08b6619797151fabafe7035ac96e1e5bf281bce4da57c"
   },
   "call_artifacts": {
     "calls/round-rq2-20261113-a/budget.json": {
@@ -219,5 +292,6 @@
     "calls/round-rq2-20261113-b/propose.status.json": {
       "sha256": "dabf5a0bc890a5aa5e3700329844f95eb39f7592e1bff3f45b657c43381e70e9"
     }
-  }
+  },
+  "hash_scope": "Entries with source_commit hash that pinned Git object. Other sha256 values preserve historical recorded hashes; archive_sha256, when present, hashes the archived Git blob. Line-ending relations are hash-verified reconstructions; independent original bytes were not retained."
 }
