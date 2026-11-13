@@ -1,0 +1,1 @@
+{"seed":8014,"lengths":[2,4,6],"seen_templates_per_length":128,"heldout_templates_per_length":64,"seen_train_inputs":64,"seen_validation_inputs":16,"seen_test_inputs":32,"heldout_inputs":32,"atomic_train":112,"atomic_validation":32,"atomic_test":32,"rejection_budget":100000}
