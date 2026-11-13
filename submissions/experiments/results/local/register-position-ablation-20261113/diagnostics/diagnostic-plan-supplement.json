@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "created_utc": "2026-11-13T09:47:20.920248Z",
+  "supplements_plan_sha256": "4a9ef13040d136c8f4025c477c28fcdd9f92061af6c34d094d6a854c6da58c69",
+  "context": "Additional exploratory breakdown proposed after initial diagnostic plan and after preliminary seed44 length-6 findings were observed; not preregistered.",
+  "known_preliminary": "Independent inspection reported seed44 heldout length 6 accounts for 526/693 net absolute-only gain; first mismatch at instruction 5 was 637 for 2D and 25 for absolute among 2048 examples. These statements remain subject to source-backed verification.",
+  "additional_groups": [
+    "marginal program length",
+    "marginal query dependency depth"
+  ],
+  "first_error_denominators": "For each instruction report all examples whose gold trace emits that instruction, valid-eligible examples, first mismatch count, and rate against both denominators; invalid outputs remain separate, not assumed correct.",
+  "additional_loss_windows": "Unweighted means over logged 100-step observations in fixed windows (0,4000], (4000,8000], (8000,12000]; report row counts and final validation loss separately where recorded.",
+  "potential_future_probe": "No intervention approved by this document. A separate proposed fixed-panel gold-prefix probe would require root authorization and a newly frozen design before execution."
+}

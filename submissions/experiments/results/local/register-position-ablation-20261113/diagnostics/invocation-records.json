@@ -1,0 +1,312 @@
+{
+  "schema": "posthoc-executed-invocation-inventory-v1",
+  "captured_utc": "2026-11-13T09:56:59.852935Z",
+  "record_kind": "supplemental execution record, not original stdout/stderr logs",
+  "record_basis": "Exact argv and sequential order transcribed from the issued PowerShell tool calls; exit status and outputs matched to their per-cell summaries and files. Shell stdout/stderr were not saved as separate per-cell files. See diagnostics/reconstructed-command-reference.json for a separate interface-derived reference.",
+  "study_plan_sha256": "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+  "probe_script_sha256": "d55510e84c9d4744acb614c3a22ae836e680ec767b6884cde788ea40ac086ada",
+  "runtime_scope_note": "The raw summary field is retained. Terra clarified that the timer starts after plan/data/checkpoint file hashes and panel load, then includes model load, generation and CUDA synchronization; it excludes output writes and the after-device snapshot. Do not call it total process wall or pure inference time.",
+  "maximum_concurrent_probe_processes": 1,
+  "invocations": [
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "execution_group": "command-01",
+      "sequential_order_in_group": 1,
+      "command_argv": [
+        "<REDACTED_USER_ROOT>\\Projects\\data8014-gp\\pilot_46b\\.venv\\Scripts\\python.exe",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "42",
+        "--encoding",
+        "2d",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed42-2d"
+      ],
+      "working_directory": "<REDACTED_USER_ROOT>\\Projects\\data8014-gp-registers",
+      "observed_exit_code": 0,
+      "summary_created_utc": "2026-11-13T09:52:19.898472Z",
+      "summary_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed42-2d/summary.json",
+      "summary_sha256": "dbd75171467d6c10c5409c8d9672037d67884d743159e4928f1d6e7ad299fb85",
+      "per_example_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed42-2d/per-example.jsonl",
+      "per_example_sha256": "f9580a7f6bfcf5cabd6250f93cb8b9a4dab7e107253c597a431d0bcf73eba913",
+      "reported_runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 5060",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "precision": "float32",
+        "batch_size": 32,
+        "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.459427800029516,
+        "torch_peak_allocated_bytes": 26462208,
+        "torch_peak_reserved_bytes": 52428800,
+        "gpu_before": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:17.392, NVIDIA GeForce RTX 5060, 595.95, 2264 MiB, 8151 MiB, 4 %\n",
+          "stderr": ""
+        },
+        "gpu_after": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:19.848, NVIDIA GeForce RTX 5060, 595.95, 2447 MiB, 8151 MiB, 56 %\n",
+          "stderr": ""
+        },
+        "cpu_rss_bytes": null,
+        "sampled_device_peak_bytes": null
+      }
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "execution_group": "command-02",
+      "sequential_order_in_group": 1,
+      "command_argv": [
+        "<REDACTED_USER_ROOT>\\Projects\\data8014-gp\\pilot_46b\\.venv\\Scripts\\python.exe",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "42",
+        "--encoding",
+        "absolute",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed42-absolute"
+      ],
+      "working_directory": "<REDACTED_USER_ROOT>\\Projects\\data8014-gp-registers",
+      "observed_exit_code": 0,
+      "summary_created_utc": "2026-11-13T09:52:36.199796Z",
+      "summary_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed42-absolute/summary.json",
+      "summary_sha256": "07bfac68df152c72dc61c4e75a4a196560976ba2ec75b6e4a31bb404e5e48408",
+      "per_example_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed42-absolute/per-example.jsonl",
+      "per_example_sha256": "63a8c6a4febf03ef9773aad9ebd4f3ba16b42c03fc05c7f122bc33ad13769977",
+      "reported_runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 5060",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "precision": "float32",
+        "batch_size": 32,
+        "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.1999870000290684,
+        "torch_peak_allocated_bytes": 26333184,
+        "torch_peak_reserved_bytes": 52428800,
+        "gpu_before": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:33.949, NVIDIA GeForce RTX 5060, 595.95, 2266 MiB, 8151 MiB, 6 %\n",
+          "stderr": ""
+        },
+        "gpu_after": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:36.151, NVIDIA GeForce RTX 5060, 595.95, 2447 MiB, 8151 MiB, 62 %\n",
+          "stderr": ""
+        },
+        "cpu_rss_bytes": null,
+        "sampled_device_peak_bytes": null
+      }
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "execution_group": "command-02",
+      "sequential_order_in_group": 2,
+      "command_argv": [
+        "<REDACTED_USER_ROOT>\\Projects\\data8014-gp\\pilot_46b\\.venv\\Scripts\\python.exe",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "43",
+        "--encoding",
+        "2d",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed43-2d"
+      ],
+      "working_directory": "<REDACTED_USER_ROOT>\\Projects\\data8014-gp-registers",
+      "observed_exit_code": 0,
+      "summary_created_utc": "2026-11-13T09:52:40.779223Z",
+      "summary_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed43-2d/summary.json",
+      "summary_sha256": "47b2dda8529e3e3bf589fb94e7e888c9aae5393b9dfe700b201503ed5557efce",
+      "per_example_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed43-2d/per-example.jsonl",
+      "per_example_sha256": "ffdcad88851ec0f6f00b6c1b5f8a45a53fd2635ce0de03f4a02fe5aad022e15f",
+      "reported_runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 5060",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "precision": "float32",
+        "batch_size": 32,
+        "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.4067189999623224,
+        "torch_peak_allocated_bytes": 26462208,
+        "torch_peak_reserved_bytes": 52428800,
+        "gpu_before": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:38.338, NVIDIA GeForce RTX 5060, 595.95, 2266 MiB, 8151 MiB, 6 %\n",
+          "stderr": ""
+        },
+        "gpu_after": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:40.732, NVIDIA GeForce RTX 5060, 595.95, 2447 MiB, 8151 MiB, 57 %\n",
+          "stderr": ""
+        },
+        "cpu_rss_bytes": null,
+        "sampled_device_peak_bytes": null
+      }
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "execution_group": "command-03",
+      "sequential_order_in_group": 1,
+      "command_argv": [
+        "<REDACTED_USER_ROOT>\\Projects\\data8014-gp\\pilot_46b\\.venv\\Scripts\\python.exe",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "43",
+        "--encoding",
+        "absolute",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed43-absolute"
+      ],
+      "working_directory": "<REDACTED_USER_ROOT>\\Projects\\data8014-gp-registers",
+      "observed_exit_code": 0,
+      "summary_created_utc": "2026-11-13T09:52:54.155927Z",
+      "summary_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed43-absolute/summary.json",
+      "summary_sha256": "4d2cbd326283f14d925c5ad66b1f1e5ee2d2b9e02fd7acde93d2e2a87faba59b",
+      "per_example_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed43-absolute/per-example.jsonl",
+      "per_example_sha256": "acd8bad2246e3d045bdec77498f594bf6690776b7e2ef66276308652b776a224",
+      "reported_runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 5060",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "precision": "float32",
+        "batch_size": 32,
+        "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.19756870000856,
+        "torch_peak_allocated_bytes": 26333184,
+        "torch_peak_reserved_bytes": 52428800,
+        "gpu_before": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:51.917, NVIDIA GeForce RTX 5060, 595.95, 2287 MiB, 8151 MiB, 3 %\n",
+          "stderr": ""
+        },
+        "gpu_after": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:54.107, NVIDIA GeForce RTX 5060, 595.95, 2468 MiB, 8151 MiB, 60 %\n",
+          "stderr": ""
+        },
+        "cpu_rss_bytes": null,
+        "sampled_device_peak_bytes": null
+      }
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "execution_group": "command-03",
+      "sequential_order_in_group": 2,
+      "command_argv": [
+        "<REDACTED_USER_ROOT>\\Projects\\data8014-gp\\pilot_46b\\.venv\\Scripts\\python.exe",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "44",
+        "--encoding",
+        "2d",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed44-2d"
+      ],
+      "working_directory": "<REDACTED_USER_ROOT>\\Projects\\data8014-gp-registers",
+      "observed_exit_code": 0,
+      "summary_created_utc": "2026-11-13T09:52:58.796010Z",
+      "summary_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed44-2d/summary.json",
+      "summary_sha256": "798675f9deb0bed22663fafdf4c89d992a1461155c14f82201f4354430c4893d",
+      "per_example_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed44-2d/per-example.jsonl",
+      "per_example_sha256": "1f18029f4e5b5fcb64caf89f2da037b8d517e639143a562ef567362b6a3a11b8",
+      "reported_runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 5060",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "precision": "float32",
+        "batch_size": 32,
+        "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.4544893000274897,
+        "torch_peak_allocated_bytes": 26462208,
+        "torch_peak_reserved_bytes": 52428800,
+        "gpu_before": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:56.288, NVIDIA GeForce RTX 5060, 595.95, 2287 MiB, 8151 MiB, 4 %\n",
+          "stderr": ""
+        },
+        "gpu_after": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:52:58.747, NVIDIA GeForce RTX 5060, 595.95, 2468 MiB, 8151 MiB, 57 %\n",
+          "stderr": ""
+        },
+        "cpu_rss_bytes": null,
+        "sampled_device_peak_bytes": null
+      }
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "execution_group": "command-04",
+      "sequential_order_in_group": 1,
+      "command_argv": [
+        "<REDACTED_USER_ROOT>\\Projects\\data8014-gp\\pilot_46b\\.venv\\Scripts\\python.exe",
+        "runs/register-position-ablation/20261113/diagnostics/gold_prefix_probe.py",
+        "--plan",
+        "runs/register-position-ablation/20261113/diagnostics/gold-prefix-plan.json",
+        "--plan-sha256",
+        "ae95483a319d4857c0497ec1cc46ce3b557701f72e13ce55ef406eba312686d4",
+        "--seed",
+        "44",
+        "--encoding",
+        "absolute",
+        "--output-dir",
+        "runs/register-position-ablation/20261113/diagnostics/probe/seed44-absolute"
+      ],
+      "working_directory": "<REDACTED_USER_ROOT>\\Projects\\data8014-gp-registers",
+      "observed_exit_code": 0,
+      "summary_created_utc": "2026-11-13T09:53:09.587541Z",
+      "summary_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed44-absolute/summary.json",
+      "summary_sha256": "3a1e3bea43947e55df5b19f2e68d2be0658f703f610684f8ca38c37cf88d78d7",
+      "per_example_path": "runs/register-position-ablation/20261113/diagnostics/probe/seed44-absolute/per-example.jsonl",
+      "per_example_sha256": "88a39424a7c3acc391d858cc9d4ea34c797cccff7b3568ca907086060a93fbf3",
+      "reported_runtime": {
+        "device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 5060",
+        "torch": "2.7.1+cu128",
+        "cuda_build": "12.8",
+        "precision": "float32",
+        "batch_size": 32,
+        "probe_process_wall_seconds_including_load_generation_and_io_except_final_json": 2.1799599999794737,
+        "torch_peak_allocated_bytes": 26333184,
+        "torch_peak_reserved_bytes": 52428800,
+        "gpu_before": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:53:07.353, NVIDIA GeForce RTX 5060, 595.95, 2285 MiB, 8151 MiB, 4 %\n",
+          "stderr": ""
+        },
+        "gpu_after": {
+          "exit_code": 0,
+          "stdout": "timestamp, name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\n2026/11/13 17:53:09.539, NVIDIA GeForce RTX 5060, 595.95, 2467 MiB, 8151 MiB, 61 %\n",
+          "stderr": ""
+        },
+        "cpu_rss_bytes": null,
+        "sampled_device_peak_bytes": null
+      }
+    }
+  ]
+}

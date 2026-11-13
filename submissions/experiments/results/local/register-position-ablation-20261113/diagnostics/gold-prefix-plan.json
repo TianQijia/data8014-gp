@@ -1,0 +1,82 @@
+{
+  "format_version": 1,
+  "created_utc": "2026-11-13T09:50:35.530535Z",
+  "type": "post-hoc forced-output-prefix probe, selected after inspecting test results and saved-prediction diagnostics",
+  "original_protocol_sha256": "96106c5db32f51468b85779d7fc560a86057ff502bddf3df62993228d0f2e364",
+  "diagnostic_plan_sha256": "4a9ef13040d136c8f4025c477c28fcdd9f92061af6c34d094d6a854c6da58c69",
+  "observed_census_sha256": "deb8c6047b7328c5b8bd478c1b845292eb3663ee190a3b09c3b3eb075df93a23",
+  "known_findings": "Before this plan, independent analysis found seed44 heldout length6 step5 first errors 2D 637 and absolute 25, with prefix4 exact denominators 1849 and 1994; 2D first-error examples already have a correct free-running first four states.",
+  "algorithm_sha256": "d55510e84c9d4744acb614c3a22ae836e680ec767b6884cde788ea40ac086ada",
+  "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+  "dataset_directory": "data/register-pilot",
+  "dataset_manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+  "heldout_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8",
+  "panel": "All heldout length-6 rows in dataset order, regardless of free-run correctness. No correctness-selected primary panel.",
+  "panel_count": 2048,
+  "panel_ordered_ids_sha256": "7c1eeb247a01c2f9ee38d34c78e8210944542805efe6594aff6b5aeaffd3aa7b",
+  "conditions": "All six frozen final checkpoints; greedy full-prefix decoding, float32, batch 32; compare each model against its own existing saved free run.",
+  "probes": {
+    "gold_prefix4_step5": "Supply four gold state groups after prompt; greedily generate up to four tokens for state 5 including delimiter.",
+    "gold_prefix5_answer": "Supply five gold state groups; greedily generate up to two tokens for answer and EOS.",
+    "replay4_control": "Replay saved first four state groups when prefix is present and has no EOS, then generate up to four tokens; compare to saved next tokens.",
+    "replay5_control": "Replay saved first five state groups when prefix is present and has no EOS, then generate up to two tokens; compare to saved continuation.",
+    "batching": "For ineligible replay rows use a same-length gold-prefix filler in the model batch and discard its result; preserve 32-row batch positions."
+  },
+  "primary_descriptives": "Report exact token-segment accuracy and replay mismatch counts for full 2048 per model; stratify prefix4 correctness only descriptively. Preserve all per-example token IDs, token strings, log scores and checkpoint/source/data identities.",
+  "limitations": [
+    "Probe cannot establish internal state use or causality.",
+    "637 2D seed44 free-run step5 first errors already have exact preceding four states and cannot be attributed to earlier generated-prefix errors.",
+    "Replay differences can arise from backend/batch numerical effects; report observed differences.",
+    "No retraining or parameter intervention."
+  ],
+  "models": [
+    {
+      "seed": 42,
+      "encoding": "2d",
+      "checkpoint": "runs/register-programs/20261113/research/2d-12000/seed42-state/final.pt",
+      "checkpoint_sha256": "ced3dd2f2e3d418b30981e18af25c762e5ddaadd39333393cce71924af5dd9c2",
+      "predictions": "runs/register-programs/20261113/research/2d-12000/evaluations/seed42-state/test_heldout/predictions.jsonl",
+      "predictions_sha256": "f8b3e39f82eddfab6f877a7f5549b0524b035c9d96dc3a555c842aa12d595233"
+    },
+    {
+      "seed": 42,
+      "encoding": "absolute",
+      "checkpoint": "runs/register-position-ablation/20261113/runs/seed42-state/final.pt",
+      "checkpoint_sha256": "ed648a27f1678053311c3db19190681a1f497cd296ca55841100df647a925eb7",
+      "predictions": "runs/register-position-ablation/20261113/evaluations/seed42-state/test_heldout/predictions.jsonl",
+      "predictions_sha256": "449ec65e33dfe5f6679047c5e85e4e493569fb54a8d53df71ed67723ab01ed01"
+    },
+    {
+      "seed": 43,
+      "encoding": "2d",
+      "checkpoint": "runs/register-programs/20261113/research/2d-12000/seed43-state/final.pt",
+      "checkpoint_sha256": "ae354baec1c2a0b9d3e667ecf72f808a2887be32dc527a0e1e80261cebe93aaf",
+      "predictions": "runs/register-programs/20261113/research/2d-12000/evaluations/seed43-state/test_heldout/predictions.jsonl",
+      "predictions_sha256": "6f32f8beda40f057127200c0cc949fca9ea7d86a05cdfb82144f5b043c9ce23f"
+    },
+    {
+      "seed": 43,
+      "encoding": "absolute",
+      "checkpoint": "runs/register-position-ablation/20261113/runs/seed43-state/final.pt",
+      "checkpoint_sha256": "da96526fa8a6984e6d03dc2a3cce063e1ffb91488587c10f4609893af1adeb99",
+      "predictions": "runs/register-position-ablation/20261113/evaluations/seed43-state/test_heldout/predictions.jsonl",
+      "predictions_sha256": "65f29424866d1d7d9fbed8fe4205de31b4e70ffcb5a35971a818686aab965dd5"
+    },
+    {
+      "seed": 44,
+      "encoding": "2d",
+      "checkpoint": "runs/register-programs/20261113/research/2d-12000/seed44-state/final.pt",
+      "checkpoint_sha256": "f237e2afa1aa68e53465ffb419d8bdb59317c95a37e38f9ef717850e5b90d40f",
+      "predictions": "runs/register-programs/20261113/research/2d-12000/evaluations/seed44-state/test_heldout/predictions.jsonl",
+      "predictions_sha256": "24f0dfacc20a9e2b9fa3b8d8cfb654d2b8a3385224d8121f3d012c82b9694481"
+    },
+    {
+      "seed": 44,
+      "encoding": "absolute",
+      "checkpoint": "runs/register-position-ablation/20261113/runs/seed44-state/final.pt",
+      "checkpoint_sha256": "0a3bdf01277f1d9409a7578c0caa78e69220d83cbda35c2f8decc0953505054e",
+      "predictions": "runs/register-position-ablation/20261113/evaluations/seed44-state/test_heldout/predictions.jsonl",
+      "predictions_sha256": "ec83f84f82c156d7bf2712bf3c662c8c907994e94de9ae0f231c9ee324b56f4b"
+    }
+  ]
+}
