@@ -24,3 +24,5 @@
 - [Late-C 全范围扩展实验](late-c-extension-20261111.md)：分层扩展的三种子结果、覆盖变化、探索性解释及已通过的图件与归档核验。
 - [Late-C 训练分布普查](late-c-training-distributions-20261111.md)：13 个冻结数据集的分布、支持度和图件核验。
 - [完整模板 late-C 混合与分布审计](corrected-mixture-20261112.md)：固定输入槽位、经验模板配额、各比例与 broad 的分布图及有限复验准备；历史 TC-only 数据保留。
+
+- [第二问精简诊断设计](rq2-diagnostic-design-20261114.md)：同操作数 A/C 行为对照，未执行。
