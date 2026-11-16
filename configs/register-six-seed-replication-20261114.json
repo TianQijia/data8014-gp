@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "cohort": "replication",
+  "seeds": [45, 46, 47, 48, 49, 50],
+  "discovery_seeds": [42, 43, 44],
+  "conditions": ["direct", "filler", "state"],
+  "source_commit": "11d7ce87ffbfbe39eaec46be65f2006de099a8f1",
+  "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+  "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+  "training_config_sha256": "453b5ed57056be9ecff1be1080e2ca020659eb0d0416cb9b8cc33900c3855aa2",
+  "training_config": "submissions/experiments/results/local/register-programs-20261113/research-segment_reset_2d-12000.json",
+  "max_steps": 12000,
+  "validation_splits": ["validation_seen", "validation_atomic"],
+  "test_splits": ["test_seen", "test_atomic", "test_heldout"],
+  "evaluation_batch_size": 32,
+  "selection": "Consecutive seeds chosen before replication results; all conditions share each seed.",
+  "gate": "All 18 training runs and both generation validations per run must complete before any test evaluation."
+}
