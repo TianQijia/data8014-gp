@@ -1,0 +1,31 @@
+{
+    "plan_sha256":  "652d92e20def3f6a6625246485e892222fd94dd245d9744aaf6b36155cc29288",
+    "source_sha256":  "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+    "manifest_sha256":  "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+    "configs":  [
+                    {
+                        "path":  "configs/learned_absolute-seed42.json",
+                        "sha256":  "f3aa48697f67436ca574626399803a651ede943b36c952ca1e4c56341ca6d823"
+                    },
+                    {
+                        "path":  "configs/learned_absolute-seed43.json",
+                        "sha256":  "31dcd15c8b0e0ffd7da16f3a055466dc7ed743b029b29a99b19330bf2955288b"
+                    },
+                    {
+                        "path":  "configs/learned_absolute-seed44.json",
+                        "sha256":  "6cf0877c40261f9987ef0f6a7e2c19577992be1a5f56c189c6873f2b509db496"
+                    },
+                    {
+                        "path":  "configs/segment_reset_2d-seed42.json",
+                        "sha256":  "07e6b4e47c123b3a906adc3c1e4d844ae728baed52c27ed57004f0d48a5cabcb"
+                    },
+                    {
+                        "path":  "configs/segment_reset_2d-seed43.json",
+                        "sha256":  "2f92be9d50113f9f549691f954ad8c8fb0d6159b12758877ce3f9bf575ed2f71"
+                    },
+                    {
+                        "path":  "configs/segment_reset_2d-seed44.json",
+                        "sha256":  "9f60c05ed4e8f84dd6584b927461e0af4f50481ba1c85cb2b5db03cff5a32bad"
+                    }
+                ]
+}

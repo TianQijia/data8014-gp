@@ -1,0 +1,26 @@
+{
+    "plan_sha256":  "652d92e20def3f6a6625246485e892222fd94dd245d9744aaf6b36155cc29288",
+    "existing_probe_algorithm_sha256":  "d55510e84c9d4744acb614c3a22ae836e680ec767b6884cde788ea40ac086ada",
+    "tools":  [
+                  {
+                      "path":  "../../../tools/register_budget_diagnostic.py",
+                      "sha256":  "e5523ac52b4bb82ade793d0a219e6bab76816a0b28094d8c3701875a9c654b0f"
+                  },
+                  {
+                      "path":  "../../../tools/register_budget_controller.py",
+                      "sha256":  "7ff5f8b210db735af7383d8d7ca0760a6becf36b96a2d5db4f7cf71ec7f721ad"
+                  },
+                  {
+                      "path":  "../../../tools/register_budget_evaluate.py",
+                      "sha256":  "1b0a4f9b8b96e2adf1619c8ccdb24e3288168f3f10ecab52803d00561bd0a762"
+                  },
+                  {
+                      "path":  "../../../tools/register_budget_probe.py",
+                      "sha256":  "06723e6fea39f87af22c02ed819f233e74d465dd9fe309cddf8fcfdfff2f4e75"
+                  },
+                  {
+                      "path":  "../../../tools/register_budget_report.py",
+                      "sha256":  "8977fee54f9b7d6dfcb6f57d2c873778aadf3b7bf3c890ea11caad3b49b3b9e1"
+                  }
+              ]
+}
