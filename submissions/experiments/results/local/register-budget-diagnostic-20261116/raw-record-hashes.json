@@ -1,0 +1,36 @@
+{
+  "archived_artifacts": {
+    "README.md": "d562f6ae975b5e518a38af4e17d912291e230e1bcbfb9917856232098c749f31",
+    "analysis.json": "eca102c5b03f26c5d96144f0ea9e52681d2a743b69b44083b566be5af2010eb7",
+    "independent-audit.json": "f78e5f0d091f6280eedf059d6f690e65b516ed3062c3225c0bc1f906cf50dec5",
+    "independent-probe-audit.json": "5a7e3caa5c709f44d661451b6588b3c192aacfd7299b2cd74ef2d9ea097fdbad",
+    "rendered/README.md": "819a42ad837af86a2744c39e0ddc452bc77fdca6021c671319e81d261d197d76",
+    "rendered/budget-diagnostic.png": "a935214b5da2a8a6d6b461ea25f61fa63287bc7107e5e1ea72324a6cb57ef193",
+    "rendered/budget-diagnostic.svg": "4d62ff5250dc2fd73f80e75543a3c5667a9182ce1497c4d06069418db411df8b",
+    "rendered/render-manifest.json": "0ade56ce735dcdd65f887e8ba85967f0510afecf67898c78e670c5a1514e702b",
+    "training-summaries/learned_absolute-seed42.json": "e55563d7ff127a35495e8900afb715a0fe8470a4f5afabfb53d4b836c2b19464",
+    "training-summaries/learned_absolute-seed43.json": "7b31770aa138cf849445223a8415ed1758bd70949777a0911b08fbf2696b98a4",
+    "training-summaries/learned_absolute-seed44.json": "9a95fb654461ebaea3fbe367e0edf326bc14c337641352a0007c82d6e675af39",
+    "training-summaries/segment_reset_2d-seed42.json": "6a103850eeb37c003f15c09e2330a3b5302ad21f3eca8d9f131d2d58f7ec8c25",
+    "training-summaries/segment_reset_2d-seed43.json": "213fa5c008ec854c9b353d6b4c2fd084613940ec6e4630292d23a57c3e26db67",
+    "training-summaries/segment_reset_2d-seed44.json": "409faa6a7843e579aed3179f55ae146e7efcb397349b9576d68f0bbed11259ea"
+  },
+  "original_probe_algorithm_sha256": "d55510e84c9d4744acb614c3a22ae836e680ec767b6884cde788ea40ac086ada",
+  "raw_records": {
+    "evaluation-logs/gold-prefix-2d-attempt2.log": "54b20c8aaa53e1b9f4209b71b5013577a731b8b2955481e0d65cd9454a01cc5c",
+    "evaluation-logs/gold-prefix-absolute-attempt2.log": "e922dd96163b848874c509f385855638b74ff94091804f7c2329bfcef13fed64",
+    "evaluation-logs/gold-prefix-absolute.log": "d7ea381b0d3fbcf75f34e37954dd50b9fe1a73812a94826bd899287e243b5e3f",
+    "gold-prefix-plan.json": "8e51f1f5bb684e19b4c5ed029c8331a48ababb0baf56f1410cb00991620e3a9d",
+    "gold-prefix-status.json": "03cd03de5bd7c6484267179dde1d70d524a78611cefd06eeed4b63cc1ca61075",
+    "plan.json": "652d92e20def3f6a6625246485e892222fd94dd245d9744aaf6b36155cc29288",
+    "probe-attempts/attempt-001-status.json": "4313ac55f52d3a1a09f2ff41a7f0b1592db1e7af5951115c8810698fd6a6485d",
+    "test-status.json": "14e27bc739131450cdb9a656807ecfa976ce752ad9170009cbfabc4f0ebf223e",
+    "train-status.json": "cd498c67cb02851f61db79cb732a102a664e8e245a3a04273c8216993f0b2993",
+    "validation-status.json": "50e60780eda7a936c58fb6b5a3a757d8ad949c9fee892aa0ddcd5f78d95b8b2e"
+  },
+  "scope": "Original byte hashes. Paths in raw_records are relative to the local run directory; those raw records are not included in this archive because they contain machine-specific paths. No sanitized copy is represented as an original.",
+  "tools": {
+    "register_budget_probe_retry.py": "fffeeb1534cab3b9fb149eb9a7805a3b5d35b455c516a2c89b620cd1211ef585",
+    "render_register_budget.py": "d274b9f161761f2611a0c468be81986a5c3083eb513948fe58cc1b3292aedc5d"
+  }
+}

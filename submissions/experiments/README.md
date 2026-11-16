@@ -9,6 +9,7 @@
 | 本地 27 个旧 pilot run、验证历史、环境和显存检查 | [本地结果 README](results/local/README.md) |
 | 有限寄存器程序三条件、三 seed 研究结果及验证 | [本地寄存器程序研究](results/local/register-programs-20261113/README.md) |
 | State 位置编码事后配对对照与 seed 44 诊断 | [寄存器位置编码对照](results/local/register-position-ablation-20261113/README.md) |
+| State 训练预算事后诊断：12k 与 30k、同一组三 seed | [寄存器训练预算诊断](results/local/register-budget-diagnostic-20261116/README.md) |
 | 云端 P0/P1 pilot、学习曲线、F0 九格、Posthoc A/B | [云端结果 README](results/cloud/README.md) |
 | GPU、运行恢复、评估口径、AOSS/SSH 踩坑与复用方法 | **[独立经验 README](experience/README.md)** |
 | Direct、State、Filler 同图及新增 State seed、源文件与图注 | [三条件种子对照图资产](../figures/state-seed-sensitivity/README.md) |
