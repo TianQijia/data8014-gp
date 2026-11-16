@@ -8,6 +8,7 @@
 | --- | --- |
 | 本地 27 个旧 pilot run、验证历史、环境和显存检查 | [本地结果 README](results/local/README.md) |
 | 有限寄存器程序三条件、三 seed 研究结果及验证 | [本地寄存器程序研究](results/local/register-programs-20261113/README.md) |
+| 寄存器程序六新种子复验、独立重判与图件 | [六新种子复验结果](results/research-cluster/register-six-seed-replication-20261114/README.md) |
 | State 位置编码事后配对对照与 seed 44 诊断 | [寄存器位置编码对照](results/local/register-position-ablation-20261113/README.md) |
 | 云端 P0/P1 pilot、学习曲线、F0 九格、Posthoc A/B | [云端结果 README](results/cloud/README.md) |
 | GPU、运行恢复、评估口径、AOSS/SSH 踩坑与复用方法 | **[独立经验 README](experience/README.md)** |

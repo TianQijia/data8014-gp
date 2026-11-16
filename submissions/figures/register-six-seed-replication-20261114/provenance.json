@@ -1,0 +1,33 @@
+{
+  "accepted_sha256": "37a8923e48a01fc6aaf4438d9f06da9c16cf3cef80a65364b860f471140bc6b4",
+  "plot_script_sha256": "09246273db2a74af2760fbbf109e45b16f16d1de6e61b6cf8365e01e3ca5d730",
+  "source_data_sha256": "d2b79e31ae27a92bd267850c6a1578f970ad573cc03642469ea52acfdd0b46b3",
+  "export_sha256": {
+    "register-replication.svg": "d26d1974d2a86b629a28f4781bdb5f2c4009920fae5c5af4d55be257f6138f91",
+    "register-replication.pdf": "69c147c5bbe8b738887269ad601ed9293dfa7440be6ff10700563d4657c5bb53",
+    "register-replication.png": "cf60ef1186a86fdd1032ef5845b53194a8339f9d0b9e17c6737b74320356de8a",
+    "register-replication.tiff": "7d0e0650f959712a651d4fa1ac74e4a29221dcc10ffabe444cbeaced35bdc67e",
+    "source-data.csv": "d2b79e31ae27a92bd267850c6a1578f970ad573cc03642469ea52acfdd0b46b3",
+    "caption.txt": "64866b3429dd1020db22b4bc37561b5ce51da676a38b8813cf40f93e2d50e7f0",
+    "results.md": "a2cc73f544d3b645a9f518ac0dc9da6ce3520728de0f1d5c71547cb0e580d2c9",
+    "pdf-qa.png": "647f1e270cb8faeec4af9d444c9fde95e6bb3ca8ade1587c3d7c88efd10c7a51"
+  },
+  "backend": "Python/matplotlib",
+  "raster_dpi": 600,
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.2",
+    "pymupdf": "1.27.2.3"
+  },
+  "tiff_compression": "LZW (lossless)",
+  "figure_contract": "Quantitative three-panel comparison; seed lines show paired values, pooled table is descriptive.",
+  "pdf_qa": "Final PNG and PyMuPDF PDF preview visually inspected; no cropping or overlap observed.",
+  "human_visual_qa": {
+    "status": "passed",
+    "recorded_utc": "2026-11-13T19:59:49Z",
+    "scope": "Final PNG and PyMuPDF PDF preview; cropping and overlap.",
+    "png_sha256": "cf60ef1186a86fdd1032ef5845b53194a8339f9d0b9e17c6737b74320356de8a",
+    "pdf_preview_sha256": "647f1e270cb8faeec4af9d444c9fde95e6bb3ca8ade1587c3d7c88efd10c7a51"
+  }
+}
