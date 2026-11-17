@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-16T14:53:27.119353+00:00",
+  "method": "Inline standard library Python only; original input hashes, independent arithmetic oracle, explicit token target encoding, ordered panel/free-run binding and prefix/replay recount. No checker script was saved.",
+  "models": {
+    "2d": {
+      "counts": {
+        "gold4_step5_exact": 2048,
+        "gold5_answer_exact": 2048,
+        "natural_answer_correct": 2045,
+        "natural_prefix4_correct": 2043,
+        "natural_step5_first_errors": 0,
+        "panel_count": 2048,
+        "replay4_eligible": 2048,
+        "replay4_mismatches": 0,
+        "replay5_eligible": 2048,
+        "replay5_mismatches": 0
+      },
+      "per_example_sha256": "4a628cdab8e978a3a84f88579fe259fa9a8e8d57b5b04eb61cbb30aa9ba4ed8c",
+      "summary_sha256": "42e70023aeabde47022bb411fb98ef5f323fa7540c77ba1ffcd6579dded72d55"
+    },
+    "absolute": {
+      "counts": {
+        "gold4_step5_exact": 2046,
+        "gold5_answer_exact": 2048,
+        "natural_answer_correct": 2044,
+        "natural_prefix4_correct": 2045,
+        "natural_step5_first_errors": 2,
+        "panel_count": 2048,
+        "replay4_eligible": 2048,
+        "replay4_mismatches": 0,
+        "replay5_eligible": 2048,
+        "replay5_mismatches": 0
+      },
+      "per_example_sha256": "a807492dd0dc114511ca86d9550a8496ebf692eac2e444252a8c2e185f09a52b",
+      "summary_sha256": "b1e7b181286009fd672ea0cda4581b7dfbce4570fc4d2ea75736e755588a5310"
+    }
+  },
+  "prior_independent_audit_sha256": "f78e5f0d091f6280eedf059d6f690e65b516ed3062c3225c0bc1f906cf50dec5",
+  "probe_plan_sha256": "8e51f1f5bb684e19b4c5ed029c8331a48ababb0baf56f1410cb00991620e3a9d",
+  "probe_status_sha256": "03cd03de5bd7c6484267179dde1d70d524a78611cefd06eeed4b63cc1ca61075",
+  "type": "independent probe CPU acceptance; no model inference"
+}

@@ -1,0 +1,9 @@
+{
+  "analysis_sha256": "eca102c5b03f26c5d96144f0ea9e52681d2a743b69b44083b566be5af2010eb7",
+  "files": {
+    "README.md": "819a42ad837af86a2744c39e0ddc452bc77fdca6021c671319e81d261d197d76",
+    "budget-diagnostic.png": "a935214b5da2a8a6d6b461ea25f61fa63287bc7107e5e1ea72324a6cb57ef193",
+    "budget-diagnostic.svg": "4d62ff5250dc2fd73f80e75543a3c5667a9182ce1497c4d06069418db411df8b"
+  },
+  "renderer_sha256": "d274b9f161761f2611a0c468be81986a5c3083eb513948fe58cc1b3292aedc5d"
+}
