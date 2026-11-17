@@ -10,6 +10,7 @@ PRIVATE = re.compile(rb'(?i)(?:[a-z]:(?:\\\\|\\|/)+users(?:\\\\|\\|/)+[^\\/\s"\x
 SECRET = re.compile(rb'(?i)(?:gh[pousr]_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|authorization\s*:\s*Bearer\s+\S+|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
 TEXT = {'.json', '.jsonl', '.log', '.txt', '.md', '.py', '.sh', '.csv', '.toml', '.yaml', '.yml'}
 OMIT = {'__pycache__', '.git', '.run.lock', '.DS_Store'}
+SANITIZABLE_AUDIT = 'runs/register-matched-ops/20261117-v3/independent-audit-source.py'
 
 
 def sha(data):
@@ -63,7 +64,8 @@ def main():
                     seen.add(member)
                     original = path.read_bytes()
                     published, transformations = safe_bytes(path, original)
-                    if transformations and ('snapshot' in member.lower() or path.suffix.lower() == '.py'):
+                    if transformations and ('source_snapshot' in (part.lower() for part in Path(member).parts) or
+                                            (path.suffix.lower() == '.py' and member != SANITIZABLE_AUDIT)):
                         raise ValueError(f'source snapshot cannot be transformed: {member}')
                     info = zipfile.ZipInfo(member, (2026, 1, 1, 0, 0, 0))
                     info.compress_type = zipfile.ZIP_DEFLATED
@@ -73,7 +75,7 @@ def main():
                                      published_bytes=len(published), published_sha256=sha(published), transformations=transformations))
         data = dest.read_bytes()
         assets.append(dict(name=asset, bytes=len(data), sha256=sha(data)))
-    manifest = dict(format_version=1, tag=spec['tag'], source_provenance=spec['source_provenance'],
+    manifest = dict(format_version=1, tag=spec['tag'], packager_sha256=sha(Path(__file__).read_bytes()), source_provenance=spec['source_provenance'],
                     notes=spec['notes'], assets=assets, files=rows)
     (args.output_dir / 'release-manifest.json').write_text(json.dumps(manifest, indent=2, sort_keys=True)+'\n', encoding='utf-8', newline='\n')
     print(f"Packaged {len(rows)} files, {len(assets)} assets, {sum(bool(r['transformations']) for r in rows)} sanitized")

@@ -1,0 +1,109 @@
+{
+  "format_version": 1,
+  "package_source_sha256": "38c621cf2e0cf03f5a36db57a4a9e5dd9e81c60a4ff3b05ebbc47972d073db91",
+  "releases": [
+    {
+      "tag": "register-budget-diagnostic-20261116-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-budget-diagnostic-20261116-v1",
+      "manifest": {
+        "path": "budget-manifest.json",
+        "bytes": 346876,
+        "sha256": "d8ab62a443f60cfd5fe2c6aaa4c2d6c5b7aed16fa9c75f00c1c09534a6468ad2",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-budget-diagnostic-20261116-v1/release-manifest.json"
+      },
+      "assets": [
+        {
+          "bytes": 358852997,
+          "name": "budget.zip",
+          "sha256": "4364b1dce0a56a57f36aa5463ddba0ba4160d77ad3dae18f58fb4d83f8500f43",
+          "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-budget-diagnostic-20261116-v1/budget.zip"
+        }
+      ],
+      "verifier": {
+        "bytes": 2468,
+        "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-budget-diagnostic-20261116-v1/verify_followup_release.py"
+      }
+    },
+    {
+      "tag": "register-matched-ops-20261117-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-matched-ops-20261117-v1",
+      "manifest": {
+        "path": "matched-manifest.json",
+        "bytes": 25892,
+        "sha256": "f15001ef6374699c5b5cbaf3781e3870ee05a4d3a39bfa32ecc14d04966e81b8",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-matched-ops-20261117-v1/release-manifest.json"
+      },
+      "assets": [
+        {
+          "bytes": 4110661,
+          "name": "matched.zip",
+          "sha256": "244fd4a4e2fa7406351189f25905c8ed3b3e3c16bfc53a312276f024a6d3697d",
+          "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-matched-ops-20261117-v1/matched.zip"
+        }
+      ],
+      "verifier": {
+        "bytes": 2468,
+        "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-matched-ops-20261117-v1/verify_followup_release.py"
+      }
+    },
+    {
+      "tag": "register-semantic-followup-20261117-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-semantic-followup-20261117-v1",
+      "manifest": {
+        "path": "semantic-manifest.json",
+        "bytes": 17324,
+        "sha256": "154423339e326cafc922ab9441378370c34021ddc0e534512678dea8579726fa",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-semantic-followup-20261117-v1/release-manifest.json"
+      },
+      "assets": [
+        {
+          "bytes": 1284084,
+          "name": "semantic.zip",
+          "sha256": "9630a3708645f694ce0c11e72a1ec99e99db642453e73e9361027d9ac10e1341",
+          "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-semantic-followup-20261117-v1/semantic.zip"
+        }
+      ],
+      "verifier": {
+        "bytes": 2468,
+        "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/register-semantic-followup-20261117-v1/verify_followup_release.py"
+      }
+    },
+    {
+      "tag": "rtc-budget-followup-20261117-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1",
+      "manifest": {
+        "path": "rtc-manifest.json",
+        "bytes": 36003,
+        "sha256": "5719d5e5b55a698e9c71abc62291648c5a8a5ff9399254d811020e442b88226f",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-budget-followup-20261117-v1/release-manifest.json"
+      },
+      "assets": [
+        {
+          "bytes": 88212842,
+          "name": "rtc.zip",
+          "sha256": "9ac36ec1bb72978064623da2fb8a45a947d31e52f3faa523d2c3df6f4555ac67",
+          "url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-budget-followup-20261117-v1/rtc.zip"
+        },
+        {
+          "bytes": 3041242,
+          "name": "rtc-data.zip",
+          "sha256": "1378406a752376dda7fbb5e47d5c15ce02a245b54c5962dc4deb393b58b3957f",
+          "url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-budget-followup-20261117-v1/rtc-data.zip"
+        }
+      ],
+      "verifier": {
+        "bytes": 2468,
+        "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-budget-followup-20261117-v1/verify_followup_release.py"
+      }
+    }
+  ],
+  "notes": [
+    "Hashes validate archive bytes and do not reproduce training.",
+    "Source manifests retain original and published hashes; redacted derivatives are explicitly identified.",
+    "The six-seed replication batch has not been published in these releases."
+  ]
+}

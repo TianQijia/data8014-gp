@@ -1,0 +1,793 @@
+{
+  "assets": [
+    {
+      "bytes": 88212842,
+      "name": "rtc.zip",
+      "sha256": "9ac36ec1bb72978064623da2fb8a45a947d31e52f3faa523d2c3df6f4555ac67"
+    },
+    {
+      "bytes": 3041242,
+      "name": "rtc-data.zip",
+      "sha256": "1378406a752376dda7fbb5e47d5c15ce02a245b54c5962dc4deb393b58b3957f"
+    }
+  ],
+  "files": [
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 386,
+      "original_sha256": "3cbbc3edf8cb366a0616efffd73b8ab17710df65c5a2f09cc0f5ba7e30f6536c",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/batching.json",
+      "published_bytes": 386,
+      "published_sha256": "3cbbc3edf8cb366a0616efffd73b8ab17710df65c5a2f09cc0f5ba7e30f6536c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 227,
+      "original_sha256": "50295fe792589995aa06ebfd23eca7fd88c6ec78967a852fc1f763a130a777c7",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/graph_execution.json",
+      "published_bytes": 227,
+      "published_sha256": "50295fe792589995aa06ebfd23eca7fd88c6ec78967a852fc1f763a130a777c7",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 495,
+      "original_sha256": "3595c77951a7e505bce8b5263e010a68aaefa9baee1f499ec756105404e39fc5",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/invocation.json",
+      "published_bytes": 495,
+      "published_sha256": "f2f4472540d351b9d839e815313fb5f78cf93738573d4ef7ca461ba56c489de0",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 9837459,
+      "original_sha256": "bc79ae60c1d74d31940b9affe8935f833e5bff3a746a1e9b9d8aa8b5a4bebba0",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/last.pt",
+      "published_bytes": 9837459,
+      "published_sha256": "bc79ae60c1d74d31940b9affe8935f833e5bff3a746a1e9b9d8aa8b5a4bebba0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 35536,
+      "original_sha256": "692dedc032f8b3a5c13a425414a571151c1dbf48d97a981b6a0003f7d1b240c5",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/metrics.jsonl",
+      "published_bytes": 35536,
+      "published_sha256": "692dedc032f8b3a5c13a425414a571151c1dbf48d97a981b6a0003f7d1b240c5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 11702,
+      "original_sha256": "72f41302612d0405dbada1450e37c7d47b15a55af09874ab568572e4276b9b0d",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/run.json",
+      "published_bytes": 11702,
+      "published_sha256": "379fc7a9986a9b4a7c3c2ad5c03e3c25fb6fec3758c7724703cfc347645f0b0e",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 206,
+      "original_sha256": "c2411a9fe976f51227d0d5424df2a28cf4c643f1aa7ea648587e5929dd52dd2f",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/status.json",
+      "published_bytes": 206,
+      "published_sha256": "c2411a9fe976f51227d0d5424df2a28cf4c643f1aa7ea648587e5929dd52dd2f",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 3286846,
+      "original_sha256": "85e596ff577343aa7e7f254796e9359bc973b5d3d7ba374c06b53878029a7c59",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/step-000000.pt",
+      "published_bytes": 3286846,
+      "published_sha256": "85e596ff577343aa7e7f254796e9359bc973b5d3d7ba374c06b53878029a7c59",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 9837459,
+      "original_sha256": "d9c187f8250c37a7c0d065a0a02841bad70a8c74755b47001e74e5ac95813b80",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/step-030000.pt",
+      "published_bytes": 9837459,
+      "published_sha256": "d9c187f8250c37a7c0d065a0a02841bad70a8c74755b47001e74e5ac95813b80",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 9837459,
+      "original_sha256": "80c000074607cfb6fa5d6c58f8830c2bc231536c645e5bb0d1c41d6f48908125",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102/step-060000.pt",
+      "published_bytes": 9837459,
+      "published_sha256": "80c000074607cfb6fa5d6c58f8830c2bc231536c645e5bb0d1c41d6f48908125",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 474,
+      "original_sha256": "2597ea994d669cf5d51c795c00f0817f681cfd057f95666f13b70b0952415a7c",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/learned_absolute-102.json",
+      "published_bytes": 474,
+      "published_sha256": "2597ea994d669cf5d51c795c00f0817f681cfd057f95666f13b70b0952415a7c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 12441,
+      "original_sha256": "2e5ed2fad42ed5d0574a384973535f75a2a413f889b1848ee8db6a9ecf44767a",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/plan.json",
+      "published_bytes": 12441,
+      "published_sha256": "0afceddf9904300bb8665fef19cb438f9ddf7e7f32f412b2675e8062593e14b1",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 4043,
+      "original_sha256": "043edc4d42ae8d986fdbfe1e7a3cb9c84919c2c04cf7ae79b17a6095b72730b3",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/runner.snapshot.py",
+      "published_bytes": 4043,
+      "published_sha256": "043edc4d42ae8d986fdbfe1e7a3cb9c84919c2c04cf7ae79b17a6095b72730b3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 386,
+      "original_sha256": "307adae8e08c6d90f9059e5a95631c2553840880ec450eb5989f8d1d6d66f7d1",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/batching.json",
+      "published_bytes": 386,
+      "published_sha256": "307adae8e08c6d90f9059e5a95631c2553840880ec450eb5989f8d1d6d66f7d1",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 227,
+      "original_sha256": "50295fe792589995aa06ebfd23eca7fd88c6ec78967a852fc1f763a130a777c7",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/graph_execution.json",
+      "published_bytes": 227,
+      "published_sha256": "50295fe792589995aa06ebfd23eca7fd88c6ec78967a852fc1f763a130a777c7",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 495,
+      "original_sha256": "27788806ac59ce4ef49168064fe97e8e26d1790a25df4508308709a70d40f0d0",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/invocation.json",
+      "published_bytes": 495,
+      "published_sha256": "361e7593b506508173a014e76465d7b1385e9d65d243661e4bd63e62d8398f22",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 10035211,
+      "original_sha256": "6c5144c7eedd87a001ceda245b608b2bd9777c60e2751cdcd338490437f15160",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/last.pt",
+      "published_bytes": 10035211,
+      "published_sha256": "6c5144c7eedd87a001ceda245b608b2bd9777c60e2751cdcd338490437f15160",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 35737,
+      "original_sha256": "dd35626563a9de2242f9be52f998526d8e9551d2d89398a6eeb846637adee4fd",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/metrics.jsonl",
+      "published_bytes": 35737,
+      "published_sha256": "dd35626563a9de2242f9be52f998526d8e9551d2d89398a6eeb846637adee4fd",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 11875,
+      "original_sha256": "a573f3969aa7d9f893ec9476ac9c2424343564614374762944af05485b0fac1d",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/run.json",
+      "published_bytes": 11875,
+      "published_sha256": "317caa90abe9c186fb878cf160b1ef8b2c57a6a212c94576f04caccd2c9de08f",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 206,
+      "original_sha256": "c2dd7a8159f526df15b878433510662da029984c263b5a6893c37837fcb822ae",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/status.json",
+      "published_bytes": 206,
+      "published_sha256": "c2dd7a8159f526df15b878433510662da029984c263b5a6893c37837fcb822ae",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 3352699,
+      "original_sha256": "08500f77ff19b6767815e8cc4a22ea63d634459241f09002e3b246357e328727",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/step-000000.pt",
+      "published_bytes": 3352699,
+      "published_sha256": "08500f77ff19b6767815e8cc4a22ea63d634459241f09002e3b246357e328727",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 10035211,
+      "original_sha256": "2aa8425551b8d708e91cc7767d762a107fe26b7443c06a70d4b4ef5aa5914a94",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/step-030000.pt",
+      "published_bytes": 10035211,
+      "published_sha256": "2aa8425551b8d708e91cc7767d762a107fe26b7443c06a70d4b4ef5aa5914a94",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 10035211,
+      "original_sha256": "41b27cffaf494ece8bb8d9ff2791a7ea3524241e4f354ceefbf4a7fae44f5100",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102/step-060000.pt",
+      "published_bytes": 10035211,
+      "published_sha256": "41b27cffaf494ece8bb8d9ff2791a7ea3524241e4f354ceefbf4a7fae44f5100",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 474,
+      "original_sha256": "fc1b136a7d906e1a3f04330e13dd82e087bf1c72c82c84be88aadb78f3adb0cc",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/segment_reset_2d-102.json",
+      "published_bytes": 474,
+      "published_sha256": "fc1b136a7d906e1a3f04330e13dd82e087bf1c72c82c84be88aadb78f3adb0cc",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 64,
+      "original_sha256": "9a5f9c07bfe01c4519c32c97647ec617b2967485351edcb1d07295f7959c89a3",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/source-snapshot.sha256",
+      "published_bytes": 64,
+      "published_sha256": "9a5f9c07bfe01c4519c32c97647ec617b2967485351edcb1d07295f7959c89a3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 178319,
+      "original_sha256": "422e3bd23a0fc067597761b1a89950a8c0fd5e6897b1852a3399205999c0de9e",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/source-snapshot.zip",
+      "published_bytes": 178319,
+      "published_sha256": "422e3bd23a0fc067597761b1a89950a8c0fd5e6897b1852a3399205999c0de9e",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 55036,
+      "original_sha256": "9737eda33aeb0e7436ca10fa1f2801eaa8e0a8fd6acbf9c6827c0a250d08e3b5",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1/uv.lock.snapshot",
+      "published_bytes": 55036,
+      "published_sha256": "9737eda33aeb0e7436ca10fa1f2801eaa8e0a8fd6acbf9c6827c0a250d08e3b5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 4088,
+      "original_sha256": "7ec3919d8349a935539c7923a206ea2af83617fa37746e5783e8bb7d9a6263aa",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/algorithm.py",
+      "published_bytes": 4088,
+      "published_sha256": "7ec3919d8349a935539c7923a206ea2af83617fa37746e5783e8bb7d9a6263aa",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 16682,
+      "original_sha256": "dcd358550c302bed38cb52ae170ff0a5c2963e118b88276bbcbea116232afe9b",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/independent-audit.json",
+      "published_bytes": 16682,
+      "published_sha256": "dcd358550c302bed38cb52ae170ff0a5c2963e118b88276bbcbea116232afe9b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 21005,
+      "original_sha256": "280ab312c284f927a022b740bd216d0e401a63bfa849554e4b6df2b7b7e2e6aa",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-30000-test_heldout/metrics.json",
+      "published_bytes": 21005,
+      "published_sha256": "ab9d6a49269f2cc9c31b904d1ec8c6eee12c2ff3bd5c0a5b8caffbfdf0960cdf",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 15287875,
+      "original_sha256": "d749bea263189b931a1ef3c96444a81d5f1459d0791ad64fabb4fa825e299092",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-30000-test_heldout/predictions.jsonl",
+      "published_bytes": 15287875,
+      "published_sha256": "d749bea263189b931a1ef3c96444a81d5f1459d0791ad64fabb4fa825e299092",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 23008,
+      "original_sha256": "f3e7d804ef2dfc20698d636068e70d06a4b5cc710ea30d5043a193ab1bf33c97",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-30000-test_seen/metrics.json",
+      "published_bytes": 23008,
+      "published_sha256": "5556c58bc42a0c531fee0589f4aaf5c8e3b8ae7cc571651c391e674a01f4fafc",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22698159,
+      "original_sha256": "dff2f3aedc1cf94cbd8a58e6eb64c95a49f02130287e0b94bd785e9ec8f74777",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-30000-test_seen/predictions.jsonl",
+      "published_bytes": 22698159,
+      "published_sha256": "dff2f3aedc1cf94cbd8a58e6eb64c95a49f02130287e0b94bd785e9ec8f74777",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 34401,
+      "original_sha256": "1a9562b783346bbca50ea192e8f3c7578d149ff4bcfff085e3ae0117a976d731",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-30000-validation_seen/metrics.json",
+      "published_bytes": 34401,
+      "published_sha256": "d74a859a9b43d2fc0dfbccaa6f470594d4a39a1f2ae7e17c01394068d347fa56",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 12202799,
+      "original_sha256": "8a2231fe191904279d9a81bd206a3b5f8a03c7ae24ddd16f9559912bbc23a4da",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-30000-validation_seen/predictions.jsonl",
+      "published_bytes": 12202799,
+      "published_sha256": "8a2231fe191904279d9a81bd206a3b5f8a03c7ae24ddd16f9559912bbc23a4da",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 21207,
+      "original_sha256": "f932752f05d5a79a68f764352a878e434db44a4816e8f078e3db0dfb54727d93",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-60000-test_heldout/metrics.json",
+      "published_bytes": 21207,
+      "published_sha256": "85486a22325236eb1f50be0f4bd64b15c57ac2c6ba284ec330b42a4f9758bba3",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 15287505,
+      "original_sha256": "7965630eedad5b76042c47bc8899b7ffc94aa31364671582a2a6fd47df41bad7",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-60000-test_heldout/predictions.jsonl",
+      "published_bytes": 15287505,
+      "published_sha256": "7965630eedad5b76042c47bc8899b7ffc94aa31364671582a2a6fd47df41bad7",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22926,
+      "original_sha256": "5d723876728cdbdd3ff31b2fd6649e1f2920ccd07fd4dfabb98e9df6aab813c8",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-60000-test_seen/metrics.json",
+      "published_bytes": 22926,
+      "published_sha256": "f0d05440a062e5c868a7f1c741f70ba8d12c88d2b6863c064d613fcb5205ad56",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22698152,
+      "original_sha256": "90a88dcb593b78241d099d134b3afd438df2442332da5783260f3e690ca29bf0",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-60000-test_seen/predictions.jsonl",
+      "published_bytes": 22698152,
+      "published_sha256": "90a88dcb593b78241d099d134b3afd438df2442332da5783260f3e690ca29bf0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 34401,
+      "original_sha256": "20812775c222bbe4f2646fd5253496975f4b7b4a4e8a734b1e1649e5adc167d6",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-60000-validation_seen/metrics.json",
+      "published_bytes": 34401,
+      "published_sha256": "6424ba0feb9049643a899ed1aee3d367552e294442c6a47a7d506ad558409dbd",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 12202732,
+      "original_sha256": "de32f4fd2db35c961c05fdda75a4872d01517100b78ffa377a08b340876bac2b",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/learned_absolute-102-60000-validation_seen/predictions.jsonl",
+      "published_bytes": 12202732,
+      "published_sha256": "de32f4fd2db35c961c05fdda75a4872d01517100b78ffa377a08b340876bac2b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 1123,
+      "original_sha256": "e4473695a187eb23339cce7cd983ea34a027c992f064cd4944f469ebfb980058",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/plan.json",
+      "published_bytes": 1123,
+      "published_sha256": "68a57f8cdff1fc685169c134cdd8e26a3fdd89c0103c2de414b9f861726e11af",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 20557,
+      "original_sha256": "1a6d1b1dcdb891a003175e216c755e6119935638236d67f5fca9f14682f1e30a",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-30000-test_heldout/metrics.json",
+      "published_bytes": 20557,
+      "published_sha256": "65e0d0686f1d75b7d2ad171719efb5a80b32a8503adbca6949eadb0ebd946492",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 15301857,
+      "original_sha256": "1be166a51243b566d6cbf6fd047c8d2470f0a4c9d4536b5d4352d00d7c4a2bc6",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-30000-test_heldout/predictions.jsonl",
+      "published_bytes": 15301857,
+      "published_sha256": "1be166a51243b566d6cbf6fd047c8d2470f0a4c9d4536b5d4352d00d7c4a2bc6",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22678,
+      "original_sha256": "4011db4d9b85b845925a4998e8aeb6248bc6a287b520607fb63c7601ba64e233",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-30000-test_seen/metrics.json",
+      "published_bytes": 22678,
+      "published_sha256": "453f921a9f3d4ee57aea7367be6ef0b1eca5c524605a908adffc98fe6620dd0f",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22698577,
+      "original_sha256": "8fafa20a68940fdc13f5f2eff9f89eca0181c35f65b93aaecb3f6d7c24b9bbe7",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-30000-test_seen/predictions.jsonl",
+      "published_bytes": 22698577,
+      "published_sha256": "8fafa20a68940fdc13f5f2eff9f89eca0181c35f65b93aaecb3f6d7c24b9bbe7",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 34147,
+      "original_sha256": "cbb98bf7dc4cf81a7dd1234583e43e522168196dd0f61d733b652cb892d350ef",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-30000-validation_seen/metrics.json",
+      "published_bytes": 34147,
+      "published_sha256": "ca396eb1c36c2d6dbeb6afa5f91467ccf850686f2b86ac16dd03fa8cfa6f6418",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 12202969,
+      "original_sha256": "af665de7e4358cd0e240e2742556395c7bba2a0ba8281e471b154a80bd72a8af",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-30000-validation_seen/predictions.jsonl",
+      "published_bytes": 12202969,
+      "published_sha256": "af665de7e4358cd0e240e2742556395c7bba2a0ba8281e471b154a80bd72a8af",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 20717,
+      "original_sha256": "dfa04c94c1cca3647dd609413b25d0abf0e528a80aade8a398ab5d61bb42b856",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-60000-test_heldout/metrics.json",
+      "published_bytes": 20717,
+      "published_sha256": "84c313b3583579e39a1cfd551a29409adeafbb903d4a4aedd74568a6d437ecee",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 15301804,
+      "original_sha256": "adc6094e0d867911d75525774d857dc87918dbd11d09a1b39f48e49913492be3",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-60000-test_heldout/predictions.jsonl",
+      "published_bytes": 15301804,
+      "published_sha256": "adc6094e0d867911d75525774d857dc87918dbd11d09a1b39f48e49913492be3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22679,
+      "original_sha256": "804dd93e00daaa6813a788a3a5b92e322652d4e4c05ecb4b8dc9fe302c0a9c32",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-60000-test_seen/metrics.json",
+      "published_bytes": 22679,
+      "published_sha256": "a60811d9dbb49e9f68335061feea167df45c41cd5a87dc41e3134201d1057d27",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 22698581,
+      "original_sha256": "c36860bb01724cf57b859941ced5b40a89527c89f1b63678b26531cfe931fc9b",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-60000-test_seen/predictions.jsonl",
+      "published_bytes": 22698581,
+      "published_sha256": "c36860bb01724cf57b859941ced5b40a89527c89f1b63678b26531cfe931fc9b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 34134,
+      "original_sha256": "ab5527fce1b88fd6898a6acdd93de6d90c5a92f6d2c8566c2fb63a8eedc9efbe",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-60000-validation_seen/metrics.json",
+      "published_bytes": 34134,
+      "published_sha256": "a638f7b7d624dbd4daa9f5f0fa07c4a340d90e1454fca182fa2bf235948d1f56",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 12202972,
+      "original_sha256": "5a81ff55ad381b96746b5bf5b7f9ff375ff34eca758c403e3a10f1e6df626c36",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/segment_reset_2d-102-60000-validation_seen/predictions.jsonl",
+      "published_bytes": 12202972,
+      "published_sha256": "5a81ff55ad381b96746b5bf5b7f9ff375ff34eca758c403e3a10f1e6df626c36",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 190909,
+      "original_sha256": "6a16eef9a6707e35c13dc1c7a8849551202a5dbc9fac7253aebcd9d0f978c901",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1/summary.json",
+      "published_bytes": 190909,
+      "published_sha256": "6a16eef9a6707e35c13dc1c7a8849551202a5dbc9fac7253aebcd9d0f978c901",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 386,
+      "original_sha256": "d0daf239b88333d3713e26de3d3350c4fc8d4a8ed4776a447af4be91480fd777",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/batching.json",
+      "published_bytes": 386,
+      "published_sha256": "d0daf239b88333d3713e26de3d3350c4fc8d4a8ed4776a447af4be91480fd777",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 225,
+      "original_sha256": "d284cfecc07c9d45c2e0bc35a9e2f03a28375db604ca94d1199280b6ee26d9b2",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/graph_execution.json",
+      "published_bytes": 225,
+      "published_sha256": "d284cfecc07c9d45c2e0bc35a9e2f03a28375db604ca94d1199280b6ee26d9b2",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 509,
+      "original_sha256": "c276b1d20da2fd79cc0259f3c14cce21046e607fcb0f3d0b0affa0310caa546a",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/invocation.json",
+      "published_bytes": 509,
+      "published_sha256": "1705088d4f54145028ec80175fb9a175f7796c918e89eaf3965f4462960759c0",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 9837395,
+      "original_sha256": "0f8e07d95e6e5d164fe43253de7aa8d99c3986f2e1501885ee8728500513a01c",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/last.pt",
+      "published_bytes": 9837395,
+      "published_sha256": "0f8e07d95e6e5d164fe43253de7aa8d99c3986f2e1501885ee8728500513a01c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 11716,
+      "original_sha256": "79fcad490d0ce142d2edd392dc4af7ebe2f9f0c11ed71f26ea361a6724985206",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/run.json",
+      "published_bytes": 11716,
+      "published_sha256": "55dd0e696899c616eed71ee8ec5cca097e597c080968b0497d16ce4573c10b32",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 199,
+      "original_sha256": "3de870303c71afa69eb946d80c4cbbc4a3d9e800fae0ad4a6b5c577a372bd215",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/status.json",
+      "published_bytes": 199,
+      "published_sha256": "3de870303c71afa69eb946d80c4cbbc4a3d9e800fae0ad4a6b5c577a372bd215",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 3286846,
+      "original_sha256": "992facf5815cead96b43f5a89768fdf4d36f64e40d274e7751a6084664f7d17a",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102/step-000000.pt",
+      "published_bytes": 3286846,
+      "published_sha256": "992facf5815cead96b43f5a89768fdf4d36f64e40d274e7751a6084664f7d17a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 474,
+      "original_sha256": "2597ea994d669cf5d51c795c00f0817f681cfd057f95666f13b70b0952415a7c",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/learned_absolute-102.json",
+      "published_bytes": 474,
+      "published_sha256": "2597ea994d669cf5d51c795c00f0817f681cfd057f95666f13b70b0952415a7c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 12437,
+      "original_sha256": "8aa1fc24b03eb7670917d059113b4abdf6b7a5fd6b9d4d8f7d8240ffd6d371c8",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/plan.json",
+      "published_bytes": 12437,
+      "published_sha256": "22b99bfc4a40587ae66a3bab9f2215948720695141921701499f840359c9a776",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 64,
+      "original_sha256": "9a5f9c07bfe01c4519c32c97647ec617b2967485351edcb1d07295f7959c89a3",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/source-snapshot.sha256",
+      "published_bytes": 64,
+      "published_sha256": "9a5f9c07bfe01c4519c32c97647ec617b2967485351edcb1d07295f7959c89a3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 178319,
+      "original_sha256": "422e3bd23a0fc067597761b1a89950a8c0fd5e6897b1852a3399205999c0de9e",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2/source-snapshot.zip",
+      "published_bytes": 178319,
+      "published_sha256": "422e3bd23a0fc067597761b1a89950a8c0fd5e6897b1852a3399205999c0de9e",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 160,
+      "original_sha256": "c854db91f386c5ccb0c702d17388ad5437a2d4dc6f28ae03cefacdb6391d9176",
+      "path": "runs/semantic-followup-20261117/rtc-audit-v1.log",
+      "published_bytes": 160,
+      "published_sha256": "c854db91f386c5ccb0c702d17388ad5437a2d4dc6f28ae03cefacdb6391d9176",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 384880,
+      "original_sha256": "20961282199e7d96a902e7c77077d683cff168847986064ee938f5f12098af62",
+      "path": "runs/semantic-followup-20261117/rtc-evaluation-v1.log",
+      "published_bytes": 384880,
+      "published_sha256": "20961282199e7d96a902e7c77077d683cff168847986064ee938f5f12098af62",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 481778,
+      "original_sha256": "7dac8ec88b20c31bcb9ab7131af41ee425685338c00c75c064191ed5b507d797",
+      "path": "runs/semantic-followup-20261117/rtc-seed102-v1.log",
+      "published_bytes": 481778,
+      "published_sha256": "7dac8ec88b20c31bcb9ab7131af41ee425685338c00c75c064191ed5b507d797",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 1776,
+      "original_sha256": "08d8a03d81fcd473f4c9da8e7cbda27e025f5ae6da7db137fd8eb1fabfa21479",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v1.log",
+      "published_bytes": 1776,
+      "published_sha256": "08d8a03d81fcd473f4c9da8e7cbda27e025f5ae6da7db137fd8eb1fabfa21479",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 1028,
+      "original_sha256": "0f2a5c914da52289959fc844fe5826676ff532f40ec201e86b705fc9a21b0649",
+      "path": "runs/semantic-followup-20261117/rtc-technical-v2.log",
+      "published_bytes": 1028,
+      "published_sha256": "0f2a5c914da52289959fc844fe5826676ff532f40ec201e86b705fc9a21b0649",
+      "transformations": []
+    },
+    {
+      "asset": "rtc.zip",
+      "original_bytes": 55036,
+      "original_sha256": "9737eda33aeb0e7436ca10fa1f2801eaa8e0a8fd6acbf9c6827c0a250d08e3b5",
+      "path": "reconstructed-source/uv.lock",
+      "published_bytes": 55036,
+      "published_sha256": "9737eda33aeb0e7436ca10fa1f2801eaa8e0a8fd6acbf9c6827c0a250d08e3b5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/narrow-direct-pair-20261112/data/audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/narrow-direct-pair-20261112/data/manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 5606502,
+      "original_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "path": "runs/narrow-direct-pair-20261112/data/test_heldout.jsonl",
+      "published_bytes": 5606502,
+      "published_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 8130744,
+      "original_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "path": "runs/narrow-direct-pair-20261112/data/test_seen.jsonl",
+      "published_bytes": 8130744,
+      "published_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 2237547,
+      "original_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "path": "runs/narrow-direct-pair-20261112/data/train_broad.jsonl",
+      "published_bytes": 2237547,
+      "published_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 2246466,
+      "original_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+      "path": "runs/narrow-direct-pair-20261112/data/train_narrow.jsonl",
+      "published_bytes": 2246466,
+      "published_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 8883480,
+      "original_sha256": "39f59ed04e262f17c46146a72201f0948253b2740d1f99e45bde2957a91b87af",
+      "path": "runs/narrow-direct-pair-20261112/data/validation_broad.jsonl",
+      "published_bytes": 8883480,
+      "published_sha256": "39f59ed04e262f17c46146a72201f0948253b2740d1f99e45bde2957a91b87af",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-data.zip",
+      "original_bytes": 4542156,
+      "original_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "path": "runs/narrow-direct-pair-20261112/data/validation_seen.jsonl",
+      "published_bytes": 4542156,
+      "published_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "transformations": []
+    }
+  ],
+  "format_version": 1,
+  "notes": [
+    "Single seed 102 paired encoding runs; technical attempts are not scientific seeds.",
+    "Original source-snapshot.zip is unchanged and omits uv.lock. The separate uv.lock was reconstructed byte-for-byte from recorded Git revision db205ac; its SHA-256 matches the run source manifest.",
+    "File hashes verify bytes, not full experiment reproduction. Local root mappings are private; ZIP member paths are repository-relative logical paths.",
+    "Transient lock files and Python caches are excluded. Original and published hashes are separately recorded for every member."
+  ],
+  "packager_sha256": "38c621cf2e0cf03f5a36db57a4a9e5dd9e81c60a4ff3b05ebbc47972d073db91",
+  "source_provenance": {
+    "git_revision": "db205ac6cd877dba5a380e74f6ec7edee0f22358",
+    "runner_sha256": "043edc4d42ae8d986fdbfe1e7a3cb9c84919c2c04cf7ae79b17a6095b72730b3",
+    "source_sha256": "322fdaf314242d209ea924b8885f606b0554e669c4c4fe9599c8cf1d5c128181",
+    "uv_lock_sha256": "9737eda33aeb0e7436ca10fa1f2801eaa8e0a8fd6acbf9c6827c0a250d08e3b5"
+  },
+  "tag": "rtc-budget-followup-20261117-v1"
+}
