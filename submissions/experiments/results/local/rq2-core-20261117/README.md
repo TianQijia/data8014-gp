@@ -1,6 +1,6 @@
 # RQ2 same-operand A/C execution record
 
-This execution is authorized by the user's 17 November 2026 request to perform the experiments needed for the project questions. The original design records remain unchanged and are design records, not records of execution. This is a new inference-only execution of the reviewed core-v2 design. No training, condition B, new natural rollouts, historical replay, or cross-period per-example rescue comparisons are included.
+This execution is authorized by the user's 17 November 2026 request to perform the experiments needed for the project questions. The original design records remain unchanged and are design records, not records of execution. The runner is prepared for a new inference-only execution of the reviewed core-v2 design, but no preparation manifest, gate, or main inference has run because the historical artifacts and source closure have not been located or verified. No training, condition B, new natural rollouts, historical replay, or cross-period per-example rescue comparisons are included.
 
 - [Original v1 protocol](protocol-v1.json): exact Git object at `87a6d967994f6a66a6b5c4728c8b9abbb351aa98`, SHA-256 `4653db22a44bcf813cd08b6619797151fabafe7035ac96e1e5bf281bce4da57c`.
 - [Reviewed core-v2](protocol-core-v2.json): exact Git object at `97762e11444882dc2749ee8d78b010e4a80c6482`, SHA-256 `08c596d23bf77a6cf0cf37753963d0462b68cdbb9d6092b27264f9fa38bee7b4`. Core-v2 supersedes v1 where they differ.
