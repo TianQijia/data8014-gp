@@ -1,0 +1,220 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\makeatletter
+\def\input@path{{../proposal/}}
+\makeatother
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\iclrfinalcopy
+
+\title{When Do Intermediate Execution Steps\\Improve Compositional Generalization?}
+\author{Xinfeng Zhang\\
+Student ID 3030144472\\
+\href{mailto:xinfengzhang@connect.hku.hk}{xinfengzhang@connect.hku.hk}
+\And
+Qijia Tian\\
+Student ID 3035772729\\
+\href{mailto:u3577272@connect.hku.hk}{u3577272@connect.hku.hk}}
+\hypersetup{
+  pdftitle={When Do Intermediate Execution Steps Improve Compositional Generalization?},
+  pdfauthor={Xinfeng Zhang and Qijia Tian},
+  pdfsubject={DATA 8014 Fall 2026 -- Group 22 -- Topic 4.6b -- Draft}
+}
+\newcommand{\op}[1]{\texttt{#1}}
+\newcommand{\fixed}[1]{https://github.com/TianQijia/data8014-gp/blob/#1}
+\begin{document}
+\maketitle
+\lhead{DATA 8014 -- Group 22 (MedAI2)}
+\rhead{DRAFT -- Final Writeup}
+\begin{center}\textbf{DRAFT FOR GROUP REVIEW}\end{center}
+
+\begin{abstract}
+We study whether supervising intermediate execution states helps small Transformers compose familiar operations in new ways. Our original three-seed string experiment did not meet its prespecified stability criterion. With segment-reset positional encoding and broad training coverage, a later string comparison found State above both Direct and length-matched Filler on every paired seed. A finite-register replication found the same ordering across six new seeds, although its baselines had incomplete seen-program fit. Same-operand and same-output-format tests expose failures that depend on the supplied context. On a selected register panel, reachable one-token edits to a relevant state variable elicited exact counterfactual answers, while matched edits to an irrelevant variable generally preserved the answer. These results identify settings where state supervision helps and provide behavioral evidence of state use under controlled interventions. The size of the training advantage attributable to visible state use remains unmeasured.
+\end{abstract}
+
+\section{Introduction}
+A model trained to write intermediate execution states receives extra supervision and extra generation steps. Either can change performance, and a correct-looking trace alone leaves its role in the computation unresolved. Synthetic programs give us exact states and answers for both ordinary inputs and interventions. We address the three questions in topic 4.6b. Under what conditions does intermediate supervision help an unseen composition? Can we distinguish primitive execution failures from failures associated with the composition? Does the model use the semantic content of a state during continuation?
+
+We examine five related questions in those three themes. The paired models test whether State can improve held-out performance and whether extra output length alone explains the gain. The coverage and budget comparisons ask when the improvement emerges. The same-operand and restart tests distinguish primitive errors from context-sensitive errors. The counterfactual experiments ask whether the model uses the states it emits.
+
+\citet{ramesh2024} report that intermediate outputs improve generalization to unseen synthetic compositions and that biases in training order can prevent some compositions from transferring. \citet{nye2021} motivate explicit scratchpads for multi-step computation. \citet{kazemnejad2023} show that positional encoding and scratchpad format matter in length extrapolation, a test distinct from our familiar-length composition splits. Filler can support learned computation on some tasks \citep{pfau2024}, so its performance is an empirical control for this training recipe. We use controlled edits in the spirit of \citet{lanham2023}, with an executable oracle for each altered continuation.
+
+\section{Tasks, supervision and evaluation}
+\paragraph{Strings.}
+A program acts left to right on a string over \(\{a,b,c,d\}\), of length 8 through 16. The operations are reversal \(\op{R}\), cyclic left rotation \(\op{T}\), and conditional substitution \(\op{C}\). The last operation simultaneously changes each \op{a} with a left neighbor \op{b} into \op{b}. The main held-out set contains programs with an adjacent \op{RC}. Functional-alias checks remove simpler equivalents from the held-out candidates and remove training templates equivalent to retained held-out functions. The Broad set has 86 training templates. The held-out evaluation has 27 templates representing 24 functions. Narrow keeps 45 training templates, in which \op{C}, if present, occurs once and first. The main contrast evaluates new compositions over familiar input lengths. The fresh held-out panel uses new input strings for the same held-out functions.
+
+\paragraph{Finite registers.}
+Programs update three registers over \(\mathbb{Z}_7\) using addition, subtraction or multiplication and query one final register. The held-out split contains a multiplication-to-addition data dependency excluded from training. Final query functions are disjoint between seen and held-out, as checked over all \(7^3\) initial states. Training intermediate scalars did expose 8 of 133 held-out query functions in the discovery data audit. The discovery archive reports the full held-out result and a separately defined 5,696-row subset excluding those exposures. The full register seen and held-out sets also differ in program distributions and need not have identical difficulty. Atomic examples evaluate single instructions.
+
+\paragraph{Training comparisons.}
+All three conditions use the same task prompt. Direct targets just the answer, State emits the oracle intermediate states before the answer, and Filler substitutes a constant symbol for each state token, keeping separators and answer placement. State and Filler match target length per example and non-padding training tokens when examples and updates are matched. Direct uses fewer tokens. Token matching leaves optimization difficulty and realized computation open. The answer loss is normalized separately from the auxiliary segment. Training seeds are paired within each comparative cohort.
+
+The main studies use four-layer decoder-only Transformers of width 128 with four attention heads and zero dropout. The configured context limits are 128 tokens for strings and 192 for registers. The main configurations use AdamW, learning rate \(3\times10^{-4}\), weight decay 0.01 and unit auxiliary loss weight. F0 and Broad 2D use batch 128 and BF16 training. The register comparisons use batch 64 and FP32. Segment-reset 2D uses a segment index and position within the segment, whereas learned absolute encoding uses sequence position. The 2D tables add parameters. We treat the resulting models as complete encoding configurations.
+
+\paragraph{Metrics and evidence.}
+The primary metric is greedy final-answer exact match (EM). Original string analyses weight held-out functions, templates within function, and input lengths equally, and weight the seen split by its specified program-length, template and input-length distribution. The fresh string panel retains the held-out weighting scheme. The fixed RTC budget analysis uses the original split's recorded generator weights. The register replication's primary estimates use raw per-row EM, with length-balanced function macro EM reported separately in the archive. Our targeted register panels have their own denominators and weighting. We compare paired results within each study and display the metrics under their original definitions. Only F0 uses the prespecified paired test-input bootstrap intervals in this report. Later seed summaries are descriptive.
+
+\section{When did intermediate supervision help?}
+
+\paragraph{Original formal string comparison (F0).}
+Each of the nine models used 30,000 updates. Across seeds 11, 23 and 37, held-out EM was 46.720\% for Direct, 51.849\% for Filler and 51.861\% for State (Table~\ref{tab:f0}). State's paired changes relative to Direct were \(-19.962\), \(+34.439\), and \(+0.946\) percentage points (pp), and relative to Filler were \(-21.775\), \(+36.609\), and \(-14.799\) pp. The prespecified criterion required both lower interval bounds and every seed's pairwise gains to be positive. F0 failed it. The positive average gain over Direct coexisted with a negative gain in seed 11. The State--Filler interval includes zero and does not establish equivalence.
+
+\begin{table}[t]
+\centering
+\caption{F0 weighted answer EM averaged over three paired seeds. Each model used 24,192 seen and 15,552 held-out rows. Intervals describe variation from 10,000 paired test-input bootstrap resamples with programs and fitted models fixed.}
+\label{tab:f0}
+\begin{tabular}{lrr}
+\toprule
+Condition & Seen EM (\%) & Held-out EM (\%)\\
+\midrule
+Direct & 97.427 & 46.720\\
+Filler & 95.965 & 51.849\\
+State & 99.744 & 51.861\\
+\midrule
+State minus Direct, held-out (pp) & \multicolumn{2}{r}{\(+5.141\;[+4.479,+5.808]\)}\\
+State minus Filler, held-out (pp) & \multicolumn{2}{r}{\(+0.012\;[-0.640,+0.678]\)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Broad with segment-reset 2D.}
+A later fixed-2D comparison used the same Broad training data within the cohort, 30,000 updates, batch 128 and BF16. The State checkpoints came from prior verified runs, and the paired Direct and Filler models were trained with the verified cached pipeline. On the 15,552-row fresh held-out panel, State exceeded both baselines for all three paired seeds (Table~\ref{tab:broad}). The paired mean gains were \(+57.98\) pp over Direct and \(+74.13\) pp over Filler. Mean gains on the original seen split were \(+2.43\) and \(+2.79\) pp respectively. On the fresh subset where removing the first \(\op{C}\) in an \(\op{RC}\) pair changes the final answer, State achieved 93.46--100.00\% versus 9.22--22.45\% for Direct and 3.55--17.72\% for Filler. This subset represents 39.31\% of the fresh panel's weight. It makes success from skipping the designated operation less plausible as an explanation of the overall State result.
+
+\begin{table}[t]
+\centering
+\caption{Broad 2D paired comparison, weighted fresh held-out answer EM (\%). The column order follows the supervision conditions used in F0. Fresh inputs provide a second panel for the same model seeds and program functions.}
+\label{tab:broad}
+\begin{tabular}{lrrr}
+\toprule
+Seed & Direct & Filler & State\\
+\midrule
+102 & 25.36 & 20.98 & 96.04\\
+103 & 49.08 & 38.01 & 100.00\\
+104 & 47.55 & 14.54 & 99.90\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coverage and budget.}
+The initial Narrow 2D State models averaged about 0.08\% held-out. In a matched \(\op{CT}\)-to-\(\op{TC}\) data perturbation, the highest matched dose reached a 30.14\% State mean with a 10.05--53.41\% seed range, below the 98.72\% natural Broad State mean in that comparison. Coverage changes can also alter operation frequencies, positions or repeated-\(\op{C}\) exposure. Several sweeps only trained State, so they describe where State succeeds and leave its relative advantage across coverage levels unresolved.
+
+A later single-seed RTC comparison trained both encodings from scratch to prespecified 60,000 updates, retained both 30k and 60k checkpoints, and evaluated each on the original validation, seen and held-out splits (Table~\ref{tab:budget}). It used batch 128, BF16 training and the same Broad data. All 53 common initialization tensors matched, and parameter counts were 813,312 and 829,696 respectively. Learned absolute improved moderately by 60k and remained below 2D at both endpoints, with a large gap in the answer-relevant subset despite high seen EM. This estimates a budget contrast for one State seed and two concrete encoding configurations. It leaves open whether other seeds, larger budgets or different training recipes close the gap. Delayed generalization has been observed in other algorithmic settings \citep{power2022}; two checkpoints here do not establish its learning-curve signature.
+
+\begin{table}[t]
+\centering
+\caption{RTC budget diagnostic, weighted EM (\%), State seed 102 only. Fixed splits contain 12,960 validation, 24,192 seen and 15,552 held-out rows. The answer-relevant column uses the 6,173 held-out rows where removal of the designated C changes the answer.}
+\label{tab:budget}
+\begin{tabular}{lrrrrr}
+\toprule
+Encoding & Updates & Validation & Seen & Held-out & Answer-relevant\\
+\midrule
+Learned absolute & 30k & 99.77 & 99.19 & 58.80 & 33.17\\
+Learned absolute & 60k & 99.67 & 99.13 & 60.24 & 35.81\\
+Segment-reset 2D & 30k & 100.00 & 99.98 & 99.85 & 99.83\\
+Segment-reset 2D & 60k & 100.00 & 100.00 & 99.80 & 99.77\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Finite-register replication.}
+We separate discovery seeds 42--44, where seed 42 was used for validation-based configuration selection, from the six prespecified new seeds 45--50. The six new seeds yield 18 trained models, all run with 2D and 12,000 updates. State exceeded both baselines at every seed on the full 6,144-row held-out split, with paired mean gains of \(+55.61\) and \(+63.41\) pp (Table~\ref{tab:register}, Figure~\ref{fig:registry}). State held-out accuracy still ranged from 80.32\% to 98.32\%. The atomic State--Direct mean was \(-0.11\) pp, and the seen comparison favored State alongside incomplete baseline fit. The evidence supports an advantage on this fixed task and protocol, with some of the held-out advantage possibly reflecting a broader execution benefit. Discovery and replication used different GPU hardware and are kept separate in inference.
+
+\begin{table}[t]
+\centering
+\caption{Register replication for seeds 45--50. Means and between-seed sample SDs are descriptive. Held-out paired gains were \(55.61\pm 11.07\) pp over Direct and \(63.41\pm 7.67\) pp over Filler.}
+\label{tab:register}
+\begin{tabular}{lrrr}
+\toprule
+Metric (\%) & Direct & Filler & State\\
+\midrule
+Held-out EM & \(33.72 \pm 6.88\) & \(25.91 \pm 4.58\) & \(89.33 \pm 6.27\)\\
+Seen EM mean & 72.66 & 65.55 & 96.09\\
+Atomic EM mean & 99.98 & 99.13 & 99.87\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\linewidth]{../figures/register-six-seed-replication-20261114/register-replication.pdf}
+\caption{Register answer EM by condition. Each line connects one model seed's three conditions. Pooled summaries shown in the source figure are descriptive. Across cohorts the original hardware and seed selection differ.}
+\label{fig:registry}
+\end{figure}
+
+A separate State-only budget diagnostic reran both encodings at discovery seeds 42--44. The new 12k milestones matched corresponding historical model, optimizer, RNG and token-counter states. On held-out, 2D seed 44 improved from \(5{,}372/6{,}144\) at 12k to \(6{,}141/6{,}144\) at 30k. Learned absolute seed 44 reached \(6{,}139/6{,}144\) at 30k, while learned absolute seed 42 reached \(5{,}333/6{,}144\). The ranking and effect of longer training vary across seeds and encodings. No new Direct or Filler model was trained at 30k in that diagnostic.
+
+\section{Do errors arise in the primitive or its context?}
+\paragraph{Same operand, two forms.}
+We reuse 12 State checkpoint instances from six register training trajectories, covering two encodings, three seed identities and two milestones. For each checkpoint we score 1,200 paired cases from 75 nonempty strata selected by program length, step, operation and destination register without using model outputs. Each selected case receives a share of its original stratum mass, giving equal total base mass to each source example before subsampling its noninitial steps. Condition A gives the oracle predecessor and just the current instruction. Condition C gives the original input and program and the full gold history through the predecessor. We score the same destination register value, record boundary/format separately and retain all four paired outcomes. In a nonfinal C step the output is a full state, while A is scalar. At the final step both are scalar and the original queried register equals the destination.
+
+For learned absolute seed 42 at 12k, overall A was 100.000\% and C was 92.372\% by panel weights. In the 336-case final-step stratum A was 100.000\% and C was 97.533\%. The converse occurs too. For 2D seed 44 at 12k, 4.612\% of panel mass was A-correct/C-wrong and 0.378\% was A-wrong/C-correct. Across all 28,800 scored segments only one format failure occurred. Successful isolated execution of the exact operand shows that some corresponding in-context errors cannot be explained by a primitive deficit alone. A and C also differ in prompt roles, positions and boundaries. The detailed RTC core-v2 same-operand protocol remains unexecuted because its required historical artifacts were unavailable. The register experiments supply the new same-operand evidence.
+
+\paragraph{Restart from the same state with the same output format.}
+On another register panel we compare a full gold history with a restart whose input is the same true predecessor and whose program is the same remaining suffix. Both arms predict the same remaining states and scalar answer. The primary nonfinal comparison restricts the suffix to training-supported lengths 2 or 4, giving 48 held-out cases per checkpoint. We score the next full state and its delimiter. Learned absolute seed 42 at 12k failed with full history and succeeded on restart for 10/48 cases, with zero reversals. At 30k this count was 4/48. For 2D seed 44 it was 4/48 at 12k and zero at 30k. The output width explanation cannot account for these events. Restart still changes the prompt, history and position coordinates together, so the mechanism behind the context sensitivity remains open.
+
+\section{Does the model use visible intermediate states?}
+\paragraph{Earlier string interventions.}
+A separate 2D State experiment evaluated 6,336 donor pairs over three existing seed identities. The donor supplies a same-template, same-length intermediate state. Replacing just that state preserves token length and position coordinates. On observable, active-\(\op{C}\) positions where the new and old expected characters differ, the next step matched the donor-conditioned oracle in 99.10--100.00\% of positions, while direct copying of the edited character occurred in 0.00--0.26\%. Consistent donor input and history gave 99.95\% seen and 98.90\% held-out counterfactual answer agreement. Earlier context could still matter with the same replacement state.
+
+\paragraph{Register interventions.}
+The register panel selects 288 cases, 144 seen and 144 held-out, independently of model output across 18 split/length/edit-position cells. For each case we change one token in the last supplied intermediate state. One edit changes the final oracle answer, and a matched edit of equal modulo-7 magnitude targets a register irrelevant to the final query. Both changed states are reachable under the original prefix program from some legal initial state. The relevant edited state's three values exclude the new answer, so a direct copy from that state cannot produce it. We keep the program, query, separators and coordinates fixed. Additional conditions use a fully consistent donor history or restart the suffix. Format failures stay in the denominator.
+
+At 30k, 2D seeds 43 and 44 each gave the exact counterfactual answer under the relevant edit and preserved the original answer under the irrelevant edit for all 144 held-out cases. Their full counterfactual suffixes also matched exactly. For 2D seed 42 at 30k, the local relevant edit gave 88.89\% correct versus 100.00\% with coherent donor input and history, and the local irrelevant edit preserved the answer in 97.22\%. Natural generation produced correct prefixes for all 144 selected cases in seeds 43 and 44 and for 143 in seed 42, whose relevant and irrelevant edits gave \(127/143\) and \(139/143\) respectively on that subset. Replaying correct natural prefixes yielded no continuation mismatches in the audited panel. The natural-prefix checks establish support for these interventions on prefixes models can actually generate.
+
+\paragraph{Worked example.}
+Consider the initial state \([0,0,5]\) and the program
+\[
+ R_0\gets R_2R_2,\quad R_0\gets R_0R_2,\quad
+ R_1\gets R_0-R_2,\quad R_1\gets R_0+R_2
+\]
+with query \(R_1\) and arithmetic modulo 7. After the second update the true state is \([6,0,5]\), and the final answer is 4. Editing \(R_2\) from 5 to 6 yields \([6,0,6]\) and a new answer of 5, absent from the edited state. Editing \(R_1\) from 0 to 1 leaves the answer 4 because the remaining program overwrites that value. At 30k the 2D seed-43 model produced all three expected continuations in this recorded case.
+
+\section{Discussion and limitations}
+The original failure of the stability criterion and later positive results delimit the answer to topic 4.6b. State supervision helps in the tested Broad 2D string setting and the tested finite-register setting. The length-matched Filler comparisons challenge a length-only account for these recipes. Coverage, positional choices and training progress all accompany changes in performance. Single-seed or State-only diagnostics cannot measure how the supervision advantage changes with those factors. We also leave exact FLOP matching and full conditioning on baseline execution ability unresolved. Fresh inputs, multiple checkpoints per seed and repeat decoding do not increase the number of independent training seeds.
+
+Same-operand and same-format diagnostics show that some failures depend on presenting a computation in context. Correct and incorrect cases can coexist at the same checkpoint. Interventions give evidence that visible state content causally affects continuations under the tested prefix manipulations, with oracle and noncopy controls. They do not quantify mediation of the training advantage, establish faithful execution for arbitrary natural trajectories or identify an internal algorithm. Our narrow synthetic tasks enable exact identification of intervention outcomes and leave external validity open.
+
+\section*{Reproducibility and artifact record}
+For F0 we use the \href{\fixed{a5014b33924bc8dded66512a55ada3204a1b7a3d}/docs/project-records/formal-results.md}{formal analysis record}. Subsequent string evidence comes from the \href{\fixed{a5014b33924bc8dded66512a55ada3204a1b7a3d}/docs/project-records/paired-2d-conditions-20261110.md}{paired 2D archive}, \href{\fixed{a5014b33924bc8dded66512a55ada3204a1b7a3d}/docs/project-records/rq3-2d-state-intervention-20261110.md}{string intervention record} and \href{\fixed{a5014b33924bc8dded66512a55ada3204a1b7a3d}/docs/project-records/fixed-moment-c-coverage.md}{coverage archive}. Register results use the \href{\fixed{a5014b33924bc8dded66512a55ada3204a1b7a3d}/submissions/experiments/results/research-cluster/register-six-seed-replication-20261114/README.md}{replication record}, the \href{\fixed{b21cc2b012b17ba67f414ddc24ee0f26d23bc16d}/submissions/experiments/results/local/register-budget-diagnostic-20261116/README.md}{register budget archive}, the \href{\fixed{1fc9d762bbc978ffc51a183094db6842a0194a87}/submissions/experiments/results/local/register-matched-ops-20261117/README.md}{matched-operand archive}, and the \href{\fixed{1fc9d762bbc978ffc51a183094db6842a0194a87}/submissions/experiments/results/local/semantic-followup-20261117/README.md}{semantic and RTC budget follow-up}. Compact records link configurations, manifests, per-model results and audit scopes. Independent scoring verifies saved tokens against oracle expectations. It does not independently regenerate them or reproduce training. The \href{https://github.com/TianQijia/data8014-gp/releases/tag/register-programs-20261113-v1}{register discovery Release} contains larger artifacts for that study. Other complete raw outputs and checkpoints have separate inventories and should be obtained using the corresponding study's archive index.
+
+\section*{Author contributions}
+\textbf{Draft placeholder requiring both authors' confirmation.} Record the contributions of Xinfeng Zhang and Qijia Tian to study design, implementation, experiment execution, checking and interpretation, and writing. Verify the specific assignments against project records before submission.
+
+\section*{AI use disclosure}
+\textbf{Draft to confirm and complete.} ChatGPT assisted in developing follow-up experiment designs and directing tool implementation and execution. OpenAI Codex assisted with coding and debugging experiment tools, experiment execution and review, evidence checks, and drafting the paper and slide storyboard. The authors are responsible for verifying the reported results, approving the interpretation, and confirming the scope of AI use before submission.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem[Kazemnejad et~al.(2023)]{kazemnejad2023}
+Amirhossein Kazemnejad, Inkit Padhi, Karthikeyan Natesan Ramamurthy, Payel Das, and Siva Reddy.
+\newblock \href{https://arxiv.org/abs/2305.19466}{The impact of positional encoding on length generalization in Transformers}.
+\newblock In \emph{NeurIPS}, 2023.
+
+\bibitem[Lanham et~al.(2023)]{lanham2023}
+Tamera Lanham et~al.
+\newblock \href{https://arxiv.org/abs/2307.13702}{Measuring faithfulness in chain-of-thought reasoning}.
+\newblock arXiv:2307.13702, 2023.
+
+\bibitem[Nye et~al.(2021)]{nye2021}
+Maxwell Nye et~al.
+\newblock \href{https://arxiv.org/abs/2112.00114}{Show your work: Scratchpads for intermediate computation with language models}.
+\newblock arXiv:2112.00114, 2021.
+
+\bibitem[Pfau et~al.(2024)]{pfau2024}
+Jacob Pfau, William Merrill, and Samuel R. Bowman.
+\newblock \href{https://arxiv.org/abs/2404.15758}{Let's think dot by dot: Hidden computation in Transformer language models}.
+\newblock arXiv:2404.15758, 2024.
+
+\bibitem[Power et~al.(2022)]{power2022}
+Alethea Power, Yuri Burda, Harri Edwards, Igor Babuschkin, and Vedant Misra.
+\newblock \href{https://arxiv.org/abs/2201.02177}{Grokking: Generalization beyond overfitting on small algorithmic datasets}.
+\newblock arXiv:2201.02177, 2022.
+
+\bibitem[Ramesh et~al.(2024)]{ramesh2024}
+Rahul Ramesh, Ekdeep Singh Lubana, Mikail Khona, Robert P. Dick, and Hidenori Tanaka.
+\newblock \href{https://proceedings.mlr.press/v235/ramesh24a.html}{Compositional capabilities of autoregressive Transformers: A study on synthetic, interpretable tasks}.
+\newblock In \emph{ICML}, 2024.
+\end{thebibliography}
+
+\end{document}
