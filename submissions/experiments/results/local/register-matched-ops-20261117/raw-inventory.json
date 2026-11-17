@@ -1,0 +1,15 @@
+{
+  "schema": "register-matched-ops-raw-inventory-v1",
+  "scope": "Local private run v3; SHA-256 verifies bytes only, not training reproduction. These raw files have not been uploaded as Release assets.",
+  "files": {
+    "plan.json": {"bytes": 5752, "sha256": "546632b2447f1d167e71b7c0fc9e0869f8921c7e141ee9c5d77d9a1f3caedd3e"},
+    "cases.json": {"bytes": 2244452, "sha256": "08f92fbfcea3f2bbff7fe2230bfc2570c3b9825104ec6e8cb7def6a082848c57"},
+    "batches.json": {"bytes": 324578, "sha256": "5f93c68533f61c08f2a8d0b6b9b08b5fff960feefae16963020d78507df39312"},
+    "gate-selection.json": {"bytes": 873, "sha256": "2c14f534418fa1898f80c0fc894d62a2f2faa608b30eb5f83087a57667c80d59"},
+    "gate-batches.json": {"bytes": 58370, "sha256": "dc8d83c4727dce5d9d09bdb016715aee916121136a97d26a9aa6ac82130a5e2c"},
+    "gate/outputs.jsonl": {"bytes": 4487334, "sha256": "8c5108daf9282e8d7ef9ced9efc19743e4af6acdf27e9f6b50f0300761f96649"},
+    "gate/summary.json": {"bytes": 3445, "sha256": "e45727a76c2d6a1321ec243e90d2856cef861f42ccd991b705649146794ce9a0"},
+    "main/outputs.jsonl": {"bytes": 22390430, "sha256": "633f3b790170b0ac54e88e595dc905e79ea26269297f2bf01ee405b00f029db0"},
+    "main/summary.json": {"bytes": 3448, "sha256": "d739236effb49e21b379096fcb0b1eddb93bdfa4ed77a42d7775b02fc508772c"}
+  }
+}

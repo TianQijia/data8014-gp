@@ -1,0 +1,3858 @@
+{
+  "algorithm_sha256": "8eacdbf75ee30bd6d9755eb9c50352ce1bcf03743a30e00bfd901e6560edf51d",
+  "artifacts": {
+    "batches.json": "5f93c68533f61c08f2a8d0b6b9b08b5fff960feefae16963020d78507df39312",
+    "cases.json": "08f92fbfcea3f2bbff7fe2230bfc2570c3b9825104ec6e8cb7def6a082848c57",
+    "gate-batches.json": "dc8d83c4727dce5d9d09bdb016715aee916121136a97d26a9aa6ac82130a5e2c",
+    "gate-selection.json": "2c14f534418fa1898f80c0fc894d62a2f2faa608b30eb5f83087a57667c80d59",
+    "gate/outputs.jsonl": "8c5108daf9282e8d7ef9ced9efc19743e4af6acdf27e9f6b50f0300761f96649",
+    "gate/summary.json": "e45727a76c2d6a1321ec243e90d2856cef861f42ccd991b705649146794ce9a0",
+    "independent-audit-source.py": "62040e8cf8caf65c492979357514c67171ba8a4a912373d84c62761f5f61d4e3",
+    "main/outputs.jsonl": "633f3b790170b0ac54e88e595dc905e79ea26269297f2bf01ee405b00f029db0",
+    "main/summary.json": "d739236effb49e21b379096fcb0b1eddb93bdfa4ed77a42d7775b02fc508772c"
+  },
+  "audit_source_note": "Exact read-only audit request preserved after its successful execution; no runner scoring functions imported.",
+  "checkpoint_hashes": {
+    "learned_absolute:42:12000": "532335fec87d8d2a502947360f4c04a5f62765f87231dfde0e0731aa4e22fa44",
+    "learned_absolute:42:30000": "d872e58f70e4d391ef3c8c33c42ef721de5a078ffa1f2e3489f31ae5e25de6ba",
+    "learned_absolute:43:12000": "0db5ce05cc661120428ca6b4f22276299d7d7b0f02af556de0df7d5168e7fd73",
+    "learned_absolute:43:30000": "18ac0226a42e286ec6f2a15eac2b8ff5ffa9a0c4e46cf6eb0155adf40ac3983e",
+    "learned_absolute:44:12000": "3b72a445c7e03f07a4e10bf4ffea96b7fe61eccc02d86970d2c489dd7ce7e614",
+    "learned_absolute:44:30000": "de7fc1076c1598630fff9f5205afd05c75242e9425083ac7ed579de076f3f673",
+    "segment_reset_2d:42:12000": "1dbee4a20c6a7a2d83bfa179bfef29ee8a39e2e118a3409cef20b1e4adf496d1",
+    "segment_reset_2d:42:30000": "69b1b8c4f6ace2c56c11b6ea142d6205de635a1455a346e0a2351b5547c13101",
+    "segment_reset_2d:43:12000": "fa36994cbcb38e761f70ed6d9a88eb4d64115e142c67e0150c32f13a2328f8ff",
+    "segment_reset_2d:43:30000": "0237e060dbe30346d4a0c5dd6b8e5810f4f1af8ffee6a3fc6dadd95defa28ca5",
+    "segment_reset_2d:44:12000": "5e5c83aaad55cbdfc5ed191452abf2b5c8619d5fee2ef6aa9caa2befda580e5f",
+    "segment_reset_2d:44:30000": "c8792d11f9158a935c1d28c5cc2c97114dd95c2b18e25c5ca5f7778bbfa56e6e"
+  },
+  "counts": {
+    "checkpoints": 12,
+    "final_cases": 336,
+    "gate_main_mismatches": 0,
+    "gate_repeat_mismatches": 0,
+    "gate_rows": 6144,
+    "main_batches_per_checkpoint": 84,
+    "main_rows": 32256,
+    "main_scored_segments": 28800,
+    "nonfinal_cases": 864,
+    "selected_cases": 1200,
+    "source_examples": 6144,
+    "strata": 75
+  },
+  "format_failures": [
+    {
+      "batch_index": 76,
+      "encoding": "learned_absolute",
+      "group": [
+        "C",
+        6,
+        5
+      ],
+      "row_position": 20,
+      "seed": 42,
+      "step": 12000
+    }
+  ],
+  "frozen_analysis_comparison": {
+    "checked_scalar_fields": 35328,
+    "coverage": "all twelve checkpoints and every frozen analysis stratum, counts, paired destination/boundary/joint cells, and full-state content/format fields",
+    "maximum_weight_difference": 2.3314683517128287e-15,
+    "sha256": "110b0cc2403680d6f21bfc27196896268e18ad96aa0d286d9c73b280080f5947",
+    "status": "pass"
+  },
+  "method": "Independent direct modular arithmetic over source data; manual vocabulary/prompt construction; independent fixed-position raw-token scorer. Did not import runner oracle, selection, prefix, score or analysis functions. Weights and rank rebuilt from source. Gate/main matching uses complete batch signatures, not renumbered gate indices.",
+  "plan_sha256": "546632b2447f1d167e71b7c0fc9e0869f8921c7e141ee9c5d77d9a1f3caedd3e",
+  "protocol_sha256": "1002335ac64f0859776ea7ed7f02e46005a75b883affdc1cbace6fdad141653d",
+  "runtime": {
+    "batch_size": 32,
+    "cuda_build": "12.8",
+    "device": "cuda",
+    "driver": "595.95",
+    "float32_matmul_precision": "highest",
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "interop_threads": 20,
+    "precision": "float32",
+    "python": "3.12.10",
+    "sdpa_flash": true,
+    "sdpa_math": true,
+    "sdpa_mem_efficient": true,
+    "tf32_cudnn": true,
+    "tf32_matmul": false,
+    "threads": 2,
+    "torch": "2.7.1+cu128"
+  },
+  "schema": "independent-register-matched-ops-audit-v1",
+  "scope": "Integrity and semantic rescoring of saved outputs, not retraining or independent model execution. Three seed identities, six encoding-specific training runs, two milestones.",
+  "status": "pass",
+  "tables": {
+    "learned_absolute:42:12000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 56,
+          "content_and_format_weight": 0.024479166666666666,
+          "content_correct": 57,
+          "content_correct_weight": 0.025,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "11": {
+              "count": 143,
+              "weight": 0.06614583333333333
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 87,
+              "weight": 0.041666666666666664
+            },
+            "11": {
+              "count": 57,
+              "weight": 0.025
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 88,
+              "weight": 0.042187499999999996
+            },
+            "11": {
+              "count": 56,
+              "weight": 0.024479166666666666
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 143,
+            "correct_weight": 0.06614583333333333
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 740,
+          "content_and_format_weight": 0.4246961805555555,
+          "content_correct": 741,
+          "content_correct_weight": 0.4252170138888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "11": {
+              "count": 1199,
+              "weight": 0.9994791666666666
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 143,
+              "weight": 0.07628038194444445
+            },
+            "11": {
+              "count": 1057,
+              "weight": 0.9237196180555555
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 144,
+              "weight": 0.07680121527777778
+            },
+            "11": {
+              "count": 1056,
+              "weight": 0.9231987847222222
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1199,
+            "correct_weight": 0.9994791666666666
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 20,
+              "weight": 0.012608506944444443
+            },
+            "11": {
+              "count": 316,
+              "weight": 0.49850260416666664
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 20,
+              "weight": 0.012608506944444443
+            },
+            "11": {
+              "count": 316,
+              "weight": 0.49850260416666664
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 740,
+          "content_and_format_weight": 0.4246961805555555,
+          "content_correct": 741,
+          "content_correct_weight": 0.4252170138888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "11": {
+              "count": 863,
+              "weight": 0.4883680555555555
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 123,
+              "weight": 0.063671875
+            },
+            "11": {
+              "count": 741,
+              "weight": 0.4252170138888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 124,
+              "weight": 0.06419270833333333
+            },
+            "11": {
+              "count": 740,
+              "weight": 0.4246961805555555
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 863,
+            "correct_weight": 0.4883680555555555
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "learned_absolute:42:30000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 74,
+          "content_and_format_weight": 0.03463541666666667,
+          "content_correct": 74,
+          "content_correct_weight": 0.03463541666666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 70,
+              "weight": 0.03203125
+            },
+            "11": {
+              "count": 74,
+              "weight": 0.03463541666666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 70,
+              "weight": 0.03203125
+            },
+            "11": {
+              "count": 74,
+              "weight": 0.03463541666666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 776,
+          "content_and_format_weight": 0.4473958333333333,
+          "content_correct": 776,
+          "content_correct_weight": 0.4473958333333333,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 88,
+              "weight": 0.041558159722222224
+            },
+            "11": {
+              "count": 1112,
+              "weight": 0.9584418402777778
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 88,
+              "weight": 0.041558159722222224
+            },
+            "11": {
+              "count": 1112,
+              "weight": 0.9584418402777778
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0004557291666666667
+            },
+            "11": {
+              "count": 335,
+              "weight": 0.5106553819444444
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0004557291666666667
+            },
+            "11": {
+              "count": 335,
+              "weight": 0.5106553819444444
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 776,
+          "content_and_format_weight": 0.4473958333333333,
+          "content_correct": 776,
+          "content_correct_weight": 0.4473958333333333,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 87,
+              "weight": 0.041102430555555555
+            },
+            "11": {
+              "count": 777,
+              "weight": 0.4477864583333333
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 87,
+              "weight": 0.041102430555555555
+            },
+            "11": {
+              "count": 777,
+              "weight": 0.4477864583333333
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "learned_absolute:43:12000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 101,
+          "content_and_format_weight": 0.046093749999999996,
+          "content_correct": 101,
+          "content_correct_weight": 0.046093749999999996,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 43,
+              "weight": 0.020572916666666666
+            },
+            "11": {
+              "count": 101,
+              "weight": 0.046093749999999996
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 43,
+              "weight": 0.020572916666666666
+            },
+            "11": {
+              "count": 101,
+              "weight": 0.046093749999999996
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 778,
+          "content_and_format_weight": 0.44559461805555556,
+          "content_correct": 778,
+          "content_correct_weight": 0.44559461805555556,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 91,
+              "weight": 0.04509548611111111
+            },
+            "11": {
+              "count": 1109,
+              "weight": 0.9549045138888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 91,
+              "weight": 0.04509548611111111
+            },
+            "11": {
+              "count": 1109,
+              "weight": 0.9549045138888889
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 5,
+              "weight": 0.0018012152777777777
+            },
+            "11": {
+              "count": 331,
+              "weight": 0.5093098958333333
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 5,
+              "weight": 0.0018012152777777777
+            },
+            "11": {
+              "count": 331,
+              "weight": 0.5093098958333333
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 778,
+          "content_and_format_weight": 0.44559461805555556,
+          "content_correct": 778,
+          "content_correct_weight": 0.44559461805555556,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 86,
+              "weight": 0.043294270833333336
+            },
+            "11": {
+              "count": 778,
+              "weight": 0.44559461805555556
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 86,
+              "weight": 0.043294270833333336
+            },
+            "11": {
+              "count": 778,
+              "weight": 0.44559461805555556
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "learned_absolute:43:30000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 136,
+          "content_and_format_weight": 0.06315104166666667,
+          "content_correct": 136,
+          "content_correct_weight": 0.06315104166666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 8,
+              "weight": 0.003515625
+            },
+            "11": {
+              "count": 136,
+              "weight": 0.06315104166666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 8,
+              "weight": 0.003515625
+            },
+            "11": {
+              "count": 136,
+              "weight": 0.06315104166666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 842,
+          "content_and_format_weight": 0.47734375,
+          "content_correct": 842,
+          "content_correct_weight": 0.47734375,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 22,
+              "weight": 0.011545138888888888
+            },
+            "11": {
+              "count": 1178,
+              "weight": 0.988454861111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 22,
+              "weight": 0.011545138888888888
+            },
+            "11": {
+              "count": 1178,
+              "weight": 0.988454861111111
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 842,
+          "content_and_format_weight": 0.47734375,
+          "content_correct": 842,
+          "content_correct_weight": 0.47734375,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 22,
+              "weight": 0.011545138888888888
+            },
+            "11": {
+              "count": 842,
+              "weight": 0.47734375
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 22,
+              "weight": 0.011545138888888888
+            },
+            "11": {
+              "count": 842,
+              "weight": 0.47734375
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "learned_absolute:44:12000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 141,
+          "content_and_format_weight": 0.06569010416666667,
+          "content_correct": 141,
+          "content_correct_weight": 0.06569010416666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 3,
+              "weight": 0.0009765625
+            },
+            "11": {
+              "count": 141,
+              "weight": 0.06569010416666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 3,
+              "weight": 0.0009765625
+            },
+            "11": {
+              "count": 141,
+              "weight": 0.06569010416666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 857,
+          "content_and_format_weight": 0.4857638888888889,
+          "content_correct": 857,
+          "content_correct_weight": 0.4857638888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 7,
+              "weight": 0.0031249999999999997
+            },
+            "11": {
+              "count": 1193,
+              "weight": 0.996875
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 7,
+              "weight": 0.0031249999999999997
+            },
+            "11": {
+              "count": 1193,
+              "weight": 0.996875
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 857,
+          "content_and_format_weight": 0.4857638888888889,
+          "content_correct": 857,
+          "content_correct_weight": 0.4857638888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 7,
+              "weight": 0.0031249999999999997
+            },
+            "11": {
+              "count": 857,
+              "weight": 0.4857638888888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 7,
+              "weight": 0.0031249999999999997
+            },
+            "11": {
+              "count": 857,
+              "weight": 0.4857638888888889
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "learned_absolute:44:30000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 144,
+          "content_and_format_weight": 0.06666666666666667,
+          "content_correct": 144,
+          "content_correct_weight": 0.06666666666666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "segment_reset_2d:42:12000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 142,
+          "content_and_format_weight": 0.065625,
+          "content_correct": 142,
+          "content_correct_weight": 0.065625,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 2,
+              "weight": 0.0010416666666666667
+            },
+            "11": {
+              "count": 142,
+              "weight": 0.065625
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 2,
+              "weight": 0.0010416666666666667
+            },
+            "11": {
+              "count": 142,
+              "weight": 0.065625
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 850,
+          "content_and_format_weight": 0.48040364583333334,
+          "content_correct": 850,
+          "content_correct_weight": 0.48040364583333334,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 22,
+              "weight": 0.018033854166666665
+            },
+            "11": {
+              "count": 1178,
+              "weight": 0.9819661458333333
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 22,
+              "weight": 0.018033854166666665
+            },
+            "11": {
+              "count": 1178,
+              "weight": 0.9819661458333333
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 8,
+              "weight": 0.009548611111111112
+            },
+            "11": {
+              "count": 328,
+              "weight": 0.5015625
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 8,
+              "weight": 0.009548611111111112
+            },
+            "11": {
+              "count": 328,
+              "weight": 0.5015625
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 850,
+          "content_and_format_weight": 0.48040364583333334,
+          "content_correct": 850,
+          "content_correct_weight": 0.48040364583333334,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 14,
+              "weight": 0.008485243055555555
+            },
+            "11": {
+              "count": 850,
+              "weight": 0.48040364583333334
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 14,
+              "weight": 0.008485243055555555
+            },
+            "11": {
+              "count": 850,
+              "weight": 0.48040364583333334
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "segment_reset_2d:42:30000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 144,
+          "content_and_format_weight": 0.06666666666666667,
+          "content_correct": 144,
+          "content_correct_weight": 0.06666666666666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 2,
+              "weight": 0.0009114583333333333
+            },
+            "11": {
+              "count": 1198,
+              "weight": 0.9990885416666666
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 2,
+              "weight": 0.0009114583333333333
+            },
+            "11": {
+              "count": 1198,
+              "weight": 0.9990885416666666
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 2,
+              "weight": 0.0009114583333333333
+            },
+            "11": {
+              "count": 334,
+              "weight": 0.5101996527777778
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 2,
+              "weight": 0.0009114583333333333
+            },
+            "11": {
+              "count": 334,
+              "weight": 0.5101996527777778
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "segment_reset_2d:43:12000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 143,
+          "content_and_format_weight": 0.06634114583333334,
+          "content_correct": 143,
+          "content_correct_weight": 0.06634114583333334,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "11": {
+              "count": 143,
+              "weight": 0.06634114583333334
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "11": {
+              "count": 143,
+              "weight": 0.06634114583333334
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 863,
+          "content_and_format_weight": 0.48856336805555556,
+          "content_correct": 863,
+          "content_correct_weight": 0.48856336805555556,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "11": {
+              "count": 1198,
+              "weight": 0.9991536458333333
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "11": {
+              "count": 1198,
+              "weight": 0.9991536458333333
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 335,
+              "weight": 0.5105902777777778
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 335,
+              "weight": 0.5105902777777778
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 863,
+          "content_and_format_weight": 0.48856336805555556,
+          "content_correct": 863,
+          "content_correct_weight": 0.48856336805555556,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "11": {
+              "count": 863,
+              "weight": 0.48856336805555556
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "11": {
+              "count": 863,
+              "weight": 0.48856336805555556
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "segment_reset_2d:43:30000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 144,
+          "content_and_format_weight": 0.06666666666666667,
+          "content_correct": 144,
+          "content_correct_weight": 0.06666666666666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "segment_reset_2d:44:12000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 86,
+          "content_and_format_weight": 0.040364583333333336,
+          "content_correct": 86,
+          "content_correct_weight": 0.040364583333333336,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "10": {
+              "count": 58,
+              "weight": 0.026302083333333334
+            },
+            "11": {
+              "count": 85,
+              "weight": 0.03984375
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0005208333333333333
+            },
+            "10": {
+              "count": 58,
+              "weight": 0.026302083333333334
+            },
+            "11": {
+              "count": 85,
+              "weight": 0.03984375
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 789,
+          "content_and_format_weight": 0.4544921875,
+          "content_correct": 789,
+          "content_correct_weight": 0.4544921875,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 3,
+              "weight": 0.010091145833333332
+            },
+            "01": {
+              "count": 7,
+              "weight": 0.0037760416666666667
+            },
+            "10": {
+              "count": 80,
+              "weight": 0.04611545138888889
+            },
+            "11": {
+              "count": 1110,
+              "weight": 0.9400173611111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 3,
+              "weight": 0.010091145833333332
+            },
+            "01": {
+              "count": 7,
+              "weight": 0.0037760416666666667
+            },
+            "10": {
+              "count": 80,
+              "weight": 0.04611545138888889
+            },
+            "11": {
+              "count": 1110,
+              "weight": 0.9400173611111111
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 2,
+              "weight": 0.009765625
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0007161458333333333
+            },
+            "10": {
+              "count": 6,
+              "weight": 0.012044270833333332
+            },
+            "11": {
+              "count": 327,
+              "weight": 0.4885850694444444
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 2,
+              "weight": 0.009765625
+            },
+            "01": {
+              "count": 1,
+              "weight": 0.0007161458333333333
+            },
+            "10": {
+              "count": 6,
+              "weight": 0.012044270833333332
+            },
+            "11": {
+              "count": 327,
+              "weight": 0.4885850694444444
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 789,
+          "content_and_format_weight": 0.4544921875,
+          "content_correct": 789,
+          "content_correct_weight": 0.4544921875,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "01": {
+              "count": 6,
+              "weight": 0.0030598958333333333
+            },
+            "10": {
+              "count": 74,
+              "weight": 0.03407118055555555
+            },
+            "11": {
+              "count": 783,
+              "weight": 0.45143229166666665
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 1,
+              "weight": 0.0003255208333333333
+            },
+            "01": {
+              "count": 6,
+              "weight": 0.0030598958333333333
+            },
+            "10": {
+              "count": 74,
+              "weight": 0.03407118055555555
+            },
+            "11": {
+              "count": 783,
+              "weight": 0.45143229166666665
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    },
+    "segment_reset_2d:44:30000": {
+      "L6_t5": {
+        "C_full_state": {
+          "content_and_format_correct": 144,
+          "content_and_format_weight": 0.06666666666666667,
+          "content_correct": 144,
+          "content_correct_weight": 0.06666666666666667,
+          "denominator": 144,
+          "weight": 0.06666666666666667
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 144,
+              "weight": 0.06666666666666667
+            }
+          }
+        },
+        "count": 144,
+        "format": {
+          "A": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          },
+          "C": {
+            "correct": 144,
+            "correct_weight": 0.06666666666666667
+          }
+        },
+        "weight": 0.06666666666666667
+      },
+      "all": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 1200,
+              "weight": 1.0
+            }
+          }
+        },
+        "count": 1200,
+        "format": {
+          "A": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          },
+          "C": {
+            "correct": 1200,
+            "correct_weight": 1.0
+          }
+        },
+        "weight": 1.0
+      },
+      "final": {
+        "C_full_state": {
+          "content_and_format_correct": 0,
+          "content_and_format_weight": 0.0,
+          "content_correct": 0,
+          "content_correct_weight": 0.0,
+          "denominator": 0,
+          "weight": 0.0
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 336,
+              "weight": 0.5111111111111111
+            }
+          }
+        },
+        "count": 336,
+        "format": {
+          "A": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          },
+          "C": {
+            "correct": 336,
+            "correct_weight": 0.5111111111111111
+          }
+        },
+        "weight": 0.5111111111111111
+      },
+      "nonfinal": {
+        "C_full_state": {
+          "content_and_format_correct": 864,
+          "content_and_format_weight": 0.4888888888888889,
+          "content_correct": 864,
+          "content_correct_weight": 0.4888888888888889,
+          "denominator": 864,
+          "weight": 0.4888888888888889
+        },
+        "cells": {
+          "boundary_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "destination_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          },
+          "joint_ok": {
+            "00": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "01": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "10": {
+              "count": 0,
+              "weight": 0.0
+            },
+            "11": {
+              "count": 864,
+              "weight": 0.4888888888888889
+            }
+          }
+        },
+        "count": 864,
+        "format": {
+          "A": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          },
+          "C": {
+            "correct": 864,
+            "correct_weight": 0.4888888888888889
+          }
+        },
+        "weight": 0.4888888888888889
+      }
+    }
+  }
+}
