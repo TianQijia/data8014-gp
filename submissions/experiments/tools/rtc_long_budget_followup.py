@@ -4,10 +4,12 @@ Uses the repository trainer unchanged. New output roots are mandatory.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from types import SimpleNamespace
 
@@ -17,6 +19,29 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def publish_milestone(source, target):
+    """Publish complete bytes without exposing a partial file or replacing one."""
+    target = Path(target)
+    fd, temporary = tempfile.mkstemp(prefix=f'.{target.name}.', suffix='.tmp', dir=target.parent)
+    try:
+        with os.fdopen(fd, 'wb') as out, Path(source).open('rb') as src:
+            shutil.copyfileobj(src, out)
+            out.flush()
+            os.fsync(out.fileno())
+        try:
+            os.link(temporary, target)
+        except FileExistsError:
+            if sha(temporary) != sha(target):
+                raise ValueError(f'existing milestone differs: {target}')
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
+def retain_first_milestone(source, target):
+    if not target.exists():
+        publish_milestone(source, target)
 
 
 def main():
@@ -45,7 +70,7 @@ def main():
         torch_version=torch.__version__, cuda=torch.version.cuda,
         script_sha256=sha(__file__))
     (a.output/'plan.json').write_text(json.dumps(plan, indent=2), encoding='utf-8')
-    subprocess.run(['git','archive','--format=zip','-o',str((a.output/'source-snapshot.zip').resolve()),'HEAD','src','scripts','configs','pyproject.toml'], cwd=ROOT, check=True)
+    subprocess.run(['git','archive','--format=zip','-o',str((a.output/'source-snapshot.zip').resolve()),'HEAD','src','scripts','configs','pyproject.toml','uv.lock'], cwd=ROOT, check=True)
     (a.output/'source-snapshot.sha256').write_text(sha(a.output/'source-snapshot.zip'),encoding='ascii')
     original_save = train.atomic_checkpoint
     for seed in a.seeds:
@@ -60,7 +85,7 @@ def main():
                 original_save(path, state)
                 if state['step'] in (0, 30000, 60000):
                     target = run / f"step-{state['step']:06d}.pt"
-                    if not target.exists(): shutil.copyfile(path, target)
+                    retain_first_milestone(path, target)
             train.atomic_checkpoint = save_with_milestones
             args = SimpleNamespace(config=str(config_path), data=str(a.data/'train_broad.jsonl'),
                 condition='state', output=str(run), device='cuda', seed=seed, resume=False,

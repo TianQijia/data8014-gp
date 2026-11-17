@@ -12,6 +12,23 @@ sys.path.insert(0,str(ROOT/'src'))
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
+def verify_data(plan, data):
+    for name in ('manifest.json', 'train_broad.jsonl', 'validation_seen.jsonl', 'test_seen.jsonl', 'test_heldout.jsonl'):
+        if sha(data/name) != plan['data'][name]:
+            raise ValueError(f'data binding mismatch: {name}')
+
+def verify_checkpoint(ck, plan, source_sha, seed, encoding, step):
+    try:
+        valid = (ck['source_sha256'] == source_sha and ck['step'] == step
+            and ck['condition'] == 'state' and ck['config']['training']['seed'] == seed
+            and ck['config']['model']['position_encoding'] == encoding
+            and ck['data_sha256'] == plan['data']['train_broad.jsonl']
+            and ck['data_manifest_sha256'] == plan['data']['manifest.json'])
+    except (KeyError, TypeError):
+        valid = False
+    if not valid:
+        raise ValueError('checkpoint binding mismatch')
+
 def main():
     parser=argparse.ArgumentParser(__doc__)
     parser.add_argument('--runs',type=Path,required=True)
@@ -24,6 +41,7 @@ def main():
     from data8014.runtime import provenance
     plan=json.loads((a.runs/'plan.json').read_text())
     if plan['run_type']!='exploratory_training':raise ValueError('not scientific training')
+    verify_data(plan, a.data)
     source=provenance(ROOT)
     if source['source_sha256']!=plan['source']['source_sha256']:raise ValueError('training source changed')
     a.output.mkdir(parents=True,exist_ok=False)
@@ -41,14 +59,12 @@ def main():
         for enc in plan['encodings']:
             for step in eval_plan['milestones']:
                 cp=a.runs/f'{enc}-{seed}'/f'step-{step:06d}.pt'
-                # A saved milestone is immutable; require stable bytes before loading.
+                # The trainer publishes a complete milestone atomically.
                 while not cp.exists():
                     if time.monotonic()>deadline:raise TimeoutError(f'checkpoint not available: {cp}')
                     time.sleep(5)
-                first=cp.stat().st_size;time.sleep(2)
-                if cp.stat().st_size!=first:time.sleep(5)
                 ck=torch.load(cp,map_location='cpu',weights_only=False)
-                if ck['source_sha256']!=source['source_sha256'] or ck['step']!=step or ck['condition']!='state':raise ValueError('binding mismatch')
+                verify_checkpoint(ck, plan, source['source_sha256'], seed, enc, step)
                 for split in splits:
                     output=a.output/f'{enc}-{seed}-{step}-{split}'
                     metrics=evaluate_checkpoint(cp,a.data/(split+'.jsonl'),output,device='cuda',batch_size=64,kv_cache=False,cuda_graph=False)
