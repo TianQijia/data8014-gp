@@ -1,0 +1,173 @@
+{
+  "schema": "rq2-discussion-source-manifest-v1",
+  "scope": "Hashes are of the actual local bytes or specified Git object bytes; they document request provenance, not independent experimental reproduction. Historical recorded hashes may differ due to line endings.",
+  "local_sources": [
+    {
+      "path": "configs/argon-rq2-discussion-20261114.json",
+      "sha256": "2b6e403ec1dd41d19f2cc6b7ecd5ed5fbe6cc5377cb1b7e2f3174eab71e398ac",
+      "bytes": 1178
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/context-v1.md",
+      "sha256": "757e48fa2e9ca15a5c73d71bf4616d677857eabc55cc8ccf714ccf2b101ece28",
+      "bytes": 22778
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/feedback-v1.md",
+      "sha256": "903b732e0deab5a8c64c7367e3969511ac5212902f651ddfdb7ec4ed5b7c7d9f",
+      "bytes": 16739
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261113/context-v2.md",
+      "sha256": "b84c919e1bc65a39149e1f4a799763eb1b55f8170f3e61e84f2bbcf996de4472",
+      "bytes": 12499
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261113/feedback-v3-header.md",
+      "sha256": "c104a2ff28a2fca3936e83ed9ed14567cd026f6af53706b4faa84c9a684de314",
+      "bytes": 3696
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/topic46-discussion-20261112/calls/round-topic46-20261112-b/critique.response.md",
+      "sha256": "65caedb47125ad14ed1b2e34d8199683da5de7b74ca7369be1f758a6d262f30d",
+      "bytes": 8475
+    },
+    {
+      "path": "configs/rq2-diagnostic-protocol-20261113.json",
+      "sha256": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe",
+      "bytes": 14234
+    },
+    {
+      "path": "submissions/experiments/results/local/register-position-ablation-20261113/README.md",
+      "sha256": "49c8d1c267ae07371a2ac373f89bfa8ae17e3c49a48c9a19ec4c62235c6002b9",
+      "bytes": 8037
+    },
+    {
+      "path": "configs/rq2-diagnostic-core-20261114.json",
+      "sha256": "08c596d23bf77a6cf0cf37753963d0462b68cdbb9d6092b27264f9fa38bee7b4",
+      "bytes": 6737
+    },
+    {
+      "path": "docs/project-records/rq2-diagnostic-design-20261114.md",
+      "sha256": "8a6824df8da4aa2f88f337bb5f0a815de33defbbdc20a3631a3dc9d1bbd1d500",
+      "bytes": 2527
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/context-v2.md",
+      "sha256": "b11125504b3cc302921cf9f45e4b13d410cfeec3f3b87535bffb4c77777e6e4b",
+      "bytes": 23233
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/feedback-v2.md",
+      "sha256": "6095cf97099c18038fab3bda38f14e8cd5629e392d3acea30f7619facc7d9276",
+      "bytes": 11509
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/README.md",
+      "sha256": "2b6f056ecb9600f11bfa131d246e01933972a36359c00bf63ebb5c1639eddd67",
+      "bytes": 1506
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/decision-record.md",
+      "sha256": "b5b943200d4c3ce055d854207ffd5d1ed38670b5eeceed93fc960f27e1246872",
+      "bytes": 2159
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/gpt-review-initial.md",
+      "sha256": "411216e6347bad838eb1532bf2446b1c56b626730a489778c5ca0780ca9e4988",
+      "bytes": 4770
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/gpt-review-final.md",
+      "sha256": "24fd6e86fe368f452182b7650d2e41b59d46844e520d787bc3f24061558c3fd0",
+      "bytes": 4960
+    }
+  ],
+  "git_object_sources": [
+    {
+      "path": "submissions/experiments/results/research-cluster/register-six-seed-replication-20261114/README.md",
+      "git_commit": "8739e0e5a0523ad54b50d20069df7cd43b66600f",
+      "sha256": "c2223fa09ae7659d14d000cd6e349ee711f69c4fa99846d16574c5a01b85ac7c",
+      "bytes": 7254
+    },
+    {
+      "path": "submissions/experiments/results/research-cluster/register-six-seed-replication-20261114/accepted-results.json",
+      "git_commit": "8739e0e5a0523ad54b50d20069df7cd43b66600f",
+      "sha256": "37a8923e48a01fc6aaf4438d9f06da9c16cf3cef80a65364b860f471140bc6b4",
+      "bytes": 395273
+    }
+  ],
+  "call_artifacts": [
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/budget-after-call-1.json",
+      "sha256": "6babb855b37f515a2e850487ea649a063f377a9c86e23c9e9d72ef5c13017cac",
+      "bytes": 468
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/budget-final.json",
+      "sha256": "825b63dc65dd707559a07902f643164440e1d23b57fcce21b07358448a76f2da",
+      "bytes": 849
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/critique.request.json",
+      "sha256": "b6075c369d1f45ae6ce4cc173fed8954fd048275b86b85d88b2e9f6f69b79a02",
+      "bytes": 42703
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/critique.response.json",
+      "sha256": "4b5a0597fc1484afbb756b7035e82b03f893d209724c8d8d83cea3d26d66e89d",
+      "bytes": 9354
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/critique.response.md",
+      "sha256": "d10b390afb2f1afc434c6d7db21c55292a0ede0668f19c9ebf6096b1e4799b7a",
+      "bytes": 8479
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/critique.status.json",
+      "sha256": "d13e4df159515858d9c476555d7d206d584c78fccd889b300b434afa024069fb",
+      "bytes": 341
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/propose.request.json",
+      "sha256": "bacf789e4e8757188a69d582bfe3630dc7d5429e554aab8942287318df378470",
+      "bytes": 37274
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/propose.response.json",
+      "sha256": "c25a2c8ba5184bfcf89675476d35a7bc850e7e53ac2868eae3ceda26a7fdd29e",
+      "bytes": 8528
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/propose.response.md",
+      "sha256": "410e58968de2e198d75c6727554b014f7f5d2fcf952d81cd8ef65fad5c9f0f4f",
+      "bytes": 7648
+    },
+    {
+      "path": "submissions/experiments/results/research-loop/rq2-design-20261114/calls/round-rq2-20261114-a/propose.status.json",
+      "sha256": "32f647a937a32b9ce57034107beed813f0c25fe1ec5446dda7addc18202291d9",
+      "bytes": 340
+    }
+  ],
+  "request_bindings": [
+    {
+      "phase": "critique",
+      "request_sha256": "b6075c369d1f45ae6ce4cc173fed8954fd048275b86b85d88b2e9f6f69b79a02",
+      "context_sha256": "757e48fa2e9ca15a5c73d71bf4616d677857eabc55cc8ccf714ccf2b101ece28",
+      "feedback_sha256": "903b732e0deab5a8c64c7367e3969511ac5212902f651ddfdb7ec4ed5b7c7d9f"
+    },
+    {
+      "phase": "propose",
+      "request_sha256": "bacf789e4e8757188a69d582bfe3630dc7d5429e554aab8942287318df378470",
+      "context_sha256": "b11125504b3cc302921cf9f45e4b13d410cfeec3f3b87535bffb4c77777e6e4b",
+      "feedback_sha256": "6095cf97099c18038fab3bda38f14e8cd5629e392d3acea30f7619facc7d9276"
+    }
+  ],
+  "predecessor_byte_identity": {
+    "path": "configs/rq2-diagnostic-protocol-20261113.json",
+    "git_commit": "87a6d967994f6a66a6b5c4728c8b9abbb351aa98",
+    "git_blob_sha256": "4653db22a44bcf813cd08b6619797151fabafe7035ac96e1e5bf281bce4da57c",
+    "working_bytes_sha256": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe",
+    "relationship": "different bytes; working checkout uses platform line endings; Git object is canonical for reconstruction"
+  }
+}

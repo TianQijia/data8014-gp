@@ -1,0 +1,10 @@
+{
+  "charge_status": "provider_response_received",
+  "completed_at": "2026-11-14T04:41:45.055343+00:00",
+  "credential_source": "file",
+  "number": 1,
+  "phase": "critique",
+  "request_sha256": "b6075c369d1f45ae6ce4cc173fed8954fd048275b86b85d88b2e9f6f69b79a02",
+  "reserved_at": "2026-11-14T04:40:54.294410+00:00",
+  "status": "completed"
+}
