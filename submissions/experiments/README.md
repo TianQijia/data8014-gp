@@ -20,6 +20,8 @@
 | Late-C 全范围扩展结果、训练分布与图表 | [结果和分布](results/research-cluster/late-c-extension-20261111/training-distributions/README.md)、[扩展记录](../../docs/project-records/late-c-extension-20261111.md)、[扩展图](../figures/late-c-extension-20261111/export/results.md)、[分布图](../figures/late-c-training-distributions-20261111/README.md) |
 | 权重、原始预测/日志、再生源码及校验 | [大文件与下载](assets/README.md)、[机器可读清单](assets/manifest.json) |
 | 核对本地归档与下载件的 SHA、链接和汇总 | [归档核验工具](tools/README.md) |
+| 寄存器同操作数诊断与指南问题证据 | [诊断结果](results/local/register-matched-ops-20261117/README.md)、[指南问题证据](../../docs/project-records/guideline-evidence-20261117.md) |
+| 预算、同操作数、语义干预与 RTC 后续实验原始工件 | [后续实验 Release 索引](results/local/followup-releases-20261117/README.md) |
 
 ## 实验系列
 

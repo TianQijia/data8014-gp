@@ -1,0 +1,22 @@
+{
+  "README.md": {
+    "bytes": 11223,
+    "sha256": "a37417b497ac7040e825b5569fee70edbc030a4a9e856022fb018f17309e9afc"
+  },
+  "illustrative-register-case.json": {
+    "bytes": 4809,
+    "sha256": "e68a069bc8d0fa470b3cac03229dd3d0fc2bb26d558739661d7b5662653c8a74"
+  },
+  "register-independent-audit.json": {
+    "bytes": 242055,
+    "sha256": "f65412a1a1d13467261bd45f369ff7bf5bf577a7940363d91fe4942c8d49817c"
+  },
+  "rtc-independent-audit.json": {
+    "bytes": 16682,
+    "sha256": "dcd358550c302bed38cb52ae170ff0a5c2963e118b88276bbcbea116232afe9b"
+  },
+  "summary.json": {
+    "bytes": 141850,
+    "sha256": "787ad5908a3428a94cdee10f00ac9a1f865c66cac977c35a3e608f00cbaf7292"
+  }
+}

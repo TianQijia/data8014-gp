@@ -1,0 +1,605 @@
+{
+  "audit_sha256": "1f8114ba9e1521311c678b24df5865b54793165de95bf151ab9120ca5cb766aa",
+  "endpoint_count": 12,
+  "evaluation_summary_sha256": "6a16eef9a6707e35c13dc1c7a8849551202a5dbc9fac7253aebcd9d0f978c901",
+  "initialization_audit": [
+    {
+      "common_tensor_count": 53,
+      "equal_tensors": 53,
+      "parameters": {
+        "learned_absolute": 813312,
+        "segment_reset_2d": 829696
+      },
+      "seed": 102
+    }
+  ],
+  "prediction_rows_checked": 210816,
+  "results": [
+    {
+      "answer": 0.9977213541666666,
+      "count": 12960,
+      "encoding": "learned_absolute",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "validation_seen",
+      "step": 30000,
+      "strata": {
+        "program_length=1": {
+          "answer": 1.0,
+          "count": 864,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 1728,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=3": {
+          "answer": 0.9991319444444444,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9991319444444444,
+          "weight_sum": 0.25
+        },
+        "program_length=4": {
+          "answer": 0.9917534722222222,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9913194444444444,
+          "weight_sum": 0.25
+        }
+      },
+      "trace": 0.9976128472222222,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 0.9918740354938271,
+      "count": 24192,
+      "encoding": "learned_absolute",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "test_seen",
+      "step": 30000,
+      "strata": {
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.013888888888888886
+        },
+        "program_length=3": {
+          "answer": 0.998263888888889,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.998263888888889,
+          "weight_sum": 0.2083333333333333
+        },
+        "program_length=4": {
+          "answer": 0.9900173611111112,
+          "count": 13824,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9895833333333334,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.9915364583333334,
+      "weight_sum": 0.9999999999999999
+    },
+    {
+      "answer": 0.5879991319444444,
+      "count": 15552,
+      "encoding": "learned_absolute",
+      "eos": 0.999927662037037,
+      "format": 0.9993007330246914,
+      "seed": 102,
+      "split": "test_heldout",
+      "step": 30000,
+      "strata": {
+        "C/active_erased": {
+          "answer": 0.5798485347382284,
+          "count": 1547,
+          "eos": 1.0,
+          "format": 0.9973658215344089,
+          "trace": 0.46690813302601253,
+          "weight_sum": 0.10984519675925926
+        },
+        "C/answer_relevant": {
+          "answer": 0.33168100760693353,
+          "count": 6173,
+          "eos": 0.9998129442573886,
+          "format": 0.9992517770295548,
+          "trace": 0.31322484100261877,
+          "weight_sum": 0.38671875
+        },
+        "C/inactive": {
+          "answer": 0.7866704983595565,
+          "count": 7832,
+          "eos": 1.0,
+          "format": 0.9997605191943866,
+          "trace": 0.7643508872763848,
+          "weight_sum": 0.5034360532407407
+        },
+        "program_length=2": {
+          "answer": 0.7777777777777778,
+          "count": 576,
+          "eos": 1.0,
+          "format": 0.9982638888888888,
+          "trace": 0.7777777777777778,
+          "weight_sum": 0.013888888888888888
+        },
+        "program_length=3": {
+          "answer": 0.6322916666666667,
+          "count": 2880,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.6142361111111112,
+          "weight_sum": 0.20833333333333331
+        },
+        "program_length=4": {
+          "answer": 0.5727461557539683,
+          "count": 12096,
+          "eos": 0.9999069940476191,
+          "format": 0.9991319444444444,
+          "trace": 0.5380084325396826,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.5572193287037037,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 0.9967447916666666,
+      "count": 12960,
+      "encoding": "learned_absolute",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "validation_seen",
+      "step": 60000,
+      "strata": {
+        "program_length=1": {
+          "answer": 1.0,
+          "count": 864,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 1728,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=3": {
+          "answer": 0.9997106481481481,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9997106481481481,
+          "weight_sum": 0.25
+        },
+        "program_length=4": {
+          "answer": 0.9872685185185185,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9869791666666666,
+          "weight_sum": 0.25
+        }
+      },
+      "trace": 0.9966724537037036,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 0.9913455664866255,
+      "count": 24192,
+      "encoding": "learned_absolute",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "test_seen",
+      "step": 60000,
+      "strata": {
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.013888888888888886
+        },
+        "program_length=3": {
+          "answer": 0.9986979166666667,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9985532407407408,
+          "weight_sum": 0.2083333333333333
+        },
+        "program_length=4": {
+          "answer": 0.9892216435185186,
+          "count": 13824,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9890769675925927,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.9912028999485597,
+      "weight_sum": 0.9999999999999999
+    },
+    {
+      "answer": 0.6024184992283951,
+      "count": 15552,
+      "encoding": "learned_absolute",
+      "eos": 0.999927662037037,
+      "format": 0.9985894097222222,
+      "seed": 102,
+      "split": "test_heldout",
+      "step": 60000,
+      "strata": {
+        "C/active_erased": {
+          "answer": 0.6150806717155086,
+          "count": 1547,
+          "eos": 1.0,
+          "format": 0.9950609153770168,
+          "trace": 0.509713533091867,
+          "weight_sum": 0.10984519675925926
+        },
+        "C/answer_relevant": {
+          "answer": 0.35811821922933035,
+          "count": 6173,
+          "eos": 0.9998129442573886,
+          "format": 0.9982229704451926,
+          "trace": 0.33710562414266115,
+          "weight_sum": 0.38671875
+        },
+        "C/inactive": {
+          "answer": 0.7873170965347127,
+          "count": 7832,
+          "eos": 1.0,
+          "format": 0.9996407787915798,
+          "trace": 0.7666977991713965,
+          "weight_sum": 0.5034360532407407
+        },
+        "program_length=2": {
+          "answer": 0.701388888888889,
+          "count": 576,
+          "eos": 1.0,
+          "format": 0.9965277777777778,
+          "trace": 0.701388888888889,
+          "weight_sum": 0.013888888888888888
+        },
+        "program_length=3": {
+          "answer": 0.6447916666666667,
+          "count": 2880,
+          "eos": 1.0,
+          "format": 0.9993055555555556,
+          "trace": 0.623263888888889,
+          "weight_sum": 0.20833333333333331
+        },
+        "program_length=4": {
+          "answer": 0.5893012152777778,
+          "count": 12096,
+          "eos": 0.9999069940476191,
+          "format": 0.9984343998015873,
+          "trace": 0.5563926091269842,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.5723379629629629,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 0.9999638310185185,
+      "count": 12960,
+      "encoding": "segment_reset_2d",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "validation_seen",
+      "step": 30000,
+      "strata": {
+        "program_length=1": {
+          "answer": 1.0,
+          "count": 864,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 1728,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=3": {
+          "answer": 1.0,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=4": {
+          "answer": 0.9998553240740741,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9998553240740741,
+          "weight_sum": 0.25
+        }
+      },
+      "trace": 0.9999638310185185,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 0.9997749485596708,
+      "count": 24192,
+      "encoding": "segment_reset_2d",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "test_seen",
+      "step": 30000,
+      "strata": {
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.013888888888888886
+        },
+        "program_length=3": {
+          "answer": 1.0,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.2083333333333333
+        },
+        "program_length=4": {
+          "answer": 0.9997106481481481,
+          "count": 13824,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9997106481481481,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.9997749485596708,
+      "weight_sum": 0.9999999999999999
+    },
+    {
+      "answer": 0.9984929591049382,
+      "count": 15552,
+      "encoding": "segment_reset_2d",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "test_heldout",
+      "step": 30000,
+      "strata": {
+        "C/active_erased": {
+          "answer": 0.9986829107672044,
+          "count": 1547,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9986829107672044,
+          "weight_sum": 0.10984519675925926
+        },
+        "C/answer_relevant": {
+          "answer": 0.9982541464022945,
+          "count": 6173,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9982541464022945,
+          "weight_sum": 0.38671875
+        },
+        "C/inactive": {
+          "answer": 0.9986349594080035,
+          "count": 7832,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9986349594080035,
+          "weight_sum": 0.5034360532407407
+        },
+        "program_length=2": {
+          "answer": 0.9982638888888888,
+          "count": 576,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9982638888888888,
+          "weight_sum": 0.013888888888888888
+        },
+        "program_length=3": {
+          "answer": 0.9986111111111112,
+          "count": 2880,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9986111111111112,
+          "weight_sum": 0.20833333333333331
+        },
+        "program_length=4": {
+          "answer": 0.9984654017857143,
+          "count": 12096,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9984654017857143,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.9984929591049382,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 1.0,
+      "count": 12960,
+      "encoding": "segment_reset_2d",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "validation_seen",
+      "step": 60000,
+      "strata": {
+        "program_length=1": {
+          "answer": 1.0,
+          "count": 864,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 1728,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=3": {
+          "answer": 1.0,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        },
+        "program_length=4": {
+          "answer": 1.0,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.25
+        }
+      },
+      "trace": 1.0,
+      "weight_sum": 1.0
+    },
+    {
+      "answer": 0.9999698591820988,
+      "count": 24192,
+      "encoding": "segment_reset_2d",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "test_seen",
+      "step": 60000,
+      "strata": {
+        "program_length=2": {
+          "answer": 1.0,
+          "count": 3456,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.013888888888888886
+        },
+        "program_length=3": {
+          "answer": 0.9998553240740741,
+          "count": 6912,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9998553240740741,
+          "weight_sum": 0.2083333333333333
+        },
+        "program_length=4": {
+          "answer": 1.0,
+          "count": 13824,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 1.0,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.9999698591820988,
+      "weight_sum": 0.9999999999999999
+    },
+    {
+      "answer": 0.998046875,
+      "count": 15552,
+      "encoding": "segment_reset_2d",
+      "eos": 1.0,
+      "format": 1.0,
+      "seed": 102,
+      "split": "test_heldout",
+      "step": 60000,
+      "strata": {
+        "C/active_erased": {
+          "answer": 0.9993414553836022,
+          "count": 1547,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9993414553836022,
+          "weight_sum": 0.10984519675925926
+        },
+        "C/answer_relevant": {
+          "answer": 0.9977241551315624,
+          "count": 6173,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9977241551315624,
+          "weight_sum": 0.38671875
+        },
+        "C/inactive": {
+          "answer": 0.9980123093134085,
+          "count": 7832,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9980123093134085,
+          "weight_sum": 0.5034360532407407
+        },
+        "program_length=2": {
+          "answer": 0.9982638888888888,
+          "count": 576,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9982638888888888,
+          "weight_sum": 0.013888888888888888
+        },
+        "program_length=3": {
+          "answer": 0.9989583333333333,
+          "count": 2880,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9989583333333333,
+          "weight_sum": 0.20833333333333331
+        },
+        "program_length=4": {
+          "answer": 0.9977988591269842,
+          "count": 12096,
+          "eos": 1.0,
+          "format": 1.0,
+          "trace": 0.9977988591269842,
+          "weight_sum": 0.7777777777777777
+        }
+      },
+      "trace": 0.998046875,
+      "weight_sum": 1.0
+    }
+  ],
+  "scope": "Independent source-row, symbol interpreter, raw-token parser, state transition and weighted metric checks. No independent training/model inference.",
+  "status": "passed"
+}

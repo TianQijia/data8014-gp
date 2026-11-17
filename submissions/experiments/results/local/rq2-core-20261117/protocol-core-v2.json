@@ -1,0 +1,95 @@
+{
+  "schema": "rq2-diagnostic-core-v2",
+  "status": "design_reviewed_not_executed",
+  "scope": "Design only; no training or experimental inference authorized. No runner, private case/batch manifests, or technical checks exist yet.",
+  "predecessor": {
+    "path": "configs/rq2-diagnostic-protocol-20261113.json",
+    "sha256_working_bytes": "15ea4d5e4bd7ca6f8386a095fe2353b8688f3b56ac23b6ad66392b3f98bdfefe",
+    "relationship": "Retain v1 unchanged; inherit its identities, eligible panel, score-independent selection, weighting, clustering and per-seed reporting except where explicitly changed below.",
+    "git_commit": "87a6d967994f6a66a6b5c4728c8b9abbb351aa98",
+    "git_blob_sha256": "4653db22a44bcf813cd08b6619797151fabafe7035ac96e1e5bf281bce4da57c",
+    "byte_policy": "Verify canonical Git object bytes against pinned commit/hash; working checkout line endings can differ and are not grounds to weaken source guard."
+  },
+  "cohort": {
+    "condition": "State",
+    "arms": [
+      "narrow",
+      "0 (new Broad theta0)"
+    ],
+    "seeds_per_arm": [
+      102,
+      103,
+      104
+    ],
+    "count": 6,
+    "pool_arms_as_six_exchangeable_seeds": false
+  },
+  "panel": {
+    "anchor_count_planned": 1331,
+    "selection": "Apply v1 deterministic output-independent stratified ranking and selection rules to its pinned fresh panel; freeze and hash private case and batch manifests before execution. Selection rules audited, private manifests not yet generated. No claim of statistical unbiasedness.",
+    "weights_and_clusters": "Inherit v1; preserve nonempty C strata and original masses, missing active stratum remains absent."
+  },
+  "conditions": {
+    "A": "input oracle predecessor, program current operation O",
+    "C": "original input and program with complete gold history through t-1; generate only current O segment",
+    "B": "not run; a length/step separation requires a distinct future preregistered design"
+  },
+  "generation": {
+    "scored_segments_max": 15972,
+    "max_generated_token_opportunities": 207672,
+    "interpretation": "n+1 maximum decisions per segment; neither FLOPs nor benchmark; actual early stops reduce count. Excludes technical checks and padding.",
+    "decode": "greedy, full prefix recomputed, no KV cache or inference graph",
+    "scores": [
+      "character content",
+      "boundary position and type",
+      "joint"
+    ],
+    "malformed": "Keep early EOS/boundary, invalid or malformed output in denominators; no substring rescue.",
+    "batch": "Inherit v1 deterministic group and padding rules specified by batch_rule; batch64 padding is a conservative engineering convention, not required for scientific identification and not a cross-shape parity guarantee.",
+    "batch_rule": {
+      "group_keys": {
+        "A": [
+          "arm",
+          "seed",
+          "A",
+          "n"
+        ],
+        "C": [
+          "arm",
+          "seed",
+          "C",
+          "n",
+          "L",
+          "t"
+        ]
+      },
+      "ordering": "Sort each group by stable case ID; do not merge groups merely because token lengths match.",
+      "final_batch": "Repeat valid prefixes from that final batch cyclically until batch size 64. Each duplicate records duplicate_of, is_scored=false, weight=0, and is excluded before aggregation.",
+      "records": "Record group keys, batch membership, shape and padding; keep scored and padded counts separate."
+    }
+  },
+  "technical_gate": {
+    "before_main": true,
+    "source_guard": "Verify v1 pinned source/checkpoints/data/config identities; fail closed. Generate and hash private manifests before execution.",
+    "tests": "CPU oracle and scorer behavior tests, including early EOS, wrong boundary and malformed output.",
+    "same_prefix_stability": "Before main, select at most 12 cases: for n in {8,12,16} and current-operation strata {R,T,C_active,C_inactive}, choose the lexicographically smallest stable case ID in each populated cell, independent of model outputs; C activity is defined by oracle execution. Mark empty strata NA; do not fill them. Generate and hash this exact private subset manifest before execution; it does not yet exist. For every checkpoint and applicable A/C prompt, generate twice with the same fixed batch64 shape, row positions, complete batch members, PAD and stopping strategy, recomputing complete prefixes at each token without KV cache or inference graph. Compare raw token IDs and boundaries exactly and save case IDs, grouping, shape, padding and both outputs. Any mismatch stops before main for diagnosis; do not adapt the gate after seeing outcomes. Passing covers only selected prefixes and shapes and does not guarantee others.",
+    "runtime_record": "Record actual checkpoint/model dtype, TF32/matmul flags, device/runtime, backend, grouping, batch shapes and padding."
+  },
+  "historical_natural": {
+    "use": "Offline description of archived first errors, transition consistency and natural N_t risk sets, with full denominators, separate from A/C.",
+    "restrictions": "No new natural N forward or full rollout; no cross-period per-example causal or oracle-rescue claim; no synthetic natural N_t from short-loop reevaluation. Historical replay gate is not prerequisite for internally consistent A/C because no historical token pairing is claimed."
+  },
+  "interpretation": {
+    "matrix": "Report each A/C success/failure cell per seed separately for content and joint; A0/C0 establishes failure in both forms, not pure operand deficit. A1/C0 supports context/form sensitivity at the measured operand and operation, not uniquely addressing. A0/C1 is context facilitation/form sensitivity. A1/C1 indicates success under both tested forms, not universal competence.",
+    "propagation": "Archived valid predicted predecessor and consistent transitions after earlier errors can be compatible with propagation, without proving cause; local, contextual and propagation-compatible behaviors need not be mutually exclusive.",
+    "limitations": "A and C also differ in prompt role, positional coordinates and boundary; cannot uniquely identify internal mechanisms or completely separate causation."
+  },
+  "delivery": "Report separate three-seed arm results, per-seed four-cell tables and stratified accuracy or paired-difference plots with denominators, weights and limitations.",
+  "reviews": {
+    "status": "local_scientific_review_go",
+    "argon_successful_turns": 2,
+    "final_review_path": "submissions/experiments/results/research-loop/rq2-design-20261114/gpt-review-final.md",
+    "final_review_sha256": "24fd6e86fe368f452182b7650d2e41b59d46844e520d787bc3f24061558c3fd0",
+    "execution_authorization": "Consultation and scientific review do not authorize execution."
+  }
+}

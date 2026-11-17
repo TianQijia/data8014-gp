@@ -1,0 +1,364 @@
+{
+  "assets": [
+    {
+      "bytes": 1284084,
+      "name": "semantic.zip",
+      "sha256": "9630a3708645f694ce0c11e72a1ec99e99db642453e73e9361027d9ac10e1341"
+    }
+  ],
+  "files": [
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 25180,
+      "original_sha256": "1096f20f4f73ff86594a2990b59d002975e877b28ebe16c6d7c9e3d096c0df0e",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/algorithm.py",
+      "published_bytes": 25180,
+      "published_sha256": "1096f20f4f73ff86594a2990b59d002975e877b28ebe16c6d7c9e3d096c0df0e",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 1239250,
+      "original_sha256": "e3faa7cb09697e3b1e9c0a319e984765e972db15477661475dd80eed7a1728dc",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/analysis.json",
+      "published_bytes": 1239250,
+      "published_sha256": "e3faa7cb09697e3b1e9c0a319e984765e972db15477661475dd80eed7a1728dc",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 1422697,
+      "original_sha256": "55c3d2e7031c77c110d4836d5e7f0302fd508a687a93c7d3281687f5889fd674",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/cases.json",
+      "published_bytes": 1422697,
+      "published_sha256": "55c3d2e7031c77c110d4836d5e7f0302fd508a687a93c7d3281687f5889fd674",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 4809,
+      "original_sha256": "e68a069bc8d0fa470b3cac03229dd3d0fc2bb26d558739661d7b5662653c8a74",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/illustrative-case.json",
+      "published_bytes": 4809,
+      "published_sha256": "e68a069bc8d0fa470b3cac03229dd3d0fc2bb26d558739661d7b5662653c8a74",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 242055,
+      "original_sha256": "f65412a1a1d13467261bd45f369ff7bf5bf577a7940363d91fe4942c8d49817c",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/independent-audit.json",
+      "published_bytes": 242055,
+      "published_sha256": "f65412a1a1d13467261bd45f369ff7bf5bf577a7940363d91fe4942c8d49817c",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 227952,
+      "original_sha256": "713b56be674cb53fd82228f58feff3fc289f77c09e27c981baf2c64bd61ee499",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/batches.json",
+      "published_bytes": 227952,
+      "published_sha256": "713b56be674cb53fd82228f58feff3fc289f77c09e27c981baf2c64bd61ee499",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65642,
+      "original_sha256": "c18da4b55f86c20ec639c0344a5db93fdcd74ef87bac59806071540d65544088",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed42-step12000-coverage.json",
+      "published_bytes": 65642,
+      "published_sha256": "c18da4b55f86c20ec639c0344a5db93fdcd74ef87bac59806071540d65544088",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379191,
+      "original_sha256": "62e79839172824edbd63994a403b37544735153ab2127cee686976459bc74652",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed42-step12000.jsonl",
+      "published_bytes": 379191,
+      "published_sha256": "62e79839172824edbd63994a403b37544735153ab2127cee686976459bc74652",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65570,
+      "original_sha256": "23e0deb8a98bcd3b6c3b8eeb12cc0aa89b119200bd26ef2935d99e8ebbbd8273",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed42-step30000-coverage.json",
+      "published_bytes": 65570,
+      "published_sha256": "23e0deb8a98bcd3b6c3b8eeb12cc0aa89b119200bd26ef2935d99e8ebbbd8273",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379153,
+      "original_sha256": "a7494b7aa54e5cdb34153e165747f1598680aebc9c8150ce7cd1efd3fece27a0",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed42-step30000.jsonl",
+      "published_bytes": 379153,
+      "published_sha256": "a7494b7aa54e5cdb34153e165747f1598680aebc9c8150ce7cd1efd3fece27a0",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65611,
+      "original_sha256": "ec1f5478293f1ee5e9ed0da0a5e1ae29231b44a0bd459ace5976f5f7ea1e0c7c",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed43-step12000-coverage.json",
+      "published_bytes": 65611,
+      "published_sha256": "ec1f5478293f1ee5e9ed0da0a5e1ae29231b44a0bd459ace5976f5f7ea1e0c7c",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379595,
+      "original_sha256": "a024e9d28c7c32eec284e20868e5ea94b2ef909e35218f004493bf1bb9b5b429",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed43-step12000.jsonl",
+      "published_bytes": 379595,
+      "published_sha256": "a024e9d28c7c32eec284e20868e5ea94b2ef909e35218f004493bf1bb9b5b429",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65541,
+      "original_sha256": "0e1c65f81a3adcf2670c537123ce143edb4be598fda6676cca0563a89136b65a",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed43-step30000-coverage.json",
+      "published_bytes": 65541,
+      "published_sha256": "0e1c65f81a3adcf2670c537123ce143edb4be598fda6676cca0563a89136b65a",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379589,
+      "original_sha256": "8bfec373a7974210759eb275f44f90bdcd91b2402140b547acf2a6165b506f59",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed43-step30000.jsonl",
+      "published_bytes": 379589,
+      "published_sha256": "8bfec373a7974210759eb275f44f90bdcd91b2402140b547acf2a6165b506f59",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65527,
+      "original_sha256": "118edc019fa8c63b8428f5804e35512accf9ad872ec8598356714c3c767641e5",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed44-step12000-coverage.json",
+      "published_bytes": 65527,
+      "published_sha256": "118edc019fa8c63b8428f5804e35512accf9ad872ec8598356714c3c767641e5",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379691,
+      "original_sha256": "19f007bbbb03db752a4f5c16dc9dab4c10f6ad0b013c06cf015196a35e6169cd",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed44-step12000.jsonl",
+      "published_bytes": 379691,
+      "published_sha256": "19f007bbbb03db752a4f5c16dc9dab4c10f6ad0b013c06cf015196a35e6169cd",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65526,
+      "original_sha256": "41b7a80864e31a450961cd1f2904f1310a7124c2214d60b23fb10d9ccb324d3f",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed44-step30000-coverage.json",
+      "published_bytes": 65526,
+      "published_sha256": "41b7a80864e31a450961cd1f2904f1310a7124c2214d60b23fb10d9ccb324d3f",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379799,
+      "original_sha256": "c2fff668efac810ce07e38d6144c1292f8cdbfb5cf648b97483d75d827c07dbd",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/learned_absolute-seed44-step30000.jsonl",
+      "published_bytes": 379799,
+      "published_sha256": "c2fff668efac810ce07e38d6144c1292f8cdbfb5cf648b97483d75d827c07dbd",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 15991160,
+      "original_sha256": "a7f8536858e66c79b97a4813f679293e8436d5c513651f0231b38ce09131b102",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/scores.jsonl",
+      "published_bytes": 15991160,
+      "published_sha256": "a7f8536858e66c79b97a4813f679293e8436d5c513651f0231b38ce09131b102",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65538,
+      "original_sha256": "0617a757335073918105a52da38bfe4f73dfccd2043463edb6034ccb89f6b7d4",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed42-step12000-coverage.json",
+      "published_bytes": 65538,
+      "published_sha256": "0617a757335073918105a52da38bfe4f73dfccd2043463edb6034ccb89f6b7d4",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379985,
+      "original_sha256": "e859f8556c50d29b9da704ac9fb418ed9d05d9f75806826def7fbd86b65191f9",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed42-step12000.jsonl",
+      "published_bytes": 379985,
+      "published_sha256": "e859f8556c50d29b9da704ac9fb418ed9d05d9f75806826def7fbd86b65191f9",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65528,
+      "original_sha256": "2f1e911464b4d3c1e0a1f49bbcca2e3ba9a241cb3320ddfaa5594b69590e6d5a",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed42-step30000-coverage.json",
+      "published_bytes": 65528,
+      "published_sha256": "2f1e911464b4d3c1e0a1f49bbcca2e3ba9a241cb3320ddfaa5594b69590e6d5a",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379989,
+      "original_sha256": "2b12bc703039b191a2aa1dc1812cd03388f00fd614fbb1511972e36ec306c3e3",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed42-step30000.jsonl",
+      "published_bytes": 379989,
+      "published_sha256": "2b12bc703039b191a2aa1dc1812cd03388f00fd614fbb1511972e36ec306c3e3",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65532,
+      "original_sha256": "9f9d086626f78a71022416f94a651423ab90e71f6fc4355ee5ca13a4ef1d8bef",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed43-step12000-coverage.json",
+      "published_bytes": 65532,
+      "published_sha256": "9f9d086626f78a71022416f94a651423ab90e71f6fc4355ee5ca13a4ef1d8bef",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379343,
+      "original_sha256": "aafc218c08cdf51501dd61a1693ccd8d4645868822c32f54deb162e888272673",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed43-step12000.jsonl",
+      "published_bytes": 379343,
+      "published_sha256": "aafc218c08cdf51501dd61a1693ccd8d4645868822c32f54deb162e888272673",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65525,
+      "original_sha256": "605320cf43f81634a920a1491bd34ef53fff18cd071627d7372c83e4d9b26bc4",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed43-step30000-coverage.json",
+      "published_bytes": 65525,
+      "published_sha256": "605320cf43f81634a920a1491bd34ef53fff18cd071627d7372c83e4d9b26bc4",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379431,
+      "original_sha256": "addf6a00a017e71308a7294281c51064d121c57255ed17d3521ed61e7a6a4ef2",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed43-step30000.jsonl",
+      "published_bytes": 379431,
+      "published_sha256": "addf6a00a017e71308a7294281c51064d121c57255ed17d3521ed61e7a6a4ef2",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65579,
+      "original_sha256": "2a825d88b7aeb360d2e4a6fc0a91bcfcd467db365f2d214b03b56aa06bc88e12",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed44-step12000-coverage.json",
+      "published_bytes": 65579,
+      "published_sha256": "2a825d88b7aeb360d2e4a6fc0a91bcfcd467db365f2d214b03b56aa06bc88e12",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379989,
+      "original_sha256": "cf768123ae0d6492b2a21d6b3bb9a23ff01428ea3edd974fc0a65b225209252b",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed44-step12000.jsonl",
+      "published_bytes": 379989,
+      "published_sha256": "cf768123ae0d6492b2a21d6b3bb9a23ff01428ea3edd974fc0a65b225209252b",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 65525,
+      "original_sha256": "605320cf43f81634a920a1491bd34ef53fff18cd071627d7372c83e4d9b26bc4",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed44-step30000-coverage.json",
+      "published_bytes": 65525,
+      "published_sha256": "605320cf43f81634a920a1491bd34ef53fff18cd071627d7372c83e4d9b26bc4",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 379989,
+      "original_sha256": "ca70f7b4b799350ebdb7f9559c8174a501105768cc268848ae2c9b315c122407",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/segment_reset_2d-seed44-step30000.jsonl",
+      "published_bytes": 379989,
+      "published_sha256": "ca70f7b4b799350ebdb7f9559c8174a501105768cc268848ae2c9b315c122407",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 1112,
+      "original_sha256": "6292b65956f62bd086c806f05f47a8da0e2578752d3fe5959915a5166d8b4353",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/start.json",
+      "published_bytes": 1112,
+      "published_sha256": "0a688f314b955a029cb8fd2ab65fd6c1ffdf8be4b5f39ba76bcfa3a21f430376",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 9595,
+      "original_sha256": "9f6e8f7a6a1410b32c6c2729731f9c8c5ecd2c76632b337772b5e527747291dd",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/inference/summary.json",
+      "published_bytes": 9595,
+      "published_sha256": "203b3bf0b146012a0c5a7a056cae29096286164c3b23624d79bd9e5aebfba31f",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 9850,
+      "original_sha256": "c4a80dc3e0a7beae0b7bd2ddb7e04462e84a93511f138cec034f011c7b78025a",
+      "path": "runs/semantic-followup-20261117/register-causal-v1/protocol.json",
+      "published_bytes": 9850,
+      "published_sha256": "b30e643e4ba7898c786fa474612a9ac880c9ab95d0f4d2a5948835528f96f84b",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 3382,
+      "original_sha256": "ca889ae70dcca0cc5aabaf186d09b271de9ea2484ce4d4998120ccecd796caa2",
+      "path": "runs/semantic-followup-20261117/register-causal-prepare-v1.log",
+      "published_bytes": 3382,
+      "published_sha256": "ca889ae70dcca0cc5aabaf186d09b271de9ea2484ce4d4998120ccecd796caa2",
+      "transformations": []
+    },
+    {
+      "asset": "semantic.zip",
+      "original_bytes": 2108,
+      "original_sha256": "d22aa18bd1f5e08ca266e495d8cfc9df58441801a6977e104b85b09a41f571bd",
+      "path": "runs/semantic-followup-20261117/register-causal-run-v1.log",
+      "published_bytes": 2108,
+      "published_sha256": "d22aa18bd1f5e08ca266e495d8cfc9df58441801a6977e104b85b09a41f571bd",
+      "transformations": []
+    }
+  ],
+  "format_version": 1,
+  "notes": [
+    "Register dataset and prior models are available in Releases register-programs-20261113-v1 and register-position-ablation-20261113-v1.",
+    "Inference on existing checkpoints; reuse checkpoints from budget release. No new training seed.",
+    "File hashes verify bytes, not full experiment reproduction. Local root mappings are private; ZIP member paths are repository-relative logical paths.",
+    "Transient lock files and Python caches are excluded. Original and published hashes are separately recorded for every member."
+  ],
+  "packager_sha256": "38c621cf2e0cf03f5a36db57a4a9e5dd9e81c60a4ff3b05ebbc47972d073db91",
+  "source_provenance": {
+    "base_revision": "db205ac6cd877dba5a380e74f6ec7edee0f22358",
+    "note": "Exact executed algorithm snapshot is included in raw run; independently identified by member hash.",
+    "prior_releases": [
+      {
+        "manifest_sha256": "e7b9ec6d0eecf946050ce3771cac607b24ca6c1f824934fb947783a86bc7f329",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-programs-20261113-v1"
+      },
+      {
+        "manifest_sha256": "b340792b09db23df8d728a4ac56ea7c17f68a5514acdf59c8d87db173bd2159f",
+        "url": "https://github.com/TianQijia/data8014-gp/releases/tag/register-position-ablation-20261113-v1"
+      }
+    ]
+  },
+  "tag": "register-semantic-followup-20261117-v1"
+}

@@ -1,0 +1,146 @@
+{
+  "analysis": {
+    "limitations": "Exploratory previously inspected panel; A vs C vary context and position, and nonfinal C serializes a full register state; no unique mechanism, no historic natural-rescue pairing.",
+    "paired": "A/C four-cell tables with counts and source-mass weights per seed and checkpoint",
+    "strata": [
+      "length",
+      "step",
+      "operation",
+      "destination",
+      "final/nonfinal",
+      "L,t,operation,destination"
+    ]
+  },
+  "budget_plan_sha256": "652d92e20def3f6a6625246485e892222fd94dd245d9744aaf6b36155cc29288",
+  "checkpoints": [
+    {
+      "encoding": "learned_absolute",
+      "seed": 42,
+      "sha256": "532335fec87d8d2a502947360f4c04a5f62765f87231dfde0e0731aa4e22fa44",
+      "step": 12000
+    },
+    {
+      "encoding": "learned_absolute",
+      "seed": 42,
+      "sha256": "d872e58f70e4d391ef3c8c33c42ef721de5a078ffa1f2e3489f31ae5e25de6ba",
+      "step": 30000
+    },
+    {
+      "encoding": "learned_absolute",
+      "seed": 43,
+      "sha256": "0db5ce05cc661120428ca6b4f22276299d7d7b0f02af556de0df7d5168e7fd73",
+      "step": 12000
+    },
+    {
+      "encoding": "learned_absolute",
+      "seed": 43,
+      "sha256": "18ac0226a42e286ec6f2a15eac2b8ff5ffa9a0c4e46cf6eb0155adf40ac3983e",
+      "step": 30000
+    },
+    {
+      "encoding": "learned_absolute",
+      "seed": 44,
+      "sha256": "3b72a445c7e03f07a4e10bf4ffea96b7fe61eccc02d86970d2c489dd7ce7e614",
+      "step": 12000
+    },
+    {
+      "encoding": "learned_absolute",
+      "seed": 44,
+      "sha256": "de7fc1076c1598630fff9f5205afd05c75242e9425083ac7ed579de076f3f673",
+      "step": 30000
+    },
+    {
+      "encoding": "segment_reset_2d",
+      "seed": 42,
+      "sha256": "1dbee4a20c6a7a2d83bfa179bfef29ee8a39e2e118a3409cef20b1e4adf496d1",
+      "step": 12000
+    },
+    {
+      "encoding": "segment_reset_2d",
+      "seed": 42,
+      "sha256": "69b1b8c4f6ace2c56c11b6ea142d6205de635a1455a346e0a2351b5547c13101",
+      "step": 30000
+    },
+    {
+      "encoding": "segment_reset_2d",
+      "seed": 43,
+      "sha256": "fa36994cbcb38e761f70ed6d9a88eb4d64115e142c67e0150c32f13a2328f8ff",
+      "step": 12000
+    },
+    {
+      "encoding": "segment_reset_2d",
+      "seed": 43,
+      "sha256": "0237e060dbe30346d4a0c5dd6b8e5810f4f1af8ffee6a3fc6dadd95defa28ca5",
+      "step": 30000
+    },
+    {
+      "encoding": "segment_reset_2d",
+      "seed": 44,
+      "sha256": "5e5c83aaad55cbdfc5ed191452abf2b5c8619d5fee2ef6aa9caa2befda580e5f",
+      "step": 12000
+    },
+    {
+      "encoding": "segment_reset_2d",
+      "seed": 44,
+      "sha256": "c8792d11f9158a935c1d28c5cc2c97114dd95c2b18e25c5ca5f7778bbfa56e6e",
+      "step": 30000
+    }
+  ],
+  "cohort": "Six State training runs (two encodings, three seeds) at 12000 and 30000 updates; twelve evaluations, not twelve independent models.",
+  "conditions": {
+    "A": "oracle prestate, single current operation, query dst; generate value EOS",
+    "C": "original prompt plus complete gold history through t-1; generate current 3 values | if nonfinal, value EOS if final"
+  },
+  "decode": {
+    "batch_size": 32,
+    "group": [
+      "condition",
+      "L",
+      "t"
+    ],
+    "method": "greedy full prefix FP32 no KV/no graph",
+    "padding": "repeat final group batch cyclically; unscored, zero analysis weight",
+    "stopping": "first | or EOS; inactive rows PAD; maximum A/final C 2 tokens, nonfinal C 4"
+  },
+  "execution_request": "User requested project experiments; approved by root and scientific reviewer 2026-11-17.",
+  "gate": {
+    "execution": "entire main batches containing selected cases for A and C, twice, all 12 checkpoints, same members and row positions",
+    "failure": "any token mismatch in scored or padding rows stops before main; no automatic retry",
+    "max_selected_cases": 18,
+    "selection": "smallest case_id in each populated (L,operation,final/nonfinal) cell"
+  },
+  "manifest_sha256": "edee8916923a0f594b1fe2dfa4f94c34132490200ffdfe14939267c95aad7d49",
+  "panel": {
+    "case_id": "SHA-256 compact ASCII JSON [register-rq2-core-20261117-v1,L,t,op,dst,row_id]; rank ascending digest then row_id",
+    "lengths": [
+      2,
+      4,
+      6
+    ],
+    "quota": 16,
+    "source": "all 6144 test_heldout rows",
+    "steps": "2..L inclusive",
+    "stratum": [
+      "L",
+      "t",
+      "op",
+      "dst"
+    ],
+    "weight": "each original row-step 1/(6144*(L-1)); stratum mass / selected count; normalize once"
+  },
+  "receipt_sha256": {
+    "12000": "50e60780eda7a936c58fb6b5a3a757d8ad949c9fee892aa0ddcd5f78d95b8b2e",
+    "30000": "14e27bc739131450cdb9a656807ecfa976ce752ad9170009cbfabc4f0ebf223e"
+  },
+  "schema": "register-rq2-matched-ops-v1",
+  "score": {
+    "boundary": "first | or EOS at expected position and type",
+    "destination": "A/final C token zero valid numeric and equal destination; nonfinal C tokens 0..dst inclusive valid numeric and token dst equals expected; no search or shifting",
+    "format": "exactly 3 numeric then | for nonfinal C; exactly 1 numeric then EOS for A/final C",
+    "joint": "destination AND format",
+    "secondary": "nonfinal C full-state content exact and full-state content AND segment format"
+  },
+  "source_sha256": "7c8af9e40d898d9fa12ebcc7776a065587276b6af6eb37b555661182146ac48a",
+  "status": "pre-execution",
+  "test_heldout_sha256": "7750eef25dd757f9d6e354a3bbfa55db31989b439caffa1936921766b3e67fc8"
+}
