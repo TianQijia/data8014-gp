@@ -1,0 +1,1700 @@
+{
+  "schema": "f0-ten-seed-replication-v1",
+  "created_at": "2026-11-25T14:23:02.284041+00:00",
+  "phase": "seen",
+  "seeds": [
+    109972,
+    138782,
+    290379,
+    356837,
+    430356,
+    515983,
+    574653,
+    646456,
+    687998,
+    985617
+  ],
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "actual_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "historical_manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "input_sha256": {
+    "manifest": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "audit": "3117c13e66f4179aafb73ee0c95cb262dff73f980320b3b0b89bec6dac51bc97",
+    "protocol": "845089bdcde711ea066ae3f8ba50db9a2b229d1f6d2d0d3eb9fb2f5859b3914f",
+    "config": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+    "runs": "9cdf9343f0fe47ac41ab814bacca88468975b0963f3870ef3dcc07d2c61851b6"
+  },
+  "tool_sha256": "de81d78534e4ef3b184bb635e556695a625bad2a1df405ac07c3d72d74861596",
+  "artifacts_complete": true,
+  "checkpoints_distinct": true,
+  "paired_runtime_matches": true,
+  "runtime": {
+    "109972_direct": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "109972_state": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "109972_filler": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "138782_direct": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "138782_state": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "138782_filler": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "290379_direct": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "290379_state": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "290379_filler": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "356837_direct": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "356837_state": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "356837_filler": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "430356_direct": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "430356_state": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "430356_filler": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "515983_direct": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "515983_state": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "515983_filler": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "574653_direct": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "574653_state": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "574653_filler": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "646456_direct": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "646456_state": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "646456_filler": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "687998_direct": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "687998_state": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "687998_filler": {
+      "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "985617_direct": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "985617_state": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    },
+    "985617_filler": {
+      "python": "3.12.4 (main, Jul 25 2024, 22:42:01) [Clang 18.1.8 ]",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "numpy": "2.2.6"
+    }
+  },
+  "environment_verification": "driver_and_host_review_required",
+  "metric_gate_pass": true,
+  "seen_qualification": [
+    {
+      "seed": 109972,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "5bd131b76364f6e6a8df52608c556cbf847694edb32daaa9b79eba5af02b0806",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9923683449074073,
+      "validation_broad_em": 0.9804790839947091,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9923683449074073,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9881365740740741,
+          "4": 0.9813368055555555
+        },
+        "broad_overall": 0.9804790839947091,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9991319444444444,
+          "3": 0.9829695767195766,
+          "4": 0.9398148148148148
+        }
+      }
+    },
+    {
+      "seed": 109972,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "e2bf80c17bd469a2b27c6044a19096e91ea699d8d08d32dfca0e6fbd0da6e0f1",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9996744791666666,
+      "validation_broad_em": 0.9979033472957084,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9996744791666666,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 0.9986979166666666
+        },
+        "broad_overall": 0.9979033472957084,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9990079365079364,
+          "4": 0.9926054526748971
+        }
+      }
+    },
+    {
+      "seed": 109972,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "29e590e8692bc8d7184bb4ed3b20d24528716c42a520a45eef67d867d2622579",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.983326099537037,
+      "validation_broad_em": 0.9718220669826573,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.983326099537037,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9959490740740741,
+          "3": 0.9846643518518517,
+          "4": 0.9526909722222222
+        },
+        "broad_overall": 0.9718220669826573,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.99609375,
+          "3": 0.9742063492063492,
+          "4": 0.9169881687242798
+        }
+      }
+    },
+    {
+      "seed": 138782,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "04d178638ab677cc581d97b4f0c3b7b1a18367e3d8ddab6242173cd1a04c381a",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9932002314814814,
+      "validation_broad_em": 0.9850300604423868,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9932002314814814,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9962384259259258,
+          "4": 0.9771412037037036
+        },
+        "broad_overall": 0.9850300604423868,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9986979166666666,
+          "3": 0.9918981481481481,
+          "4": 0.9495241769547325
+        }
+      }
+    },
+    {
+      "seed": 138782,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "dc3ae6a52863b670eb655fc50982787b3d42b2fc88c29d12f60ee4aecdd43686",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9994574652777777,
+      "validation_broad_em": 0.9985940026087596,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9994574652777777,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 1.0,
+          "4": 0.9984085648148148
+        },
+        "broad_overall": 0.9985940026087596,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9995659722222222,
+          "3": 0.9995039682539681,
+          "4": 0.9953060699588477
+        }
+      }
+    },
+    {
+      "seed": 138782,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "0b8984fee36605b3b0c74791a73671f6592fce3c9d0f04d8d1ac9886541fe73e",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9917896412037036,
+      "validation_broad_em": 0.9821440053644915,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9917896412037036,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9918981481481481,
+          "4": 0.9758391203703703
+        },
+        "broad_overall": 0.9821440053644915,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9991319444444444,
+          "3": 0.9866071428571428,
+          "4": 0.9428369341563786
+        }
+      }
+    },
+    {
+      "seed": 290379,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "a9ba1ed8e311ee56c50763bed33ac2069b600ba78e4f1f585c314ac897e3a100",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9930555555555555,
+      "validation_broad_em": 0.9840632578262787,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9930555555555555,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9988425925925926,
+          "3": 0.9933449074074073,
+          "4": 0.9800347222222222
+        },
+        "broad_overall": 0.9840632578262787,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9986979166666666,
+          "3": 0.9892526455026455,
+          "4": 0.9483024691358024
+        }
+      }
+    },
+    {
+      "seed": 290379,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "b234d60e10eaa1050a19674b779baaa07b46db332052a936357c942cebf22698",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9994936342592592,
+      "validation_broad_em": 0.9961712549603176,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9994936342592592,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9997106481481481,
+          "4": 0.9982638888888888
+        },
+        "broad_overall": 0.9961712549603176,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9995659722222222,
+          "3": 0.9966931216931216,
+          "4": 0.9884259259259259
+        }
+      }
+    },
+    {
+      "seed": 290379,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "9dc4d09ea655173b8dbeacbcf4850849b734369fc78839f6575b538d823f71e5",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9844835069444444,
+      "validation_broad_em": 0.9774121840094063,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9844835069444444,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9866898148148148,
+          "4": 0.9529803240740741
+        },
+        "broad_overall": 0.9774121840094063,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9811507936507936,
+          "4": 0.9302340534979424
+        }
+      }
+    },
+    {
+      "seed": 356837,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "73eea41efbc7975bc836e0934ff7c5b3e0a4b4bdaccef87d6a2f3e99c3681c6c",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9939959490740741,
+      "validation_broad_em": 0.9824144115593769,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9939959490740741,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9918981481481481,
+          "4": 0.9846643518518517
+        },
+        "broad_overall": 0.9824144115593769,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9986979166666666,
+          "3": 0.9867724867724867,
+          "4": 0.9441872427983539
+        }
+      }
+    },
+    {
+      "seed": 356837,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "ff53f8b99e67a6334edeab26b1908315667569bc540b7cbb75643c13dcd083b1",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9993489583333333,
+      "validation_broad_em": 0.9979487020502645,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9993489583333333,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9994212962962963,
+          "4": 0.9985532407407407
+        },
+        "broad_overall": 0.9979487020502645,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9995659722222222,
+          "3": 0.9991732804232804,
+          "4": 0.9930555555555556
+        }
+      }
+    },
+    {
+      "seed": 356837,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "8d090769db8c81f01885cc3c08851578e7439d7a2766882612a5bd64d9ab4da4",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9828197337962963,
+      "validation_broad_em": 0.9731407995296885,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9828197337962963,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9846643518518517,
+          "4": 0.9483506944444444
+        },
+        "broad_overall": 0.9731407995296885,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9748677248677248,
+          "4": 0.9194315843621399
+        }
+      }
+    },
+    {
+      "seed": 430356,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "18294db090c1a8380d9f2aad5a8a25a417893570d1fa0665bf9b9ec7d4b6cf77",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9889684606481481,
+      "validation_broad_em": 0.9796833664021164,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9889684606481481,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9947916666666666,
+          "3": 0.9936342592592592,
+          "4": 0.9674479166666666
+        },
+        "broad_overall": 0.9796833664021164,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9947916666666666,
+          "3": 0.9875992063492063,
+          "4": 0.9363425925925926
+        }
+      }
+    },
+    {
+      "seed": 430356,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "eaa47df8d52ae669249dfeb9b7f92f208e6596b5d0f098463842bd13ae97d463",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9986979166666666,
+      "validation_broad_em": 0.9959048675411523,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9986979166666666,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9997106481481481,
+          "4": 0.9956597222222222
+        },
+        "broad_overall": 0.9959048675411523,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9995659722222222,
+          "3": 0.9988425925925926,
+          "4": 0.9852109053497943
+        }
+      }
+    },
+    {
+      "seed": 430356,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "ab68fe68416fb8a2766aa3ef0192bcae0371b51aadd77896759e29ac9187095e",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9852068865740741,
+      "validation_broad_em": 0.9749503968253969,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9852068865740741,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9988425925925926,
+          "3": 0.9840856481481481,
+          "4": 0.9578993055555555
+        },
+        "broad_overall": 0.9749503968253969,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9761904761904762,
+          "4": 0.9253472222222222
+        }
+      }
+    },
+    {
+      "seed": 515983,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "1c70ce495c87737a9dab8ae63413f16ad74c010bf0680505586890877727b602",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9878110532407407,
+      "validation_broad_em": 0.9764671976043504,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9878110532407407,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9988425925925926,
+          "3": 0.9890046296296295,
+          "4": 0.9633969907407407
+        },
+        "broad_overall": 0.9764671976043504,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9991319444444444,
+          "3": 0.9804894179894179,
+          "4": 0.9262474279835391
+        }
+      }
+    },
+    {
+      "seed": 515983,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "02ae8efff29c3190587088019d9fbc95b57c4c586a17bb05549e9fa16fe885e8",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.999782986111111,
+      "validation_broad_em": 0.9985595559597296,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.999782986111111,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 1.0,
+          "4": 0.9997106481481481
+        },
+        "broad_overall": 0.9985595559597296,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9995659722222222,
+          "3": 0.9991732804232804,
+          "4": 0.9954989711934156
+        }
+      }
+    },
+    {
+      "seed": 515983,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "1c740a52d33ab453ce3718764b7ac6ffb7915541e126a9b09e81269c71a3280f",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9760199652777777,
+      "validation_broad_em": 0.9667096101557907,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9760199652777777,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9924768518518517,
+          "3": 0.9785879629629629,
+          "4": 0.9330150462962963
+        },
+        "broad_overall": 0.9667096101557907,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.993923611111111,
+          "3": 0.9689153439153438,
+          "4": 0.9039994855967078
+        }
+      }
+    },
+    {
+      "seed": 574653,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "fbe3192dca25a2c0267ef78d6599b3e5364b2a697d70fef28eafbc5d57cb6a77",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9954427083333333,
+      "validation_broad_em": 0.9844967114932394,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9954427083333333,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9947916666666666,
+          "4": 0.9869791666666666
+        },
+        "broad_overall": 0.9844967114932394,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9897486772486772,
+          "4": 0.9482381687242798
+        }
+      }
+    },
+    {
+      "seed": 574653,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "6801a1571c895de01b232f3c352585098dcf8124176433f8070e4ad88ff8c7ad",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9989149305555555,
+      "validation_broad_em": 0.9976025132275133,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9989149305555555,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9994212962962963,
+          "4": 0.9962384259259258
+        },
+        "broad_overall": 0.9976025132275133,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9985119047619047,
+          "4": 0.9918981481481481
+        }
+      }
+    },
+    {
+      "seed": 574653,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "0ad6bb56837a35b2c24f44144e39a5ac3eb823ae5f89ad4b783ca572ec08a519",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9844835069444444,
+      "validation_broad_em": 0.9739169973544974,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9844835069444444,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9814814814814814,
+          "4": 0.9581886574074073
+        },
+        "broad_overall": 0.9739169973544974,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.974371693121693,
+          "4": 0.9230324074074074
+        }
+      }
+    },
+    {
+      "seed": 646456,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "58e13aa31ad5cc4f3a2c77f6d3886abbc925ea8b053020966eb615e20cc20069",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9909577546296295,
+      "validation_broad_em": 0.9810009507275133,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9909577546296295,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9892939814814814,
+          "4": 0.974537037037037
+        },
+        "broad_overall": 0.9810009507275133,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.997829861111111,
+          "3": 0.9834656084656084,
+          "4": 0.9427083333333334
+        }
+      }
+    },
+    {
+      "seed": 646456,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "ef3705dfb2dc96a14b5bf52ffd72b6139c3e61e455e945b81ab494c7d0cc7e56",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9981553819444444,
+      "validation_broad_em": 0.9968894675925927,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9981553819444444,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9988425925925926,
+          "3": 1.0,
+          "4": 0.9937789351851851
+        },
+        "broad_overall": 0.9968894675925927,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9991319444444444,
+          "3": 0.9988425925925926,
+          "4": 0.9895833333333334
+        }
+      }
+    },
+    {
+      "seed": 646456,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "f2cf4e0573caf12c56ec212f7fa4e6a6f3ad0bd6b59859144e6274b9de996bf7",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9823133680555555,
+      "validation_broad_em": 0.9713260352366255,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 0.9988425925925926,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 0.9965277777777778
+        },
+        "seen_overall": 0.9823133680555555,
+        "seen_by_program_length": {
+          "1": 0.9988425925925926,
+          "2": 0.9947916666666666,
+          "3": 0.9754050925925926,
+          "4": 0.9602141203703703
+        },
+        "broad_overall": 0.9713260352366255,
+        "broad_by_program_length": {
+          "1": 0.9988425925925926,
+          "2": 0.9943576388888888,
+          "3": 0.9699074074074073,
+          "4": 0.9221965020576132
+        }
+      }
+    },
+    {
+      "seed": 687998,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "0ac5fbc04bfb64aa942ab781337a6fa1dc530ff62cce45b81060721cbc519ec6",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9878833912037036,
+      "validation_broad_em": 0.9777503352807173,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9878833912037036,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9881365740740741,
+          "4": 0.9639756944444444
+        },
+        "broad_overall": 0.9777503352807173,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9986979166666666,
+          "3": 0.978339947089947,
+          "4": 0.9339634773662552
+        }
+      }
+    },
+    {
+      "seed": 687998,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "7e7dce99da545fb8dc3262d5732c6b2ec3070a86c720379ee6d2085e3213a609",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9995298032407407,
+      "validation_broad_em": 0.9981720311581423,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9995298032407407,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9991319444444444,
+          "4": 0.9989872685185185
+        },
+        "broad_overall": 0.9981720311581423,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 0.9983465608465608,
+          "4": 0.9943415637860082
+        }
+      }
+    },
+    {
+      "seed": 687998,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "a54da2ab23266b9ab26d3ac52c1d64ce3aa9c479174fa0938e49f513fcc34710",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9870515046296295,
+      "validation_broad_em": 0.9758155818268666,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9870515046296295,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9965277777777777,
+          "3": 0.9907407407407407,
+          "4": 0.9609375
+        },
+        "broad_overall": 0.9758155818268666,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.99609375,
+          "3": 0.9786706349206349,
+          "4": 0.9284979423868313
+        }
+      }
+    },
+    {
+      "seed": 985617,
+      "condition": "direct",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "98661b94667012b8bce5e5736148971c23b738c3d2629d221915f8ace5b4e308",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9900535300925926,
+      "validation_broad_em": 0.9790231389623751,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9900535300925926,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9982638888888888,
+          "3": 0.9872685185185185,
+          "4": 0.9746817129629629
+        },
+        "broad_overall": 0.9790231389623751,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9973958333333333,
+          "3": 0.9804894179894179,
+          "4": 0.9382073045267489
+        }
+      }
+    },
+    {
+      "seed": 985617,
+      "condition": "state",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "f18e2188490466f89111a57a86c6bfe649701f7c2cb3da6974ff5eb9bd245e35",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9983723958333333,
+      "validation_broad_em": 0.9941842574221047,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 1.0,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 1.0
+        },
+        "seen_overall": 0.9983723958333333,
+        "seen_by_program_length": {
+          "1": 1.0,
+          "2": 0.9994212962962963,
+          "3": 0.9988425925925926,
+          "4": 0.9952256944444444
+        },
+        "broad_overall": 0.9941842574221047,
+        "broad_by_program_length": {
+          "1": 1.0,
+          "2": 0.9991319444444444,
+          "3": 0.9958664021164021,
+          "4": 0.981738683127572
+        }
+      }
+    },
+    {
+      "seed": 985617,
+      "condition": "filler",
+      "status": "pass",
+      "checks": {
+        "single_step_overall": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "each_program_length": true,
+        "broad_seen_overall": true,
+        "each_broad_program_length": true
+      },
+      "checkpoint_sha256": "6ec1978a1c3bb93a8776586b72d5525d76f0f9699444c57ea5ccf851828e54b3",
+      "fresh_evidence": "initial_invocation_without_resume",
+      "environment_status": "not_verified",
+      "validation_seen_em": 0.9839409722222222,
+      "validation_broad_em": 0.9714029660861259,
+      "metrics": {
+        "thresholds": {
+          "single_step_overall_min": 0.99,
+          "each_single_primitive_min": 0.98,
+          "seen_overall_min": 0.95,
+          "each_program_length_min": 0.9,
+          "broad_seen_overall_min": 0.95,
+          "each_broad_program_length_min": 0.9
+        },
+        "single_step_overall": 0.9988425925925926,
+        "single_primitive": {
+          "R": 1.0,
+          "T": 1.0,
+          "C": 0.9965277777777778
+        },
+        "seen_overall": 0.9839409722222222,
+        "seen_by_program_length": {
+          "1": 0.9988425925925926,
+          "2": 0.9988425925925926,
+          "3": 0.9826388888888888,
+          "4": 0.9554398148148148
+        },
+        "broad_overall": 0.9714029660861259,
+        "broad_by_program_length": {
+          "1": 0.9988425925925926,
+          "2": 0.9969618055555555,
+          "3": 0.9717261904761905,
+          "4": 0.9180812757201646
+        }
+      }
+    }
+  ],
+  "policy": {
+    "allow_nonpassing_seen": true,
+    "exploratory_due_to_seen_failure": false,
+    "technical_requirements_relaxed": false
+  },
+  "limitations": [
+    "Independent ten-seed batch; historical F0 is not pooled.",
+    "Runtime fields are recorded metadata, not independent attestation; review host and driver separately.",
+    "Seen gate trusts recorded answer correctness; hashes do not attest execution.",
+    "Confidence intervals condition on fitted models and audited functions; seeds are not resampled."
+  ],
+  "status": "qualified"
+}

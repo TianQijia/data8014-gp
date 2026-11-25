@@ -1,0 +1,37 @@
+{
+  "study": "rtc-f0-ten-seed-replication-20261125",
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "training_config": "configs/formal-30000-candidate.json",
+  "training_config_sha256": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+  "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "historical_manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "published_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "published_parent_manifest_sha256": "aebfacecc64e7875171f3080c9bd4b9252584cf14207f47b64a13136ca3fb110",
+  "seed_draw": "sorted(random.Random(20261125).sample(range(100000, 1000000), 10))",
+  "seeds": [109972, 138782, 290379, 356837, 430356, 515983, 574653, 646456, 687998, 985617],
+  "conditions": ["direct", "filler", "state"],
+  "training_updates": 30000,
+  "training_batch_size": 128,
+  "training_precision": "bfloat16",
+  "position_encoding": "learned_absolute",
+  "evaluation": {
+    "batch_size": 64,
+    "validation_before_test": ["validation_seen", "validation_broad", "train_broad"],
+    "test": ["test_seen", "test_heldout"],
+    "checkpoint": "terminal milestone of each preassigned training run",
+    "test_release_policy": "Require all 30 terminal checkpoints and full technical qualification. If any run fails the original seen metrics, evaluate all 30 and report the new cohort separately as exploratory. Retain original scores, thresholds and failed cells.",
+    "bootstrap_seed": 8014,
+    "bootstrap_replicates": 10000,
+    "resampling_unit": "paired input cluster within the original split strata; trained seeds fixed"
+  },
+  "planned_runtime": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "driver": "550.54.15",
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "cuda_build": "12.6",
+    "numpy": "2.2.6",
+    "tqdm": "4.67.1"
+  }
+}

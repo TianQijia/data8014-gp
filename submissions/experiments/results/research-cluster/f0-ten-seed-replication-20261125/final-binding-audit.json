@@ -1,0 +1,446 @@
+{
+  "authorized_at_utc": "2026-11-25T14:23:03.801123+00:00",
+  "model_count": 30,
+  "test_count": 60,
+  "test_prediction_count": 1192320,
+  "hosts": [
+    {
+      "host": "research10",
+      "test_rows": [
+        {
+          "task": "seed109972-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.711174+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.288672+00:00",
+          "receipt_sha256": "39fc955273582d5c48d94450b8455f2e0a8822acda1bfb78ed8d1c8d9fb1dbb2"
+        },
+        {
+          "task": "seed109972-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.696833+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.223326+00:00",
+          "receipt_sha256": "5ceaa4d1d73c4eb0ef8df582f17553ffeb2ac5cbb536bbb51a4369dc88618901"
+        },
+        {
+          "task": "seed109972-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.726318+00:00",
+          "completed_at_utc": "2026-11-25T14:27:49.344402+00:00",
+          "receipt_sha256": "064df96aec4f8c08d98d264a7a75175ac4cd9f834a1a5a9801b1727b59a9abc1"
+        },
+        {
+          "task": "seed109972-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:20.662217+00:00",
+          "completed_at_utc": "2026-11-25T14:28:41.761776+00:00",
+          "receipt_sha256": "d98a06f0aa449cd754df7b4eb113f5c2560ebe6afe3810e96db90f231ebfeac2"
+        },
+        {
+          "task": "seed109972-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.400089+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.652669+00:00",
+          "receipt_sha256": "ffc644b155fd4017a05123755ba74b0ca3ac97490c3c6ca8de3a672d9b46b819"
+        },
+        {
+          "task": "seed109972-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.082556+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.100784+00:00",
+          "receipt_sha256": "0d0513debf01bb01b98e695b9e3cab1b3074f1a43d0a654c6f29c9bf2d5c7c26"
+        },
+        {
+          "task": "seed290379-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.642067+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.220770+00:00",
+          "receipt_sha256": "aff04c8c72ab4e52bf3a714b142db1269bae5bbdeec6618a61bc7abb48c404d2"
+        },
+        {
+          "task": "seed290379-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.571503+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.120979+00:00",
+          "receipt_sha256": "a8c5c79c095ef0d16fa18cc19e397cb5ce6427049963dd556e209be896668dc0"
+        },
+        {
+          "task": "seed290379-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.743830+00:00",
+          "completed_at_utc": "2026-11-25T14:27:49.346202+00:00",
+          "receipt_sha256": "b7213cf458c203d695b0ad195fb0f437881a77225a3f975bde449897abf5ab0c"
+        },
+        {
+          "task": "seed290379-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:20.761472+00:00",
+          "completed_at_utc": "2026-11-25T14:28:41.817258+00:00",
+          "receipt_sha256": "fa4fa130ddd13208b726ae53bb960a50255141b930c8a87872a485ebaa12b3e9"
+        },
+        {
+          "task": "seed290379-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.294415+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.674483+00:00",
+          "receipt_sha256": "b12bc8dbc222562d87aa1fe2168144174301e08a6d1fcd89b010586e98e26292"
+        },
+        {
+          "task": "seed290379-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.091347+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.115775+00:00",
+          "receipt_sha256": "64bdb5df7ef14952dfa2a3cd811ef079ba1b0457a04644a0b4bcdc3c1244f8c2"
+        },
+        {
+          "task": "seed430356-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.662033+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.273887+00:00",
+          "receipt_sha256": "70c77969ed5d06a7efcc8bb7698689bb712c50d9bc6700483d00dd1e508105e9"
+        },
+        {
+          "task": "seed430356-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.756447+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.352616+00:00",
+          "receipt_sha256": "c31d6e73bd91a37e2dbda3efba908976086ec918ee6ce34d6c1f6d344fa4f406"
+        },
+        {
+          "task": "seed430356-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.863994+00:00",
+          "completed_at_utc": "2026-11-25T14:27:49.474185+00:00",
+          "receipt_sha256": "affbdb47ad128443e0a45891680ef2a7e7d2fda533b3a68f190cfedbe4ee20b1"
+        },
+        {
+          "task": "seed430356-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:20.846911+00:00",
+          "completed_at_utc": "2026-11-25T14:28:41.918963+00:00",
+          "receipt_sha256": "6188bfc9033f5fbf6ad75804c06b371a3f2d652004bd66cd62ea5e35fcf640e9"
+        },
+        {
+          "task": "seed430356-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.455470+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.828827+00:00",
+          "receipt_sha256": "1f780fc3f2965429fb77b0b4a76b50cbbc5a1a7f49020d1427ee8f6e4a9d733f"
+        },
+        {
+          "task": "seed430356-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.254237+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.310709+00:00",
+          "receipt_sha256": "79bb86b71ecae37f0fb7f59858f2d721869ee54601be3048922076b9ca8165fc"
+        },
+        {
+          "task": "seed574653-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.726918+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.330694+00:00",
+          "receipt_sha256": "76934c273a7bebaa935b59db29f54f9b1d8abf5be0a16740cd8d77476b1a4a2b"
+        },
+        {
+          "task": "seed574653-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.724594+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.214618+00:00",
+          "receipt_sha256": "641e7fb40609e02602c64e57ea55abaa61777683d3338b2507fe18c0710fed44"
+        },
+        {
+          "task": "seed574653-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:23.153505+00:00",
+          "completed_at_utc": "2026-11-25T14:27:54.879028+00:00",
+          "receipt_sha256": "2fb5d6ac9975f6fb5ba92e48ee50c666061ac6817ef53e4bc3173f529280a7eb"
+        },
+        {
+          "task": "seed574653-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:26.271944+00:00",
+          "completed_at_utc": "2026-11-25T14:28:47.382682+00:00",
+          "receipt_sha256": "1e2f5ee71db25429bca6e111b188312996e77e30a3af94fc2670570eaed47a29"
+        },
+        {
+          "task": "seed574653-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.488008+00:00",
+          "completed_at_utc": "2026-11-25T14:25:59.175788+00:00",
+          "receipt_sha256": "f56064b1cb7d8bb7b9cdee870803681f2a09ae61ac0e57fbf2b44c4c9ecb8430"
+        },
+        {
+          "task": "seed574653-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:30.510209+00:00",
+          "completed_at_utc": "2026-11-25T14:26:51.575858+00:00",
+          "receipt_sha256": "1ae43b1dca32d5426056f58bb39c13ae38189406739fe8dec7d996bce790dd9e"
+        },
+        {
+          "task": "seed687998-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.677495+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.330557+00:00",
+          "receipt_sha256": "b23307c89127e2f6f485127211cf1ec942c8ddc3ba48560e3133678c89ef6d48"
+        },
+        {
+          "task": "seed687998-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.760940+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.323009+00:00",
+          "receipt_sha256": "d31e81b77396f8f3281e45ce874ea68e5c935f8969d8660d8de1bbf4e987bb07"
+        },
+        {
+          "task": "seed687998-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.927641+00:00",
+          "completed_at_utc": "2026-11-25T14:27:49.687603+00:00",
+          "receipt_sha256": "bc7b7cca051dd2c8b64b9296a41cd6ddca8bb4ff1ea871aeb4a291826a684275"
+        },
+        {
+          "task": "seed687998-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:21.066678+00:00",
+          "completed_at_utc": "2026-11-25T14:28:42.182199+00:00",
+          "receipt_sha256": "4e5f32e729a0b403325ae2d062dc86c251eef9edb5e36650e79bbc888038b4c4"
+        },
+        {
+          "task": "seed687998-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.505394+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.853006+00:00",
+          "receipt_sha256": "d6e4821351dcbdfc4e3a13f2cf5e8e420a2af227540eead046a3bdc7571743e4"
+        },
+        {
+          "task": "seed687998-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.270462+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.339881+00:00",
+          "receipt_sha256": "dd8a9ffdc31d922766d9857a2b3c408a8f4ddd3a0e1a0d9458c9076aaaf8638a"
+        }
+      ],
+      "archive_file_count": 566,
+      "archive_bytes": 1313094126,
+      "archive_inventory_sha256": "60260c6cacd88f95a13da5852622f2089eda5f2c9f7763ff481e773c260ff40f",
+      "validated_training_snapshot_preserved": true
+    },
+    {
+      "host": "research20",
+      "test_rows": [
+        {
+          "task": "seed138782-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.849657+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.573105+00:00",
+          "receipt_sha256": "b4188db058d51e18afa547bdc7a627789f8f34f749e443d29b3e5d28c4013f13"
+        },
+        {
+          "task": "seed138782-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.968210+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.647513+00:00",
+          "receipt_sha256": "5863d84a218b3f6cd06d0664c44543f4202452924a1e4b38af06f95979c62bb2"
+        },
+        {
+          "task": "seed138782-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.811065+00:00",
+          "completed_at_utc": "2026-11-25T14:27:44.453289+00:00",
+          "receipt_sha256": "59bd731836182e9ff57b1ccd68e8d1d3ba722844d43a3b5b9e6e4df9c4067a59"
+        },
+        {
+          "task": "seed138782-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:15.913018+00:00",
+          "completed_at_utc": "2026-11-25T14:28:37.121168+00:00",
+          "receipt_sha256": "e51b44e553f5c40c3bad20928fb85cf728a9964ac06bd73205c6719494960795"
+        },
+        {
+          "task": "seed138782-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.203390+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.724182+00:00",
+          "receipt_sha256": "eb2dc76905a0f84711da2b939e33e8df1ce176cfcb5a68ed5bda3848c802e4a8"
+        },
+        {
+          "task": "seed138782-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.166272+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.266085+00:00",
+          "receipt_sha256": "efd5798fcd414fc5ffb8ae08cae96339e3d5a69d5efc593c34b4b295b265c5dc"
+        },
+        {
+          "task": "seed356837-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.769922+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.483810+00:00",
+          "receipt_sha256": "67dd08f3d5da2c6015b7bb2de6c3b68a0bbaef4dfd510713cb2fc4e9f6b84de5"
+        },
+        {
+          "task": "seed356837-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.871819+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.530154+00:00",
+          "receipt_sha256": "65bdab7ab4181473d808f21a273949ce7fa23d7ce10a54271c831168ff4b7506"
+        },
+        {
+          "task": "seed356837-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.875652+00:00",
+          "completed_at_utc": "2026-11-25T14:27:44.470978+00:00",
+          "receipt_sha256": "b12685d521c3f20d78bafe21511b79d6d55012126b9fa3fd7b001a929b050c10"
+        },
+        {
+          "task": "seed356837-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:15.977794+00:00",
+          "completed_at_utc": "2026-11-25T14:28:37.166728+00:00",
+          "receipt_sha256": "4f8aa7364ae403dac951f47b878e906ac8b6eee26539c49c6a78c012588fa989"
+        },
+        {
+          "task": "seed356837-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.173755+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.704906+00:00",
+          "receipt_sha256": "4ae887657a4515016bbb00bf93076c0e3dfd2d50b24ef799f7c499c7a11a6be8"
+        },
+        {
+          "task": "seed356837-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.173586+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.466634+00:00",
+          "receipt_sha256": "5a3bba8732d02ec8eaa09e509a926597b141cd4e6a47422ad6493052e8cc4b80"
+        },
+        {
+          "task": "seed515983-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.824580+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.510111+00:00",
+          "receipt_sha256": "a91c2019e3c5371024fa14b3829e71b077ed1f3479bf5b14e89b5f9d11cdc6e0"
+        },
+        {
+          "task": "seed515983-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.971887+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.572958+00:00",
+          "receipt_sha256": "db1eaa1c1fee1aeeb8701215551e69e5e1e3ec5e4bf86d746c4f0d0515ce515d"
+        },
+        {
+          "task": "seed515983-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.813026+00:00",
+          "completed_at_utc": "2026-11-25T14:27:44.337184+00:00",
+          "receipt_sha256": "8436096d055ffb45ea027a55cae4a6afbd60c5769028ac8a12396fba43e464f8"
+        },
+        {
+          "task": "seed515983-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:15.869925+00:00",
+          "completed_at_utc": "2026-11-25T14:28:37.131067+00:00",
+          "receipt_sha256": "7e2c33ace629e536fef8ea76ba01c05105e7e36965d621e6557cb0a95f6b9120"
+        },
+        {
+          "task": "seed515983-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.143929+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.647198+00:00",
+          "receipt_sha256": "263645a5176c58502104f164e998effe262306199db922e3845736d966243756"
+        },
+        {
+          "task": "seed515983-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.075216+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.358542+00:00",
+          "receipt_sha256": "60e8654fe2eeb12ba1f2cafefcb0315fea237c259e44fa093437a98c031b932c"
+        },
+        {
+          "task": "seed646456-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.840433+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.464231+00:00",
+          "receipt_sha256": "ef4cb78541780479a3cebd1a952aa0fd1304afac544e75e6acf918d89c4fb6d7"
+        },
+        {
+          "task": "seed646456-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:44.820899+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.523441+00:00",
+          "receipt_sha256": "e6842fc15229877188743dd3b43422756891ac4bc3e1dd55e53587aba15636a8"
+        },
+        {
+          "task": "seed646456-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:17.708783+00:00",
+          "completed_at_utc": "2026-11-25T14:27:44.281062+00:00",
+          "receipt_sha256": "2b4cf0af94c9ba1ddb1f15ffc6fe482e96ec489393869326b55f6fa3d1f3e5c4"
+        },
+        {
+          "task": "seed646456-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:15.839469+00:00",
+          "completed_at_utc": "2026-11-25T14:28:37.100697+00:00",
+          "receipt_sha256": "622f0d903bc1154483db2e3d53a3a2c7b4cf292c3dd67e599c26b6058d184cb0"
+        },
+        {
+          "task": "seed646456-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.014465+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.546550+00:00",
+          "receipt_sha256": "c7022cacc0dbf727f8f742b608b83993aff48ba001711472f02ae8cefda49104"
+        },
+        {
+          "task": "seed646456-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:24.971623+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.192324+00:00",
+          "receipt_sha256": "251d5378a04a081fde02e5413f6f7d3581dc95e1c71eeaf5c57ab3d8fe2ef947"
+        },
+        {
+          "task": "seed985617-direct",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:24:02.811381+00:00",
+          "completed_at_utc": "2026-11-25T14:24:13.522202+00:00",
+          "receipt_sha256": "dbf51970377f029a012cf0018474fc409470f1007e1cc9650d9c1c6f86af7b9e"
+        },
+        {
+          "task": "seed985617-direct",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:24:45.026375+00:00",
+          "completed_at_utc": "2026-11-25T14:24:55.691934+00:00",
+          "receipt_sha256": "2260931f8bc989cdb705f6bfcc9f2a8979983888c1ec27487954b18abbaa76cf"
+        },
+        {
+          "task": "seed985617-state",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:27:18.008227+00:00",
+          "completed_at_utc": "2026-11-25T14:27:44.510064+00:00",
+          "receipt_sha256": "85b92075fb47e815f51ed98a70b8915d22c350cfa6f66ded9a97b87af62f42d7"
+        },
+        {
+          "task": "seed985617-state",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:28:15.960593+00:00",
+          "completed_at_utc": "2026-11-25T14:28:37.297708+00:00",
+          "receipt_sha256": "3d558dc32ab414c8061becdb6ff0dec3560827646a62896c7150a610b275e598"
+        },
+        {
+          "task": "seed985617-filler",
+          "split": "test_seen",
+          "started_at_utc": "2026-11-25T14:25:27.243385+00:00",
+          "completed_at_utc": "2026-11-25T14:25:53.811283+00:00",
+          "receipt_sha256": "02ff19ff90db21e98d48026abac199e8304742bc9a001c660b1ac17aa262366f"
+        },
+        {
+          "task": "seed985617-filler",
+          "split": "test_heldout",
+          "started_at_utc": "2026-11-25T14:26:25.273412+00:00",
+          "completed_at_utc": "2026-11-25T14:26:46.551973+00:00",
+          "receipt_sha256": "0365127aaffe46bfe2bc579e953aa8d805a827e43c4c0fe58cb7a6b1062a0122"
+        }
+      ],
+      "archive_file_count": 566,
+      "archive_bytes": 1313393096,
+      "archive_inventory_sha256": "54c160768adb25ce62039bd407c6b6efcea43a89a7faf6a8e45a6700173e1042",
+      "validated_training_snapshot_preserved": true
+    }
+  ]
+}
