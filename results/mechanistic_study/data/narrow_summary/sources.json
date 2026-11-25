@@ -1,0 +1,155 @@
+{
+  "sources": [
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\baseline-102\\heldout\\metrics.json",
+      "checkpoint_sha256": "bc62caf01423dcff1b8a50147eeb66420df4ed3f0fcbfbb34597d6e10035d48a",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\baseline-102\\seen\\metrics.json",
+      "checkpoint_sha256": "bc62caf01423dcff1b8a50147eeb66420df4ed3f0fcbfbb34597d6e10035d48a",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\baseline-103\\heldout\\metrics.json",
+      "checkpoint_sha256": "d0b0fc249f55d3a51e0f5b15c80f820d7c8d54c7e2457f7044feefaf78682f80",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\baseline-103\\seen\\metrics.json",
+      "checkpoint_sha256": "d0b0fc249f55d3a51e0f5b15c80f820d7c8d54c7e2457f7044feefaf78682f80",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\baseline-104\\heldout\\metrics.json",
+      "checkpoint_sha256": "f69f40815745196ea8824c534dc2e07a21d37e4d9084ed1245cb8d2ca106225b",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\baseline-104\\seen\\metrics.json",
+      "checkpoint_sha256": "f69f40815745196ea8824c534dc2e07a21d37e4d9084ed1245cb8d2ca106225b",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\combined-102\\heldout\\metrics.json",
+      "checkpoint_sha256": "953cf62da059a5d4f0239998f940f1f743fb8514b101e03da1e917b091d547d2",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\combined-102\\seen\\metrics.json",
+      "checkpoint_sha256": "953cf62da059a5d4f0239998f940f1f743fb8514b101e03da1e917b091d547d2",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\doaugment-104\\heldout\\metrics.json",
+      "checkpoint_sha256": "1f6be865a1846ed52fb2e2de89e68ba670babe41a1d1930f1c42a93f6e5b740f",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\doaugment-104\\seen\\metrics.json",
+      "checkpoint_sha256": "1f6be865a1846ed52fb2e2de89e68ba670babe41a1d1930f1c42a93f6e5b740f",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\interleaved-103\\heldout\\metrics.json",
+      "checkpoint_sha256": "ef5f690ca215820307ae6eaf70122ff01d8dc3f981f8f45c75d1c103617bc8b5",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\interleaved-103\\seen\\metrics.json",
+      "checkpoint_sha256": "ef5f690ca215820307ae6eaf70122ff01d8dc3f981f8f45c75d1c103617bc8b5",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\markov-102\\heldout\\metrics.json",
+      "checkpoint_sha256": "dea91d6330458d6b152f255bf367ee763ed9ec8e49fb3af68ddcc92507805938",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\markov-102\\seen\\metrics.json",
+      "checkpoint_sha256": "dea91d6330458d6b152f255bf367ee763ed9ec8e49fb3af68ddcc92507805938",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\markov-104\\heldout\\metrics.json",
+      "checkpoint_sha256": "f82ca6e21ff555ac224ca32185a74fb83515b59c767205cd423d09b08e8783ed",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research10\\narrow\\jobs\\markov-104\\seen\\metrics.json",
+      "checkpoint_sha256": "f82ca6e21ff555ac224ca32185a74fb83515b59c767205cd423d09b08e8783ed",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\combined-103\\heldout\\metrics.json",
+      "checkpoint_sha256": "e88ef2c305ca3d22e25e2f05073e97208173322b7c654d04cf1de138c754728c",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\combined-103\\seen\\metrics.json",
+      "checkpoint_sha256": "e88ef2c305ca3d22e25e2f05073e97208173322b7c654d04cf1de138c754728c",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\doaugment-102\\heldout\\metrics.json",
+      "checkpoint_sha256": "b6d0e9c36574f0f57e92ed43f91a29adf3eba969b71c0b6962f1c201a26b66ce",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\doaugment-102\\seen\\metrics.json",
+      "checkpoint_sha256": "b6d0e9c36574f0f57e92ed43f91a29adf3eba969b71c0b6962f1c201a26b66ce",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\interleaved-102\\heldout\\metrics.json",
+      "checkpoint_sha256": "c3b395965dc646fb0d5a51751e295611f9862c504407602ab08ef3337da8e7e3",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\interleaved-102\\seen\\metrics.json",
+      "checkpoint_sha256": "c3b395965dc646fb0d5a51751e295611f9862c504407602ab08ef3337da8e7e3",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\interleaved-104\\heldout\\metrics.json",
+      "checkpoint_sha256": "6c15b83b27282869645775ece1dbf82f8dc135e461009962fe86b260de08814a",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\interleaved-104\\seen\\metrics.json",
+      "checkpoint_sha256": "6c15b83b27282869645775ece1dbf82f8dc135e461009962fe86b260de08814a",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\markov-103\\heldout\\metrics.json",
+      "checkpoint_sha256": "e6294f2651cf2438f7337d38ff8cffa32933da0a77cac34c8a30b286cabf7655",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research20\\narrow\\jobs\\markov-103\\seen\\metrics.json",
+      "checkpoint_sha256": "e6294f2651cf2438f7337d38ff8cffa32933da0a77cac34c8a30b286cabf7655",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research25\\narrow\\jobs\\combined-104\\heldout\\metrics.json",
+      "checkpoint_sha256": "8d18c50c2f78ad204c3619ca8c2306dca758bfaa4a06876f9b4a028d0c72b810",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research25\\narrow\\jobs\\combined-104\\seen\\metrics.json",
+      "checkpoint_sha256": "8d18c50c2f78ad204c3619ca8c2306dca758bfaa4a06876f9b4a028d0c72b810",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research25\\narrow\\jobs\\doaugment-103\\heldout\\metrics.json",
+      "checkpoint_sha256": "12d007ed18f49d335df28621439cb3147003848be0fbd11d7078c7cae5e08be2",
+      "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928"
+    },
+    {
+      "file": "results\\mechanistic_study\\artifacts\\collected\\research25\\narrow\\jobs\\doaugment-103\\seen\\metrics.json",
+      "checkpoint_sha256": "12d007ed18f49d335df28621439cb3147003848be0fbd11d7078c7cae5e08be2",
+      "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535"
+    }
+  ],
+  "warning": "Seed SD describes variation across available checkpoints; counts are per-seed, not independent research seeds."
+}

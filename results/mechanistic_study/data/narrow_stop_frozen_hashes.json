@@ -1,0 +1,28 @@
+{
+  "files": {
+    "code/narrow_stop_ceiling.py": {
+      "sha256": "f99cea9e5a5caeab3f6dc3380b3e14aff82cac616e59a863ce700305c969a383",
+      "size": 3405
+    },
+    "code/narrow_stop_diagnostic.py": {
+      "sha256": "28543a4ccf8db5e8f4adf3218d20315275d7c731846ae618313d74c6b5b24ad7",
+      "size": 15719
+    },
+    "data/narrow_stop_ceiling.json": {
+      "sha256": "d3998c1d8354df0715e9aa72c005df47545546faa39b2570d9d181fe633240bd",
+      "size": 295615
+    },
+    "data/narrow_stop_ceiling_conflicts.csv": {
+      "sha256": "0aaacf848fe4f7a191a706ee5af9f9ace3406678c5af6159899562c3aebb8892",
+      "size": 115041
+    },
+    "data/narrow_stop_panel_manifest.json": {
+      "sha256": "c446e2ce113bc7781d6417d4b28492e2da95d0b6d656d2c059f7f03a1a400e89",
+      "size": 2260
+    },
+    "stop_diagnostic_protocol.md": {
+      "sha256": "7e9b5b82feaa3535dcd5fe46396073a995f1de5c0fe2e8d2ed504f020043492c",
+      "size": 3041
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "results": [
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "n_seeds": 3,
+      "seen_mean": 0.9817969553755144,
+      "seen_sample_sd": 0.004067336078445579,
+      "heldout_mean": 0.41939541538065844,
+      "heldout_sample_sd": 0.05288057970621823
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "n_seeds": 3,
+      "seen_mean": 0.9586481374314129,
+      "seen_sample_sd": 0.011018723859819415,
+      "heldout_mean": 0.5313022440843621,
+      "heldout_sample_sd": 0.004450096893138476
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "n_seeds": 3,
+      "seen_mean": 0.9948325242198246,
+      "seen_sample_sd": 0.005654082649392605,
+      "heldout_mean": 0.5316438400206805,
+      "heldout_sample_sd": 0.1930550482737518
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "n_seeds": 3,
+      "seen_mean": 0.9788793242026749,
+      "seen_sample_sd": 0.010979745384679678,
+      "heldout_mean": 0.20756976594650203,
+      "heldout_sample_sd": 0.033282308010387354
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "n_seeds": 3,
+      "seen_mean": 0.9650205761316872,
+      "seen_sample_sd": 0.012620683300670121,
+      "heldout_mean": 0.42881542566872427,
+      "heldout_sample_sd": 0.055995149545629765
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "n_seeds": 3,
+      "seen_mean": 0.9992210273062414,
+      "seen_sample_sd": 0.00035710804265608556,
+      "heldout_mean": 0.963183995627572,
+      "heldout_sample_sd": 0.022923223174903726
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "direct",
+      "n_seeds": 3,
+      "seen_mean": 0.9751351648233882,
+      "seen_sample_sd": 0.022468993770019118,
+      "heldout_mean": 0.2025342399691358,
+      "heldout_sample_sd": 0.055906733438167
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "filler",
+      "n_seeds": 3,
+      "seen_mean": 0.975782857510288,
+      "seen_sample_sd": 0.015132208492067018,
+      "heldout_mean": 0.173804012345679,
+      "heldout_sample_sd": 0.056173123317690365
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "state",
+      "n_seeds": 3,
+      "seen_mean": 0.9788391364454733,
+      "seen_sample_sd": 0.03249516908063177,
+      "heldout_mean": 0.17840952932098764,
+      "heldout_sample_sd": 0.14250571104747586
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "n_seeds": 3,
+      "seen_mean": 0.955477323388203,
+      "seen_sample_sd": 0.020532652097522027,
+      "heldout_mean": 0.4126077031893004,
+      "heldout_sample_sd": 0.016869974192440556
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "n_seeds": 3,
+      "seen_mean": 0.950147087191358,
+      "seen_sample_sd": 0.006879339996055007,
+      "heldout_mean": 0.422437628600823,
+      "heldout_sample_sd": 0.06370081859756622
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "n_seeds": 3,
+      "seen_mean": 0.9985840513545954,
+      "seen_sample_sd": 0.0009757028257743963,
+      "heldout_mean": 0.7025101273148148,
+      "heldout_sample_sd": 0.48287321541341727
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "n_seeds": 3,
+      "seen_mean": 0.9733575263631745,
+      "seen_sample_sd": 0.02175719495545787,
+      "heldout_mean": 0.4104938271606282,
+      "heldout_sample_sd": 0.13221006129498666
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "n_seeds": 3,
+      "seen_mean": 0.9696964216821046,
+      "seen_sample_sd": 0.010848551443931067,
+      "heldout_mean": 0.2471225565844397,
+      "heldout_sample_sd": 0.12106019333466629
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "n_seeds": 3,
+      "seen_mean": 0.9976235639574783,
+      "seen_sample_sd": 0.003970829709319745,
+      "heldout_mean": 0.9871640303497992,
+      "heldout_sample_sd": 0.02061184307638427
+    }
+  ],
+  "missing": [],
+  "historical_sha256": "c52a5215b6e9449721d4446e7b6244642848db8b5af4d7d87c19aeec61b27e78",
+  "index_sha256": "d2b90f006dee5de478274e2ee438eaa080ee63e2e5269120b2d91a52429ab807",
+  "aggregation_sha256": "b52aa21f5682e306e36ec22ff1013f58fb7e57be3af2365060f539788d443fbb",
+  "scope": "weighted final-answer exact match; original and fixed panels differ in input distribution; seed SD descriptive"
+}

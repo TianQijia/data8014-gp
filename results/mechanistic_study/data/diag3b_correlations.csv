@@ -1,0 +1,17 @@
+analysis,sample,scope,outcome,n,pearson_r,pearson_p,spearman_rho,spearman_p
+across_checkpoint,all,intervention,heldout_weighted_rate,51,0.21658631347001292,0.12686688202405189,0.1427149321266968,0.31777179348455326
+within_dose_centered_secondary,all,intervention,heldout_weighted_rate,51,0.29161943585346256,,0.21990950226244343,
+across_checkpoint,all,intervention,heldout_answer_relevant_weighted_rate,51,0.219311470753913,0.1220415078309966,0.14687782805429864,0.3037124430473979
+within_dose_centered_secondary,all,intervention,heldout_answer_relevant_weighted_rate,51,0.2880195678466507,,0.23221719457013573,
+across_checkpoint,all,common,heldout_weighted_rate,51,0.21658631347001292,0.12686688202405189,0.1427149321266968,0.31777179348455326
+within_dose_centered_secondary,all,common,heldout_weighted_rate,51,0.29161943585346256,,0.21990950226244343,
+across_checkpoint,all,common,heldout_answer_relevant_weighted_rate,51,0.219311470753913,0.1220415078309966,0.14687782805429864,0.3037124430473979
+within_dose_centered_secondary,all,common,heldout_answer_relevant_weighted_rate,51,0.2880195678466507,,0.23221719457013573,
+across_checkpoint,primary_only,intervention,heldout_weighted_rate,51,0.21658631347001292,0.12686688202405189,0.1427149321266968,0.31777179348455326
+within_dose_centered_secondary,primary_only,intervention,heldout_weighted_rate,51,0.29161943585346256,,0.21990950226244343,
+across_checkpoint,primary_only,intervention,heldout_answer_relevant_weighted_rate,51,0.219311470753913,0.1220415078309966,0.14687782805429864,0.3037124430473979
+within_dose_centered_secondary,primary_only,intervention,heldout_answer_relevant_weighted_rate,51,0.2880195678466507,,0.23221719457013573,
+across_checkpoint,primary_only,common,heldout_weighted_rate,51,0.21658631347001292,0.12686688202405189,0.1427149321266968,0.31777179348455326
+within_dose_centered_secondary,primary_only,common,heldout_weighted_rate,51,0.29161943585346256,,0.21990950226244343,
+across_checkpoint,primary_only,common,heldout_answer_relevant_weighted_rate,51,0.219311470753913,0.1220415078309966,0.14687782805429864,0.3037124430473979
+within_dose_centered_secondary,primary_only,common,heldout_answer_relevant_weighted_rate,51,0.2880195678466507,,0.23221719457013573,

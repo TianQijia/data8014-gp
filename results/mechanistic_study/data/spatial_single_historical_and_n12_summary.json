@@ -1,0 +1,296 @@
+{
+  "models": 12,
+  "panel_sha256": "3557262462c1d7dbc017bd648e6ea4aa5788deb88a2a6c4d0e9bfb4e7870e0cb",
+  "collector_sha256": "19b7ab13f9c32a024873b6aa9e6c5929d764e7dbad9ba5123740a6ada49e874c",
+  "scope": "uniform over nine lengths and R/T/C; n12 is the shared matched subset; diagnostic single operations, not multi-step states",
+  "summaries": [
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0005787037037037032,
+      "sample_sd": 0.0010023442173430995
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.00019290123456789754,
+      "sample_sd": 0.00033411473911436037
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0011574074074074065,
+      "sample_sd": 0.002004688434686199
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.004050925925925922,
+      "sample_sd": 0.0070164095214016965
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0017361111111110778,
+      "sample_sd": 0.0030070326520292433
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  ]
+}

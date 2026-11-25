@@ -1,0 +1,6 @@
+{
+  "method": "markov",
+  "criterion": "larger unweighted across-seed mean of generator-weighted heldout answer accuracy, comparing Markov and DoAugment with seeds 102,103,104",
+  "limitation": "Descriptive selection on the same heldout set; selected score is not an independent estimate.",
+  "reason": null
+}

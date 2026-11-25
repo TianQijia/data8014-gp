@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "method": "markov",
+  "compared": "candidate, three seeds, each heldout weighted accuracy, mean and sample SD",
+  "frozen_selection_sha256": "4724de98833b7f02f9b62396ecb66bf3a425546199fc436b6ae3d28c0ad08da9",
+  "final_selection_sha256": "7e8f46738aee9bb5d77359141b12ee7c2bbe01b6e25ca457537b3a9d75a5d39b"
+}

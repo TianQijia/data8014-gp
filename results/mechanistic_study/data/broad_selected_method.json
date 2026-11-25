@@ -1,0 +1,112 @@
+{
+  "method": "markov",
+  "criterion": "larger equally seed-weighted mean original heldout weighted answer accuracy; exact tie selects markov",
+  "scope": "Selection uses same heldout set; this is not an independent accuracy estimate.",
+  "results": {
+    "markov": {
+      "seeds": [
+        102,
+        103,
+        104
+      ],
+      "per_seed_heldout_weighted_accuracy": [
+        0.0003616898148148148,
+        0.0048828125,
+        0.004894868827160494
+      ],
+      "mean": 0.0033797903806584363,
+      "sample_sd": 0.0026137587126426457
+    },
+    "doaugment": {
+      "seeds": [
+        102,
+        103,
+        104
+      ],
+      "per_seed_heldout_weighted_accuracy": [
+        0.0018566743827160494,
+        0.00012056327160493826,
+        0.0009162808641975308
+      ],
+      "mean": 0.0009645061728395061,
+      "sample_sd": 0.0008690596687374663
+    }
+  },
+  "inputs": [
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-102/result.json",
+      "sha256": "0c967601d3633be1fbada01c7156d998af6e0ebfedc71d6d547b1f372869c252"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-102/heldout/metrics.json",
+      "sha256": "65497720c215b3fe06620526a65c49a1cc48271b491c15f31b49b0fab467677e"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-102/heldout/predictions.jsonl",
+      "sha256": "9bf7481a0cbaec4aa4ca5eb0aa86cd159a1a4faa22a8a1d4cf67beda6c93e9a6"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/markov-103/result.json",
+      "sha256": "e538f8e94db3ae0b45bb5d1ab382f8a9878863bddeb7456299e9b0ff89a77dcd"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/markov-103/heldout/metrics.json",
+      "sha256": "60ed90d1f0313af759e2001dfe5ad854561becf965f8e191b80048b00c6ed28d"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/markov-103/heldout/predictions.jsonl",
+      "sha256": "3d9eb02a5a4d16f44a93d05884765c0403afa946686372b25c30fd856e38c026"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-104/result.json",
+      "sha256": "139337b479820a75f323ffcba457dddadc8b4b8c261b483f0abf32a1e1e397d8"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-104/heldout/metrics.json",
+      "sha256": "61a9941dd6fe3b0f7f175cb7507fd04116aef29cdb3da978254b187754ce08bd"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-104/heldout/predictions.jsonl",
+      "sha256": "a66eacb42fa334afb0ef12bbf0743b427b06bfb5a8683ef475ce13d4efb676f1"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/doaugment-102/result.json",
+      "sha256": "61551d223f849715f79cb825dff39f623472308c367a044fbffbebf718f04282"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/doaugment-102/heldout/metrics.json",
+      "sha256": "0baed72e5b1183ff6a5d45be0b81634cb4ff3d44b940af120117c422290c5a3f"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/doaugment-102/heldout/predictions.jsonl",
+      "sha256": "e37dca0a78789cb4f1ba13d7f5a20b2ba331ef457eb0607d8f6b6c385a731970"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research25/narrow/jobs/doaugment-103/result.json",
+      "sha256": "4a8733a6f1c993fe4a9bf2f9ebc6c099cf3c7b396e1da1ebf642635ce529b017"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research25/narrow/jobs/doaugment-103/heldout/metrics.json",
+      "sha256": "cf0b88d50a8731d18d22647f088e9882e653d8459632c5fcc83ba30399cc120b"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research25/narrow/jobs/doaugment-103/heldout/predictions.jsonl",
+      "sha256": "72d7f92dcd22f831428d5808402d9eed46bdf78d17b8688f9013a1011cc9a093"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/doaugment-104/result.json",
+      "sha256": "50ae9b5359540de8f219ca1733d4051eb88918036216f10beeed9134ebb790e5"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/doaugment-104/heldout/metrics.json",
+      "sha256": "6f82db093056888d19f5125caf08df999705ca02630442cbb1bad48744943f71"
+    },
+    {
+      "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/doaugment-104/heldout/predictions.jsonl",
+      "sha256": "f18d852e585be0c340bcdc6d705f0bd24d9e3018aad6b7c3c2244b396ad40383"
+    }
+  ],
+  "frozen_narrow_sha256": "280fd796d676f96c8e42a1c70531afc3d71933753d9bfd5ddc0a91c71a7a0f70",
+  "train_broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "preflight_limitation": "Step-100 checkpoint bytes were not retained; the preflight receipt binds its hash and source/data."
+}
