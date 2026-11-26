@@ -1,0 +1,146 @@
+[
+  {
+    "seed": 102,
+    "subset": "all",
+    "comparison": "state",
+    "coarse_cut_minus_uncut": 0.26876312523864065,
+    "control_cut_minus_uncut": 0.005308562428407604,
+    "difference_in_differences": 0.26345456281023305
+  },
+  {
+    "seed": 102,
+    "subset": "all",
+    "comparison": "direct",
+    "coarse_cut_minus_uncut": 0.26876312523864065,
+    "control_cut_minus_uncut": -0.16898267468499428,
+    "difference_in_differences": 0.43774579992363494
+  },
+  {
+    "seed": 102,
+    "subset": "all",
+    "comparison": "coarse_filler",
+    "coarse_cut_minus_uncut": 0.26876312523864065,
+    "control_cut_minus_uncut": -0.11609154257350135,
+    "difference_in_differences": 0.384854667812142
+  },
+  {
+    "seed": 102,
+    "subset": "answer_relevant",
+    "comparison": "state",
+    "coarse_cut_minus_uncut": 0.37078678269682985,
+    "control_cut_minus_uncut": 0.012103175843889313,
+    "difference_in_differences": 0.35868360685294054
+  },
+  {
+    "seed": 102,
+    "subset": "answer_relevant",
+    "comparison": "direct",
+    "coarse_cut_minus_uncut": 0.37078678269682985,
+    "control_cut_minus_uncut": -0.1106365211535537,
+    "difference_in_differences": 0.48142330385038357
+  },
+  {
+    "seed": 102,
+    "subset": "answer_relevant",
+    "comparison": "coarse_filler",
+    "coarse_cut_minus_uncut": 0.37078678269682985,
+    "control_cut_minus_uncut": -0.03509577137642236,
+    "difference_in_differences": 0.40588255407325224
+  },
+  {
+    "seed": 103,
+    "subset": "all",
+    "comparison": "state",
+    "coarse_cut_minus_uncut": 0.4595456281023289,
+    "control_cut_minus_uncut": 0.00010738831615109135,
+    "difference_in_differences": 0.4594382397861778
+  },
+  {
+    "seed": 103,
+    "subset": "all",
+    "comparison": "direct",
+    "coarse_cut_minus_uncut": 0.4595456281023289,
+    "control_cut_minus_uncut": 0.025278016418480376,
+    "difference_in_differences": 0.43426761168384853
+  },
+  {
+    "seed": 103,
+    "subset": "all",
+    "comparison": "coarse_filler",
+    "coarse_cut_minus_uncut": 0.4595456281023289,
+    "control_cut_minus_uncut": -0.09975300687285221,
+    "difference_in_differences": 0.5592986349751812
+  },
+  {
+    "seed": 103,
+    "subset": "answer_relevant",
+    "comparison": "state",
+    "coarse_cut_minus_uncut": 0.6409890732267475,
+    "control_cut_minus_uncut": 0.00028151832215084216,
+    "difference_in_differences": 0.6407075549045966
+  },
+  {
+    "seed": 103,
+    "subset": "answer_relevant",
+    "comparison": "direct",
+    "coarse_cut_minus_uncut": 0.6409890732267475,
+    "control_cut_minus_uncut": 0.03649633676250369,
+    "difference_in_differences": 0.6044927364642438
+  },
+  {
+    "seed": 103,
+    "subset": "answer_relevant",
+    "comparison": "coarse_filler",
+    "coarse_cut_minus_uncut": 0.6409890732267475,
+    "control_cut_minus_uncut": -0.028984736624314823,
+    "difference_in_differences": 0.6699738098510623
+  },
+  {
+    "seed": 104,
+    "subset": "all",
+    "comparison": "state",
+    "coarse_cut_minus_uncut": 0.02614189576174103,
+    "control_cut_minus_uncut": -0.001533266513936704,
+    "difference_in_differences": 0.027675162275677734
+  },
+  {
+    "seed": 104,
+    "subset": "all",
+    "comparison": "direct",
+    "coarse_cut_minus_uncut": 0.02614189576174103,
+    "control_cut_minus_uncut": 0.05393279877815965,
+    "difference_in_differences": -0.027790903016418622
+  },
+  {
+    "seed": 104,
+    "subset": "all",
+    "comparison": "coarse_filler",
+    "coarse_cut_minus_uncut": 0.02614189576174103,
+    "control_cut_minus_uncut": -0.20655784650630016,
+    "difference_in_differences": 0.2326997422680412
+  },
+  {
+    "seed": 104,
+    "subset": "answer_relevant",
+    "comparison": "state",
+    "coarse_cut_minus_uncut": 0.100919362863051,
+    "control_cut_minus_uncut": -0.0005149021739014881,
+    "difference_in_differences": 0.10143426503695249
+  },
+  {
+    "seed": 104,
+    "subset": "answer_relevant",
+    "comparison": "direct",
+    "coarse_cut_minus_uncut": 0.100919362863051,
+    "control_cut_minus_uncut": 0.07838718520425614,
+    "difference_in_differences": 0.022532177658794866
+  },
+  {
+    "seed": 104,
+    "subset": "answer_relevant",
+    "comparison": "coarse_filler",
+    "coarse_cut_minus_uncut": 0.100919362863051,
+    "control_cut_minus_uncut": -0.06368202857514499,
+    "difference_in_differences": 0.164601391438196
+  }
+]

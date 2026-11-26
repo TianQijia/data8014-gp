@@ -1,0 +1,242 @@
+{
+  "schema": "core-three-training-deployment-v1",
+  "plan_sha256": "c5a0923eb1dc724973e257cb359e7e2101b05ffbb05e75c345c806e5d76c4c96",
+  "source_zip_sha256": "106c08e2ccc31539b6220d55881f396389186fbc6566f4ac33d1ae38b1b2852b",
+  "sources": {
+    "control/research10_state_runner.py": "9919f40f25dfc161639dc98b6457b567757bf86f3b6743fdef339cb253f2bcfe",
+    "control/run_2d_condition_batch.py": "ade0cb97019d65ea704fba815ddb33e6f8ab70497275fba32bd93a9e659c0c34",
+    "control/run_narrow_context_worker.py": "3bd76c46ad91190e6c706449905fbd570db25e93cf024b4bf928f0aeb57ba08e",
+    "repo/results/core_three_questions/code/analysis_interventions.py": "debde40ed3714f1ab50d413637910587a2c73a1d5743b03a250ed4d17a1b6baf",
+    "repo/results/core_three_questions/code/analysis_preflight.py": "030a0aa1bf367c62c0d0ece76decb00e21b3a4eabf68164e841c70cbe7f16a20",
+    "repo/results/core_three_questions/code/evaluation.py": "d8d51348930fd96f8f250603a89edb1c43b96bd129b7bfc85c1d3e7f79d0a077",
+    "repo/results/core_three_questions/code/model_training.py": "531f599e8b32a6d9b1a6c0bb7e4c84c1ba9db3acb1bff6f6682f376b50f115f3",
+    "repo/results/core_three_questions/configs/state-2d-30000.json": "4292b691dd0cfca20176945910967cb2603c3d6e58042755dbff65d00726909a",
+    "repo/src/data8014/__init__.py": "b8a8b540cf4db322b97ebad97afc313541d3d0408b4541efb8726befbf03d23b",
+    "repo/src/data8014/analysis.py": "f5fbd94bd5b23e6c898d58df104f73f4565cfc2ca6864dca6b56b286cd05c6c3",
+    "repo/src/data8014/batching.py": "38303b940cded38bc2d6f4cfb96c01b723b5cb3b01b870b40ead4bc2e850a7be",
+    "repo/src/data8014/cached_inference.py": "f710f95a33bdc6a3cc6c36f050b1a2ee617d4361a224cae465e2d58fe5005d26",
+    "repo/src/data8014/data.py": "c8d6de2abf5d83767e663b0b00ccfda30f82f009ba02f2b1bbeeccb5cd9fcb05",
+    "repo/src/data8014/data_extension.py": "90b4e2fe142d7d2d238ef3e2018325a5467f4068ce8e28ca69aade52904cbe50",
+    "repo/src/data8014/data_isolation.py": "d2facd6626aad92cd7e6768983e31280ce1a6479313b6a3c64c49effe8ce2cbf",
+    "repo/src/data8014/error_analysis.py": "17a8607b75c73442816f764e3526fbe9f31fa8014092e6d092d1aa6dff3df740",
+    "repo/src/data8014/evaluate.py": "d0c747f7f3c27203cadd34150021b91761d636431afe6c26f597e5504d76061c",
+    "repo/src/data8014/fixed_moment.py": "e6ea54ee32b46f6383a93194beefad62e70e42b27b0d2f52aca61d545966abce",
+    "repo/src/data8014/formal_gate.py": "2c51ec146c1b9a2989ad4aae2e866a1af7a76b75db8e1f635bdacc5c664f882c",
+    "repo/src/data8014/formatting.py": "1bdb89eeebe2f555951df96e527a69ab8f2a61538cfa35362005bd01683b9bb9",
+    "repo/src/data8014/graph_inference.py": "8372c7f6c4db3c9d2ea93bb347e25317895114caa3e4e7eed05b528a499dd7f9",
+    "repo/src/data8014/matched_cells.py": "e7ff7dc246af93ab5f3efdfae2e73a7f4339d4ddbf1e88bbbf9fc9b7234e1247",
+    "repo/src/data8014/model.py": "32dbc5739715e91ca93738363980ee7e2e6a92f1fb2f6149beedfbe6d1437697",
+    "repo/src/data8014/pilot_gate.py": "3039b5905f6293e5721ebec070ef241c657ad2fd3d3b00c57daac5c6385b0053",
+    "repo/src/data8014/pilot_summary.py": "2fcd88d5de8d77d1210a05dd3fd5b5d45b9068d1e4566453fbac6cfb5c07f285",
+    "repo/src/data8014/prefix_diagnostic.py": "bf8516969b8620056d876acc737b1124a0fcbf93fcefa2447f2503f7b5056da9",
+    "repo/src/data8014/register_data.py": "348ac1e37eec00193b9d820345dca44b1b3f246cf766f962c6ff8c404130cc53",
+    "repo/src/data8014/register_evaluate.py": "1ddda1061b38cc8b57222ab7df9024489477608b5a97fdec65399a663a7a9d8c",
+    "repo/src/data8014/register_formatting.py": "8bb11f490453bfd42b75bce32528adb5480f8c8943ae6af4f094cda58f8cc8b2",
+    "repo/src/data8014/register_model.py": "ac88867e1c00e57529dfe6f5273563b0ea5d4544ba2e56e39747c79825a0f752",
+    "repo/src/data8014/register_task.py": "78a1a77d16a819505b0cbac7d35d73c5c34fca4ab4cb1918b7a2eb35f9c978a5",
+    "repo/src/data8014/register_train.py": "8900614fda98e6db31684457641be95fd07c0d2d355bc44506d67f5a7c22068a",
+    "repo/src/data8014/runtime.py": "4874c07b02e1feb544e1b7f61bf1fc3d4709772bb80b42263111cf13e821953d",
+    "repo/src/data8014/state_interventions.py": "73148afd64cfc84e28090589580683befa1006682216afe979208ebb501716ac",
+    "repo/src/data8014/task.py": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955",
+    "repo/src/data8014/token_batching.py": "2ed9ddc3123bab199a9ea165853b40726b98f8ea91bfac26b581bc5fde9c1f6b",
+    "repo/src/data8014/train.py": "8dcd120771771b5791060705bc8939a524976558355b97aa092c35ca53e62ee5"
+  },
+  "dataset_sha256": {
+    "data/at_most_one_c/manifest.json": "5f9a6f04cfdce97d052c1e71202bb76ac941fc090d4777d08fa5e29b899026b5",
+    "data/at_most_one_c/train_broad.jsonl": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7",
+    "data/at_most_one_c/validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+    "data/cc_only/manifest.json": "61e2d9f4775a7a0329ce28874b405615ca3aca772882c551824f81f2cb3b158f",
+    "data/cc_only/train_broad.jsonl": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72",
+    "data/cc_only/validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+    "data/original/manifest.json": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "data/original/train_broad.jsonl": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "data/original/validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+    "data/tc_only/manifest.json": "170221891f9521f6e7ae15f732537e4686803cc48aac3c71e6e751f99076dd15",
+    "data/tc_only/train_broad.jsonl": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e",
+    "data/tc_only/validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672"
+  },
+  "jobs": [
+    {
+      "job": "original-coarse-state-102",
+      "condition": "coarse_state",
+      "seed": 102,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-coarse-state-103",
+      "condition": "coarse_state",
+      "seed": 103,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-coarse-state-104",
+      "condition": "coarse_state",
+      "seed": 104,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-coarse-filler-102",
+      "condition": "coarse_filler",
+      "seed": 102,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-coarse-filler-103",
+      "condition": "coarse_filler",
+      "seed": 103,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-coarse-filler-104",
+      "condition": "coarse_filler",
+      "seed": 104,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-masked-state-102",
+      "condition": "masked_state",
+      "seed": 102,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-masked-state-103",
+      "condition": "masked_state",
+      "seed": 103,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "original-masked-state-104",
+      "condition": "masked_state",
+      "seed": 104,
+      "data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+    },
+    {
+      "job": "tc-only-direct-102",
+      "condition": "direct",
+      "seed": 102,
+      "data_sha256": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e"
+    },
+    {
+      "job": "tc-only-direct-103",
+      "condition": "direct",
+      "seed": 103,
+      "data_sha256": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e"
+    },
+    {
+      "job": "tc-only-direct-104",
+      "condition": "direct",
+      "seed": 104,
+      "data_sha256": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e"
+    },
+    {
+      "job": "tc-only-state-102",
+      "condition": "state",
+      "seed": 102,
+      "data_sha256": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e"
+    },
+    {
+      "job": "tc-only-state-103",
+      "condition": "state",
+      "seed": 103,
+      "data_sha256": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e"
+    },
+    {
+      "job": "tc-only-state-104",
+      "condition": "state",
+      "seed": 104,
+      "data_sha256": "b00631a43d216c182340409c981c587ef3a18e85ab075481da844a8a584e1b1e"
+    },
+    {
+      "job": "cc-only-direct-102",
+      "condition": "direct",
+      "seed": 102,
+      "data_sha256": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72"
+    },
+    {
+      "job": "cc-only-direct-103",
+      "condition": "direct",
+      "seed": 103,
+      "data_sha256": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72"
+    },
+    {
+      "job": "cc-only-direct-104",
+      "condition": "direct",
+      "seed": 104,
+      "data_sha256": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72"
+    },
+    {
+      "job": "cc-only-state-102",
+      "condition": "state",
+      "seed": 102,
+      "data_sha256": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72"
+    },
+    {
+      "job": "cc-only-state-103",
+      "condition": "state",
+      "seed": 103,
+      "data_sha256": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72"
+    },
+    {
+      "job": "cc-only-state-104",
+      "condition": "state",
+      "seed": 104,
+      "data_sha256": "95eba5a47a59ee2a6d74be6be168b6722c04be7ec0d35b298c3f9a5f8a7b3e72"
+    },
+    {
+      "job": "at-most-one-c-direct-102",
+      "condition": "direct",
+      "seed": 102,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-direct-103",
+      "condition": "direct",
+      "seed": 103,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-direct-104",
+      "condition": "direct",
+      "seed": 104,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-filler-102",
+      "condition": "filler",
+      "seed": 102,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-filler-103",
+      "condition": "filler",
+      "seed": 103,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-filler-104",
+      "condition": "filler",
+      "seed": 104,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-state-102",
+      "condition": "state",
+      "seed": 102,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-state-103",
+      "condition": "state",
+      "seed": 103,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    },
+    {
+      "job": "at-most-one-c-state-104",
+      "condition": "state",
+      "seed": 104,
+      "data_sha256": "275af433442e5214c7d02f2115afaac195ee51398575a4116f734b36ac582de7"
+    }
+  ],
+  "resource_policy": "At most eight workers. GPU must be stable idle and free of compute process across repeated checks; exclusive GPU/CPU cooperative flocks; four CPU cores per job; nice 10 and IO 7. A newly detected non-descendant GPU compute process causes only this batch worker to stop.",
+  "gate": "Every new run has 200 steps, then a fixed validation-set sample with full greedy decoding, Q2 and Q3 path smoke; masked-state additionally checks final-logit invariance, auxiliary parity and zero gradient. Resume uses original checkpoint and RNG/optimizer."
+}

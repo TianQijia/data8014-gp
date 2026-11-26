@@ -1,0 +1,1058 @@
+{
+  "heldout_subsets": {
+    "pure_rc_no_cc_tc": [
+      "RC",
+      "RCR",
+      "RCT",
+      "TRC",
+      "CRC",
+      "RRRC",
+      "RTRC",
+      "RCRR",
+      "RCRT",
+      "RCRC",
+      "RCTR",
+      "RCTT",
+      "TRCR",
+      "TRCT",
+      "TTRC",
+      "CRCR",
+      "CRCT",
+      "CTRC"
+    ],
+    "rc_all": [
+      "RC",
+      "RCR",
+      "RCT",
+      "RCC",
+      "TRC",
+      "CRC",
+      "RRRC",
+      "RTRC",
+      "RCRR",
+      "RCRT",
+      "RCRC",
+      "RCTR",
+      "RCTT",
+      "RCTC",
+      "RCCR",
+      "RCCT",
+      "RCCC",
+      "TRCR",
+      "TRCT",
+      "TRCC",
+      "TTRC",
+      "TCRC",
+      "CRCR",
+      "CRCT",
+      "CRCC",
+      "CTRC",
+      "CCRC"
+    ],
+    "rc_no_cc": [
+      "RC",
+      "RCR",
+      "RCT",
+      "TRC",
+      "CRC",
+      "RRRC",
+      "RTRC",
+      "RCRR",
+      "RCRT",
+      "RCRC",
+      "RCTR",
+      "RCTT",
+      "RCTC",
+      "TRCR",
+      "TRCT",
+      "TTRC",
+      "TCRC",
+      "CRCR",
+      "CRCT",
+      "CTRC"
+    ]
+  },
+  "input_lengths": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "method": "canonical ROBDD over two bits per symbol; exact for every input at each audited length",
+  "multi_c_candidates": {
+    "CC": {
+      "aliases": [
+        "CC",
+        "RRCC",
+        "CRRC",
+        "CCRR"
+      ],
+      "function_id": "f004"
+    },
+    "CCC": {
+      "aliases": [
+        "CCC"
+      ],
+      "function_id": "f012"
+    },
+    "CCCC": {
+      "aliases": [
+        "CCCC"
+      ],
+      "function_id": "f033"
+    },
+    "CCCR": {
+      "aliases": [
+        "CCCR"
+      ],
+      "function_id": "f034"
+    },
+    "CCCT": {
+      "aliases": [
+        "CCCT"
+      ],
+      "function_id": "f035"
+    },
+    "CCR": {
+      "aliases": [
+        "CCR"
+      ],
+      "function_id": "f013"
+    },
+    "CCRC": {
+      "aliases": [
+        "CCRC"
+      ],
+      "function_id": "f036"
+    },
+    "CCRR": {
+      "aliases": [
+        "CC",
+        "RRCC",
+        "CRRC",
+        "CCRR"
+      ],
+      "function_id": "f004"
+    },
+    "CCRT": {
+      "aliases": [
+        "CCRT"
+      ],
+      "function_id": "f037"
+    },
+    "CCT": {
+      "aliases": [
+        "CCT"
+      ],
+      "function_id": "f014"
+    },
+    "CCTC": {
+      "aliases": [
+        "CTCC",
+        "CCTC"
+      ],
+      "function_id": "f045"
+    },
+    "CCTR": {
+      "aliases": [
+        "CCTR"
+      ],
+      "function_id": "f038"
+    },
+    "CCTT": {
+      "aliases": [
+        "CCTT"
+      ],
+      "function_id": "f039"
+    },
+    "CRC": {
+      "aliases": [
+        "CRC"
+      ],
+      "function_id": "f015"
+    },
+    "CRCC": {
+      "aliases": [
+        "CRCC"
+      ],
+      "function_id": "f040"
+    },
+    "CRCR": {
+      "aliases": [
+        "RCRC",
+        "CRCR"
+      ],
+      "function_id": "f055"
+    },
+    "CRCT": {
+      "aliases": [
+        "CRCT"
+      ],
+      "function_id": "f041"
+    },
+    "CRRC": {
+      "aliases": [
+        "CC",
+        "RRCC",
+        "CRRC",
+        "CCRR"
+      ],
+      "function_id": "f004"
+    },
+    "CRTC": {
+      "aliases": [
+        "CRTC"
+      ],
+      "function_id": "f042"
+    },
+    "CTC": {
+      "aliases": [
+        "CTC"
+      ],
+      "function_id": "f017"
+    },
+    "CTCC": {
+      "aliases": [
+        "CTCC",
+        "CCTC"
+      ],
+      "function_id": "f045"
+    },
+    "CTCR": {
+      "aliases": [
+        "CTCR"
+      ],
+      "function_id": "f046"
+    },
+    "CTCT": {
+      "aliases": [
+        "CTCT"
+      ],
+      "function_id": "f047"
+    },
+    "CTRC": {
+      "aliases": [
+        "CTRC"
+      ],
+      "function_id": "f048"
+    },
+    "CTTC": {
+      "aliases": [
+        "CTTC"
+      ],
+      "function_id": "f049"
+    },
+    "RCC": {
+      "aliases": [
+        "RCC"
+      ],
+      "function_id": "f020"
+    },
+    "RCCC": {
+      "aliases": [
+        "RCCC"
+      ],
+      "function_id": "f052"
+    },
+    "RCCR": {
+      "aliases": [
+        "RCCR"
+      ],
+      "function_id": "f053"
+    },
+    "RCCT": {
+      "aliases": [
+        "RCCT"
+      ],
+      "function_id": "f054"
+    },
+    "RCRC": {
+      "aliases": [
+        "RCRC",
+        "CRCR"
+      ],
+      "function_id": "f055"
+    },
+    "RCTC": {
+      "aliases": [
+        "RCTC"
+      ],
+      "function_id": "f057"
+    },
+    "RRCC": {
+      "aliases": [
+        "CC",
+        "RRCC",
+        "CRRC",
+        "CCRR"
+      ],
+      "function_id": "f004"
+    },
+    "RTCC": {
+      "aliases": [
+        "RTCC"
+      ],
+      "function_id": "f060"
+    },
+    "TCC": {
+      "aliases": [
+        "TCC"
+      ],
+      "function_id": "f026"
+    },
+    "TCCC": {
+      "aliases": [
+        "TCCC"
+      ],
+      "function_id": "f067"
+    },
+    "TCCR": {
+      "aliases": [
+        "TCCR"
+      ],
+      "function_id": "f068"
+    },
+    "TCCT": {
+      "aliases": [
+        "TCCT"
+      ],
+      "function_id": "f069"
+    },
+    "TCRC": {
+      "aliases": [
+        "TCRC"
+      ],
+      "function_id": "f070"
+    },
+    "TCTC": {
+      "aliases": [
+        "TCTC"
+      ],
+      "function_id": "f072"
+    },
+    "TRCC": {
+      "aliases": [
+        "TRCC"
+      ],
+      "function_id": "f075"
+    },
+    "TTCC": {
+      "aliases": [
+        "TTCC"
+      ],
+      "function_id": "f078"
+    }
+  },
+  "multi_c_heldout": [
+    "CC",
+    "RRCC",
+    "CRRC",
+    "CCRR",
+    "CCC",
+    "CCR",
+    "CCT",
+    "CRC",
+    "CTC",
+    "RCC",
+    "TCC",
+    "CCCC",
+    "CCCR",
+    "CCCT",
+    "CCRC",
+    "CCRT",
+    "CCTR",
+    "CCTT",
+    "CRCC",
+    "CRCT",
+    "CRTC",
+    "CTCC",
+    "CCTC",
+    "CTCR",
+    "CTCT",
+    "CTRC",
+    "CTTC",
+    "RCCC",
+    "RCCR",
+    "RCCT",
+    "RCRC",
+    "CRCR",
+    "RCTC",
+    "RTCC",
+    "TCCC",
+    "TCCR",
+    "TCCT",
+    "TCRC",
+    "TCTC",
+    "TRCC",
+    "TTCC"
+  ],
+  "multi_c_heldout_removed_shorter_alias": {},
+  "multi_c_training_removed_heldout_alias": {},
+  "multi_second_c_active": {
+    "active": 651,
+    "active_weight": 0.220679012345679,
+    "n": 2952,
+    "weight_sum": 1.0
+  },
+  "position_coverage": {
+    "at_most_one_c": {
+      "1": [
+        "C",
+        "CRR",
+        "CR",
+        "CRRR",
+        "CTRT",
+        "CT",
+        "CRRT",
+        "CTRR",
+        "CRT",
+        "CTR",
+        "CTT",
+        "CRTR",
+        "CRTT",
+        "CTTR",
+        "CTTT"
+      ],
+      "2": [
+        "RC",
+        "RCRR",
+        "TC",
+        "TCRR",
+        "RCR",
+        "RCT",
+        "TCR",
+        "TCT",
+        "RCRT",
+        "RCTR",
+        "RCTT",
+        "TCRT",
+        "TCTR",
+        "TCTT"
+      ],
+      "3": [
+        "RRC",
+        "RRCR",
+        "RRCT",
+        "RTC",
+        "TRC",
+        "TTC",
+        "RTCR",
+        "RTCT",
+        "TRCR",
+        "TRCT",
+        "TTCR",
+        "TTCT"
+      ],
+      "4": [
+        "RRRC",
+        "TRTC",
+        "RRTC",
+        "TRRC",
+        "RTRC",
+        "RTTC",
+        "TTRC",
+        "TTTC"
+      ]
+    },
+    "cc_only": {
+      "1": [
+        "C",
+        "CR",
+        "CT",
+        "CC",
+        "CRR",
+        "CRT",
+        "CTR",
+        "CTT",
+        "CCR",
+        "CCT",
+        "CCC",
+        "CRRR",
+        "CRRT",
+        "CRTR",
+        "CRTT",
+        "CTRR",
+        "CTRT",
+        "CTTR",
+        "CTTT",
+        "CCRR",
+        "CCRT",
+        "CCTR",
+        "CCTT",
+        "CCCR",
+        "CCCT",
+        "CCCC"
+      ],
+      "2": [
+        "CC",
+        "CCR",
+        "CCT",
+        "CCC",
+        "CCRR",
+        "CCRT",
+        "CCTR",
+        "CCTT",
+        "CCCR",
+        "CCCT",
+        "CCCC"
+      ],
+      "3": [
+        "CCC",
+        "CCCR",
+        "CCCT",
+        "CCCC"
+      ],
+      "4": [
+        "CCCC"
+      ]
+    },
+    "tc_only": {
+      "1": [
+        "C",
+        "CR",
+        "CT",
+        "CRR",
+        "CRT",
+        "CTR",
+        "CTT",
+        "CTC",
+        "CRRR",
+        "CRRT",
+        "CRTR",
+        "CRTT",
+        "CRTC",
+        "CTRR",
+        "CTRT",
+        "CTTR",
+        "CTTT",
+        "CTTC",
+        "CTCR",
+        "CTCT"
+      ],
+      "2": [
+        "TC",
+        "TCR",
+        "TCT",
+        "TCRR",
+        "TCRT",
+        "TCTR",
+        "TCTT",
+        "TCTC"
+      ],
+      "3": [
+        "RTC",
+        "TTC",
+        "CTC",
+        "RTCR",
+        "RTCT",
+        "TTCR",
+        "TTCT",
+        "CTCR",
+        "CTCT"
+      ],
+      "4": [
+        "RRTC",
+        "RTTC",
+        "TTTC",
+        "TCTC",
+        "CRTC",
+        "CTTC"
+      ]
+    }
+  },
+  "program_occurrences": {
+    "at_most_one_c": {
+      "expected_c_per_record": 0.5,
+      "realized_c_by_position": {
+        "1": 2130,
+        "2": 1088,
+        "3": 592,
+        "4": 248
+      },
+      "templates_missing_from_draw": [],
+      "total_c": 4058
+    },
+    "cc_only": {
+      "expected_c_per_record": 0.5,
+      "realized_c_by_position": {
+        "1": 2959,
+        "2": 780,
+        "3": 223,
+        "4": 41
+      },
+      "templates_missing_from_draw": [],
+      "total_c": 4003
+    },
+    "tc_only": {
+      "expected_c_per_record": 0.5,
+      "realized_c_by_position": {
+        "1": 2616,
+        "2": 734,
+        "3": 537,
+        "4": 205
+      },
+      "templates_missing_from_draw": [],
+      "total_c": 4092
+    }
+  },
+  "seam": {
+    "cut": [
+      {
+        "first_chunk": "TR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "TRC",
+        "second_chunk": "C",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "CR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "CRC",
+        "second_chunk": "C",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "TR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "TRCR",
+        "second_chunk": "CR",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "TR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "TRCT",
+        "second_chunk": "CT",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "TR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "TRCC",
+        "second_chunk": "CC",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "CR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "CRCR",
+        "second_chunk": "CR",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "CR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "CRCT",
+        "second_chunk": "CT",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "CR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "CRCC",
+        "second_chunk": "CC",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      }
+    ],
+    "excluded": [],
+    "uncut": [
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCR",
+        "second_chunk": "R",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCT",
+        "second_chunk": "T",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCC",
+        "second_chunk": "C",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RR",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "RRRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      },
+      {
+        "first_chunk": "RT",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "RTRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCRR",
+        "second_chunk": "RR",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCRT",
+        "second_chunk": "RT",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCTR",
+        "second_chunk": "TR",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCTT",
+        "second_chunk": "TT",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCTC",
+        "second_chunk": "TC",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCCR",
+        "second_chunk": "CR",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCCT",
+        "second_chunk": "CT",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "RC",
+        "first_function_seen": false,
+        "first_seen_exact": false,
+        "program": "RCCC",
+        "second_chunk": "CC",
+        "second_function_seen": true,
+        "second_seen_exact": true
+      },
+      {
+        "first_chunk": "TT",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "TTRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      },
+      {
+        "first_chunk": "TC",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "TCRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      },
+      {
+        "first_chunk": "CT",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "CTRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      },
+      {
+        "first_chunk": "CC",
+        "first_function_seen": true,
+        "first_seen_exact": true,
+        "program": "CCRC",
+        "second_chunk": "RC",
+        "second_function_seen": false,
+        "second_seen_exact": false
+      }
+    ]
+  },
+  "source_data_version": "string-programs-rc-v1",
+  "source_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "train_templates": {
+    "at_most_one_c": [
+      "RR",
+      "RRRR",
+      "RTRT",
+      "TRTR",
+      "C",
+      "RRC",
+      "CRR",
+      "R",
+      "RRR",
+      "TRT",
+      "T",
+      "RRT",
+      "TRR",
+      "CR",
+      "RRCR",
+      "CRRR",
+      "CTRT",
+      "CT",
+      "RRCT",
+      "CRRT",
+      "CTRR",
+      "RC",
+      "RRRC",
+      "RCRR",
+      "TRTC",
+      "RT",
+      "RRRT",
+      "RTRR",
+      "TRTT",
+      "TC",
+      "RRTC",
+      "TRRC",
+      "TCRR",
+      "TR",
+      "RRTR",
+      "TRRR",
+      "TTRT",
+      "TT",
+      "RRTT",
+      "TRRT",
+      "TTRR",
+      "CRT",
+      "CTR",
+      "CTT",
+      "RCR",
+      "RCT",
+      "RTC",
+      "RTR",
+      "RTT",
+      "TCR",
+      "TCT",
+      "TRC",
+      "TTC",
+      "TTR",
+      "TTT",
+      "CRTR",
+      "CRTT",
+      "CTTR",
+      "CTTT",
+      "RCRT",
+      "RCTR",
+      "RCTT",
+      "RTCR",
+      "RTCT",
+      "RTRC",
+      "RTTC",
+      "RTTR",
+      "RTTT",
+      "TCRT",
+      "TCTR",
+      "TCTT",
+      "TRCR",
+      "TRCT",
+      "TTCR",
+      "TTCT",
+      "TTRC",
+      "TTTC",
+      "TTTR",
+      "TTTT"
+    ],
+    "cc_only": [
+      "R",
+      "T",
+      "C",
+      "RR",
+      "RT",
+      "TR",
+      "TT",
+      "CR",
+      "CT",
+      "CC",
+      "RRR",
+      "RRT",
+      "RTR",
+      "RTT",
+      "TRR",
+      "TRT",
+      "TTR",
+      "TTT",
+      "CRR",
+      "CRT",
+      "CTR",
+      "CTT",
+      "CCR",
+      "CCT",
+      "CCC",
+      "RRRR",
+      "RRRT",
+      "RRTR",
+      "RRTT",
+      "RTRR",
+      "RTRT",
+      "RTTR",
+      "RTTT",
+      "TRRR",
+      "TRRT",
+      "TRTR",
+      "TRTT",
+      "TTRR",
+      "TTRT",
+      "TTTR",
+      "TTTT",
+      "CRRR",
+      "CRRT",
+      "CRTR",
+      "CRTT",
+      "CTRR",
+      "CTRT",
+      "CTTR",
+      "CTTT",
+      "CCRR",
+      "CCRT",
+      "CCTR",
+      "CCTT",
+      "CCCR",
+      "CCCT",
+      "CCCC"
+    ],
+    "tc_only": [
+      "R",
+      "T",
+      "C",
+      "RR",
+      "RT",
+      "TR",
+      "TT",
+      "TC",
+      "CR",
+      "CT",
+      "RRR",
+      "RRT",
+      "RTR",
+      "RTT",
+      "RTC",
+      "TRR",
+      "TRT",
+      "TTR",
+      "TTT",
+      "TTC",
+      "TCR",
+      "TCT",
+      "CRR",
+      "CRT",
+      "CTR",
+      "CTT",
+      "CTC",
+      "RRRR",
+      "RRRT",
+      "RRTR",
+      "RRTT",
+      "RRTC",
+      "RTRR",
+      "RTRT",
+      "RTTR",
+      "RTTT",
+      "RTTC",
+      "RTCR",
+      "RTCT",
+      "TRRR",
+      "TRRT",
+      "TRTR",
+      "TRTT",
+      "TTRR",
+      "TTRT",
+      "TTTR",
+      "TTTT",
+      "TTTC",
+      "TTCR",
+      "TTCT",
+      "TCRR",
+      "TCRT",
+      "TCTR",
+      "TCTT",
+      "TCTC",
+      "CRRR",
+      "CRRT",
+      "CRTR",
+      "CRTT",
+      "CRTC",
+      "CTRR",
+      "CTRT",
+      "CTTR",
+      "CTTT",
+      "CTTC",
+      "CTCR",
+      "CTCT"
+    ]
+  },
+  "training_sampling": "original 1/(2 mean C count) group mass per program length; each arm shares the original 8192 input strings and lengths",
+  "uniformity_note": "R and T preserve an exactly uniform population distribution; finite datasets and overlap-rejection do not guarantee exact uniformity."
+}

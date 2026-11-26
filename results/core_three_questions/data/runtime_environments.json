@@ -1,0 +1,38 @@
+{
+  "training_research10": {
+    "python": "3.12.4",
+    "torch": "2.8.0+cu126",
+    "cuda": "12.6",
+    "numpy": "2.2.6",
+    "nvidia_smi": [
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15",
+      "NVIDIA GeForce RTX 3090, 550.54.15"
+    ]
+  },
+  "local_cpu_technical_audits": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.2.6",
+    "device": "CPU",
+    "precision": "float32",
+    "threads": 2
+  },
+  "training": {
+    "precision": "bfloat16",
+    "batch_size": 128,
+    "threads": 4,
+    "memory": "torch.max_memory_allocated and max_memory_reserved record invocation-scoped allocator peaks in each training status; CPU RSS and sampled total device memory are unmeasured."
+  },
+  "evaluation": {
+    "precision": "float32",
+    "default_batch_size": 32,
+    "threads": 2,
+    "device_agreement": "Per-model 24 fixed samples compare CPU and GPU natural tokens. Device receipts stored with Q3 jobs; no cross-model equivalence assumed."
+  }
+}
