@@ -1,6 +1,6 @@
 # Checkpoint-specific intervention and generalization
 
-Rates are weighted within their indicated panels; counts are the unweighted case counts. The training-template seen score uses only seen programs occurring in each model’s training data. Follow and next refer to the supplied-state intervention; relevant refers to held-out answer-relevant cases. Common support is checked by case ID, replacement, donor, suffix, input, program, and weight. All 42 original seen templates occur in every corrected-mixture arm and have no late C, so this intervention tests suffix R/T execution from a supplied state, not held-out C. Associations are exploratory and not cross-validated predictions.
+Rates are weighted within their indicated panels; counts are the unweighted case counts. The training-template seen score uses only seen programs occurring in each model’s training data. Follow and next refer to the supplied-state intervention; relevant refers to held-out answer-relevant cases. Common support is checked by case ID, replacement, donor, suffix, input, program, and weight. All 42 original seen templates occur in every corrected-mixture arm and have no late C, so this intervention tests suffix R/T execution from a supplied state, not held-out C. Associations are exploratory and not cross-validated predictions. Original-three-seed sensitivity selects seeds 102, 103, and 104 across 12 doses (36 unique checkpoints); primary is not the cohort selector.
 
 | Cohort | Dose | Seed | Seen N | Seen | Intervention N | Follow | Next exact | Held-out N | Held-out | Relevant N | Relevant | Common N | Common follow | Common next |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -157,11 +157,11 @@ Rates are weighted within their indicated panels; counts are the unweighted case
 | within_dose_centered_secondary | all | common | heldout_weighted_rate | 51 | 0.2916 | — | 0.2199 | — |
 | across_checkpoint | all | common | heldout_answer_relevant_weighted_rate | 51 | 0.2193 | 0.1220 | 0.1469 | 0.3037 |
 | within_dose_centered_secondary | all | common | heldout_answer_relevant_weighted_rate | 51 | 0.2880 | — | 0.2322 | — |
-| across_checkpoint | primary_only | intervention | heldout_weighted_rate | 51 | 0.2166 | 0.1269 | 0.1427 | 0.3178 |
-| within_dose_centered_secondary | primary_only | intervention | heldout_weighted_rate | 51 | 0.2916 | — | 0.2199 | — |
-| across_checkpoint | primary_only | intervention | heldout_answer_relevant_weighted_rate | 51 | 0.2193 | 0.1220 | 0.1469 | 0.3037 |
-| within_dose_centered_secondary | primary_only | intervention | heldout_answer_relevant_weighted_rate | 51 | 0.2880 | — | 0.2322 | — |
-| across_checkpoint | primary_only | common | heldout_weighted_rate | 51 | 0.2166 | 0.1269 | 0.1427 | 0.3178 |
-| within_dose_centered_secondary | primary_only | common | heldout_weighted_rate | 51 | 0.2916 | — | 0.2199 | — |
-| across_checkpoint | primary_only | common | heldout_answer_relevant_weighted_rate | 51 | 0.2193 | 0.1220 | 0.1469 | 0.3037 |
-| within_dose_centered_secondary | primary_only | common | heldout_answer_relevant_weighted_rate | 51 | 0.2880 | — | 0.2322 | — |
+| across_checkpoint | original_three_seeds | intervention | heldout_weighted_rate | 36 | 0.2734 | 0.1067 | 0.1467 | 0.3932 |
+| within_dose_centered_secondary | original_three_seeds | intervention | heldout_weighted_rate | 36 | 0.4050 | — | 0.3485 | — |
+| across_checkpoint | original_three_seeds | intervention | heldout_answer_relevant_weighted_rate | 36 | 0.2824 | 0.0952 | 0.1593 | 0.3533 |
+| within_dose_centered_secondary | original_three_seeds | intervention | heldout_answer_relevant_weighted_rate | 36 | 0.4039 | — | 0.3686 | — |
+| across_checkpoint | original_three_seeds | common | heldout_weighted_rate | 36 | 0.2734 | 0.1067 | 0.1467 | 0.3932 |
+| within_dose_centered_secondary | original_three_seeds | common | heldout_weighted_rate | 36 | 0.4050 | — | 0.3485 | — |
+| across_checkpoint | original_three_seeds | common | heldout_answer_relevant_weighted_rate | 36 | 0.2824 | 0.0952 | 0.1593 | 0.3533 |
+| within_dose_centered_secondary | original_three_seeds | common | heldout_answer_relevant_weighted_rate | 36 | 0.4039 | — | 0.3686 | — |
