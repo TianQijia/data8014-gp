@@ -106,3 +106,18 @@ python submissions/experiments/tools/verify_followup_release.py --manifest "$rec
 ```
 
 Packaging requires the recorded run directories and a new destination. To check an existing copy of the two ZIPs, run the verification command alone. It checks file integrity; the two experiment-specific verifiers separately check panel membership, model and data identity, and prediction scores.
+
+To re-score the portable files on CPU, use a fresh restore directory and the original `cloud-pinned-data` directory from the first section. Both resulting JSON files matched the tracked results byte-for-byte when the two delivery ZIPs were restored in a separate directory.
+
+```powershell
+$restore = 'runs/rtc-length-placement/portable-restore'
+python -m zipfile -e "$delivery/rtc-length-evaluation-v1.zip" $restore
+python -m zipfile -e "$delivery/rtc-fixed-placement-v1.zip" $restore
+python submissions/experiments/tools/summarize_length_composition.py --data-dir "$inputs/cloud-pinned-data" --input-dir "$restore/runs/rtc-length-placement/length-composition" --output "$restore/length-composition.json"
+python submissions/experiments/tools/verify_placement_results.py --root "$restore/runs/placement-20261128" --source "$inputs/cloud-pinned-data" --output "$restore/placement-results.json"
+foreach ($name in 'length-composition.json','placement-results.json') {
+    if ((Get-FileHash "$restore/$name").Hash -ne (Get-FileHash "$record/$name").Hash) {
+        throw "Restored scores differ in $name"
+    }
+}
+```
