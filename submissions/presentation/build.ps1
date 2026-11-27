@@ -85,28 +85,24 @@ Art $s 'hku-logo.png' 40 65 350 75 'Official University of Hong Kong logo.'
 Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $blue $true
 [void](Box $s 40 220 870 120 "When do intermediate execution steps`nimprove compositional generalization?" 37 $ink 'Georgia' $true)
 Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
-$s=Slide 'Contents and research questions' '课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与未来实验分别指向对应页。' 'Course guideline · topic 4.6b' ''
+$s=Slide 'Contents and research questions' '课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与位置实验分别指向对应页。' 'Course guideline · topic 4.6b' ''
 Text $s 55 145 750 42 '01  Does State beat longer output alone?' 20 $ink $true
 Text $s 840 145 75 30 '05–06' 17 $rust $true
 Text $s 55 205 750 42 '02  Under what conditions does it help?' 20 $ink $true
-Text $s 840 205 75 30 '07' 17 $rust $true
+Text $s 840 205 75 30 '07, 11' 17 $rust $true
 Text $s 55 265 750 42 '03  Do errors arise in operations or composition?' 20 $ink $true
 Text $s 840 265 75 30 '08' 17 $rust $true
 Text $s 55 325 750 42 '04  Does the model use intermediate states?' 20 $ink $true
 Text $s 840 325 75 30 '09' 17 $rust $true
-Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Register 10  ·  Next 11  ·  References 12' 15 $grey
-$s=Slide 'Prior work motivates our controls' 'Nye等提出显式scratchpad记录计算过程；Pfau等发现无语义填充token也可能支持计算，因此需要等长Filler；Ramesh等在可解释的合成任务中研究未见组合和中间输出；Lanham等通过干预推理过程评估推理链是否忠实。我们的执行器与状态替换提供任务特定因果测试。完整文献见末页。' 'Nye 2021 · Pfau 2024 · Ramesh 2024 · Lanham 2023' ''
-Text $s 48 145 190 27 'NYE · SCRATCHPADS' 13 $rust $true
-Text $s 48 185 190 110 'Intermediate steps can support computation.' 18 $ink $true
-Text $s 265 145 190 27 'PFAU · FILLER' 13 $blue $true
-Text $s 265 185 190 110 'Uninformative tokens can also enable computation.' 18 $ink $true
-Text $s 482 145 190 27 'RAMESH · COMPOSITION' 13 $rust $true
-Text $s 482 185 190 110 'Intermediate outputs help on some unseen compositions.' 18 $ink $true
-Text $s 699 145 195 27 'LANHAM · INTERVENTION' 13 $blue $true
-Text $s 699 185 195 110 'Changing reasoning tests whether it affects answers.' 18 $ink $true
-Rule $s 48 330 912 330 $line 1
-Text $s 48 360 850 65 'Our test: Direct vs length-matched Filler vs State, then intervene on the state.' 20 $ink $true
-$s=Slide 'String task and supervision targets' '本研究主任务是字符串操作的未见组合，不是输入长度外推。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。' 'DATA8014 · Topic 4.6b · Group 22 / MedAI2' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md'
+Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Register 10  ·  Placement 11  ·  References 12' 15 $grey
+$s=Slide 'What might break as strings get longer?' 'Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。' 'Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5' 'https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf'
+Text $s 48 145 405 25 'WEISS · REVERSE ADDRESS' 14 $rust $true
+Text $s 48 183 405 105 'Reverse selects position n−1−i. Our C rule uses the original left neighbor.' 19 $ink $true
+Text $s 500 145 400 25 'ZHOU · SCRATCHPAD FORMAT' 14 $blue $true
+Text $s 500 183 400 105 'Indexed parity steps help; sorted mode counts hurt length generalization.' 19 $ink $true
+Rule $s 48 320 912 320 $line 1
+Text $s 48 350 850 90 'Prediction to test: given the correct predecessor, C may outlast reversal on longer inputs.' 20 $ink $true
+$s=Slide 'String task and supervision targets' '主任务是字符串操作的未见组合；新增分析在模型支持的上下文内交叉比较训练内长度与更长输入。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。Direct只监督答案，Filler与State均输出等长的中间段及答案。' 'DATA8014 · Topic 4.6b · Group 22 / MedAI2' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md'
 Text $s 45 145 510 45 'Training excludes adjacent R → C.' 21 $blue $true
 Text $s 45 208 510 30 'bdcdaabdca  → R  acdbaadcdb' 19 $ink $true
 Text $s 45 245 510 30 'acdbaadcdb  → C  acdbbadcdb' 19 $rust $true
@@ -175,16 +171,29 @@ Text $s 520 270 390 25 '4,608 rows / model' 14 $grey
 Text $s 520 325 390 28 'Uncut · State 37.22% / Filler 22.99%' 17 $ink $true
 Text $s 520 370 390 25 '10,368 rows / model' 14 $grey
 Text $s 45 440 870 30 'Training mixtures differ; seam groups use different templates. Neither contrast isolates a cause.' 14
-$s=Slide 'Isolated C succeeds while full programs fail' 'Narrow State同一批冻结checkpoint：自然完整程序终答EM为0.08%；给定真实R输出后孤立C单步99.63%；外部重置逐步执行的终答97.60%。各为三seed均值，每seed 15552例；单步和整程序目标、提示不同，不能把差距归因于唯一机制。示例seed102：完整RC时R输出正确acdbaadcdb，最终却输出bdcdaabdca；相同前驱上C单步和重置输出正确acdbbadcdb。示例不代表类别频率。来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md' 'Narrow State · 3 seeds · 15,552 held-out rows per seed' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
-Text $s 45 145 840 28 'Same trained models · inputs and context change' 17 $blue $true
-Text $s 45 210 430 30 'Full programs · final EM' 20 $ink $true
-Text $s 45 250 540 30 'R → acdbaadcdb; final → bdcdaabdca' 16
-Text $s 670 225 210 45 '0.08%' 32 $rust $true
-Rule $s 45 305 900 305 $line 1
-Text $s 45 335 500 30 'Correct R state, C alone' 20 $ink $true
-Text $s 45 375 560 30 'acdbaadcdb → C → acdbbadcdb' 17
-Text $s 670 350 210 45 '99.63%' 32 $blue $true
-Text $s 45 445 850 25 'Example: seed 102. Rates: 3-seed means; reset final EM 97.60%. Targets differ.' 15
+$s=Slide 'Long answers stop after 16 characters' '同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。' 'Frozen Broad 2D State · seeds 102–104 · exact match' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json'
+Text $s 45 137 860 24 'Exact matches / 192 per seed; ranges across the same three models' 15 $ink $true
+Text $s 45 177 200 24 'Input length' 15 $grey $true
+Text $s 260 177 140 24 'R alone' 15 $grey $true
+Text $s 415 177 160 24 'C on gold R' 15 $grey $true
+Text $s 600 177 135 24 'Free RC' 15 $grey $true
+Text $s 750 177 155 24 'Seen TC / RT' 15 $grey $true
+Rule $s 45 205 910 205 $line 1
+Text $s 45 222 200 28 '14–16 · in range' 17 $ink $true
+Text $s 260 222 140 28 '188–192' 17 $ink $true
+Text $s 415 222 160 28 '191–192' 17 $ink $true
+Text $s 600 222 135 28 '186–192' 17 $ink $true
+Text $s 750 222 155 28 '188–192' 17 $ink $true
+Text $s 45 260 200 28 '17–19 · longer' 17 $rust $true
+Text $s 260 260 140 28 '0' 17 $rust $true
+Text $s 415 260 160 28 '0' 17 $rust $true
+Text $s 600 260 135 28 '0' 17 $rust $true
+Text $s 750 260 155 28 '0' 17 $rust $true
+Rule $s 45 306 910 306 $line 1
+Text $s 45 322 860 24 'POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match' 14 $blue $true
+Text $s 45 356 860 28 'R equals reverse(first 16 of input): 187 / 192 / 191 of 192' 16 $ink
+Text $s 45 390 860 28 'C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192' 16 $ink
+Text $s 45 438 860 30 'All long final answers end after 16 characters; longer inputs reuse the same weights.' 14 $grey
 $s=Slide 'String state edits change continuations' '在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。' 'String · 1,067 shared correct-prefix cases · 3 paired seeds' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
 Text $s 45 145 850 28 'Same one-character state edit · oracle final answer must change' 17 $ink $true
 Text $s 45 200 460 30 'State sees edited prefix' 19 $ink $true
@@ -217,29 +226,31 @@ Text $s 570 220 335 50 'Final R1 = (R0 + R2) mod 7 = 4' 16
 Text $s 570 275 335 55 'R2 → 6 gives 5; R1 → 1 still gives 4.' 16 $rust $true
 Art $s 'register-bank.png' 620 325 220 105 'Illustration of three registers containing six, zero and five; explanatory artwork, not evidence.'
 Text $s 570 445 325 22 'Seen baselines were not fully fitted.' 13 $grey
-$s=Slide 'Testing where a single state is supervised' '这是尚未实施的预注册候选。两种固定策略均在相同RC-free三至四步训练集、相同顺序、更新和配对seed上训练，仅监督一步状态及终答：策略A写第1步，策略B写第2步；操作保长，因此状态数量与长度相等。一状态格式不含步号，两个位置的Filler都为相同的#字符串加分隔符和答案，故使用一个共享Filler对照。评估共同别名审计heldout面板，RC位于第1、2步，故第1步边界切中RC接缝而第2步未切中。主读数为逐seed配对终答EM的A减B，Filler为共享基线；这是监督策略总体效果，改变学到的状态，不是纯推理机制。无需也不能在RC-free训练中指定不存在的接缝。' 'Proposed experiment · no result has been measured' ''
-Text $s 45 140 850 28 'TRAIN · same RC-free 3–4-step examples, updates and paired seeds' 16 $ink $true
-Text $s 45 185 405 55 'Policy A: supervise after step 1' 19 $rust $true
-Text $s 505 185 405 55 'Policy B: supervise after step 2' 19 $blue $true
-Text $s 45 238 860 35 'One state + final answer; a single shared Filler target has equal length.' 16
-Rule $s 45 285 900 285 $line 1
-Text $s 45 304 865 26 'HELD-OUT · same alias-audited programs; R → C is steps 1–2' 15 $ink $true
-Text $s 160 342 65 42 'R' 25 $ink $true
-Text $s 270 342 60 42 '→' 25 $grey
-Text $s 360 342 65 42 'C' 25 $ink $true
-Text $s 470 342 60 42 '→' 25 $grey
-Text $s 560 342 125 42 '…' 25 $ink $true
-Text $s 170 390 205 30 'A: after R' 15 $rust $true
-Text $s 365 390 205 30 'B: after C' 15 $blue $true
-Text $s 45 430 860 44 'A > B in paired final EM supports seam policy; similar values weaken it.' 15 $ink $true
+$s=Slide 'A state after step 1 helps on this held-out panel' '新训练的三组配对seed 102、103、104共享4091条RC-free训练例及顺序，每模型6000次更新；一个状态加终答，状态分别监督在第1步或第2步。保长操作令状态长度相同，共享一个等长Filler。评估同一别名审计的heldout面板，每模型6912行，RC位于第1、2步。逐seed加权终答EM：step1为65.75、66.97、32.07%，step2为1.21、0.10、11.03%，共享Filler为13.61、16.44、3.66%；step1减step2为64.54、66.87、21.04个百分点。删去目标C会改变答案的2434行上，step1也在三个seed领先。每模型20736行seen评估中step2在seed102和104超过step1，因此效果依赖测试组合。此前接缝切中与未切中组使用不同模板，不能隔离位置；新实验在同一测试面板比较独立训练的监督策略，但step1学习首个基本操作，而step2在测试时必须写出已组合的RC，所以结果不能归因于单一推理机制，且只支持该面板与训练预算。' 'New matched triplets · weighted held-out final EM · 6,912 rows/model' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json'
+Text $s 45 140 860 30 'Same 4,091 training examples and order · 6,000 updates per model' 16 $ink $true
+Text $s 45 178 860 30 'One state after step 1 or 2; one shared length-matched Filler' 16 $ink
+Rule $s 45 220 910 220 $line 1
+Text $s 45 238 140 25 'SEED' 14 $grey $true
+Text $s 210 238 190 25 'STEP 1' 14 $rust $true
+Text $s 415 238 180 25 'STEP 2' 14 $blue $true
+Text $s 610 238 215 25 'SHARED FILLER' 14 $grey $true
+$placement = @(@('102','65.75%','1.21%','13.61%'), @('103','66.97%','0.10%','16.44%'), @('104','32.07%','11.03%','3.66%'))
+for ($i=0; $i -lt 3; $i++) {
+    $row=$placement[$i]
+    $y=273+$i*42
+    Text $s 45 $y 140 28 $row[0] 17 $ink $true
+    Text $s 210 $y 190 28 $row[1] 18 $rust $true
+    Text $s 415 $y 180 28 $row[2] 18 $blue $true
+    Text $s 610 $y 215 28 $row[3] 18 $ink $true
+}
+Text $s 45 414 860 52 'Step 1 − step 2: +64.54, +66.87, +21.04 pp. Effect is specific to this panel and budget.' 15 $ink $true
 $s=Slide 'References' '以下为本项目相关工作的完整标题和可点击来源；实验数值与可复核记录见各数据页链接及报告。' 'Full publication citations · click titles to open' ''
-Link $s 45 136 870 50 'Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models. arXiv:2112.00114.' 15 'https://arxiv.org/abs/2112.00114'
-Rule $s 45 200 900 200 $line 1
-Link $s 45 215 870 50 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models. arXiv:2404.15758." 15 'https://arxiv.org/abs/2404.15758'
-Rule $s 45 280 900 280 $line 1
-Link $s 45 295 870 52 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 15 'https://proceedings.mlr.press/v235/ramesh24a.html'
-Rule $s 45 360 900 360 $line 1
-Link $s 45 375 870 50 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702.' 15 'https://arxiv.org/abs/2307.13702'
+Link $s 45 132 870 42 'Weiss, Goldberg & Yahav (2021). Thinking Like Transformers. ICML / PMLR 139.' 15 'https://proceedings.mlr.press/v139/weiss21a.html'
+Link $s 45 186 870 45 'Zhou et al. (2024). What Algorithms Can Transformers Learn? A Study in Length Generalization. ICLR.' 15 'https://proceedings.iclr.cc/paper_files/paper/2024/file/45ed1a72597594c097152ef9cc187762-Paper-Conference.pdf'
+Link $s 45 245 870 38 'Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models.' 14 'https://arxiv.org/abs/2112.00114'
+Link $s 45 295 870 38 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
+Link $s 45 345 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
+Link $s 45 395 870 38 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
 $pres.SaveAs($candidate,24)
 New-Item -ItemType Directory -Path $renderTemp|Out-Null
 $pres.Export($renderTemp,'PNG',1280,720)

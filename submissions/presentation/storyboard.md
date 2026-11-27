@@ -20,33 +20,31 @@ English slide copy and Chinese speaker notes, matching the editable twelve-slide
 - 01  Does State beat longer output alone?
 - 05–06
 - 02  Under what conditions does it help?
-- 07
+- 07, 11
 - 03  Do errors arise in operations or composition?
 - 08
 - 04  Does the model use intermediate states?
 - 09
-- Prior 03  ·  String task 04  ·  Register 10  ·  Next 11  ·  References 12
+- Prior 03  ·  String task 04  ·  Register 10  ·  Placement 11  ·  References 12
 
 **讲者备注**
 
-课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与未来实验分别指向对应页。
+课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与位置实验分别指向对应页。
 
-## 3. Prior work motivates our controls
+## 3. What might break as strings get longer?
 
-- Nye 2021 · Pfau 2024 · Ramesh 2024 · Lanham 2023
-- NYE · SCRATCHPADS
-- Intermediate steps can support computation.
-- PFAU · FILLER
-- Uninformative tokens can also enable computation.
-- RAMESH · COMPOSITION
-- Intermediate outputs help on some unseen compositions.
-- LANHAM · INTERVENTION
-- Changing reasoning tests whether it affects answers.
-- Our test: Direct vs length-matched Filler vs State, then intervene on the state.
+- Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5
+- WEISS · REVERSE ADDRESS
+- Reverse selects position n−1−i. Our C rule uses the original left neighbor.
+- ZHOU · SCRATCHPAD FORMAT
+- Indexed parity steps help; sorted mode counts hurt length generalization.
+- Prediction to test: given the correct predecessor, C may outlast reversal on longer inputs.
 
 **讲者备注**
 
-Nye等提出显式scratchpad记录计算过程；Pfau等发现无语义填充token也可能支持计算，因此需要等长Filler；Ramesh等在可解释的合成任务中研究未见组合和中间输出；Lanham等通过干预推理过程评估推理链是否忠实。我们的执行器与状态替换提供任务特定因果测试。完整文献见末页。
+Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。
+
+Source: https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf
 
 ## 4. String task and supervision targets
 
@@ -61,7 +59,7 @@ Nye等提出显式scratchpad记录计算过程；Pfau等发现无语义填充tok
 
 **讲者备注**
 
-本研究主任务是字符串操作的未见组合，不是输入长度外推。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。
+主任务是字符串操作的未见组合；新增分析在模型支持的上下文内交叉比较训练内长度与更长输入。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。Direct只监督答案，Filler与State均输出等长的中间段及答案。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
 
 ## 5. F0 string replication varies sharply by seed
@@ -131,22 +129,23 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/p
 共同纯RC模板：k=0、TC-only、Broad下State三个seed分别为0.044/0.073/0%、76.908/55.222/99.942%、96.190/100/99.848%。训练集也改变C频率和位置，不能分离覆盖因素。Coarse State和Coarse Filler在接缝切中组为62.36%与8.91%，未切中组37.22%与22.99%；每seed分别4608和10368例。两个组是不同模板，差异不是状态位置的随机因果效应。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md
 
-## 8. Isolated C succeeds while full programs fail
+## 8. Long answers stop after 16 characters
 
-- Narrow State · 3 seeds · 15,552 held-out rows per seed
-- Same trained models · inputs and context change
-- Full programs · final EM
-- R → acdbaadcdb; final → bdcdaabdca
-- 0.08%
-- Correct R state, C alone
-- acdbaadcdb → C → acdbbadcdb
-- 99.63%
-- Example: seed 102. Rates: 3-seed means; reset final EM 97.60%. Targets differ.
+- Frozen Broad 2D State · seeds 102–104 · exact match
+- Exact matches / 192 per seed; ranges across the same three models
+- Input length | R alone | C on gold R | Free RC | Seen TC / RT
+- 14–16 · in range | 188–192 | 191–192 | 186–192 | 188–192
+- 17–19 · longer | 0 | 0 | 0 | 0
+- POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match
+- R equals reverse(first 16 of input): 187 / 192 / 191 of 192
+- C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192
+- All long final answers end after 16 characters; longer inputs reuse the same weights.
 
 **讲者备注**
 
-Narrow State同一批冻结checkpoint：自然完整程序终答EM为0.08%；给定真实R输出后孤立C单步99.63%；外部重置逐步执行的终答97.60%。各为三seed均值，每seed 15552例；单步和整程序目标、提示不同，不能把差距归因于唯一机制。示例seed102：完整RC时R输出正确acdbaadcdb，最终却输出bdcdaabdca；相同前驱上C单步和重置输出正确acdbbadcdb。示例不代表类别频率。来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
-Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
+同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。
+
+Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json
 
 ## 9. String state edits change continuations
 
@@ -188,34 +187,32 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 六个新paired seeds 45至50每模型6144 heldout行，State分别89.40、93.34、89.50、85.07、80.32、98.32，均超过对应Direct和Filler；均值分别89.33、33.72、25.91%。Direct和Filler的seen均值72.66%、65.55%，拟合不充分，不能将收益全部归因组合泛化。另一个干预面板的程序初态[0,0,5]，第二步后[6,0,5]，最终R1=(R0+R2) mod7=4；改变R2到6使答案5，改变被覆盖的旧R1不改变答案。该干预来自另两份30k发现seed43和44的checkpoint，不属于六seed复制中的因果统计。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md
 
-## 11. Testing where a single state is supervised
+## 11. A state after step 1 helps on this held-out panel
 
-- Proposed experiment · no result has been measured
-- TRAIN · same RC-free 3–4-step examples, updates and paired seeds
-- Policy A: supervise after step 1
-- Policy B: supervise after step 2
-- One state + final answer; a single shared Filler target has equal length.
-- HELD-OUT · same alias-audited programs; R → C is steps 1–2
-- R
-- →
-- C
-- →
-- …
-- A: after R
-- B: after C
-- A > B in paired final EM supports seam policy; similar values weaken it.
+- New matched triplets · weighted held-out final EM · 6,912 rows/model
+- Same 4,091 training examples and order · 6,000 updates per model
+- One state after step 1 or 2; one shared length-matched Filler
+- SEED | STEP 1 | STEP 2 | SHARED FILLER
+- 102 | 65.75% | 1.21% | 13.61%
+- 103 | 66.97% | 0.10% | 16.44%
+- 104 | 32.07% | 11.03% | 3.66%
+- Step 1 − step 2: +64.54, +66.87, +21.04 pp. Effect is specific to this panel and budget.
 
 **讲者备注**
 
-这是尚未实施的预注册候选。两种固定策略均在相同RC-free三至四步训练集、相同顺序、更新和配对seed上训练，仅监督一步状态及终答：策略A写第1步，策略B写第2步；操作保长，因此状态数量与长度相等。一状态格式不含步号，两个位置的Filler都为相同的#字符串加分隔符和答案，故使用一个共享Filler对照。评估共同别名审计heldout面板，RC位于第1、2步，故第1步边界切中RC接缝而第2步未切中。主读数为逐seed配对终答EM的A减B，Filler为共享基线；这是监督策略总体效果，改变学到的状态，不是纯推理机制。无需也不能在RC-free训练中指定不存在的接缝。
+新训练的三组配对seed 102、103、104共享4091条RC-free训练例及顺序，每模型6000次更新；一个状态加终答，状态分别监督在第1步或第2步。保长操作令状态长度相同，共享一个等长Filler。评估同一别名审计的heldout面板，每模型6912行，RC位于第1、2步。逐seed加权终答EM：step1为65.75、66.97、32.07%，step2为1.21、0.10、11.03%，共享Filler为13.61、16.44、3.66%；step1减step2为64.54、66.87、21.04个百分点。删去目标C会改变答案的2434行上，step1也在三个seed领先。每模型20736行seen评估中step2在seed102和104超过step1，因此效果依赖测试组合。此前接缝切中与未切中组使用不同模板，不能隔离位置；新实验在同一测试面板比较独立训练的监督策略，但step1学习首个基本操作，而step2在测试时必须写出已组合的RC，所以结果不能归因于单一推理机制，且只支持该面板与训练预算。
+
+Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json
 
 ## 12. References
 
 - Full publication citations · click titles to open
-- Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models. arXiv:2112.00114.
-- Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models. arXiv:2404.15758.
+- Weiss, Goldberg & Yahav (2021). Thinking Like Transformers. ICML / PMLR 139.
+- Zhou et al. (2024). What Algorithms Can Transformers Learn? A Study in Length Generalization. ICLR.
+- Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models.
+- Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models.
 - Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.
-- Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702.
+- Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.
 
 **讲者备注**
 
