@@ -4,6 +4,7 @@
 - [实验过程历史](experiment-history.md)：按事件记录操作、故障和证据。
 - [实验决策与证据](study-decisions.md)：研究选择、依据和解释边界。
 - [正式结果解读](formal-results.md)：逐种子结果、配对区间和结论范围。
+- [字符串 F0 十新种子配对复验](f0-ten-seed-replication-20261125.md)：三种训练方式共 30 个模型，含逐种子成绩、配对差和备份核验。
 - [State 新增三种子敏感性实验](state-seed-sensitivity-20261109.md)：research10 上固定 seed 41/53/67 的已完成结果、离散度、资源与备份验收。
 - [持续 State seed 实验](state-seed-stream-20261109.md)：从 seed 101 起的开放式批次；现已按用户要求停止，最终验收 9 个 seed。
 - [State 位置编码对照](state-position-encoding-20261110.md)：固定 seed 101，对比原始绝对位置、RoPE＋相对偏置及分段重置 2D 编码。

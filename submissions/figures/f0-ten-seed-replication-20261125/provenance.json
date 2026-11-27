@@ -1,0 +1,43 @@
+{
+  "accepted_sha256": "b103741451d2385f5074f781495ba2493590a7635b379c071dc879485f68e1ef",
+  "plot_script_sha256": "3e35622dbae28ec7aa3f30d08fc3399cfe969a68265167f940ec98f799a7485c",
+  "outputs_sha256": {
+    "source-data.csv": "bf0edd108e8a817c65026af46ebfaf12da5f613335bce9a83d44a613def9dc9e",
+    "f0-ten-seed.svg": "1f5b1d0012a6a1d975d7728236ec28a751017635ab6f9dc3df14bc00f2776755",
+    "f0-ten-seed.pdf": "1153d89fd1584b4345e6d41ada9ee4ef62d38ee2df6d60a91bafeb5d84403bcc",
+    "f0-ten-seed.png": "72abf099e3bc5dff025a2615221c0942a16b0a1055cc00d3fca95b1cff81001f",
+    "f0-ten-seed.tiff": "b6449a3cd5e973faefb74f2967cab25f84578b60344c05cc92ca327d7bd3b3c4",
+    "caption.txt": "bff5538bea2dbc6c6fd2671aff761bdc17ed57bddf2fa376df13f939e8992c02",
+    "results.md": "621feeb0268be1b85537b26e80df749fbdb9b751774b36c5dcd111f0e77a4a7c"
+  },
+  "source_revision": "7a5ec458c3211fcfdaf96318d589ad34c0916c6d",
+  "source_sha256": "383723ff080b64a206b3456d47a6c1efd4daf6c4e94ea63eb0988bd981e8e68b",
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "input_sha256": {
+    "manifest": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+    "audit": "3117c13e66f4179aafb73ee0c95cb262dff73f980320b3b0b89bec6dac51bc97",
+    "protocol": "845089bdcde711ea066ae3f8ba50db9a2b229d1f6d2d0d3eb9fb2f5859b3914f",
+    "config": "158078a230db3537d9edd5babc68340ed3cffb4062b325b873cb00317311ce60",
+    "runs": "1038019abcd87d48c6cd1e7204ba29759e62504df0c547db39ec8383f09b6aeb"
+  },
+  "backend": "Python/matplotlib",
+  "python": "3.11.9",
+  "matplotlib": "3.9.2",
+  "figure_contract": "Descriptive paired seed comparison under original F0; held-out primary, seen contextual.",
+  "raster_dpi": 600,
+  "tiff_compression": "LZW lossless",
+  "visual_qa": {
+    "status": "passed",
+    "previews": [
+      "PNG",
+      "PDF rendered with PyMuPDF 1.27.2.3"
+    ],
+    "score_cells_checked": 60,
+    "raster_pixels": [
+      4320,
+      1710
+    ],
+    "png_tiff_max_channel_difference_out_of_255": 2,
+    "svg_path_tokens_unchanged_after_whitespace_normalization": true
+  }
+}

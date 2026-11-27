@@ -1,0 +1,3 @@
+EN: Answer exact match on held-out and seen test splits under the original F0 settings. Each line joins Direct, Filler and State models trained from scratch with the same seed (n = 10 seeds). These are descriptive paired observations; no error bars or significance tests are shown. The historical three-seed cohort is not included. Fixed training steps need not equalize target-token exposure. Seen performance provides context for interpreting held-out performance.
+
+中文：原始 F0 设置下 held-out 和 seen 测试集的答案精确匹配率。每条线连接同一 seed 下从头训练的 Direct、Filler 和 State 模型（共 10 个 seed）。图中为配对描述性观测，未显示误差条或显著性检验；不包含历史三 seed 队列。固定训练步数不一定使目标 token 曝光量相等；seen 表现为解读 held-out 表现提供背景。
