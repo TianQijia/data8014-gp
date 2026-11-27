@@ -1,0 +1,867 @@
+{
+  "historical_source": "spatial_historical.json",
+  "natural_index_sha256": "d2b90f006dee5de478274e2ee438eaa080ee63e2e5269120b2d91a52429ab807",
+  "new_models": [
+    {
+      "checkpoint_sha256": "258b279cae5fe1ab703e344cdbf42d1310dd36aff8239f337e18e3d3d03349f9",
+      "condition": "direct",
+      "control_snapshot_sha256": "57fea4f560e278172b5676e76a2b2b300a94199008547f7dc70685519772dd9d",
+      "group": "absolute-moved",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "102be57e5718518224a35fcba4e2beda93aaa1660b5419d23ed9412d236216c5",
+        "predictions_sha256": "0ba20ae4e5871795b393926a22cda0a75f557b8edf06c828fd12360f548428f6"
+      },
+      "host": "research10",
+      "job": "absolute-direct-102",
+      "receipt_sha256": "2bfe6d68ed700cd2193652e690ea810dcd116e1e51e307aea97f2753ad33dd1c",
+      "result_sha256": "aa1586b1fd0f4d6138e5455d36cf03f30d45d2ddb441139c17972349f34cc68a",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "09039439600b4204e161b99b0d063d233e2e417c7d2165ed0365ed56f8fd12d9",
+        "predictions_sha256": "cc902d6a8f7450d61bc8cd02d0aba7149a498035d2d218d1f5f74d2be542e5bd"
+      },
+      "single_metrics_sha256": "b34f02421833356458f63dbbf1cbe8c23a0d23c7a7b355e1d7267020329c873b",
+      "single_prediction_sha256": "37b93797f75aee8541c17215d0a74c13e1f2ebd58847694aec474f5380c4223c",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "74c7b48b4f1b7d1721797105817056ea4d358748dc39f9f014f498966442aaa0",
+      "variant": "1D-APE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "1b6ee933d8cef2b7d1667732d1ab8b5c05359aa2fc49a063b803f0a598821615",
+      "condition": "direct",
+      "control_snapshot_sha256": "2815ceb2d8071204050b9cee22407be372ad04ed86badb97749f5a9a6775094d",
+      "group": "absolute-moved",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "2210dd84da4d22939ad4d2897192681a8a421f14387b100f8c0346c119920932",
+        "predictions_sha256": "b847ac28caa90a4907d395ca8545b160a25ad6fe318d8cf401e1d55c7e769c4b"
+      },
+      "host": "research10",
+      "job": "absolute-direct-103",
+      "receipt_sha256": "ede87bd02231763c2e06bf740cf51d5b11e761f73c59e0428beb7637d3a74398",
+      "result_sha256": "3f64cffe9eef3749cb79eae8dd6747f5bcf21380f20d90e1597eda0238ffa9b9",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "e0492c49a8511f2e29b0c439b36052bea0499b982a8da193eb5feda6c6eac447",
+        "predictions_sha256": "94b57d48d21a0c26b57a0fb44ea8194253edff5c284ac210415ee0b829dc4fa2"
+      },
+      "single_metrics_sha256": "75a58385e3696b23099328f2e58c0364d41c340437c4f4530aabcc7027f9e441",
+      "single_prediction_sha256": "37b93797f75aee8541c17215d0a74c13e1f2ebd58847694aec474f5380c4223c",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "f534ae228564c99728c949ab4db8392e8593854f1211aacc88f562a0554700db",
+      "variant": "1D-APE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "3001a103231a93832efac56caeeb54782dbaaa4cacdce5fb5bd10797a384aa74",
+      "condition": "direct",
+      "control_snapshot_sha256": "2815ceb2d8071204050b9cee22407be372ad04ed86badb97749f5a9a6775094d",
+      "group": "absolute-moved",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "c26bcc0632febe4529ba24dccad17d094cd2606c592f12637ed0da9987cc6619",
+        "predictions_sha256": "8c002da577edbad106ba72e7f3e3627ba39658a2b9c520858482f5f53c0e9955"
+      },
+      "host": "research10",
+      "job": "absolute-direct-104",
+      "receipt_sha256": "c1309671ac514f39517663cc511eb616bb00a0f0026e65b590aa1b226d225631",
+      "result_sha256": "82e3f8ef724ace900be112404a9ced1d3b699a7f592d44f71bd4b928bd2fa1eb",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "4cca25818dc625fe842106bed3ea7f75f376dae1ac8ef8873c60ce7dd4c43a48",
+        "predictions_sha256": "4ac30dc03729fad26db260f12a6a15aae892bf7dd4f03f26c6cecb53641f5551"
+      },
+      "single_metrics_sha256": "486452feb8704c1099456e356b1a2f143fcdb6c0bec4201290c5a93ff1cec24e",
+      "single_prediction_sha256": "37b93797f75aee8541c17215d0a74c13e1f2ebd58847694aec474f5380c4223c",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "6a2a439848b5a1cf256f84a3e7bc36a8bd841402bf6977983520ce22ea0802db",
+      "variant": "1D-APE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "b00c88472cd2d3d6e69221a8af7afce4e6012f48aa5c0e7ad1e8199e0acbda48",
+      "condition": "direct",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "a77006a4d829b6b03007c44ba7e073935c30fa63cc4c660279702fda61e8f17c",
+        "predictions_sha256": "0917d5e931a42d62cf51f4efd1ba3f8db3944d10a2a2ee717199a7ff4ad72a4f"
+      },
+      "host": "research10",
+      "job": "fixed12-direct-102",
+      "receipt_sha256": "8c62b601b895165e736af9726a9a5e523a73f7cb300dd2eed3d673231a4dc481",
+      "result_sha256": "3505a4e74c0d5a1f3ebab9b2aaa33e3c728ab1fc9a4b60c0f6e4ede00aca0e8f",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "8324b24661e5723a4e6241401c30786ede77ad26f03abf811b4df363ad6deeb7",
+        "predictions_sha256": "1906b5f2bda94074cf2ddecb7c9ab1c0abf68b2efff37e3a72c1fa567c5608dc"
+      },
+      "single_metrics_sha256": "2806c452bb74810a5e58d2629211e2351e3d748708386013a09c60901c414227",
+      "single_prediction_sha256": "aaf26e4ce3a9245daa8ed7774579f523b9df5c334063be4f10761c26f817b350",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "6d0b85eb0857c8d8be7451191e90dd81df4fa9eee56c3c2b96e014c24697def4",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "ad3b432f8bd5873a5990a1e22fc4116d31f304bb97ab649bfaadab6c36e3f44c",
+      "condition": "direct",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "95e8f402dabf19264ac5a4f3e6612b9d21f73b56c7eaf1d3af5656fb242d7568",
+        "predictions_sha256": "6ebf6925493537b84dc033fc4c91c19a6aabebe027b3202cdd77179420c839f5"
+      },
+      "host": "research10",
+      "job": "fixed12-direct-104",
+      "receipt_sha256": "18dca61d0c1f7a98e297f5346bf2d5b8917cc90994d7e365989d99603a007360",
+      "result_sha256": "5de23f0b592a7014d321fd09641334578b61cd4c1b4383c069d8137c608470cb",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "3e8eea97bc717b231d6aae622e09b82aaa7c78bc0d4c9d55df5d91b2c4102a80",
+        "predictions_sha256": "bcbf1762e8715433028fdb92a3716caea97171199f2ba7f7331070acbc56b47d"
+      },
+      "single_metrics_sha256": "144d155d817d8ee53c33d0cfeb241ff62aaa4b462a17e2dd88c37fd4df8db92c",
+      "single_prediction_sha256": "aaf26e4ce3a9245daa8ed7774579f523b9df5c334063be4f10761c26f817b350",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "3fa7cf28a8539f69aeb21f6d606cc26eb6bfe14166762de2e8614c564c509a6b",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "ee3ab310c4afc9e4f9a953cdb848c1951dc25505addee4c530112bc9766d0477",
+      "condition": "filler",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "c0da30a6475efa2f5dd67043993ddeb3c8b03733e1533d2e31351e76de4b40ad",
+        "predictions_sha256": "2ae78b0a6178b8d7c9438480e8ee9cdd1c189d2a2f267f118486413103a602c0"
+      },
+      "host": "research10",
+      "job": "fixed12-filler-104",
+      "receipt_sha256": "e6771cb12e7809a1f62b78bb2bcc809a954f1de2e2f23dd466eb159c80d7328d",
+      "result_sha256": "9eafae13e4f03de1044e30a6205f94667ad23b70460acf91039b4c2c1c5e2f18",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "4cbb01186525e04e7084d1d20a2eabb33c778e27f0ebdda5a58717e4dec0d02b",
+        "predictions_sha256": "91f6fa5feeb2c39a623fe032e88bb6d50f4a212178c4e3513893b78e4f1e4153"
+      },
+      "single_metrics_sha256": "37619adbff766b74cd6ff04cd25ba1ec84b7d03140aa76ae52c2757c6a7f21de",
+      "single_prediction_sha256": "aaf26e4ce3a9245daa8ed7774579f523b9df5c334063be4f10761c26f817b350",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "f5b0821433c86f8d294ff6b2c3505f66d7a81093c04b11591f4f5c6a1fe639c7",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "e86cf592e1e30515725a47aa6a13e437ba207b7f088aa2d8d28d8949a9b9268c",
+      "condition": "state",
+      "control_snapshot_sha256": "4382d55352eb01051a11007ab1eca0bb328d2693527f83c527063d35e828698d",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "f9800f91d782270056c174665b15c1695ac4574190d05e4cbc5e220d6bf0ef27",
+        "predictions_sha256": "66307ae4d1ab0f5b2a23eeee495b450e5a1d291c0a0804e6f2d8b6fe9d684598"
+      },
+      "host": "research10",
+      "job": "fixed12-state-103",
+      "receipt_sha256": "ff633327b2ab7c04526fa01243f6cb8744cf6d3956f6489ab3803d110eb489e9",
+      "result_sha256": "1a572bf334b0087d0e178e4f7c4d49a74686e8c2506a2dcb118fd63a2f55a2b3",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "5d619173f9031a8bf4919bf96f4f50e5660a167d8f783abba1dc47fd204c4fb9",
+        "predictions_sha256": "1043d7bfc12564a74be5d465afe17662e1833a9649546fa73ed8510571e25c99"
+      },
+      "single_metrics_sha256": "bde56cb83d8e62bbe09525cfb5d405e2918cff577f3fe16c1b95be102c688987",
+      "single_prediction_sha256": "36e96bc55dd95fe38fa5f1b24ab926fca7a49d02a50b3db0b35e4f2f0ddda9e1",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "c9648f90d5b61d6a1d1b7ffea59b327ac6ea1acd144cc641e546b43ce2196ea3",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "9ef021ccecdd5364f00fdd18708713be5ab59345b3e450a744a9c2911f362f91",
+      "condition": "direct",
+      "control_snapshot_sha256": "c339b3eed99044a27645b04fe97841c7d4ef78c62af472329b74282eaa1a6a76",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "c67064c3cbd51bee9a85d60cfec34f8dbb77b947be221a8ea1d72184a099c53d",
+        "predictions_sha256": "18cc4eb646c1ed516e5116bdc1c1468baa1a245316ac1cf2b328b5cedef742e4"
+      },
+      "host": "research10",
+      "job": "tags-direct-102",
+      "receipt_sha256": "4afee8ed66a5223144ba6ff5b07cc960e93811405d68e1cc7c089e7979c2a34a",
+      "result_sha256": "2ff6e7da4e92e2129892b17bd137cdd4c3efa90a2223060f1ba84f3040a4dfb8",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "961a1b67324aeb1090635ed8326d58e3f62e17789bd4e14c9af064b3ab6857f3",
+        "predictions_sha256": "31350606cb95ec193d03c7e384a1e1b6897b614e9ebddb75c9d79ddf2aea7f06"
+      },
+      "single_metrics_sha256": "7ba461c92ad0376525974e412fce1cac50ef1d89f493d183ea3ca5851caa4f5f",
+      "single_prediction_sha256": "0876d95bd1f4c43598551a958d9dd96bae8d4cb546bea6aceab5656c177c14be",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "de00f611f61919174b2759963cd856d63a178ec23014d64764887cb2dca2fb31",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "97d79a49226b057466a73141b15a53aa1fdab6bed4db278abaf35a43c0d083d2",
+      "condition": "filler",
+      "control_snapshot_sha256": "da1ddd364ed385945fbba396f6762bbf1499a12e32316b5c8d2f030e232d125c",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "02c56ff73d6a150c5c6d96260d3c1341c7c98ae0c651307635afc469cd37b038",
+        "predictions_sha256": "52664a1bb47e4545e5d06d822cf1fa0c04c60f4070f317b5fde25ff7409d3eb0"
+      },
+      "host": "research10",
+      "job": "tags-filler-104",
+      "receipt_sha256": "20df290cc2cf474b0fd04306b21f25c02a3597548e2972c739055f3321afc896",
+      "result_sha256": "324990e96b282f445492abc46e4dafbebc72932093d0e94c6e22de8b9f9a7307",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "fa39cccdd2e017f177808b98c219695ce2b942e8981810cc44e344c852fe0272",
+        "predictions_sha256": "47186937085921a652d09b286fa558e1046b1c06dc0e773cae61db1642fa2e29"
+      },
+      "single_metrics_sha256": "333d9b5f1ee740541bbffff564486eafbb858c3f7ca61bc75459fd01d4d0e6e1",
+      "single_prediction_sha256": "0876d95bd1f4c43598551a958d9dd96bae8d4cb546bea6aceab5656c177c14be",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "e45ea66dfe51e01d15064db2eb4d7ea22e4226f6023a4ba588b0b08a5870e1c7",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "fbe89401d0e27046b91af9b0a436f3e7bc640f54af8a618665bdfbccf14675fc",
+      "condition": "direct",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "6cbf325c12540dafe244ca6585790fea7bdaec9d142845a1f718f1bd0cf5ca1b",
+        "predictions_sha256": "acc6604170746881d223f4f30dff441dfd96b04a7f0125d38e6a7a29d0b6b8b8"
+      },
+      "host": "research10",
+      "job": "var-direct-102",
+      "receipt_sha256": "a64e5e787b8187e2062759e7dadc7953de01a8114374a590257b424f54e13a2b",
+      "result_sha256": "a6153c2155139c7f5c8e3bf002afafaa02262312948256bd0c56d6b099030e77",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "19602896799e7bf2562e2c74dd41dc1a829c5fe28c7b0b2da7278361fba9b9b5",
+        "predictions_sha256": "1254323b85d6c29f9d8ec192cf0c68ed467f6e8a79c9a078d1600e2d0285adbf"
+      },
+      "single_metrics_sha256": "897e7c0b91ea4a492ee8378b0bab6be8113d1f9dce3779c848d49f870ec059bb",
+      "single_prediction_sha256": "de4c1749e754658f25f40cfb1ed63a342cd8a9dc39450fecd662249412682e02",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "3bcb607da6c0e790224e5bbdd0853c65d9826f9cf0673d8af6bb034d3ebfabcd",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "68704c16172b8922f0a91a2fe447b468e33106374e8bb9943dcdbba5b113b25e",
+      "condition": "direct",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "190d4beb3f1eed2756c6f8df063e74aac337034738e2c9f1f815c9a489d1707f",
+        "predictions_sha256": "34f3b759546daf5aa2ec09d317c38e52f9047280053fd394b282b135898940df"
+      },
+      "host": "research10",
+      "job": "var-direct-104",
+      "receipt_sha256": "498d9e858fd8771967dc383006299aa2f7c4481a0870fb11da6886ac29338900",
+      "result_sha256": "780b336f9cab40a6b7732d0199746ff888a845216c5206140fee612ecaf8c707",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "ff2a32f5b464bf447cfc22cb158cb02aba8bbb09600d962e93ff7742ee900a14",
+        "predictions_sha256": "a8e8a256da4fdf5ddde728971edea96a4c1cb666edf5cfed1bbe85fb24e1dd85"
+      },
+      "single_metrics_sha256": "dfab7816e66c341a065d6e6a0ac458a1bc371d2d3ff38ff0aa0e63643faf55de",
+      "single_prediction_sha256": "de4c1749e754658f25f40cfb1ed63a342cd8a9dc39450fecd662249412682e02",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "02edb93f0aa0ef8cddaf859174d27441de0b146079ab5b6c88006c7f9ae38bc9",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "de4e79326ad747cd65b6ad61569ed6433821d1a1712ed61a920b91effdef4d2a",
+      "condition": "filler",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "c8f79448f0989f62f4f34181a7c0c68dee54e37b42eb39f35f8c520535961aec",
+        "predictions_sha256": "86c0978202a1277b3022286a3ef0cc002b7304f59b9e41d8b512977ef8db4162"
+      },
+      "host": "research10",
+      "job": "var-filler-104",
+      "receipt_sha256": "dd3981f967f7d7cbece52c86d06d20742396bc541a2db73dda5a9a36a6bae7b5",
+      "result_sha256": "19ec0b10d7b80420b6571227f0eb526c9fd85aeb5a56cc7bb86023e8b36f5285",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "4e7a01754d4b5e97b7d6bbcb3059f7efca9619b814d23e92fa8a4ee4c2dbda6d",
+        "predictions_sha256": "c34be152641a4f4bd799bf4c0b3d477640a24988aa47c90ed9d25d4a87fbf720"
+      },
+      "single_metrics_sha256": "8ca72daa81eb8dfe907d3c1260322c2fc3c523d955bef7f9f683fc087773b3bd",
+      "single_prediction_sha256": "de4c1749e754658f25f40cfb1ed63a342cd8a9dc39450fecd662249412682e02",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "233d637cfffac24be42ef8087468c2fc22fa554e35f8384621b31c707230577f",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "c870354ef0619b097221bfcc1b49359a0fa32f450a237b6566383bec0f9ef286",
+      "condition": "state",
+      "control_snapshot_sha256": "b10760c4ae7a17b6c57ba1221381b3695545a35c61d742e3a8feeb3ae121c855",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "2d23d92a2d3aaac83c139a3024abf51ffa8b2f945ef5db9601ec5281421811d8",
+        "predictions_sha256": "1c685e5ed7ca622e6ede03809b487e100cb87bc6041c1944498ed7a2d1efc7bc"
+      },
+      "host": "research10",
+      "job": "var-state-103",
+      "receipt_sha256": "f03f4e31bdf0c33bb2bc8ddbd4f1f15c36cf7af59e44a1083e23c47a5b192b5b",
+      "result_sha256": "41e967bfe8eea8b6e56ddcf67ddf50c8efb05de0624042533a4d21b5974647dc",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "496cca286d556fe0d384a96007929ce8f77808e74d65941a22c09b7af6e30124",
+        "predictions_sha256": "02b3872fa78e794f0b00be976d760b793a490a125cdc1887d8810fe0f9e59cef"
+      },
+      "single_metrics_sha256": "fdfe9ff332b82abc80b730bb11284d4e61e0e37ce24948d9405581871182ced2",
+      "single_prediction_sha256": "07dd304d8235d0c20559220878bb6057f3f09ec1f63bc1114675e5b3b2bce36e",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "910edeb4a7c6646ea7429c7d03477aa671daf5373e75262f8dee5f575c689235",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "e8af8b1be9dde96c151cdf2a914fb57a9fd47f8a7fdcfda9b3791e2dc1aadff5",
+      "condition": "filler",
+      "control_snapshot_sha256": "a284e67a8c9d3daea3447764a1201f4d5e136a1924ddaa36d95352a35c7c8914",
+      "group": "spatial-recovery-move-f103",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "1f637b6d0b2fc5e9f6b4288c4ed37e05b4402a67805c12c73d2239000418a969",
+        "predictions_sha256": "6e53441c01394daa67a1d3ed74336fa0e1078f56b4324ff0047283177f2fe5cd"
+      },
+      "host": "research10",
+      "job": "fixed12-filler-103",
+      "receipt_sha256": "73c4ea684d7101f21b5495d7fdd512d333b6f4948fdfcf89527e02760fae2c39",
+      "result_sha256": "e06d5b7203369b051f058040fc0a7e4ce4b49ac999051ead695c282a8b08a57d",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "e685cc542a2d6bfafaa6406c86c4a08beeaf7cf11d6f1b26d049c580a8755d36",
+        "predictions_sha256": "407985c25ff59d7de57706df9d114d6321f0554d306fd0f5b1df314fd9d0711f"
+      },
+      "single_metrics_sha256": "a110580225424b62541d029294fae2e8c548f32710a74ff8db9678f0073360d5",
+      "single_prediction_sha256": "aaf26e4ce3a9245daa8ed7774579f523b9df5c334063be4f10761c26f817b350",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "f3cb8fcc8319c927742ec9c1b3574e6c183102c28d0bf40061667013cfe43ec3",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "b4dcd7fab818bb8f7ab4466f6a09b260add7877eb9b1e8725317149387ba37c7",
+      "condition": "direct",
+      "control_snapshot_sha256": "9c5e481dcac9db2e8ac431237986c45e204ed0d650df626fa9b3883482e6af89",
+      "group": "spatial-recovery-tags-d104",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "24ca3f4a9be37f1b5588bf6b04e46adc12856265a4d62c045ee3d08152aee9b1",
+        "predictions_sha256": "c5b24cd70d412c0a0f784f284f4e740f8b8ddc0885bed81a0ccff65cb183add1"
+      },
+      "host": "research10",
+      "job": "tags-direct-104",
+      "receipt_sha256": "6122f86c8789c1682fda47f74b6f84727d38e8b70d306540ac659e37087ebc00",
+      "result_sha256": "f8472617718b73d47a442638aa321fc786607dded3fcf32fc96f421d9769f38b",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "8d91bf183a425580601832356c0c4bca7f4a50c9beb68ff6cd1587711478c6a0",
+        "predictions_sha256": "8a99d59f411e6d66766ca6703b956a85b90c7d1cbb873461480fd4ca1222a6bc"
+      },
+      "single_metrics_sha256": "e35059c1dda4332057628d6184380b55542ee30e5f69b9d7141c31443413a694",
+      "single_prediction_sha256": "0876d95bd1f4c43598551a958d9dd96bae8d4cb546bea6aceab5656c177c14be",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "146b3878745f301d4add24084f1708c8044351adb3f365de01aa11163043d488",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "7527da60679a83cb5deeea8f5e7c8878db87408d47713a985b85cf21a9e71aa0",
+      "condition": "state",
+      "control_snapshot_sha256": "9c4b2ffabc1487fecde5a85b924bbdea6be00b39b6863f7113b370f8049b3d45",
+      "group": "spatial-recovery-tags-s103",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "9ba5e5bce2b72f690edfc84f2347aafd6e9a8e68a95a9fba9d35e459aefc2421",
+        "predictions_sha256": "1caccb838effc735deb9e80b26a4f8b35848b8bada4a0a84d05b1433b7ff0493"
+      },
+      "host": "research10",
+      "job": "tags-state-103",
+      "receipt_sha256": "590cd166b9bd055872262a3f0ce9312e977db8445dd19953f5a281b8ee4afa50",
+      "result_sha256": "860599a6511eca6ea9de7c39c000b4ff8bba4c47c7329ebb45e878fe5003aba3",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "86a1598851cfbfa37ba21d8b43adf4e5932fff341ba78a62ef44ddf69f105c86",
+        "predictions_sha256": "3230dbccc7ddd261a54e6945da3319e1f9efdbe936d9af07909ff52eed440687"
+      },
+      "single_metrics_sha256": "c804087f32dbd717e769a0b85e029c1cccc692cb84f06d032d4068b4a48bb4c6",
+      "single_prediction_sha256": "4cc6b75c794291ee01655215022b8f578d3d4a7597a11b97ea9b682bf2e26be8",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "ae0926a5c366cbe9c875f4060fd10063fdb4f74ebe3f6977513e48dd58968fc8",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "a20b9f0678f4130cbef3d14fa8da69f332f3e61596aa9b183bd6975a29e90234",
+      "condition": "filler",
+      "control_snapshot_sha256": "606724b280874038ff6cd712bca4661b4feab1f83127b03d75a4666b5041f0c3",
+      "group": "absolute-v2",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "0ad0926580086e36eac68415ab15b019d53f75d25385daa1bd9318e6ac56f59a",
+        "predictions_sha256": "4b1bd09a840c0cc7a93ff9ab23d21a6383f04f6a0bba1848b4d930bbe68e8fa7"
+      },
+      "host": "research20",
+      "job": "absolute-filler-102",
+      "receipt_sha256": "ca3efa677f925d301557511fd0a11e9d75d128f58d01d431a482cb37025bd789",
+      "result_sha256": "2891d9bc5ca8433e9ab02d7d023da0d863f73ec8c6f4c78c267b925660d9105f",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "61877b205f5df669c978eea73fb98e3468aeae0032347dbb6c86290a5026ddce",
+        "predictions_sha256": "b7238e5b8049d53869cac9f4d7446cb2d93973058c301e38c9618e05b2671537"
+      },
+      "single_metrics_sha256": "28d0dff09de9564469c6db633c6eb596faeb5b077d4a21c080522acb825f4a5b",
+      "single_prediction_sha256": "a77f92213fb293383d0b63f9247c489e3128dec613976585eb3eda5960d954db",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "49a75056c97350981f6d97d1f34aa9148d8063131c576c0d0bfd3c817cad7e59",
+      "variant": "1D-APE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "325e6af63f485b226339ce43119de1c5209b1f102205db79d1c8ed6cc77a8e75",
+      "condition": "filler",
+      "control_snapshot_sha256": "8802382ff1a855fc9801536a6ff68b1f62789365edc1acfd9d1eefd2e3dfbedf",
+      "group": "absolute-v2",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "e6ee3511f24c14c5569d843b37e0d56e2cb77c1a66bb247e70bb9e89a3d87842",
+        "predictions_sha256": "4a7ff63ea3f89ad147a56942adabd4223d9ca5259714f7eed88ff1979f822c76"
+      },
+      "host": "research20",
+      "job": "absolute-filler-103",
+      "receipt_sha256": "f9b9fbf9672b0b25121cf2d0429b88036754f36d150dcad5664d40882d5ea402",
+      "result_sha256": "613f8c52a6be03c5823b47305ad8488a5c441e1cd670b051d80c398edcb9839e",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "9dd15f00ae4791f7418b784610dde9bcfd9a1dd86a38b69e3896d429b689431a",
+        "predictions_sha256": "4ccf01d487167608e550cf1984280b8d10b0fbeef2a475e5ccf4b5baadde550b"
+      },
+      "single_metrics_sha256": "61e015519084412c38c4b476497a0cd998e57125504735e3197ddb34f83a23e8",
+      "single_prediction_sha256": "a77f92213fb293383d0b63f9247c489e3128dec613976585eb3eda5960d954db",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "a2c41cf7095e83cc0fb4d155d678daaadc27f080ddf200edfd5b99ae538bc8f1",
+      "variant": "1D-APE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "b521afdd6a3289a588717426e163f06f107d8028af05a0823a4d0810f2ded2b3",
+      "condition": "filler",
+      "control_snapshot_sha256": "c864158b2f0e50503270239957f6d696aaa8868c26a7ac50e61f947c370e3bcc",
+      "group": "absolute-v2",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "dc087523c44c86876f1979bab0a4e53ce2b7bf3bcad701b5b03ac4d507635008",
+        "predictions_sha256": "3757d650b1805cf1754f7eb764cf6edbfaea62915a59f337ddf8726f06e8da12"
+      },
+      "host": "research20",
+      "job": "absolute-filler-104",
+      "receipt_sha256": "57ff2c786dbf06c664ad6c272f2cd184fbb2234dbd8c777dcfc76812e7db6909",
+      "result_sha256": "95b93a919caa7cdb6b6109808bf043297137befe9ea55cc4cdb9e805b4fcd8d5",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "bde2ba62a1780a6ee6c21d47404def21d4b782fd6278473b69e562daebbe5af8",
+        "predictions_sha256": "463b7c179ac4724ce24dbd1ce8ea7ddd1974ad42155be45dd3b95b5f0559eace"
+      },
+      "single_metrics_sha256": "6482e91e5572b649d4e7baa3f43a707ae078dff96c2891e37f5e8daf2cca81cf",
+      "single_prediction_sha256": "b1f2dfff602513d4a3ebe9f6db4bc5b6ce2ffc520fd4c68829242831297ed8f6",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "99f6d488432df3fd8312347242485d515d9995800f6b3f80fed447e3c7816400",
+      "variant": "1D-APE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "864da9c12f41da7539f2e4178cdcc828a7dd650e4e219190a0e302dc0bf76d09",
+      "condition": "filler",
+      "control_snapshot_sha256": "1bacc1a8b5d876cab2691ceaae9a00b8c4c94bddc010b57a23ae92599e848508",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "e676d30df3a853da235f60ce3ef83c3761216566458280b870af134f67597337",
+        "predictions_sha256": "c70413194197d508bddd5cb29e8a5cfbf3a78de995f29e7e3e5d1606cc7f619d"
+      },
+      "host": "research20",
+      "job": "fixed12-filler-102",
+      "receipt_sha256": "3dff5365eb5d9538fdecc2213ffb537f7ac1108c288cb704d5b09d3b9545a005",
+      "result_sha256": "e1822b5ae0ddec32db405007bd774169e6cad7694b6d8b6cbda3a01c7a8f3a5e",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "4a06fa2158d943d811c452a0c1f29b289d413fa57dff1697ba4f40706a7338ad",
+        "predictions_sha256": "601171c78605620a8f68aadd0e48c2882f74c9ede601c7195967102c5708c8d8"
+      },
+      "single_metrics_sha256": "42ebec657108460e5389570180bd0ffc5a8bc7912e7b8845254a3f4dfcb88886",
+      "single_prediction_sha256": "21f7858ac25dca32168d6af8b80ae26abe53a0585597e2a16811445427b5f4ed",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "af5a4c8544525c0662fc16b798a018cd89b10a278526a4f74bbe58ecdd00cfda",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "977c3d5bf3fa1ce5688c80e37f5eb1557c0e87a494c3092776fc120cb7febb71",
+      "condition": "state",
+      "control_snapshot_sha256": "4a7f5c4788e1cd57c2b034a724fc13895f449b037f7866f5f4e5621ddcff9b9f",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "fb90fd3ab15eda2cde8932609a8bbf1e1b0a0945c5a0b82fc56c6ceef0475835",
+        "predictions_sha256": "b2dd5d71c74c9092bb53731ef31743d4633bf4cd06d2305ca6faef0a7fa7b67f"
+      },
+      "host": "research20",
+      "job": "fixed12-state-102",
+      "receipt_sha256": "bdeb08a6881cefd9620c5c0c8ec625cddf8bc29419bac1adb5efde8c46264b51",
+      "result_sha256": "4e2a22e89a018f2b0df6aee3c263cc592b98a3fe2cb09da80237b4919697269d",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "1d56f8d772304e0c9365e1ac7b563a13cea0cd43783f73600a60718223bffb0d",
+        "predictions_sha256": "4a146246679a7ead8224df5c5c244d82eb4eca9ca76bd214d0687c636b6c26c2"
+      },
+      "single_metrics_sha256": "c8d2ea78356ba76d3ca749d4f004d956c63ff883ba5129ec5074a218bac9a09a",
+      "single_prediction_sha256": "36e96bc55dd95fe38fa5f1b24ab926fca7a49d02a50b3db0b35e4f2f0ddda9e1",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "52fbff432a0d711e9b09e948718dd5e82682aed433a07cd55fbe2ea2cf6e2ce6",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "3e63a68463948ef1be417ebbd6d5cf9cedfbb00e22848ac393bc6bc398cf1dad",
+      "condition": "state",
+      "control_snapshot_sha256": "a190ad8187d04839d12be974771aca21c9cfe8ca0c9cca6ccf5018d2f9b2cfa7",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "c4334218fae7fe0c916c823939e6ec4c5df48b0fdfef5a50b5eed9c4bb9ab971",
+        "predictions_sha256": "ac5253960a6472c3a1e2e44ff7efc9ef1016e8a3af78ae655c0a8e7f2c1d360e"
+      },
+      "host": "research20",
+      "job": "fixed12-state-104",
+      "receipt_sha256": "2245d65f316909c1eaa9ca03b470362be241196dba4494b1727c64f787fe44c1",
+      "result_sha256": "f99d2b335c4c3f402eb4a505ed394f9787efe14c5f63626d23c8e4e410f1ac1b",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "7e8df2bd7dc633e8cd323fcc97cf8d326c2b616d6ade46f53e14bcfd914a9f67",
+        "predictions_sha256": "71a653d9445eb304811441db3ea6c4be90c5581d3e025a8f2b6119ed3d51be40"
+      },
+      "single_metrics_sha256": "ae089b1e2e58752f459a5760ad2293565c98cfe93f9ec7553e8f11aa795b7319",
+      "single_prediction_sha256": "36e96bc55dd95fe38fa5f1b24ab926fca7a49d02a50b3db0b35e4f2f0ddda9e1",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "0de2cc4b2cadcf3ac331009d760d4cf5c59d15e42b2a5ea765583fe0fae067f9",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "6c231b2231892ba8e7a1eb5b72fa23ca3450593ae21ae2267bff11f7afa08726",
+      "condition": "direct",
+      "control_snapshot_sha256": "51ad0f49cc05edf6df98a0954c37795864a5a072bd88696218548a6a2fd7ddfd",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "ad357cd7c9c2c328e90aec6c0829d0fd4c06e5d6333af4e571381aff18d06779",
+        "predictions_sha256": "62bd821ab3e12228caf1998fac0805438cb1a0cbb9903c7bc0c3be2203e2f4ca"
+      },
+      "host": "research20",
+      "job": "tags-direct-103",
+      "receipt_sha256": "4ad480e55d3dc851c140c67ea821f89e07bd2c7a77ec13bdb360bf5ca647503f",
+      "result_sha256": "13113db16b557c67f7164523671514524c301a7fcbec67c52a1e2cf5e7c9d8ac",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "e1cb7faecdc90784ad33cc0c350d89807deb7eb508e53df4af555faed6d65f09",
+        "predictions_sha256": "8d1a0b0e804d05a66a12a71c16bb127d62c34c8adbe3e11891de1fe5519ee999"
+      },
+      "single_metrics_sha256": "81a6d4a69776b38c7dc157d7c56bc727511308694e3e86c45891c8873004916c",
+      "single_prediction_sha256": "ca93284c0a4dadebe6bd82a9eb6d92906f7d601d7f03a54d04d0697e04968870",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "56bee1ce266a92d8027eee9aa2279b790462cf1c6dfa53ffbea3715343b31d10",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "2a1877da33c8615a39d53a782c8b7c84d77c6f83b1dacd5894d2eff2b33d0afb",
+      "condition": "filler",
+      "control_snapshot_sha256": "754666ed3dd9900ed4f2b19e1c2930cf881fc6767abedd840be637875a9958b9",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "a9341de31707b1bf6d6f241aa968f814ed1df26f0abd105131bce658496ddda8",
+        "predictions_sha256": "68361d902de20560c9cfd03cabe74f223443afed48685e5c21f13dd6f4404fc2"
+      },
+      "host": "research20",
+      "job": "tags-filler-102",
+      "receipt_sha256": "c007156f52f37c4d76e373e15c7d64128ae70d617f010886746e1bfa0b36ba1b",
+      "result_sha256": "081e62e895d6b8c83bc090841566b73c5da90ff9ad52d46de8b0d52b3f1efb93",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "b80176376029fed1bf2200f294e58cb42f43ad4af350742286ce3da82dd366cb",
+        "predictions_sha256": "984b747c8b75454ebd84e2f7c56cd674341327e7696c18b00c5efec6ec37d102"
+      },
+      "single_metrics_sha256": "40c803851e815191c670b299a29bda13655cd935cb3833ce58d99c5d790208ef",
+      "single_prediction_sha256": "0876d95bd1f4c43598551a958d9dd96bae8d4cb546bea6aceab5656c177c14be",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "ffa9cec7c02042aad329dc861c5ced7e8f9d0c7c30258ba98623cd29cd7f058c",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "3e3f063a73dd0ab276891e0c34b2bcf382bb70e012182ab8418d8e9799c399d8",
+      "condition": "state",
+      "control_snapshot_sha256": "18f7c11c6cbe63faa5038e694be71da98e943f439e1ec383d9c851b81e063158",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "be219b56cea74a7f5676766eb660ac67a90572daac00b640004721b1d3b4c386",
+        "predictions_sha256": "9d9238972278446a460602ad689d5da40a55db8c120f37256f18f103b0e6c868"
+      },
+      "host": "research20",
+      "job": "tags-state-102",
+      "receipt_sha256": "7ad21c3f99af12ecd54a5c0f347e0891c8ab9342752ece791274fc7793240a9f",
+      "result_sha256": "552cc01764bb4f6a0e00c05637b1aaf6e6a23321f7c6513814545db60e1e40b1",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "791ba16f39d4b6b3bebc21aab3b42428b801b001ca3618ed1626c74a04e5985e",
+        "predictions_sha256": "a98be95f7da28cf35f8a816fa95418d1357feaa02ac75c78aa0544540016d2d7"
+      },
+      "single_metrics_sha256": "88e8796c918d785e275a29a8b7ed10bd351191f6038fca11d9e02d844ea1ec80",
+      "single_prediction_sha256": "92568138fc9319907d15bdb6fa86d576c7d4a05acf8e8523a0b7d457396c2dbb",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "4b448df5f7ecdcfc3db29c57d6b134032df9374141b8508550b6284748e5ed6e",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "2bedd938061ad594d206fd0574395a745651d4891f9556b8b29f43304d48ed12",
+      "condition": "state",
+      "control_snapshot_sha256": "4629cc8ecfc0750b52cabb7c9e32b2109b6d384d24c931ff04a57e5816cd498a",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "9ee6e7ce9063c6e73ac465e4ae0f5977a300bda79bf4d06c6d4e181ad1736f4b",
+        "predictions_sha256": "e67b193002a25416ec389864fc1e3ed41a1740dc2d0180f0c86ef910ae3496a3"
+      },
+      "host": "research20",
+      "job": "tags-state-104",
+      "receipt_sha256": "4068dde73b30d20e348aa295c856203c9eab1952f3f30e313175e129bc14809e",
+      "result_sha256": "1bd2992dd40c63cd8c5c4e2cfe54bf51dee5abbb063ea7ff0fc9467da58035e9",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "4be33736de4a0d216bd4bbac8f69bf6dfc8963ba188b7f66836cfbc4d2db15a8",
+        "predictions_sha256": "abbd983824728a04e27282b6bf869c779b2c9d922f31d9ae8f0a7af09c4c3f2f"
+      },
+      "single_metrics_sha256": "d8bbaa8395d307b5ace423ae2355de6b81dc6b6ad8f8e7791aa780b3b61a78fa",
+      "single_prediction_sha256": "f7f9eff7b8b72b3b436d181f1b60281aa8378bbb53d5b125f163bfcf45e2b9f8",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "c798de0cd19ef3adde4921ccbc347b00b3dbc3fe04910a64575ce0ffccebfc42",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "97d99b48415be71712f3b999d059170a2b2857675ba9af9d07fed1c0ceeafdbc",
+      "condition": "direct",
+      "control_snapshot_sha256": "5d0dd09d72cabde27063c0664564ecb1494786f0994b671c1fac598aa6199e5a",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "dc6fc9d861ceb4acaf1a49b7c3e95ed48e6e148d1b9b1a671c1dd848556dab4a",
+        "predictions_sha256": "50a3c0a3b7db337a2a5abe021c19e736034d73dc48644ad50003e1fd012d27d4"
+      },
+      "host": "research20",
+      "job": "var-direct-103",
+      "receipt_sha256": "ce8bb87f3a22a8bb6e9b6d15ad8aff46f37be597c15e2259ff9fbfd6faca7696",
+      "result_sha256": "949128cbc61772e7746c4071c3c719e56dab3fc54d408b194ff85d7857e3fae5",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "956d5fb44ca81b2ddf164b6eec10edec598726be5e1258a2afd659ca56abd0d0",
+        "predictions_sha256": "ba0ebd9576ee4460db9b203ee5b6fd704fdd448674459417aca5028f7da66477"
+      },
+      "single_metrics_sha256": "56966cb9e4ec8b029511e4d07a898deec390a6006fe659c8e092ccff6fb731e9",
+      "single_prediction_sha256": "de4c1749e754658f25f40cfb1ed63a342cd8a9dc39450fecd662249412682e02",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "e8524e8ac1454331ded9f95f970cf7d704bd7f66b4931bc51911a6b55753e1a3",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "8e13d86bcda198becb761357d4b7c2f0bf07da5abf3c106f80e40a5a84ead5d7",
+      "condition": "filler",
+      "control_snapshot_sha256": "c535ed1c5a0c181b128d26b5b20777cc86305390a365475c861d15c2bafdc3c8",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "3f9a8f2b7218f58b1a2e78b031fbd0b0b2d5ff6fe6f66adbce8911cf8c4a65d1",
+        "predictions_sha256": "c2f64cbcb03905b32803357148660de6372d2c6d702d16025e12e155870a2123"
+      },
+      "host": "research20",
+      "job": "var-filler-102",
+      "receipt_sha256": "6f5669752aacbaf82a6e27dc4be7bf2470359ddea33398b20303332441a572af",
+      "result_sha256": "924936e4f5c9f110718212e9713fdf5cfe47e6e7c8bcd5165f28c8cb7bf1ef5b",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "83f55f417205741c355e8cfb9212e40113275a0bad0277d3b9c3f12c0d92ac5e",
+        "predictions_sha256": "7adc2382a5064524d542d9f37369358a5502694c2d44a2a3267f0a968f21ca63"
+      },
+      "single_metrics_sha256": "25dc4e07b3dfefa2a8ac843b5a5631f35b5cb1b5ae72b89479942df602c8e747",
+      "single_prediction_sha256": "de4c1749e754658f25f40cfb1ed63a342cd8a9dc39450fecd662249412682e02",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "b4a8dca505da73e0d1f511c702ab5d79fceea4b5d5b69f44d714d06dbccf766b",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "2dd0daa997b867a50e03379349c477614e47288f42dd973f6b8d221c91d4d8ea",
+      "condition": "state",
+      "control_snapshot_sha256": "c3fabc0aa3e56735a7051e1da5794e15557efe43c0029833c4b9bb6094a66fb7",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "b95baf3547ba38e63f820c4da2aa8a1a6256b5dbdc940c49e2f171e72138c385",
+        "predictions_sha256": "62568d86913add94821a396696d3a6a6377b1bd9548c5a9f697057f00df3f3d3"
+      },
+      "host": "research20",
+      "job": "var-state-102",
+      "receipt_sha256": "35fe3ac912abbccabbf1c9fd255eb0082734c25fd6146ed44d45b2597ecf56ca",
+      "result_sha256": "be1e8e1cfed90b7de96d912c25f009532f601473d4c9343fcb33cb5ddfff3a1d",
+      "seed": 102,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "942637df6bb98d367b962a1871947bf7a62b695629d17cabfbf3f63f1e5527e2",
+        "predictions_sha256": "b32334a0b273e9746650b94f46d0fafa056a6db6507c99b3b705048bb51b86f7"
+      },
+      "single_metrics_sha256": "b5e54b6aa6331164b500cc4078eb32689da37e25218e58c38742e45c4abe63cf",
+      "single_prediction_sha256": "07dd304d8235d0c20559220878bb6057f3f09ec1f63bc1114675e5b3b2bce36e",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "837404e2c57aac4789dd3d28dfbeda474cd01943f6866bf25c04c15c5a40c53f",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "c25f90e991e36f25ed065293a18c6ed2e4eafc921ac998951b01f1a50749b95c",
+      "condition": "state",
+      "control_snapshot_sha256": "c3fabc0aa3e56735a7051e1da5794e15557efe43c0029833c4b9bb6094a66fb7",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "e35af6ea5a9728756748f2749fcdff56891249c2eb9f3caf3cd616333bb41f13",
+        "predictions_sha256": "e6210f1506f32e2a7423d31cc2b12ac15d70912c9c49d7a9af5a9b800868ec34"
+      },
+      "host": "research20",
+      "job": "var-state-104",
+      "receipt_sha256": "f123c3e49fa891916067cbd3a35757dbacdc5139dc153a296265b6e3354320ca",
+      "result_sha256": "a219a56fc6a0bc334322c6fdee96a59b8122cad7756b96fe4949097c6eeff277",
+      "seed": 104,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "39985ffc4a4cca0356541f1313db9ad75183d54b25b5ad3f010b352715d57fd3",
+        "predictions_sha256": "fd292e42794283bf3d1ba2c03cef66d1af74fa16d0d55b55daba7a10a263ad43"
+      },
+      "single_metrics_sha256": "6fa74a6925d632f0b7290d4279e0f0b11d66b63cb5d45de424eb35113db2328d",
+      "single_prediction_sha256": "07dd304d8235d0c20559220878bb6057f3f09ec1f63bc1114675e5b3b2bce36e",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "9773478877bda69d6599f40e9f7b7969b658d1a978ee54f68d11808b4fc30b70",
+      "variant": "1D-RoPE-VarLen"
+    },
+    {
+      "checkpoint_sha256": "15ba0b9eb202986e7a2c0b14e69417c3f3272427411116328cc7b8b5f621830e",
+      "condition": "direct",
+      "control_snapshot_sha256": "0f919575c5d8b6198c5f861a850365b55b86a59a17cd9e851b743a9d6bc1e019",
+      "group": "spatial-recovery-fixed-d103",
+      "heldout": {
+        "data_sha256": "f7b65a2d62abab42426ce66e9aed0ba5f8be7140a669bdb990e265d6e5e0e56c",
+        "metrics_file_sha256": "6a4f20e1b4ceb56fc3b2615cafa0f3be61117dea3a3a0b81bb5bbfbc7b8c0ef4",
+        "predictions_sha256": "5d8864c719b68fb92f9ef107c74f2fb48a3f0682ee147a835ab9f0177bace284"
+      },
+      "host": "research20",
+      "job": "fixed12-direct-103",
+      "receipt_sha256": "b46d30b2e1d8643677e78d4580fa7a1d15d39b0f65e3a1ecb1db38094a449d66",
+      "result_sha256": "8d5922283897e2b94d444793c28c7c3f6330b192dccf9d28f71124ba6b7176b3",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "eec9d74414f43ddc04cb2a32c68118254cf353c68efdc4569eb38b043b85e843",
+        "metrics_file_sha256": "70b4290ebe9c5e2de247ccfdc674fca5755a15baa249b3f7c2e0767b58a3d053",
+        "predictions_sha256": "a3d74c25ac35121ce795d6e10ebcba3fb6e78625d91c0a1dc87496822a88d27c"
+      },
+      "single_metrics_sha256": "c06165d032ae82b847c2d99883ded7c182231b94d1834225ed20d24a740fd275",
+      "single_prediction_sha256": "aaf26e4ce3a9245daa8ed7774579f523b9df5c334063be4f10761c26f817b350",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "207788ce0477fca25b5f4d57d4bfac018ea6247a474732f8cdb78542c4a53eb4",
+      "variant": "1D-RoPE-FixedLen"
+    },
+    {
+      "checkpoint_sha256": "14d7c506b773290639a001a992945d4e50745cd75b022b239675ac370fb1f8c4",
+      "condition": "filler",
+      "control_snapshot_sha256": "0d567034e0188ad593ce44df4d5a2f758aa402b83dba0b858559f782018c4281",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "9e4e3567be0e8fc565d5c3533e19d97893a2919368a88b691ce2573a60591c23",
+        "predictions_sha256": "6068df9af6ce0c72f867cee7df60983e887acda6731b91f86b5aa09eebe2abe3"
+      },
+      "host": "research25",
+      "job": "tags-filler-103",
+      "receipt_sha256": "c5bdd053928df4f64c49e1f8ed53cccf3e991cb4474814f98a2ba3314616edeb",
+      "result_sha256": "9571788426ccad5741acf705a090ae47be7550f069b151c7610f9ed92fd54588",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "c3680b73d3d830f38f481bb44e6362f91f2df7705b6baa68201f191dc5ffd3ff",
+        "predictions_sha256": "3b5c9efdbcaa38766a1f62c02d60d335318340ead806dc2e9dc31dd3d7970ba6"
+      },
+      "single_metrics_sha256": "69a2d956e68489d86093e535beb0837d027b20b26049b8ca8c33fded58ee35d6",
+      "single_prediction_sha256": "0876d95bd1f4c43598551a958d9dd96bae8d4cb546bea6aceab5656c177c14be",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "6f40d451e9cb8def7f41f2dd9d810496656420529dbb39dcc36e4d6476d3aefd",
+      "variant": "1D-RoPE-IndexTags-VarLen"
+    },
+    {
+      "checkpoint_sha256": "25e290106bf354198407fa419176fa43a75d46bafd2b911dc0b2db4605c7a1bb",
+      "condition": "filler",
+      "control_snapshot_sha256": "78f0ceb65c3d2171d95426d36f818256f6149c7a321b967732261b240b8b4214",
+      "group": "spatial",
+      "heldout": {
+        "data_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+        "metrics_file_sha256": "cbb21f943c870bff8d0d662c2d3bb1b4e1e2bf87a398b8afe1a6c83d99559757",
+        "predictions_sha256": "da878817bcb6446ecac5216b73c9904348b498c440eb202fbd263786356f502e"
+      },
+      "host": "research25",
+      "job": "var-filler-103",
+      "receipt_sha256": "67e797924da10153f561b36f591be45c0b66996b4a00d208f777980a5d97c454",
+      "result_sha256": "9703d0c999503c9ace1014727ad15f5fa98f3c63a5365e5ebf11f6b0548e6be9",
+      "seed": 103,
+      "seen": {
+        "data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+        "metrics_file_sha256": "13c620b7449b22abea1b591d42649ed6d648844fa320aad8750782215fe1841f",
+        "predictions_sha256": "e5e608c026e5b4bd1755b34ac84a884a9a3a1721f59cc4ab789f549e76c320f4"
+      },
+      "single_metrics_sha256": "3c10b7d1486c606de680a3f91bcf396834bd9fb6e4b4413e4aa95cc2b6f6d996",
+      "single_prediction_sha256": "de4c1749e754658f25f40cfb1ed63a342cd8a9dc39450fecd662249412682e02",
+      "single_scope": "single-op diagnostic; local CUDA inference",
+      "training_run_sha256": "6e535c5568fbbf5d172796c2d9ac1828888758a03310d7fc14f869a0724b6eae",
+      "variant": "1D-RoPE-VarLen"
+    }
+  ],
+  "schema": "spatial-source-index-v1",
+  "scope": "Identifiers and hashes; complete raw files and receipts in ignored artifacts archive.",
+  "single_panel_sha256": "3557262462c1d7dbc017bd648e6ea4aa5788deb88a2a6c4d0e9bfb4e7870e0cb"
+}

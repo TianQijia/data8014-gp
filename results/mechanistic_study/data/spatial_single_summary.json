@@ -1,0 +1,980 @@
+{
+  "models": 45,
+  "panel_sha256": "3557262462c1d7dbc017bd648e6ea4aa5788deb88a2a6c4d0e9bfb4e7870e0cb",
+  "collector_sha256": "9168af9b8b7fe3619516b646ba2dbfc9cd6f0aed0eed89c6015545c11595aa3e",
+  "scope": "uniform over nine lengths and R/T/C; n12 is the shared matched subset; diagnostic single operations, not multi-step states",
+  "summaries": [
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.002314814814814813,
+      "sample_sd": 0.004009376869372398
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0007716049382715902,
+      "sample_sd": 0.0013364589564574415
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.01041666666666667,
+      "sample_sd": 0.018042195912175808
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.003472222222222212,
+      "sample_sd": 0.006014065304058585
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-APE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.01041666666666667,
+      "sample_sd": 0.018042195912175808
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.003472222222222212,
+      "sample_sd": 0.006014065304058585
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-FixedLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0005787037037037032,
+      "sample_sd": 0.0010023442173430995
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0011574074074074065,
+      "sample_sd": 0.002004688434686199
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0005787037037036926,
+      "sample_sd": 0.001002344217343081
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0011574074074074065,
+      "sample_sd": 0.0010023442173430995
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0003858024691357951,
+      "sample_sd": 0.00033411473911436037
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-IndexTags-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "1D-RoPE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "direct",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0005787037037037032,
+      "sample_sd": 0.0010023442173430995
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.00019290123456789754,
+      "sample_sd": 0.00033411473911436037
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "filler",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0011574074074074065,
+      "sample_sd": 0.002004688434686199
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.004050925925925922,
+      "sample_sd": 0.0070164095214016965
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "all_lengths",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0017361111111110778,
+      "sample_sd": 0.0030070326520292433
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "C",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "R",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "T",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "variant": "2D-PE-VarLen",
+      "condition": "state",
+      "scope": "n12",
+      "operation": "all",
+      "n_seeds": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  ]
+}

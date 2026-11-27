@@ -1,0 +1,84 @@
+{
+  "scope": "Technical smoke only; not research-model results.",
+  "created_at": "2026-11-25T19:44:57.732032+00:00",
+  "training_data_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "data_audit": {
+    "rows": 8192,
+    "late_c_rows": 1359,
+    "rc_rows": 0
+  },
+  "smoke_model_config": {
+    "model": {
+      "width": 16,
+      "heads": 2,
+      "layers": 1,
+      "max_seq_len": 128,
+      "dropout": 0.0
+    },
+    "training": {
+      "seed": 102,
+      "batch_size": 8,
+      "max_steps": 100,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "auxiliary_weight": 1.0,
+      "gradient_clip": 1.0,
+      "checkpoint_every": 50,
+      "log_every": 50,
+      "threads": 1,
+      "precision": "float32"
+    }
+  },
+  "methods": {
+    "markov": {
+      "training_status": {
+        "elapsed_seconds": 1.1090000000258442,
+        "status": "completed",
+        "step": 100,
+        "tokens": 39470
+      },
+      "preflight": {
+        "status": "passed",
+        "samples": 24,
+        "jobs": 39,
+        "data_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+        "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+        "narrow_sha256": "3ae5598df15f28af61064bb732024d4d5eb1d7f26c1feef3860fabd5a8e708b8",
+        "preflight_sha256": "923b875865f57a80dabd0286a09783b07ccd9e48037e4d87a1e4b3507d12d9a3",
+        "checkpoint_sha256": "d4d829c5eb01724a5f1194971ce94e6f69d9d0be471634fa1a75c05083c6404a",
+        "step": 100,
+        "device": "cpu",
+        "torch": "2.5.1+cu121"
+      },
+      "resume": "50 updates paused then resumed to 100"
+    },
+    "doaugment": {
+      "training_status": {
+        "elapsed_seconds": 0.8269999999902211,
+        "status": "completed",
+        "step": 100,
+        "tokens": 39470
+      },
+      "preflight": {
+        "status": "passed",
+        "samples": 24,
+        "jobs": 39,
+        "data_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+        "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+        "narrow_sha256": "3ae5598df15f28af61064bb732024d4d5eb1d7f26c1feef3860fabd5a8e708b8",
+        "preflight_sha256": "923b875865f57a80dabd0286a09783b07ccd9e48037e4d87a1e4b3507d12d9a3",
+        "checkpoint_sha256": "be9f890261157c00bedd26aebaa81ea4414ccae6a21ee563ccdf8b36f1085f2b",
+        "step": 100,
+        "device": "cpu",
+        "torch": "2.5.1+cu121"
+      },
+      "resume": "50 updates paused then resumed to 100"
+    }
+  },
+  "negative_checks": [
+    "wrong training SHA rejected",
+    "training program containing held-out RC rejected"
+  ],
+  "source_change": "Only training split validation, expected training SHA, corresponding resume guard, and CLI flags differ from frozen Narrow source after line ending normalization."
+}

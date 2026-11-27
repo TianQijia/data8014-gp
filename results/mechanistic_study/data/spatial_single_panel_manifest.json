@@ -1,0 +1,13 @@
+{
+  "N": 1728,
+  "count_per_length": 64,
+  "generator_sha256": "d02f7de9a1abcccf0cd895f577cd287c79e6db640d606ad0c752296f8ef0b4ed",
+  "method": "sample distinct inputs within each original seen length using deterministic RNG, 64 per length by default; cross R/T/C; equal length, input and operator weights",
+  "original_manifest_sha256": "1e7c39358d41bb0e9f8486b1dfcd880329d65b22b14f64ce88928b8b7ef9264c",
+  "panel_sha256": "3557262462c1d7dbc017bd648e6ea4aa5788deb88a2a6c4d0e9bfb4e7870e0cb",
+  "sanitization": "Removed local command paths; original manifest retained in run output.",
+  "schema": "spatial-single-panel-v1",
+  "seed": 8014,
+  "source_data_sha256": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+  "source_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8"
+}

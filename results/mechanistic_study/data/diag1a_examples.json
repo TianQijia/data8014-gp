@@ -1,0 +1,7274 @@
+{
+  "historical_narrow|102|all_first_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "bdcdabab|babadcdb|bdcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dcaccada",
+      "output": "adaccada|dcaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dcaccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddabbbb|bbbbaddc|cddabbbb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acabbacb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "cbbbbbab|babbbbbc|cbbbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acbbbacb|bbcbbbca|acbbbcbb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RC",
+      "program": "RC",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dcbccbad",
+      "output": "dadccbbd|dcbccbad",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dcbccbad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "ddccbbdd|ddbbccdd|ddccbbdd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|102|longer|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "bdcdabab|babadcdb|bdcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddabbbb|bbbbaddc|cddabbbb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "cbbbbbab|babbbbbc|cbbbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acbbbacb|bbcbbbca|acbbbcbb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "ddccbbdd|ddbbccdd|ddccbbdd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaacacba|abcacaaa|aaacacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RCRR",
+      "program": "RCRR",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba|abcacbba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RRRC",
+      "program": "RRRC",
+      "s0": "bdcdadad",
+      "step": 4,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": null,
+      "output": "adadadcb|bcdadada|adadadcb",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RCRR",
+      "program": "RCRR",
+      "s0": "bdcdadad",
+      "step": 2,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": "bbcdadad",
+      "output": "dadadcbb|bbcdadad|dadadcbb|bbcdadad",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": "bbcdadad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|102|all_first_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "bdcdabab|babadcdb|bdcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddabbbb|bbbbaddc|cddabbbb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acabbacb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "cbbbbbab|babbbbbc|cbbbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acbbbacb|bbcbbbca|acbbbcbb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaacacba|abcacaaa|aaacacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RCRR",
+      "program": "RCRR",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba|abcacbba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "acbdadbdd",
+      "output": "ddbdadbca|acbdadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "acbdadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "ddbdadbaa|aabdadbdd|ddbdadbaa",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|102|longer|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "bdcdabab|babadcdb|bdcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddabbbb|bbbbaddc|cddabbbb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "cbbbbbab|babbbbbc|cbbbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acbbbacb|bbcbbbca|acbbbcbb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaacacba|abcacaaa|aaacacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RCRR",
+      "program": "RCRR",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba|abcacbba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "ddbdadbaa|aabdadbdd|ddbdadbaa",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RCRR",
+      "program": "RCRR",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "aabbadbdd",
+      "output": "ddbdadbba|aabbadbdd|ddbdabbaa|aabbadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "aabbadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RRRC",
+      "program": "RRRC",
+      "s0": "baadcaabb",
+      "step": 4,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": null,
+      "output": "bbaacbaab|baabcaabb|bbaacbaab",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RCRR",
+      "program": "RCRR",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "bbbacaabb",
+      "output": "bbaacdabb|bbbacaabb|bbaacdabb|bbadcaabb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "bbadcaabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|102|exact_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dcaccada",
+      "output": "adaccada|dcaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dcaccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acabbacb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RC",
+      "program": "RC",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dcbccbad",
+      "output": "dadccbbd|dcbccbad",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dcbccbad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:7:RC",
+      "program": "RC",
+      "s0": "cdadadaa",
+      "step": 2,
+      "gold_previous": "aadadadc",
+      "gold_c": "aadadadc",
+      "generated_c": "cdadadba",
+      "output": "adadadac|cdadadba",
+      "gold_answer": "aadadadc",
+      "predicted_answer": "cdadadba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "acbdadbdd",
+      "output": "ddbdadbca|acbdadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "acbdadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:1:RC",
+      "program": "RC",
+      "s0": "cbdbdbaac",
+      "step": 2,
+      "gold_previous": "caabdbdbc",
+      "gold_c": "caabdbdbc",
+      "generated_c": "ccdbdbbca",
+      "output": "acabdbbbc|ccdbdbbca",
+      "gold_answer": "caabdbdbc",
+      "predicted_answer": "ccdbdbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:2:RC",
+      "program": "RC",
+      "s0": "bcdcaadaa",
+      "step": 2,
+      "gold_previous": "aadaacdcb",
+      "gold_c": "aadaacdcb",
+      "generated_c": "bcdaaadba",
+      "output": "adaaacdcb|bcdaaadba",
+      "gold_answer": "aadaacdcb",
+      "predicted_answer": "bcdaaadba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RC",
+      "program": "RC",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "bbbdcaabb",
+      "output": "bbaacdabb|bbbdcaabb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "bbbdcaabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:4:RC",
+      "program": "RC",
+      "s0": "dcdbcdcbc",
+      "step": 2,
+      "gold_previous": "cbcdcbdcd",
+      "gold_c": "cbcdcbdcd",
+      "generated_c": "dcdccbcbc",
+      "output": "cbcdcbcbd|dcdccbcbc",
+      "gold_answer": "cbcdcbdcd",
+      "predicted_answer": "dcdccbcbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|102|exact_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "bbcbbbca",
+      "output": "acabbacb|bbcbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "bbcbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "abbcacba",
+      "output": "aaacacba|abbcacba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "abbcacba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "acbdadbdd",
+      "output": "ddbdadbca|acbdadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "acbdadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RC",
+      "program": "RC",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "bbbdcaabb",
+      "output": "bbaacdabb|bbbdcaabb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "bbbdcaabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:6:RC",
+      "program": "RC",
+      "s0": "abababdbcb",
+      "step": 2,
+      "gold_previous": "bcbdbababa",
+      "gold_c": "bcbdbbbbbb",
+      "generated_c": "acbbbbdbcb",
+      "output": "bcbdbbabca|acbbbbdbcb",
+      "gold_answer": "bcbdbbbbbb",
+      "predicted_answer": "acbbbbdbcb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n11:5:RC",
+      "program": "RC",
+      "s0": "caaccabbcad",
+      "step": 2,
+      "gold_previous": "dacbbaccaac",
+      "gold_c": "dacbbbccaac",
+      "generated_c": "ccaccabccad",
+      "output": "dacbbbaccac|ccaccabccad",
+      "gold_answer": "dacbbbccaac",
+      "predicted_answer": "ccaccabccad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n11:6:RC",
+      "program": "RC",
+      "s0": "baacabccdbb",
+      "step": 2,
+      "gold_previous": "bbdccbacaab",
+      "gold_c": "bbdccbbcaab",
+      "generated_c": "bbbcabbacbb",
+      "output": "bbbccbbacbb|bbbcabbacbb",
+      "gold_answer": "bbdccbbcaab",
+      "predicted_answer": "bbbcabbacbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n12:0:RC",
+      "program": "RC",
+      "s0": "cabcacccadda",
+      "step": 2,
+      "gold_previous": "addacccacbac",
+      "gold_c": "addacccacbbc",
+      "generated_c": "ccbcacccadda",
+      "output": "addacccacbac|ccbcacccadda",
+      "gold_answer": "addacccacbbc",
+      "predicted_answer": "ccbcacccadda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n12:1:RC",
+      "program": "RC",
+      "s0": "adcbadbbaabd",
+      "step": 2,
+      "gold_previous": "dbaabbdabcda",
+      "gold_c": "dbbabbdabcda",
+      "generated_c": "accbabbbbabd",
+      "output": "dbaabbbabcda|accbabbbbabd",
+      "gold_answer": "dbbabbdabcda",
+      "predicted_answer": "accbabbbbabd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n12:3:RC",
+      "program": "RC",
+      "s0": "dccdaabdbbba",
+      "step": 2,
+      "gold_previous": "abbbdbaadccd",
+      "gold_c": "abbbdbbadccd",
+      "generated_c": "dccbaabdbbba",
+      "output": "abbbbdbaacbd|dccbaabdbbba",
+      "gold_answer": "abbbdbbadccd",
+      "predicted_answer": "dccbaabdbbba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|103|all_first_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "abbadbda",
+      "output": "adbdabba|abbadbda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "abbadbda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adbcdada|adadcbda|adbccada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadacda",
+      "output": "adcadada|adadacda|adcadada|adadacda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadacda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "adaccada",
+      "output": "adaccada|adaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "adaccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccada|adaccada|adaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "adaccada",
+      "output": "adaccada|adaccada|adaccada|adaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "adaccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cdadabdb|bdbadadc|cdadabdb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc|cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|103|exact_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "abbadbda",
+      "output": "adbdabba|abbadbda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "abbadbda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "adaccada",
+      "output": "adaccada|adaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "adaccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RC",
+      "program": "RC",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dbbcbcad",
+      "output": "dacbcbbd|dbbcbcad",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dbbcbcad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaaaaba",
+      "output": "abaaaaaa|aaaaaaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaaaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RC",
+      "program": "RC",
+      "s0": "bdcdadad",
+      "step": 2,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": "daddadad",
+      "output": "dadaddad|daddadad",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": "daddadad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:7:RC",
+      "program": "RC",
+      "s0": "cdadadaa",
+      "step": 2,
+      "gold_previous": "aadadadc",
+      "gold_c": "aadadadc",
+      "generated_c": "aadadaba",
+      "output": "abadadaa|aadadaba",
+      "gold_answer": "aadadadc",
+      "predicted_answer": "aadadaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dabdadbad",
+      "output": "dabdadbdd|dabdadbad",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dabdadbad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:1:RC",
+      "program": "RC",
+      "s0": "cbdbdbaac",
+      "step": 2,
+      "gold_previous": "caabdbdbc",
+      "gold_c": "caabdbdbc",
+      "generated_c": "cabbdbdac",
+      "output": "cabbdbbac|cabbdbdac",
+      "gold_answer": "caabdbdbc",
+      "predicted_answer": "cabbdbdac",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|103|all_first_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "abbadbda",
+      "output": "adbdabba|abbadbda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "abbadbda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adbcdada|adadcbda|adbccada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadacda",
+      "output": "adcadada|adadacda|adcadada|adadacda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadacda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cdadabdb|bdbadadc|cdadabdb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc|cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acbbbbca|acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca|acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaaaaba",
+      "output": "abaaaaaa|aaaaaaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaaaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|103|exact_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "abbadbda",
+      "output": "adbdabba|abbadbda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "abbadbda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaaaaba",
+      "output": "abaaaaaa|aaaaaaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaaaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dabdadbad",
+      "output": "dabdadbdd|dabdadbad",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dabdadbad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RC",
+      "program": "RC",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "bbdacaabb",
+      "output": "bbaacadbb|bbdacaabb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "bbdacaabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:0:RC",
+      "program": "RC",
+      "s0": "bdcdaabdca",
+      "step": 2,
+      "gold_previous": "acdbaadcdb",
+      "gold_c": "acdbbadcdb",
+      "generated_c": "acdbaadcba",
+      "output": "abcaaabdca|acdbaadcba",
+      "gold_answer": "acdbbadcdb",
+      "predicted_answer": "acdbaadcba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:4:RC",
+      "program": "RC",
+      "s0": "acacdaddab",
+      "step": 2,
+      "gold_previous": "baddadcaca",
+      "gold_c": "bbddadcaca",
+      "generated_c": "badadacacb",
+      "output": "bcadadadab|badadacacb",
+      "gold_answer": "bbddadcaca",
+      "predicted_answer": "badadacacb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:6:RC",
+      "program": "RC",
+      "s0": "abababdbcb",
+      "step": 2,
+      "gold_previous": "bcbdbababa",
+      "gold_c": "bcbdbbbbbb",
+      "generated_c": "bcbbbbbacb",
+      "output": "bcabbbbbcb|bcbbbbbacb",
+      "gold_answer": "bcbdbbbbbb",
+      "predicted_answer": "bcbbbbbacb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:7:RC",
+      "program": "RC",
+      "s0": "cdcccabcbc",
+      "step": 2,
+      "gold_previous": "cbcbacccdc",
+      "gold_c": "cbcbbcccdc",
+      "generated_c": "cbcbaccdbc",
+      "output": "cbcacabcbc|cbcbaccdbc",
+      "gold_answer": "cbcbbcccdc",
+      "predicted_answer": "cbcbaccdbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|103|longer|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adbcdada|adadcbda|adbccada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadacda",
+      "output": "adcadada|adadacda|adcadada|adadacda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadacda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccada|adaccada|adaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "adaccada",
+      "output": "adaccada|adaccada|adaccada|adaccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "adaccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cdadabdb|bdbadadc|cdadabdb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc|cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acbbbbca|acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca|acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "dacbcbbd|dbbcbcad|dacbbbbd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RCRR",
+      "program": "RCRR",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dbbcbcad",
+      "output": "dacbcbbd|dbbcbcad|dacbcbbd|dbbcbcad",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dbbcbcad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|103|longer|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adbcdada|adadcbda|adbccada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadacda",
+      "output": "adcadada|adadacda|adcadada|adadacda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadacda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cdadabdb|bdbadadc|cdadabdb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "cdbadadc",
+      "output": "cdadabdc|cdbadadc|cdadabdc|cdbadadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "cdbadadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acbbbbca|acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbbca",
+      "output": "acbbbbca|acbbbbca|acbbbbca|acbbbbca",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbbca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "abaaaaaa|aaaaaaba|abaaaaaa",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RCRR",
+      "program": "RCRR",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaaaaba",
+      "output": "abaaaaaa|aaaaaaba|abaaaaaa|aaaaaaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaaaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "dabdadbda|adbdadbad|dabdadbda",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RCRR",
+      "program": "RCRR",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "ddbdadbad",
+      "output": "dabdadbdd|ddbdadbad|dabdadbdd|ddbdadbad",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "ddbdadbad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|104|all_first_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa|aaaaadcd|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "daccaaaa",
+      "output": "adaccaaa|daccaaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "daccaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "daaccaaa",
+      "output": "adaccaaa|daaccaaa|aaaccaad|daaccaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "daaccaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc|ccbabadd|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|104|exact_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "daccaaaa",
+      "output": "adaccaaa|daccaaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "daccaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaacaaaa",
+      "output": "aaaacaba|aaacaaaa",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaacaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RC",
+      "program": "RC",
+      "s0": "bdcdadad",
+      "step": 2,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": "adadcddd",
+      "output": "dadadcdd|adadcddd",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": "adadcddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:7:RC",
+      "program": "RC",
+      "s0": "cdadadaa",
+      "step": 2,
+      "gold_previous": "aadadadc",
+      "gold_c": "aadadadc",
+      "generated_c": "adadadaa",
+      "output": "aadadada|adadadaa",
+      "gold_answer": "aadadadc",
+      "predicted_answer": "adadadaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dbdadbddd",
+      "output": "ddbdadbdd|dbdadbddd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dbdadbddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:1:RC",
+      "program": "RC",
+      "s0": "cbdbdbaac",
+      "step": 2,
+      "gold_previous": "caabdbdbc",
+      "gold_c": "caabdbdbc",
+      "generated_c": "aabdbdacc",
+      "output": "caabdbdac|aabdbdacc",
+      "gold_answer": "caabdbdbc",
+      "predicted_answer": "aabdbdacc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:2:RC",
+      "program": "RC",
+      "s0": "bcdcaadaa",
+      "step": 2,
+      "gold_previous": "aadaacdcb",
+      "gold_c": "aadaacdcb",
+      "generated_c": "adaacdaaa",
+      "output": "aadaacdaa|adaacdaaa",
+      "gold_answer": "aadaacdcb",
+      "predicted_answer": "adaacdaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|104|all_first_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa|aaaaadcd|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc|ccbabadd|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa|aaabbbdc|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaacaaaa",
+      "output": "aaaacaba|aaacaaaa",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaacaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|104|exact_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaacaaaa",
+      "output": "aaaacaba|aaacaaaa",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaacaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dbdadbddd",
+      "output": "ddbdadbdd|dbdadbddd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dbdadbddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RC",
+      "program": "RC",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "baacdabbb",
+      "output": "bbaacdabb|baacdabbb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "baacdabbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:0:RC",
+      "program": "RC",
+      "s0": "bdcdaabdca",
+      "step": 2,
+      "gold_previous": "acdbaadcdb",
+      "gold_c": "acdbbadcdb",
+      "generated_c": "cdbaaddcaa",
+      "output": "acdbaaddca|cdbaaddcaa",
+      "gold_answer": "acdbbadcdb",
+      "predicted_answer": "cdbaaddcaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:4:RC",
+      "program": "RC",
+      "s0": "acacdaddab",
+      "step": 2,
+      "gold_previous": "baddadcaca",
+      "gold_c": "bbddadcaca",
+      "generated_c": "addadcdabb",
+      "output": "baddadcdab|addadcdabb",
+      "gold_answer": "bbddadcaca",
+      "predicted_answer": "addadcdabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:6:RC",
+      "program": "RC",
+      "s0": "abababdbcb",
+      "step": 2,
+      "gold_previous": "bcbdbababa",
+      "gold_c": "bcbdbbbbbb",
+      "generated_c": "cbdbabbcbb",
+      "output": "bcbdbabbcb|cbdbabbcbb",
+      "gold_answer": "bcbdbbbbbb",
+      "predicted_answer": "cbdbabbcbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:7:RC",
+      "program": "RC",
+      "s0": "cdcccabcbc",
+      "step": 2,
+      "gold_previous": "cbcbacccdc",
+      "gold_c": "cbcbbcccdc",
+      "generated_c": "bcbacccbcc",
+      "output": "cbcbacccbc|bcbacccbcc",
+      "gold_answer": "cbcbbcccdc",
+      "predicted_answer": "bcbacccbcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|104|longer|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa|aaaaadcd|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "daaccaaa",
+      "output": "adaccaaa|daaccaaa|aaaccaad|daaccaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "daaccaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc|ccbabadd|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa|aaabbbdc|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "daccbbdd|ddbbccad|daccbbdd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "historical_narrow|104|longer|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dcdaaaaa",
+      "output": "adcdabaa|dcdaaaaa|aaaaadcd|dcdaaaaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dcdaaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "ddababcc",
+      "output": "cddababc|ddababcc|ccbabadd|ddababcc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "ddababcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdbbbaaa",
+      "output": "acdbbaaa|cdbbbaaa|aaabbbdc|cdbbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdbbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RCRR",
+      "program": "RCRR",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaacaaaa",
+      "output": "aaaacaba|aaacaaaa|aaaacaaa|aaacaaaa",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaacaaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "ddbdadbaa|aabdadbdd|ddbdadbaa",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RCRR",
+      "program": "RCRR",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dbdadbddd",
+      "output": "ddbdadbdd|dbdadbddd|dddbdadbd|dbdadbddd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dbdadbddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|102|all_first_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa|abababad|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "daacaada",
+      "output": "adaccaad|daacaada|adaacaad|daacaada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "daacaada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "dbababbc",
+      "output": "cddababb|dbababbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "dbababbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdababdc",
+      "output": "cddababb|bdababdc|cdbabadb|bdababdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdababdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdabaaba",
+      "output": "acdbbaab|cdabaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdabaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|102|exact_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "dbababbc",
+      "output": "cddababb|dbababbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "dbababbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdabaaba",
+      "output": "acdbbaab|cdabaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdabaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RC",
+      "program": "RC",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "adcbbddd",
+      "output": "daccbbdd|adcbbddd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "adcbbddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RC",
+      "program": "RC",
+      "s0": "bdcdadad",
+      "step": 2,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": "adcdcdbd",
+      "output": "dadadcdb|adcdcdbd",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": "adcdcdbd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dbdadbadd",
+      "output": "ddbdadbad|dbdadbadd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dbdadbadd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:2:RC",
+      "program": "RC",
+      "s0": "bcdcaadaa",
+      "step": 2,
+      "gold_previous": "aadaacdcb",
+      "gold_c": "aadaacdcb",
+      "generated_c": "adaacdcaa",
+      "output": "aadaacdca|adaacdcaa",
+      "gold_answer": "aadaacdcb",
+      "predicted_answer": "adaacdcaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:4:RC",
+      "program": "RC",
+      "s0": "dcdbcdcbc",
+      "step": 2,
+      "gold_previous": "cbcdcbdcd",
+      "gold_c": "cbcdcbdcd",
+      "generated_c": "bcdbcdccc",
+      "output": "cbcdcbdcc|bcdbcdccc",
+      "gold_answer": "cbcdcbdcd",
+      "predicted_answer": "bcdbcdccc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:5:RC",
+      "program": "RC",
+      "s0": "bcaccdbda",
+      "step": 2,
+      "gold_previous": "adbdccacb",
+      "gold_c": "adbdccacb",
+      "generated_c": "dbcdcadaa",
+      "output": "adbcdcada|dbcdcadaa",
+      "gold_answer": "adbdccacb",
+      "predicted_answer": "dbcdcadaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:7:RC",
+      "program": "RC",
+      "s0": "dddbbcdbb",
+      "step": 2,
+      "gold_previous": "bbdcbbddd",
+      "gold_c": "bbdcbbddd",
+      "generated_c": "bddbcddbb",
+      "output": "bbdbcbddb|bddbcddbb",
+      "gold_answer": "bbdcbbddd",
+      "predicted_answer": "bddbcddbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|102|all_first_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa|abababad|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "dbababbc",
+      "output": "cddababb|dbababbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "dbababbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdababdc",
+      "output": "cddababb|bdababdc|cdbabadb|bdababdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdababdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdabaaba",
+      "output": "acdbbaab|cdabaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdabaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbaaba",
+      "output": "acdbbaab|cabbaaba|abaabbac|cabbaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|102|exact_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "dbababbc",
+      "output": "cddababb|dbababbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "dbababbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cdabaaba",
+      "output": "acdbbaab|cdabaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cdabaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dbdadbadd",
+      "output": "ddbdadbad|dbdadbadd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dbdadbadd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:0:RC",
+      "program": "RC",
+      "s0": "bdcdaabdca",
+      "step": 2,
+      "gold_previous": "acdbaadcdb",
+      "gold_c": "acdbbadcdb",
+      "generated_c": "cdbaadccaa",
+      "output": "acdbaadcca|cdbaadccaa",
+      "gold_answer": "acdbbadcdb",
+      "predicted_answer": "cdbaadccaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:4:RC",
+      "program": "RC",
+      "s0": "acacdaddab",
+      "step": 2,
+      "gold_previous": "baddadcaca",
+      "gold_c": "bbddadcaca",
+      "generated_c": "addadcaabb",
+      "output": "baddadcaab|addadcaabb",
+      "gold_answer": "bbddadcaca",
+      "predicted_answer": "addadcaabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:6:RC",
+      "program": "RC",
+      "s0": "abababdbcb",
+      "step": 2,
+      "gold_previous": "bcbdbababa",
+      "gold_c": "bcbdbbbbbb",
+      "generated_c": "cbdbabacbb",
+      "output": "bcbdbabacb|cbdbabacbb",
+      "gold_answer": "bcbdbbbbbb",
+      "predicted_answer": "cbdbabacbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:7:RC",
+      "program": "RC",
+      "s0": "cdcccabcbc",
+      "step": 2,
+      "gold_previous": "cbcbacccdc",
+      "gold_c": "cbcbbcccdc",
+      "generated_c": "bccacccbcc",
+      "output": "cbccacccbc|bccacccbcc",
+      "gold_answer": "cbcbbcccdc",
+      "predicted_answer": "bccacccbcc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n11:5:RC",
+      "program": "RC",
+      "s0": "caaccabbcad",
+      "step": 2,
+      "gold_previous": "dacbbaccaac",
+      "gold_c": "dacbbbccaac",
+      "generated_c": "acbbacccadd",
+      "output": "dacbbacccad|acbbacccadd",
+      "gold_answer": "dacbbbccaac",
+      "predicted_answer": "acbbacccadd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n11:6:RC",
+      "program": "RC",
+      "s0": "baacabccdbb",
+      "step": 2,
+      "gold_previous": "bbdccbacaab",
+      "gold_c": "bbdccbbcaab",
+      "generated_c": "bdccbacdbbb",
+      "output": "bbdccbacdbb|bdccbacdbbb",
+      "gold_answer": "bbdccbbcaab",
+      "predicted_answer": "bdccbacdbbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|102|longer|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa|abababad|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "daacaada",
+      "output": "adaccaad|daacaada|adaacaad|daacaada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "daacaada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdababdc",
+      "output": "cddababb|bdababdc|cdbabadb|bdababdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdababdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbaaba",
+      "output": "acdbbaab|cabbaaba|abaabbac|cabbaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "daccbbdd|ddbbccad|daccbbdd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RCRR",
+      "program": "RCRR",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "adcbbddd",
+      "output": "daccbbdd|adcbbddd|dddbbcda|adcbbddd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "adcbbddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|102|longer|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "dabababa",
+      "output": "adcdabab|dabababa|abababad|dabababa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "dabababa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdababdc",
+      "output": "cddababb|bdababdc|cdbabadb|bdababdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdababdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaab|baabbdca|acdbbaab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbaaba",
+      "output": "acdbbaab|cabbaaba|abaabbac|cabbaaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbaaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "ddbdadbaa|aabdadbdd|ddbdadbaa",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RCRR",
+      "program": "RCRR",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "dbdadbadd",
+      "output": "ddbdadbad|dbdadbadd|ddabdadbd|dbdadbadd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "dbdadbadd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RRRC",
+      "program": "RRRC",
+      "s0": "baadcaabb",
+      "step": 4,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": null,
+      "output": "bbaacdaab|baadcaabb|bbaacdaab",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|103|all_first_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadada",
+      "output": "adadabbb|bbbadada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadcda",
+      "output": "adcdabbb|bbbadcda|adcdabbb|bbbadcda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadcda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccada",
+      "output": "adacccad|dacccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adacccad|dacccada|adacccad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccada",
+      "output": "adacccad|dacccada|adacccad|dacccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbadbdc",
+      "output": "cdbdabdb|bbbadbdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbadbdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbbbadc",
+      "output": "cddabbbc|bbbbbadc|cdabbbbb|bbbbbadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbbbadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|103|exact_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadada",
+      "output": "adadabbb|bbbadada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccada",
+      "output": "adacccad|dacccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbadbdc",
+      "output": "cdbdabdb|bbbadbdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbadbdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RC",
+      "program": "RC",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dbcbcdad",
+      "output": "dadcbcbd|dbcbcdad",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dbcbcdad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RC",
+      "program": "RC",
+      "s0": "bdcdadad",
+      "step": 2,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": "adadaddd",
+      "output": "dadadadd|adadaddd",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": "adadaddd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:7:RC",
+      "program": "RC",
+      "s0": "cdadadaa",
+      "step": 2,
+      "gold_previous": "aadadadc",
+      "gold_c": "aadadadc",
+      "generated_c": "adadadaa",
+      "output": "aadadada|adadadaa",
+      "gold_answer": "aadadadc",
+      "predicted_answer": "adadadaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "abbdadbdd",
+      "output": "ddbdadbbd|abbdadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "abbdadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:1:RC",
+      "program": "RC",
+      "s0": "cbdbdbaac",
+      "step": 2,
+      "gold_previous": "caabdbdbc",
+      "gold_c": "caabdbdbc",
+      "generated_c": "abbbdbacc",
+      "output": "caabdbbbc|abbbdbacc",
+      "gold_answer": "caabdbdbc",
+      "predicted_answer": "abbbdbacc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:2:RC",
+      "program": "RC",
+      "s0": "bcdcaadaa",
+      "step": 2,
+      "gold_previous": "aadaacdcb",
+      "gold_c": "aadaacdcb",
+      "generated_c": "acdaaadaa",
+      "output": "aadaaadca|acdaaadaa",
+      "gold_answer": "aadaacdcb",
+      "predicted_answer": "acdaaadaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|103|all_first_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadada",
+      "output": "adadabbb|bbbadada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadcda",
+      "output": "adcdabbb|bbbadcda|adcdabbb|bbbadcda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadcda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbadbdc",
+      "output": "cdbdabdb|bbbadbdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbadbdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbbbadc",
+      "output": "cddabbbc|bbbbbadc|cdabbbbb|bbbbbadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbbbadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbbab|babbbdca|acdbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa|aaabbbac|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|103|exact_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadada",
+      "output": "adadabbb|bbbadada",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbadbdc",
+      "output": "cdbdabdb|bbbadbdc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbadbdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "abbdadbdd",
+      "output": "ddbdadbbd|abbdadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "abbdadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RC",
+      "program": "RC",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "baaacaabb",
+      "output": "bbaacaaab|baaacaabb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "baaacaabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:0:RC",
+      "program": "RC",
+      "s0": "bdcdaabdca",
+      "step": 2,
+      "gold_previous": "acdbaadcdb",
+      "gold_c": "acdbbadcdb",
+      "generated_c": "bcdbaabdca",
+      "output": "acdbaabdca|bcdbaabdca",
+      "gold_answer": "acdbbadcdb",
+      "predicted_answer": "bcdbaabdca",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:4:RC",
+      "program": "RC",
+      "s0": "acacdaddab",
+      "step": 2,
+      "gold_previous": "baddadcaca",
+      "gold_c": "bbddadcaca",
+      "generated_c": "aaddadadab",
+      "output": "badadaddab|aaddadadab",
+      "gold_answer": "bbddadcaca",
+      "predicted_answer": "aaddadadab",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:6:RC",
+      "program": "RC",
+      "s0": "abababdbcb",
+      "step": 2,
+      "gold_previous": "bcbdbababa",
+      "gold_c": "bcbdbbbbbb",
+      "generated_c": "bcbbbbbcbb",
+      "output": "bcbdbbbbcb|bcbbbbbcbb",
+      "gold_answer": "bcbdbbbbbb",
+      "predicted_answer": "bcbbbbbcbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:7:RC",
+      "program": "RC",
+      "s0": "cdcccabcbc",
+      "step": 2,
+      "gold_previous": "cbcbacccdc",
+      "gold_c": "cbcbbcccdc",
+      "generated_c": "bdcbcabccc",
+      "output": "cbcbacbcdc|bdcbcabccc",
+      "gold_answer": "cbcbbcccdc",
+      "predicted_answer": "bdcbcabccc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n11:5:RC",
+      "program": "RC",
+      "s0": "caaccabbcad",
+      "step": 2,
+      "gold_previous": "dacbbaccaac",
+      "gold_c": "dacbbbccaac",
+      "generated_c": "aaccacbcadd",
+      "output": "dacbbcaccad|aaccacbcadd",
+      "gold_answer": "dacbbbccaac",
+      "predicted_answer": "aaccacbcadd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|103|longer|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadcda",
+      "output": "adcdabbb|bbbadcda|adcdabbb|bbbadcda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadcda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adacccad|dacccada|adacccad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccada",
+      "output": "adacccad|dacccada|adacccad|dacccada",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbbbadc",
+      "output": "cddabbbc|bbbbbadc|cdabbbbb|bbbbbadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbbbadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbbab|babbbdca|acdbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa|aaabbbac|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "daccbbbd|dbbbccad|daccbbbd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RCRR",
+      "program": "RCRR",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dbcbcdad",
+      "output": "dadcbcbd|dbcbcdad|dadcbcbd|dbcbcdad",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dbcbcdad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|103|longer|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabab|babadcda|adcdabab",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "bbbadcda",
+      "output": "adcdabbb|bbbadcda|adcdabbb|bbbadcda",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "bbbadcda",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababb|bbabaddc|cddababb",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bbbbbadc",
+      "output": "cddabbbc|bbbbbadc|cdabbbbb|bbbbbadc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bbbbbadc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbbab|babbbdca|acdbbbab",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "cabbbaaa",
+      "output": "acadbbaa|cabbbaaa|aaabbbac|cabbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "cabbbaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "ddbdadbba|abbdadbdd|ddbdadbba",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RCRR",
+      "program": "RCRR",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "abbdadbdd",
+      "output": "ddbdadbbd|abbdadbdd|ddbdadbba|abbdadbdd",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "abbdadbdd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RRRC",
+      "program": "RRRC",
+      "s0": "baadcaabb",
+      "step": 4,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": null,
+      "output": "bbaacdaab|baadcaabb|bbaacdaab",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|104|all_first_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabaa|aabadcda|adcdabaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba|abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccaaa",
+      "output": "aaacccad|dacccaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccaaa",
+      "output": "aaacccad|dacccaaa|aaacccad|dacccaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababc|cbabaddc|cddababc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc|cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|104|exact_rc|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RC",
+      "program": "RC",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccaaa",
+      "output": "aaacccad|dacccaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RC",
+      "program": "RC",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dbbccbbd",
+      "output": "dbbccbbd|dbbccbbd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dbbccbbd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaacbba",
+      "output": "abbcaaaa|aaaacbba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaacbba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:6:RC",
+      "program": "RC",
+      "s0": "bdcdadad",
+      "step": 2,
+      "gold_previous": "dadadcdb",
+      "gold_c": "dadadcdb",
+      "generated_c": "bdadadbd",
+      "output": "dbdadadb|bdadadbd",
+      "gold_answer": "dadadcdb",
+      "predicted_answer": "bdadadbd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:7:RC",
+      "program": "RC",
+      "s0": "cdadadaa",
+      "step": 2,
+      "gold_previous": "aadadadc",
+      "gold_c": "aadadadc",
+      "generated_c": "aadadada",
+      "output": "adadadaa|aadadada",
+      "gold_answer": "aadadadc",
+      "predicted_answer": "aadadada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "abdadadad",
+      "output": "dadadadba|abdadadad",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "abdadadad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:1:RC",
+      "program": "RC",
+      "s0": "cbdbdbaac",
+      "step": 2,
+      "gold_previous": "caabdbdbc",
+      "gold_c": "caabdbdbc",
+      "generated_c": "cabdbdcbc",
+      "output": "cbcdbdbac|cabdbdcbc",
+      "gold_answer": "caabdbdbc",
+      "predicted_answer": "cabdbdcbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|104|all_first_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabaa|aabadcda|adcdabaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba|abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababc|cbabaddc|cddababc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc|cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaaa|aaabbdca|acdbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba|ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaacbba",
+      "output": "abbcaaaa|aaaacbba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaacbba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|104|exact_rc|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RC",
+      "program": "RC",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RC",
+      "program": "RC",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RC",
+      "program": "RC",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RC",
+      "program": "RC",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaacbba",
+      "output": "abbcaaaa|aaaacbba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaacbba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RC",
+      "program": "RC",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "abdadadad",
+      "output": "dadadadba|abdadadad",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "abdadadad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:3:RC",
+      "program": "RC",
+      "s0": "baadcaabb",
+      "step": 2,
+      "gold_previous": "bbaacdaab",
+      "gold_c": "bbbacdaab",
+      "generated_c": "badcacabb",
+      "output": "bbacacdab|badcacabb",
+      "gold_answer": "bbbacdaab",
+      "predicted_answer": "badcacabb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:0:RC",
+      "program": "RC",
+      "s0": "bdcdaabdca",
+      "step": 2,
+      "gold_previous": "acdbaadcdb",
+      "gold_c": "acdbbadcdb",
+      "generated_c": "bcdaaacada",
+      "output": "adacaaadcb|bcdaaacada",
+      "gold_answer": "acdbbadcdb",
+      "predicted_answer": "bcdaaacada",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:4:RC",
+      "program": "RC",
+      "s0": "acacdaddab",
+      "step": 2,
+      "gold_previous": "baddadcaca",
+      "gold_c": "bbddadcaca",
+      "generated_c": "aadadadbcb",
+      "output": "bcbdadadaa|aadadadbcb",
+      "gold_answer": "bbddadcaca",
+      "predicted_answer": "aadadadbcb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:6:RC",
+      "program": "RC",
+      "s0": "abababdbcb",
+      "step": 2,
+      "gold_previous": "bcbdbababa",
+      "gold_c": "bcbdbbbbbb",
+      "generated_c": "abbdbbbbbb",
+      "output": "bbbbbbdbba|abbdbbbbbb",
+      "gold_answer": "bcbdbbbbbb",
+      "predicted_answer": "abbdbbbbbb",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n10:7:RC",
+      "program": "RC",
+      "s0": "cdcccabcbc",
+      "step": 2,
+      "gold_previous": "cbcbacccdc",
+      "gold_c": "cbcbbcccdc",
+      "generated_c": "cccbacbcdc",
+      "output": "cdcbcabccc|cccbacbcdc",
+      "gold_answer": "cbcbbcccdc",
+      "predicted_answer": "cccbacbcdc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|104|longer|all": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabaa|aabadcda|adcdabaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba|abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RRRC",
+      "program": "RRRC",
+      "s0": "daaccada",
+      "step": 4,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": null,
+      "output": "adaccaad|daaccada|adaccaad",
+      "gold_answer": "adaccaad",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:1:RCRR",
+      "program": "RCRR",
+      "s0": "daaccada",
+      "step": 2,
+      "gold_previous": "adaccaad",
+      "gold_c": "adaccaad",
+      "generated_c": "dacccaaa",
+      "output": "aaacccad|dacccaaa|aaacccad|dacccaaa",
+      "gold_answer": "adaccaad",
+      "predicted_answer": "dacccaaa",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababc|cbabaddc|cddababc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc|cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaaa|aaabbdca|acdbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba|ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RRRC",
+      "program": "RRRC",
+      "s0": "ddbbccad",
+      "step": 4,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": null,
+      "output": "daccbbdd|ddbbccad|daccbbdd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:4:RCRR",
+      "program": "RCRR",
+      "s0": "ddbbccad",
+      "step": 2,
+      "gold_previous": "daccbbdd",
+      "gold_c": "daccbbdd",
+      "generated_c": "dbbccbbd",
+      "output": "dbbccbbd|dbbccbbd|dbbccbbd|dbbccbbd",
+      "gold_answer": "daccbbdd",
+      "predicted_answer": "dbbccbbd",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ],
+  "fixed_moment_narrow|104|longer|active": [
+    {
+      "id": "test_heldout:f007:n8:0:RRRC",
+      "program": "RRRC",
+      "s0": "babadcda",
+      "step": 4,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": null,
+      "output": "adcdabaa|aabadcda|adcdabaa",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:0:RCRR",
+      "program": "RCRR",
+      "s0": "babadcda",
+      "step": 2,
+      "gold_previous": "adcdabab",
+      "gold_c": "adcdabbb",
+      "generated_c": "adadabba",
+      "output": "abbadada|adadabba|abbadada|adadabba",
+      "gold_answer": "adcdabbb",
+      "predicted_answer": "adadabba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RRRC",
+      "program": "RRRC",
+      "s0": "bbabaddc",
+      "step": 4,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": null,
+      "output": "cddababc|cbabaddc|cddababc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:2:RCRR",
+      "program": "RCRR",
+      "s0": "bbabaddc",
+      "step": 2,
+      "gold_previous": "cddababb",
+      "gold_c": "cddabbbb",
+      "generated_c": "bdbbbbbc",
+      "output": "cbbbbbdb|bdbbbbbc|cbbbbbdb|bdbbbbbc",
+      "gold_answer": "cddabbbb",
+      "predicted_answer": "bdbbbbbc",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RRRC",
+      "program": "RRRC",
+      "s0": "baabbdca",
+      "step": 4,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": null,
+      "output": "acdbbaaa|aaabbdca|acdbbaaa",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:3:RCRR",
+      "program": "RCRR",
+      "s0": "baabbdca",
+      "step": 2,
+      "gold_previous": "acdbbaab",
+      "gold_c": "acdbbbab",
+      "generated_c": "acbbbaba",
+      "output": "ababbbca|acbbbaba|ababbbca|acbbbaba",
+      "gold_answer": "acdbbbab",
+      "predicted_answer": "acbbbaba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RRRC",
+      "program": "RRRC",
+      "s0": "abacaaaa",
+      "step": 4,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": null,
+      "output": "aaaacaba|abacaaaa|aaaacaba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n8:5:RCRR",
+      "program": "RCRR",
+      "s0": "abacaaaa",
+      "step": 2,
+      "gold_previous": "aaaacaba",
+      "gold_c": "aaaacabb",
+      "generated_c": "aaaacbba",
+      "output": "abbcaaaa|aaaacbba|abbcaaaa|aaaacbba",
+      "gold_answer": "aaaacabb",
+      "predicted_answer": "aaaacbba",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RRRC",
+      "program": "RRRC",
+      "s0": "aabdadbdd",
+      "step": 4,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": null,
+      "output": "ddbdadada|adadadbdd|ddbdadada",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": null,
+      "format_valid": false,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    },
+    {
+      "id": "test_heldout:f007:n9:0:RCRR",
+      "program": "RCRR",
+      "s0": "aabdadbdd",
+      "step": 2,
+      "gold_previous": "ddbdadbaa",
+      "gold_c": "ddbdadbba",
+      "generated_c": "abdadadad",
+      "output": "dadadadba|abdadadad|dadadadba|abdadadad",
+      "gold_answer": "ddbdadbba",
+      "predicted_answer": "abdadadad",
+      "format_valid": true,
+      "flags": {
+        "correct": false,
+        "shortcut": false,
+        "initial_or_R": false,
+        "T": false,
+        "copy_previous": false
+      }
+    }
+  ]
+}

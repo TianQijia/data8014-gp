@@ -1,0 +1,3 @@
+Figure 2. Weighted final-answer exact-match accuracy on the original seen and held-out panels and their fixed-length counterparts. Dots represent the individual seeds 102, 103 and 104; horizontal segments show their arithmetic mean. Fixed n=12 uses newly sampled inputs and a different input-length distribution; other variants use n=8–16. Seen and held-out row counts and source hashes are in the accompanying table. These are descriptive comparisons, and differences combine model and data-distribution changes.
+
+图 2　上图是训练时见过的程序模板，下图是训练时留出的 RC 组合。每种颜色代表一种训练方式，每个点代表一个独立训练种子，短横线表示三个种子的平均准确率。除定长组外，字符串长度均为 8–16；定长组重新抽取长度为 12 的输入。两个面板中每个 seed 的样本数分别为 24,192 和 15,552。

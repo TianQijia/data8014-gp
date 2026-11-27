@@ -1,0 +1,791 @@
+{
+  "selection": {
+    "method": "markov",
+    "criterion": "larger equally seed-weighted mean original heldout weighted answer accuracy; exact tie selects markov",
+    "scope": "Selection uses same heldout set; this is not an independent accuracy estimate.",
+    "results": {
+      "markov": {
+        "seeds": [
+          102,
+          103,
+          104
+        ],
+        "per_seed_heldout_weighted_accuracy": [
+          0.0003616898148148148,
+          0.0048828125,
+          0.004894868827160494
+        ],
+        "mean": 0.0033797903806584363,
+        "sample_sd": 0.0026137587126426457
+      },
+      "doaugment": {
+        "seeds": [
+          102,
+          103,
+          104
+        ],
+        "per_seed_heldout_weighted_accuracy": [
+          0.0018566743827160494,
+          0.00012056327160493826,
+          0.0009162808641975308
+        ],
+        "mean": 0.0009645061728395061,
+        "sample_sd": 0.0008690596687374663
+      }
+    },
+    "inputs": [
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-102/result.json",
+        "sha256": "0c967601d3633be1fbada01c7156d998af6e0ebfedc71d6d547b1f372869c252"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-102/heldout/metrics.json",
+        "sha256": "65497720c215b3fe06620526a65c49a1cc48271b491c15f31b49b0fab467677e"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-102/heldout/predictions.jsonl",
+        "sha256": "9bf7481a0cbaec4aa4ca5eb0aa86cd159a1a4faa22a8a1d4cf67beda6c93e9a6"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/markov-103/result.json",
+        "sha256": "e538f8e94db3ae0b45bb5d1ab382f8a9878863bddeb7456299e9b0ff89a77dcd"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/markov-103/heldout/metrics.json",
+        "sha256": "60ed90d1f0313af759e2001dfe5ad854561becf965f8e191b80048b00c6ed28d"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/markov-103/heldout/predictions.jsonl",
+        "sha256": "3d9eb02a5a4d16f44a93d05884765c0403afa946686372b25c30fd856e38c026"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-104/result.json",
+        "sha256": "139337b479820a75f323ffcba457dddadc8b4b8c261b483f0abf32a1e1e397d8"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-104/heldout/metrics.json",
+        "sha256": "61a9941dd6fe3b0f7f175cb7507fd04116aef29cdb3da978254b187754ce08bd"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/markov-104/heldout/predictions.jsonl",
+        "sha256": "a66eacb42fa334afb0ef12bbf0743b427b06bfb5a8683ef475ce13d4efb676f1"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/doaugment-102/result.json",
+        "sha256": "61551d223f849715f79cb825dff39f623472308c367a044fbffbebf718f04282"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/doaugment-102/heldout/metrics.json",
+        "sha256": "0baed72e5b1183ff6a5d45be0b81634cb4ff3d44b940af120117c422290c5a3f"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research20/narrow/jobs/doaugment-102/heldout/predictions.jsonl",
+        "sha256": "e37dca0a78789cb4f1ba13d7f5a20b2ba331ef457eb0607d8f6b6c385a731970"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research25/narrow/jobs/doaugment-103/result.json",
+        "sha256": "4a8733a6f1c993fe4a9bf2f9ebc6c099cf3c7b396e1da1ebf642635ce529b017"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research25/narrow/jobs/doaugment-103/heldout/metrics.json",
+        "sha256": "cf0b88d50a8731d18d22647f088e9882e653d8459632c5fcc83ba30399cc120b"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research25/narrow/jobs/doaugment-103/heldout/predictions.jsonl",
+        "sha256": "72d7f92dcd22f831428d5808402d9eed46bdf78d17b8688f9013a1011cc9a093"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/doaugment-104/result.json",
+        "sha256": "50ae9b5359540de8f219ca1733d4051eb88918036216f10beeed9134ebb790e5"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/doaugment-104/heldout/metrics.json",
+        "sha256": "6f82db093056888d19f5125caf08df999705ca02630442cbb1bad48744943f71"
+      },
+      {
+        "path": "results/mechanistic_study/artifacts/collected/research10/narrow/jobs/doaugment-104/heldout/predictions.jsonl",
+        "sha256": "f18d852e585be0c340bcdc6d705f0bd24d9e3018aad6b7c3c2244b396ad40383"
+      }
+    ],
+    "frozen_narrow_sha256": "280fd796d676f96c8e42a1c70531afc3d71933753d9bfd5ddc0a91c71a7a0f70",
+    "train_broad_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "preflight_limitation": "Step-100 checkpoint bytes were not retained; the preflight receipt binds its hash and source/data."
+  },
+  "per_seed": [
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "n": 24192,
+      "count": 24192,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.9999999999999999,
+      "raw_rate": 1.0,
+      "weighted_rate": 1.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "n": 0,
+      "count": 0,
+      "weight_total": 0.0,
+      "weight_count": 0.0,
+      "raw_rate": null,
+      "weighted_rate": null
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "n": 756,
+      "count": 756,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.9999999999999999,
+      "raw_rate": 1.0,
+      "weighted_rate": 1.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "y",
+      "group": "identifiable",
+      "n": 756,
+      "count": 0,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "mixed",
+      "group": "identifiable",
+      "n": 756,
+      "count": 0,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "other",
+      "group": "identifiable",
+      "n": 756,
+      "count": 0,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "seen",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "n": 756,
+      "count": 756,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.9999999999999999,
+      "raw_rate": 1.0,
+      "weighted_rate": 1.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "n": 15552,
+      "count": 15420,
+      "weight_total": 1.0,
+      "weight_count": 0.9920066550925926,
+      "raw_rate": 0.9915123456790124,
+      "weighted_rate": 0.9920066550925926
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "n": 6173,
+      "count": 6050,
+      "weight_total": 0.38671875,
+      "weight_count": 0.37915943287037035,
+      "raw_rate": 0.9800745180625303,
+      "weighted_rate": 0.9804526748971193
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 1096,
+      "weight_total": 1.0,
+      "weight_count": 0.9868887442129629,
+      "raw_rate": 0.9864986498649865,
+      "weighted_rate": 0.9868887442129629
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "y",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 0,
+      "weight_total": 1.0,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "mixed",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 3,
+      "weight_total": 1.0,
+      "weight_count": 0.002242476851851852,
+      "raw_rate": 0.0027002700270027003,
+      "weighted_rate": 0.002242476851851852
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "other",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 12,
+      "weight_total": 1.0,
+      "weight_count": 0.010868778935185185,
+      "raw_rate": 0.010801080108010801,
+      "weighted_rate": 0.010868778935185185
+    },
+    {
+      "method": "markov",
+      "seed": 102,
+      "split": "heldout",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 1097,
+      "weight_total": 1.0,
+      "weight_count": 0.9894386574074073,
+      "raw_rate": 0.9873987398739874,
+      "weighted_rate": 0.9894386574074073
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "n": 24192,
+      "count": 23319,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.9602864583333333,
+      "raw_rate": 0.9639136904761905,
+      "weighted_rate": 0.9602864583333334
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "n": 0,
+      "count": 0,
+      "weight_total": 0.0,
+      "weight_count": 0.0,
+      "raw_rate": null,
+      "weighted_rate": null
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "n": 756,
+      "count": 639,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.849537037037037,
+      "raw_rate": 0.8452380952380952,
+      "weighted_rate": 0.8495370370370371
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "y",
+      "group": "identifiable",
+      "n": 756,
+      "count": 0,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "mixed",
+      "group": "identifiable",
+      "n": 756,
+      "count": 31,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.03575102880658436,
+      "raw_rate": 0.041005291005291,
+      "weighted_rate": 0.035751028806584366
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "other",
+      "group": "identifiable",
+      "n": 756,
+      "count": 86,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.11471193415637859,
+      "raw_rate": 0.11375661375661375,
+      "weighted_rate": 0.1147119341563786
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "seen",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "n": 756,
+      "count": 640,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.8505015432098765,
+      "raw_rate": 0.8465608465608465,
+      "weighted_rate": 0.8505015432098766
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "n": 15552,
+      "count": 12419,
+      "weight_total": 1.0,
+      "weight_count": 0.8029031635802468,
+      "raw_rate": 0.7985468106995884,
+      "weighted_rate": 0.8029031635802468
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "n": 6173,
+      "count": 4829,
+      "weight_total": 0.38671875,
+      "weight_count": 0.3050974151234568,
+      "raw_rate": 0.7822776607808197,
+      "weighted_rate": 0.7889387704202518
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 652,
+      "weight_total": 1.0,
+      "weight_count": 0.6009958526234568,
+      "raw_rate": 0.5868586858685868,
+      "weighted_rate": 0.6009958526234568
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "y",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 1,
+      "weight_total": 1.0,
+      "weight_count": 0.0013744212962962963,
+      "raw_rate": 0.0009000900090009,
+      "weighted_rate": 0.0013744212962962963
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "mixed",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 109,
+      "weight_total": 1.0,
+      "weight_count": 0.0974633487654321,
+      "raw_rate": 0.09810981098109811,
+      "weighted_rate": 0.0974633487654321
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "other",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 349,
+      "weight_total": 1.0,
+      "weight_count": 0.3001663773148148,
+      "raw_rate": 0.31413141314131415,
+      "weighted_rate": 0.3001663773148148
+    },
+    {
+      "method": "markov",
+      "seed": 103,
+      "split": "heldout",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 700,
+      "weight_total": 1.0,
+      "weight_count": 0.6376531153549382,
+      "raw_rate": 0.6300630063006301,
+      "weighted_rate": 0.6376531153549382
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "n": 24192,
+      "count": 24159,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.9984829121656378,
+      "raw_rate": 0.9986359126984127,
+      "weighted_rate": 0.9984829121656379
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "n": 0,
+      "count": 0,
+      "weight_total": 0.0,
+      "weight_count": 0.0,
+      "raw_rate": null,
+      "weighted_rate": null
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "n": 756,
+      "count": 737,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.9783307613168724,
+      "raw_rate": 0.9748677248677249,
+      "weighted_rate": 0.9783307613168725
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "y",
+      "group": "identifiable",
+      "n": 756,
+      "count": 0,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "mixed",
+      "group": "identifiable",
+      "n": 756,
+      "count": 13,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.013374485596707817,
+      "raw_rate": 0.017195767195767195,
+      "weighted_rate": 0.013374485596707819
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "other",
+      "group": "identifiable",
+      "n": 756,
+      "count": 6,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.008294753086419752,
+      "raw_rate": 0.007936507936507936,
+      "weighted_rate": 0.008294753086419753
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "seen",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "n": 756,
+      "count": 738,
+      "weight_total": 0.9999999999999999,
+      "weight_count": 0.980131172839506,
+      "raw_rate": 0.9761904761904762,
+      "weighted_rate": 0.9801311728395061
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "n": 15552,
+      "count": 14415,
+      "weight_total": 1.0,
+      "weight_count": 0.9267698688271604,
+      "raw_rate": 0.9268904320987654,
+      "weighted_rate": 0.9267698688271604
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "n": 6173,
+      "count": 5579,
+      "weight_total": 0.38671875,
+      "weight_count": 0.34888599537037035,
+      "raw_rate": 0.9037745018629516,
+      "weighted_rate": 0.902169846614291
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 883,
+      "weight_total": 1.0,
+      "weight_count": 0.7931375385802468,
+      "raw_rate": 0.7947794779477948,
+      "weighted_rate": 0.7931375385802468
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "y",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 0,
+      "weight_total": 1.0,
+      "weight_count": 0.0,
+      "raw_rate": 0.0,
+      "weighted_rate": 0.0
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "mixed",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 92,
+      "weight_total": 1.0,
+      "weight_count": 0.08103660300925926,
+      "raw_rate": 0.08280828082808281,
+      "weighted_rate": 0.08103660300925926
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "other",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 136,
+      "weight_total": 1.0,
+      "weight_count": 0.12582585841049382,
+      "raw_rate": 0.1224122412241224,
+      "weighted_rate": 0.12582585841049382
+    },
+    {
+      "method": "markov",
+      "seed": 104,
+      "split": "heldout",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "n": 1111,
+      "count": 908,
+      "weight_total": 1.0,
+      "weight_count": 0.8161832079475309,
+      "raw_rate": 0.8172817281728173,
+      "weighted_rate": 0.8161832079475309
+    }
+  ],
+  "seed_summary": [
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "seed_count": 3,
+      "mean": 0.9072265624999999,
+      "sample_sd": 0.0960546107284178
+    },
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "seed_count": 3,
+      "mean": 0.8905204306438874,
+      "sample_sd": 0.09628694392975767
+    },
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "mixed",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.06024747620884774,
+      "sample_sd": 0.050900829628192756
+    },
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.8144249935699588,
+      "sample_sd": 0.17589936153276825
+    },
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "other",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.1456203382201646,
+      "sample_sd": 0.14566104894671386
+    },
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "y",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.00045814043209876546,
+      "sample_sd": 0.0007935225053966211
+    },
+    {
+      "method": "markov",
+      "split": "heldout",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.7936740451388888,
+      "sample_sd": 0.19294700522240085
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "all",
+      "seed_count": 3,
+      "mean": 0.9862564568329905,
+      "sample_sd": 0.022503466520259374
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "answer_accuracy",
+      "group": "answer_relevant",
+      "seed_count": 0,
+      "mean": null,
+      "sample_sd": null
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "mixed",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.01637517146776406,
+      "sample_sd": 0.018063418888872442
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "next_follow",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.9435442386831275,
+      "sample_sd": 0.08118743719861765
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "other",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.04100222908093279,
+      "sample_sd": 0.06396906438993047
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "y",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.0,
+      "sample_sd": 0.0
+    },
+    {
+      "method": "markov",
+      "split": "seen",
+      "metric": "y_prime",
+      "group": "identifiable",
+      "seed_count": 3,
+      "mean": 0.9426225994513032,
+      "sample_sd": 0.08133929200430601
+    }
+  ],
+  "notes": "Evaluation follows the same fixed program×length×stratum panel as Narrow. Weights include inverse sampling probability; models were selected using Narrow held-out outcomes."
+}

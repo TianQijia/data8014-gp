@@ -1,0 +1,723 @@
+{
+  "status": "complete",
+  "missing": [],
+  "results": [
+    {
+      "job": "baseline-102",
+      "checkpoint_sha256": "bc62caf01423dcff1b8a50147eeb66420df4ed3f0fcbfbb34597d6e10035d48a",
+      "initial_sha256": null,
+      "preflight_sha256": null,
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.9560747813786008,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 383,
+            "y": 1,
+            "mixed": 204,
+            "other": 168
+          },
+          "example": {
+            "id": "test_seen:RR:n8:3:RR",
+            "program": "RR",
+            "input": "bcbbcdaa",
+            "gold_answer": "bcbbcdaa",
+            "generated_output": "aadcbbbb|bbbbcdaa",
+            "generated_answer": "bbbbcdaa",
+            "format_valid": true
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.002013406635802469,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 105,
+            "y": 3,
+            "mixed": 27,
+            "other": 976
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adbcdabb|bbbbdcda",
+            "generated_answer": "bbbbdcda",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": null
+    },
+    {
+      "job": "baseline-103",
+      "checkpoint_sha256": "d0b0fc249f55d3a51e0f5b15c80f820d7c8d54c7e2457f7044feefaf78682f80",
+      "initial_sha256": null,
+      "preflight_sha256": null,
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.9893864133230452,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 588,
+            "y": 0,
+            "mixed": 84,
+            "other": 84
+          },
+          "example": {
+            "id": "test_seen:RR:n9:1:RR",
+            "program": "RR",
+            "input": "cdcdcdbbb",
+            "gold_answer": "cdcdcdbbb",
+            "generated_output": "bbbdcdcdc|cdcdcdbbc",
+            "generated_answer": "cdcdcdbbc",
+            "format_valid": true
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0004581404320987654,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 166,
+            "y": 0,
+            "mixed": 24,
+            "other": 921
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adbdabba|abbadbda",
+            "generated_answer": "abbadbda",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": null
+    },
+    {
+      "job": "baseline-104",
+      "checkpoint_sha256": "f69f40815745196ea8824c534dc2e07a21d37e4d9084ed1245cb8d2ca106225b",
+      "initial_sha256": null,
+      "preflight_sha256": null,
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 1.0,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 662,
+            "y": 0,
+            "mixed": 16,
+            "other": 78
+          },
+          "example": null
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 192,
+            "y": 0,
+            "mixed": 4,
+            "other": 915
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabaa|dcdaaaaa",
+            "generated_answer": "dcdaaaaa",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": null
+    },
+    {
+      "job": "combined-102",
+      "checkpoint_sha256": "953cf62da059a5d4f0239998f940f1f743fb8514b101e03da1e917b091d547d2",
+      "initial_sha256": "35f5a492b17f7248baecd9a3a0f140b9d946bbea4547838b11e1642703e4392b",
+      "preflight_sha256": "fecfacd47591612ab7cff19bfeebbdb3fa3e2516e5b41c36ba15700f1cc9183c",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.2601453993055556,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 373,
+            "y": 0,
+            "mixed": 2,
+            "other": 381
+          },
+          "example": {
+            "id": "test_seen:RR:n8:0:RR",
+            "program": "RR",
+            "input": "bdacdcca",
+            "gold_answer": "bdacdcca",
+            "generated_output": "accdcadb|bdacdcca|",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.14834104938271603,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 344,
+            "y": 0,
+            "mixed": 24,
+            "other": 743
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|adcdabbb|",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "doaugment-104",
+      "checkpoint_sha256": "1f6be865a1846ed52fb2e2de89e68ba670babe41a1d1930f1c42a93f6e5b740f",
+      "initial_sha256": "e705a41956e988b4ed25cb54386908786de29dcddb3458514f2b30436c56cbe6",
+      "preflight_sha256": "db317e8340b35a05bba287d24378ad7250bb4ad3986ebe11730672f5a24d0bde",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 1.0,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 756,
+            "y": 0,
+            "mixed": 0,
+            "other": 0
+          },
+          "example": null
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0009162808641975308,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 205,
+            "y": 0,
+            "mixed": 1,
+            "other": 905
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "addcbbda|adcbcdaa",
+            "generated_answer": "adcbcdaa",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "interleaved-103",
+      "checkpoint_sha256": "ef5f690ca215820307ae6eaf70122ff01d8dc3f981f8f45c75d1c103617bc8b5",
+      "initial_sha256": "b9ca794d6cf7a79777519b1ea11766c5fc3682c660f3aa3537d076a5d0343d85",
+      "preflight_sha256": "fe8da7e273b56918e819060695d85323934c81e819a4ab2037b3241e20feeb44",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.15239599408436216,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 383,
+            "y": 0,
+            "mixed": 1,
+            "other": 372
+          },
+          "example": {
+            "id": "test_seen:RR:n8:0:RR",
+            "program": "RR",
+            "input": "bdacdcca",
+            "gold_answer": "bdacdcca",
+            "generated_output": "accdcadb|bdacdcca||",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.001458815586419753,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 155,
+            "y": 0,
+            "mixed": 7,
+            "other": 949
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|adcdacda|||||",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "markov-102",
+      "checkpoint_sha256": "dea91d6330458d6b152f255bf367ee763ed9ec8e49fb3af68ddcc92507805938",
+      "initial_sha256": "5c6b309aa20bf42f236c20e9e1e89ecb7612dc212e207887b5ec033809048db3",
+      "preflight_sha256": "1e8cdb5860e2bae402f08835f6462ed5d04363c996d548fb2596b272fa8bca19",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 1.0,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 756,
+            "y": 0,
+            "mixed": 0,
+            "other": 0
+          },
+          "example": null
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0003616898148148148,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 205,
+            "y": 0,
+            "mixed": 1,
+            "other": 905
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabbb|dcdaabba",
+            "generated_answer": "dcdaabba",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "markov-104",
+      "checkpoint_sha256": "f82ca6e21ff555ac224ca32185a74fb83515b59c767205cd423d09b08e8783ed",
+      "initial_sha256": "619aa609f2ee9cc7fb4447e4bd6108317135cdf1b9b82fb4b27f9f9234a5b8a5",
+      "preflight_sha256": "dc2ad34913d68563a35adc45d9e909d0770e60e8b3ec87b63614ca2e67a60a1b",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 1.0,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 755,
+            "y": 0,
+            "mixed": 1,
+            "other": 0
+          },
+          "example": null
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.004894868827160494,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 208,
+            "y": 0,
+            "mixed": 12,
+            "other": 891
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|ddcdadca",
+            "generated_answer": "ddcdadca",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "combined-103",
+      "checkpoint_sha256": "e88ef2c305ca3d22e25e2f05073e97208173322b7c654d04cf1de138c754728c",
+      "initial_sha256": "f84aca7efa3ec138d54580d1f4e85330128fe3746f397cc5650af5bce2654009",
+      "preflight_sha256": "4e4ddcb22230d9386e336607d74f3fd1733fdd10e5ab5853f1baaa7e0edae8aa",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.23634620949074076,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 361,
+            "y": 0,
+            "mixed": 23,
+            "other": 372
+          },
+          "example": {
+            "id": "test_seen:RR:n8:0:RR",
+            "program": "RR",
+            "input": "bdacdcca",
+            "gold_answer": "bdacdcca",
+            "generated_output": "accdcadb|bdacdcca|b|bc",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.050094039351851846,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 207,
+            "y": 0,
+            "mixed": 29,
+            "other": 875
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "doaugment-102",
+      "checkpoint_sha256": "b6d0e9c36574f0f57e92ed43f91a29adf3eba969b71c0b6962f1c201a26b66ce",
+      "initial_sha256": "c585b02998038c53f8890379cb8b1c614ed9c52a9397964a81af52e017bddb87",
+      "preflight_sha256": "2f9d3018b996af457fda7a890f72159fa9fe21ff7e86ed3627442a3c52770b02",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 1.0,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 756,
+            "y": 0,
+            "mixed": 0,
+            "other": 0
+          },
+          "example": null
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0018566743827160494,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 205,
+            "y": 0,
+            "mixed": 2,
+            "other": 904
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "aabbdcdb|abbdcdba",
+            "generated_answer": "abbdcdba",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "interleaved-102",
+      "checkpoint_sha256": "c3b395965dc646fb0d5a51751e295611f9862c504407602ab08ef3337da8e7e3",
+      "initial_sha256": "9d15dc6b1ad3aeb4bf48eed51388e76fdf8d157695123d523f9b616f82c2511c",
+      "preflight_sha256": "da6e5d28ae71490be6ddb758b305d9c0b90c71953de8fef7a4c76ce8d8d51e3e",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.25505160108024694,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 386,
+            "y": 0,
+            "mixed": 19,
+            "other": 351
+          },
+          "example": {
+            "id": "test_seen:RR:n8:1:RR",
+            "program": "RR",
+            "input": "ababaacb",
+            "gold_answer": "ababaacb",
+            "generated_output": "bcaababa|ababaacb|b|b",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0021942515432098763,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 157,
+            "y": 0,
+            "mixed": 8,
+            "other": 946
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|adcaabbc",
+            "generated_answer": "adcaabbc",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "interleaved-104",
+      "checkpoint_sha256": "6c15b83b27282869645775ece1dbf82f8dc135e461009962fe86b260de08814a",
+      "initial_sha256": "85519b0894e22e855b20c49bca401a518600036913fcda833817bb40d2ce0c32",
+      "preflight_sha256": "b73f885e319699332374a62446d85a962e11bbf33d112092916a57c17360b2b6",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.2521399980709877,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 376,
+            "y": 0,
+            "mixed": 3,
+            "other": 377
+          },
+          "example": {
+            "id": "test_seen:RR:n8:2:RR",
+            "program": "RR",
+            "input": "cacdcbda",
+            "gold_answer": "cacdcbda",
+            "generated_output": "adbcdcac",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.002013406635802469,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 167,
+            "y": 0,
+            "mixed": 4,
+            "other": 940
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|adcdabba|||||",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "markov-103",
+      "checkpoint_sha256": "e6294f2651cf2438f7337d38ff8cffa32933da0a77cac34c8a30b286cabf7655",
+      "initial_sha256": "f030291a1a33a2379c36fa667e1d30d464dde87abc5811f91dc95723212a1050",
+      "preflight_sha256": "300550d4a93567ddabca78e88784895e3f2dd7ee7c56392684f89b0cb7f2206f",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.9599790219907407,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 396,
+            "y": 0,
+            "mixed": 181,
+            "other": 179
+          },
+          "example": {
+            "id": "test_seen:RR:n11:5:RR",
+            "program": "RR",
+            "input": "ddcbbaddbcc",
+            "gold_answer": "ddcbbaddbcc",
+            "generated_output": "ccbddabcbdd|ddbcbaddbcc",
+            "generated_answer": "ddbcbaddbcc",
+            "format_valid": true
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.0048828125,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 118,
+            "y": 0,
+            "mixed": 37,
+            "other": 956
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|babadcda",
+            "generated_answer": "babadcda",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "combined-104",
+      "checkpoint_sha256": "8d18c50c2f78ad204c3619ca8c2306dca758bfaa4a06876f9b4a028d0c72b810",
+      "initial_sha256": "7d0a5b8490471219dc4458716b8821d517953f7f2ebea7bf13d7480b70de1cc8",
+      "preflight_sha256": "ed9fc8a5c704c0df05b05b54d892f3091f936efdb98d3bfdc8d1a7a822417395",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 0.24279433513374485,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 377,
+            "y": 0,
+            "mixed": 0,
+            "other": 379
+          },
+          "example": {
+            "id": "test_seen:RR:n8:0:RR",
+            "program": "RR",
+            "input": "bdacdcca",
+            "gold_answer": "bdacdcca",
+            "generated_output": "accdcadb|bdacdcca|c",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.10660204475308642,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 303,
+            "y": 0,
+            "mixed": 33,
+            "other": 775
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "adcdabab|adcdabbb|",
+            "generated_answer": null,
+            "format_valid": false
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    },
+    {
+      "job": "doaugment-103",
+      "checkpoint_sha256": "12d007ed18f49d335df28621439cb3147003848be0fbd11d7078c7cae5e08be2",
+      "initial_sha256": "b4692f14e8f1461f7962af61d2d365f260c4ac6014dbbe284a1c0203fefae694",
+      "preflight_sha256": "86262c54e1c473fac684ece34d99330beb2636c1c70d082da2f5b4fcb61bbb49",
+      "splits": [
+        {
+          "split": "seen",
+          "n": 24192,
+          "answer_exact_match": 1.0,
+          "intervention_eligible": 756,
+          "intervention_categories": {
+            "y_prime": 756,
+            "y": 0,
+            "mixed": 0,
+            "other": 0
+          },
+          "example": null
+        },
+        {
+          "split": "heldout",
+          "n": 15552,
+          "answer_exact_match": 0.00012056327160493826,
+          "intervention_eligible": 1111,
+          "intervention_categories": {
+            "y_prime": 205,
+            "y": 0,
+            "mixed": 2,
+            "other": 904
+          },
+          "example": {
+            "id": "test_heldout:f007:n8:0:RC",
+            "program": "RC",
+            "input": "babadcda",
+            "gold_answer": "adcdabbb",
+            "generated_output": "aabbdcdb|abbdcdba",
+            "generated_answer": "abbdcdba",
+            "format_valid": true
+          }
+        }
+      ],
+      "intermediate_checkpoint_limitation": "The step-100 checkpoint bytes were not retained; preflight receipt hash, recorded checkpoint SHA and source/data bindings are checked, but that checkpoint cannot be rehashed."
+    }
+  ]
+}

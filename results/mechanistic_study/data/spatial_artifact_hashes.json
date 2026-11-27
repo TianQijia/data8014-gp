@@ -1,0 +1,65 @@
+{
+  "files": {
+    "data/spatial_counterexamples.json": {
+      "sha256": "c5dff9a47523f3b47382b42a7619a73efd5d0f9b031e7eb133f7505345188414",
+      "size": 3186
+    },
+    "data/spatial_counterexamples.md": {
+      "sha256": "8293a5ec54fd24e435b5517e5879e86785c79db79f4ec6e164a44a8140c0e200",
+      "size": 1090
+    },
+    "data/spatial_historical_rescore.json": {
+      "sha256": "079cf8a1e09aa59ee9c2086c4cf736ff4af23603010994c92d0cc9cab7c9d1dc",
+      "size": 15102
+    },
+    "data/spatial_natural_counts.csv": {
+      "sha256": "34b3089aeb9efe654d7a94c017507555430aa3215a1a6843114a8dc71d861772",
+      "size": 10682
+    },
+    "data/spatial_natural_counts.json": {
+      "sha256": "36bfa77b5079515b5d83ab5dfebe542d601fc13b53bea161bd5959276b982df5",
+      "size": 34671
+    },
+    "data/spatial_results.csv": {
+      "sha256": "02c1cb47f308bc23011917b0a7dcb37fba61cbf14d23220c5f77295995d66dac",
+      "size": 7260
+    },
+    "data/spatial_single_counts.csv": {
+      "sha256": "6de19a70ff5e839406be1f94ffde041b51d9c2583a69b0519acdc41481931147",
+      "size": 66692
+    },
+    "data/spatial_single_counts.json": {
+      "sha256": "cd3abdb95f8b8f3ed1bbfa6319247ec67fb66fdbe6c0ee1eea06ba2f41d832a6",
+      "size": 174079
+    },
+    "data/spatial_single_results.csv": {
+      "sha256": "5797bd20278822c97e18044406a4fbef515d53c5da457429bdc9f41e814b34ea",
+      "size": 58156
+    },
+    "data/spatial_single_summary.json": {
+      "sha256": "cca55a68240c3f981a9793f40d1c357d7e97c0d487dbc8b336c77d1fcd06237e",
+      "size": 22470
+    },
+    "data/spatial_sources.json": {
+      "sha256": "830460dd4480fa0e4cc142d1c272a82a61b9e5c451b338069e08c9d55539e1ad",
+      "size": 52753
+    },
+    "data/spatial_summary.json": {
+      "sha256": "b1d96f9909e6d7437d88931503047d78d46f235a81b15e268300dbdca5a24c39",
+      "size": 4666
+    },
+    "data/spatial_tables.md": {
+      "sha256": "2e80a6ced054d25987d940e4cb66474fb99587e1e585bfcce7f08665a6d921ef",
+      "size": 4496
+    },
+    "figures/fig2_spatial_alignment.pdf": {
+      "sha256": "b4dafa08c95663e35dc4a5a8770613a2a72a7fba19a36a08b98b0ab366d815f8",
+      "size": 38663
+    },
+    "figures/fig2_spatial_alignment.png": {
+      "sha256": "9b9e352bf498dfcc7793d10c85147df041cf5f065d804607f196a537de216cf9",
+      "size": 153427
+    }
+  },
+  "scope": "Broad final tables and figures"
+}

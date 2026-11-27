@@ -1,0 +1,50 @@
+[
+  {
+    "cohort": "historical_narrow",
+    "seed": 102,
+    "panel": "heldout",
+    "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "prediction_sha256": "04e5ddbf20a7a1db136e3abd48ffa1e826f4905375e50222764a8a5ccefffc48",
+    "original_panel_em": 0.002013406635802469
+  },
+  {
+    "cohort": "historical_narrow",
+    "seed": 103,
+    "panel": "heldout",
+    "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "prediction_sha256": "ceec94b80ef92ac17d0ea9eea7b28a8837433182808d34ee8ed11d0e48971d4c",
+    "original_panel_em": 0.0004581404320987654
+  },
+  {
+    "cohort": "historical_narrow",
+    "seed": 104,
+    "panel": "heldout",
+    "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "prediction_sha256": "adf245ec960d51f55e822c0898db5cd0081c4806ccbaec9f13d75aa22bfd7024",
+    "original_panel_em": 0.0
+  },
+  {
+    "cohort": "fixed_moment_narrow",
+    "seed": 102,
+    "panel": "heldout",
+    "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "prediction_sha256": "b8a8333c30622e9ee6d8ba187a0cba8c9d937a936a566264456f416ea982c9d9",
+    "original_panel_em": 0.0
+  },
+  {
+    "cohort": "fixed_moment_narrow",
+    "seed": 103,
+    "panel": "heldout",
+    "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "prediction_sha256": "80c8aa049a86496195000747711920676f39130eae1e35f939b4caecca8e68db",
+    "original_panel_em": 0.0002652391975308642
+  },
+  {
+    "cohort": "fixed_moment_narrow",
+    "seed": 104,
+    "panel": "heldout",
+    "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "prediction_sha256": "908d7fc35fdf739f70fe6b9c9a964ab482f88f2238dd1830c24095572e0d6b21",
+    "original_panel_em": 0.0015432098765432098
+  }
+]

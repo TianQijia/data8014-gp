@@ -1,0 +1,53 @@
+{
+  "environments": {
+    "research10": {
+      "os": "Linux",
+      "python": "3.12.4",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "gpu_types": [
+        "NVIDIA GeForce RTX 3090, 550.54.15, 24576"
+      ],
+      "card_count": 8
+    },
+    "research20": {
+      "os": "Linux",
+      "python": "3.12.4",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "gpu_types": [
+        "NVIDIA GeForce RTX 3090, 550.54.15, 24576"
+      ],
+      "card_count": 8
+    },
+    "research25": {
+      "os": "Linux",
+      "python": "3.12.4",
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "gpu_types": [
+        "NVIDIA GeForce RTX 3090, 580.126.20, 24576"
+      ],
+      "card_count": 8
+    },
+    "local_single_operation_probe": {
+      "os": "Windows",
+      "python": "3.11.9",
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1",
+      "gpu_types": [
+        "NVIDIA GeForce RTX 3060 Laptop GPU, 572.42, 6144"
+      ],
+      "card_count": 1
+    }
+  },
+  "gpu_types_fields": [
+    "name",
+    "driver_version",
+    "total_memory_MiB"
+  ],
+  "source": "Read-only environment and nvidia-smi query, taken separately from the training steps. Physical inventory, not per-job memory consumption.",
+  "observed_at": "2026-11-26T03:17:36+08:00",
+  "memory_scope": "No per-run peak torch allocation, peak torch reservation, CPU RSS or sampled device use inferred from this inventory.",
+  "timing_scope": "Individual training and evaluation logs are preserved. These runs were resource-shared and are not throughput benchmarks."
+}

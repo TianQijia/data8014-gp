@@ -1,0 +1,15 @@
+method,split,metric,group,seed_count,mean,sample_sd
+markov,heldout,answer_accuracy,all,3,0.9072265624999999,0.0960546107284178
+markov,heldout,answer_accuracy,answer_relevant,3,0.8905204306438874,0.09628694392975767
+markov,heldout,mixed,identifiable,3,0.06024747620884774,0.050900829628192756
+markov,heldout,next_follow,identifiable,3,0.8144249935699588,0.17589936153276825
+markov,heldout,other,identifiable,3,0.1456203382201646,0.14566104894671386
+markov,heldout,y,identifiable,3,0.00045814043209876546,0.0007935225053966211
+markov,heldout,y_prime,identifiable,3,0.7936740451388888,0.19294700522240085
+markov,seen,answer_accuracy,all,3,0.9862564568329905,0.022503466520259374
+markov,seen,answer_accuracy,answer_relevant,0,,
+markov,seen,mixed,identifiable,3,0.01637517146776406,0.018063418888872442
+markov,seen,next_follow,identifiable,3,0.9435442386831275,0.08118743719861765
+markov,seen,other,identifiable,3,0.04100222908093279,0.06396906438993047
+markov,seen,y,identifiable,3,0.0,0.0
+markov,seen,y_prime,identifiable,3,0.9426225994513032,0.08133929200430601
