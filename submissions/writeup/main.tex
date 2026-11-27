@@ -41,7 +41,9 @@ Writing that intermediate string may make the composition easier, but it also ad
 \section{Related Work}
 Scratchpads train language models to emit intermediate computations and can improve multi-step execution \citep{nye2021}. Additional output positions can also support computation without meaningful state tokens: \citet{pfau2024} demonstrate learned filler on algorithmic tasks. This motivates our length-matched Filler condition, although matching target length does not equate optimization or computation. In a different setting, \citet{kazemnejad2023} find that positional encoding and scratchpad format affect length extrapolation; our main test holds input lengths familiar and changes operation combinations.
 
-For synthetic compositions, \citet{ramesh2024} report stronger generalization from intermediate outputs and failures associated with biased operation order in training. That finding motivates our coverage comparisons, but accuracy alone cannot show which information a continuation uses. \citet{lanham2023} study reasoning faithfulness by intervening on generated explanations. We similarly alter a supplied intermediate state, using an executable oracle and a masked-access comparison to test whether the resulting continuation tracks the altered state.
+Two algorithmic examples suggest a diagnostic for the string task. In the encoder construction of \citet{weiss2021}, output position \(i\) reads position \(n-1-i\) to reverse a string of length \(n\) (supplement, Fig.~10). The address changes with length. Our substitution \op{C} always reads the original left neighbor. In a causal decoder, \citet{zhou2024} found that index hints and an ordered scratchpad supported parity extrapolation, whereas requiring sorted token counts reduced final-answer accuracy on the mode task. We therefore test whether a model that loses exact reversal on longer strings can still execute \op{C} when supplied with the correct reversed string. This is a behavioral prediction about our models. The two papers study different tasks and architectures.
+
+For synthetic compositions, \citet{ramesh2024} report stronger generalization from intermediate outputs and failures associated with biased operation order in training. That finding motivates our coverage comparisons. \citet{lanham2023} study reasoning faithfulness by intervening on generated explanations. We alter a supplied intermediate state and use an executable oracle and a masked-access comparison to test whether the continuation tracks the altered state.
 
 \section{Experimental Setup}
 \paragraph{Strings.}
@@ -54,6 +56,11 @@ The main studies use four-layer decoder-only Transformers of width 128 with four
 
 \paragraph{Metrics and evidence.}
 The primary metric is greedy final-answer exact match (EM). Original string analyses weight held-out functions, templates within function, and input lengths equally, and weight the seen split by its specified program-length, template and input-length distribution. The fresh string panel retains the held-out weighting scheme. The fixed string budget analysis uses the original split's recorded generator weights. We compare paired results within each study and display the metrics under their original definitions. The original F0 intervals use paired test-input bootstrap resampling. Later seed summaries are descriptive.
+
+\paragraph{Two follow-up comparisons.}
+The length probe reuses the nine Broad 2D checkpoints. We sample 64 strings at each length from 14 through 19. At each length, 16 strings fall in each of four cells defined by whether \op{C} changes the reversed string and whether it changes the rotated string. Every model receives the same strings for seen \op{TC}, seen \op{RT}, and held-out \op{RC}. We also query the individual operations and, for State, supply the oracle first state in the original two-operation prompt. We report raw EM for this balanced panel. The training range ends at 16.
+
+The placement experiment trains new models. We retain the 4,091 Broad examples with three or four operations and train on the same rows in the same order within each seed. Each policy emits one length-matched segment, a separator, and the answer. The segment contains the state after operation 1, the state after operation 2, or only filler symbols. With no step label, both placements produce identical Filler targets. We select the training budget of 6,000 updates and paired seeds 102--104 before evaluation. The primary contrast is step 1 minus step 2 on the same 6,912 test rows with \op{RC} at positions 1--2. We retain and renormalize the original panel weights and check fit on the 20,736 seen rows of the same depths.
 
 \section{Results}
 \subsection{Original and replicated string comparisons}
@@ -210,6 +217,17 @@ Alethea Power, Yuri Burda, Harri Edwards, Igor Babuschkin, and Vedant Misra.
 Rahul Ramesh, Ekdeep Singh Lubana, Mikail Khona, Robert P. Dick, and Hidenori Tanaka.
 \newblock \href{https://proceedings.mlr.press/v235/ramesh24a.html}{Compositional capabilities of autoregressive Transformers: A study on synthetic, interpretable tasks}.
 \newblock In \emph{ICML}, 2024.
+
+\bibitem[Weiss et~al.(2021)]{weiss2021}
+Gail Weiss, Yoav Goldberg, and Eran Yahav.
+\newblock \href{https://proceedings.mlr.press/v139/weiss21a.html}{Thinking like Transformers}.
+\newblock In \emph{ICML}, pp.~11080--11090, 2021.
+\href{https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf}{Supplement}.
+
+\bibitem[Zhou et~al.(2024)]{zhou2024}
+Hattie Zhou, Arwen Bradley, Etai Littwin, Noam Razin, Omid Saremi, Josh Susskind, Samy Bengio, and Preetum Nakkiran.
+\newblock \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/45ed1a72597594c097152ef9cc187762-Abstract-Conference.html}{What algorithms can Transformers learn? A study in length generalization}.
+\newblock In \emph{ICLR}, 2024.
 \end{thebibliography}
 
 \clearpage
