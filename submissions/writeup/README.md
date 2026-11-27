@@ -1,6 +1,6 @@
 # DATA 8014 final writeup draft
 
-[Draft PDF](main.pdf), [paper source](main.tex) and [presentation slides](../presentation/topic-46b.pptx) and [storyboard](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has seven main-text pages, one references page and three empirical appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
+[Draft PDF](main.pdf), [paper source](main.tex) and [presentation slides](../presentation/topic-46b.pptx) and [storyboard](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has seven main-text pages, one references page and four appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
 
 Build from this directory so the shared style and the existing register figure can be located. The proposal's documented Tectonic setup applies.
 

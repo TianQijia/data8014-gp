@@ -1,170 +1,257 @@
-$ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$out = Join-Path $root 'topic-46b.pptx'
-$app = New-Object -ComObject PowerPoint.Application
-$app.Visible = -1
-$candidate = Join-Path $root ('candidate-' + [guid]::NewGuid().ToString() + '.pptx')
-$pres = $app.Presentations.Add()
-$pres.PageSetup.SlideWidth = 960; $pres.PageSetup.SlideHeight = 540
-$paper=0xF2FAFF; $ink=0x2B1710; $rust=0x2D52E0; $blue=0x825A46; $grey=0x706C69
-function Box($s,$x,$y,$w,$h,$text,$size,$color,$font='Arial',$bold=$false) {
- $sh=$s.Shapes.AddTextbox(1,$x,$y,$w,$h); $sh.TextFrame.MarginLeft=0; $sh.TextFrame.MarginRight=0; $sh.TextFrame.MarginTop=0; $sh.TextFrame.MarginBottom=0
- $tr=$sh.TextFrame.TextRange; $tr.Text=$text; $tr.Font.Name=$font; $tr.Font.Size=$size; $tr.Font.Color.RGB=$color; $tr.Font.Bold=if($bold){-1}else{0}; return $sh
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $MyInvocation.MyCommand.Path
+$out=Join-Path $root 'topic-46b.pptx'
+$candidate=Join-Path $root ('candidate-'+[guid]::NewGuid().ToString()+'.pptx')
+$renderTemp=Join-Path $root ('qa-candidate-'+[guid]::NewGuid().ToString())
+$app=New-Object -ComObject PowerPoint.Application
+$app.Visible=-1
+$pres=$app.Presentations.Add()
+$pres.PageSetup.SlideWidth=960
+$pres.PageSetup.SlideHeight=540
+$paper=0xF2FAFF
+$ink=0x2B1710
+$rust=0x2D52E0
+$blue=0x825A46
+$grey=0x706C69
+$line=0xCDC8C1
+function Box($s, $x, $y, $w, $h, $text, $size, $color, $font='Arial', $bold=$false) {
+    $shape = $s.Shapes.AddTextbox(1, $x, $y, $w, $h)
+    $shape.TextFrame.MarginLeft = 0
+    $shape.TextFrame.MarginRight = 0
+    $shape.TextFrame.MarginTop = 0
+    $shape.TextFrame.MarginBottom = 0
+    $shape.TextFrame.WordWrap = -1
+    $range = $shape.TextFrame.TextRange
+    $range.Text = $text
+    $range.Font.Name = $font
+    $range.Font.Size = $size
+    $range.Font.Color.RGB = $color
+    $range.Font.Bold = if ($bold) { -1 } else { 0 }
+    return $shape
 }
-function Rect($s,$x,$y,$w,$h,$color) { $sh=$s.Shapes.AddShape(1,$x,$y,$w,$h); $sh.Fill.ForeColor.RGB=$color; $sh.Line.Visible=0; return $sh }
-function Line($s,$x1,$y1,$x2,$y2,$color,$weight=1) { $z=$s.Shapes.AddLine($x1,$y1,$x2,$y2); $z.Line.ForeColor.RGB=$color; $z.Line.Weight=$weight }
-function Dot($s,$x,$y,$color,$d=8) { $z=$s.Shapes.AddShape(9,($x-$d/2),($y-$d/2),$d,$d); $z.Fill.ForeColor.RGB=$color; $z.Line.Visible=0 }
-function Base($title,$tag,$citation,$notes) {
- $s=$pres.Slides.Add($pres.Slides.Count+1,12); $s.FollowMasterBackground=0; $s.Background.Fill.ForeColor.RGB=$paper
- [void](Box $s 42 23 800 22 $tag 11 $rust 'Arial' $true)
- [void](Box $s 42 52 875 74 $title 31 $ink 'Georgia' $true)
- [void](Rect $s 42 481 876 1 $ink)
- $foot=Box $s 42 490 815 30 $citation 9 $grey
- $paths=@('', '', 'docs/register-programs.md', 'submissions/figures/f0-ten-seed-replication-20261125/results.md', 'submissions/figures/paired-2d-conditions-20261110/results.md', 'results/core_three_questions/data/brief_findings.md', 'results/core_three_questions/data/brief_findings.md', 'results/core_three_questions/data/brief_findings.md', 'submissions/experiments/results/local/semantic-followup-20261117/README.md', 'results/core_three_questions/data/brief_findings.md', 'submissions/figures/register-six-seed-replication-20261114/results.md', 'submissions/figures/paired-2d-conditions-20261110/results.md', 'results/core_three_questions/data/brief_findings.md', 'results/mechanistic_study/data/diag3b_tables.md', 'results/mechanistic_study/data/diag3b_tables.md', 'results/core_three_questions/data/tables.md')
- $path=$paths[$pres.Slides.Count-1]; if ($path) { $url='https://github.com/TianQijia/data8014-gp/blob/main/'+$path; $foot.ActionSettings(1).Hyperlink.Address=$url; $notes += "`r`nSource: $url" }
- [void](Box $s 888 490 30 20 ('{0:D2}' -f $pres.Slides.Count) 10 $grey)
- $s.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text=$notes
- return $s
+function Text($s, $x, $y, $w, $h, $value, $size=18, $color=$ink, $bold=$false) {
+    [void](Box $s $x $y $w $h $value $size $color 'Arial' $bold)
 }
-function Label($s,$x,$y,$text,$size=18,$color=$ink,$bold=$false) { [void](Box $s $x $y 830 55 $text $size $color 'Arial' $bold) }
-function Bar($s,$x,$y,$value,$label,$color) { [void](Box $s 54 $y 145 24 $label 15 $ink); [void](Rect $s $x ($y+2) ($value*5.2) 17 $color); [void](Box $s ($x+$value*5.2+9) ($y-2) 95 25 (('{0:N2}' -f $value)+'%') 15 $ink 'Arial' $true) }
-$s=Base 'When do intermediate execution steps improve compositional generalization?' 'DATA8014  /  TOPIC 4.6b' 'Group 22 · MedAI2 · Xinfeng Zhang and Qijia Tian' '课程问题：中间执行步骤是否改善未见组合？我们比较不同监督方式，并检验失败和状态使用。示例来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md'
-[void](Box $s 42 190 750 75 'A controlled study of strings and register programs' 25 $blue 'Arial')
-[void](Box $s 42 274 850 40 'bdcdaabdca   → R   acdbaadcdb   → C   acdbbadcdb' 20 $rust 'Consolas' $true)
-[void](Rect $s 42 327 150 4 $rust)
-[void](Box $s 42 349 800 35 'Evidence, failure modes, and causal tests of state use' 19 $ink)
-[void](Box $s 42 408 800 30 'Xinfeng Zhang  ·  Qijia Tian' 17 $blue)
-$s=Base 'Three questions, one experimental design' 'RESEARCH QUESTIONS' 'Source: ProjectGuidelines.pdf §4.6b.' '课程原文提出三问：什么条件下监督有帮助？能否区分单步错误与组合错误？什么证据支持模型使用状态而非生成看似合理的轨迹？随后以对照实验、匹配操作和状态替换分别回答。'
-Label $s 55 150 'INPUT + PROGRAM' 14 $rust $true
-Label $s 55 184 'bdcdaabdca  +  R → C' 19
-Line $s 300 205 335 205 $ink 2
-Label $s 355 150 'THREE TRAINING TARGETS' 14 $rust $true
-Label $s 355 184 'Direct   /   Filler   /   State' 19
-Line $s 635 205 670 205 $ink 2
-Label $s 690 150 'HELD-OUT ANSWER' 14 $rust $true
-Label $s 690 184 'acdbbadcdb' 19
-Line $s 55 270 900 270 $grey 1
-Label $s 55 300 '01  Compare accuracy' 19 $ink $true
-Label $s 350 300 '02  Reset context' 19 $ink $true
-Label $s 650 300 '03  Edit state' 19 $ink $true
-Label $s 55 350 'When does State help?' 15
-Label $s 350 350 'Where does execution fail?' 15
-Label $s 650 350 'Does continuation use it?' 15
-$s=Base 'The control is not merely a shorter answer' 'DESIGN  /  TWO EXECUTABLE TASKS' 'Sources: docs/register-programs.md; results/core_three_questions/data/examples.md' '字符串任务使用 reverse、rotate 与条件替换，在熟悉长度上保留未见 RC 组合；寄存器任务为模7的三寄存器程序，保留乘法到加法依赖。State 与 Filler 目标长度匹配，但不保证计算量或学习难度完全一致。字符串示例来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md'
-Label $s 55 150 'STRING' 14 $rust $true; Label $s 55 180 'bdcdaabdca → acdbaadcdb' 18
-Label $s 55 210 'R: reverse; then C → acdbbadcdb' 16
-Label $s 55 280 'REGISTER' 14 $rust $true; Label $s 55 310 'multiply → add dependency' 22
-[void](Rect $s 535 160 3 230 $rust)
-Label $s 565 160 'DIRECT    answer only' 20
-Label $s 565 230 'FILLER     placeholders + answer' 20
-Label $s 565 300 'STATE       execution states + answer' 20
-$s=Base 'F0 replication: the average hides seed variation' 'Q1  /  WEIGHTED HELD-OUT ANSWER EM' 'Source: submissions/figures/f0-ten-seed-replication-20261125/results.md' '十个独立新配对 seed，原 F0 设定，30k 更新。State 平均54.30%，但单个 seed 范围27.58–85.20%；State 对 Direct 的差为负的 seed 有五个，对 Filler 为负的 seed 有五个。均值和样本标准差描述 seed 变异，不是置信区间。固定更新次数也不等于目标 token 相等。原三 seed 预设稳定性判据未通过，不能用这十个 seed 改写原结果。'
-Label $s 52 135 'Ten paired seeds · each row is one matched triplet' 16 $ink $true
-Label $s 55 170 'SEED' 11 $grey $true; Label $s 310 170 '0%' 11 $grey; Label $s 560 170 '50%' 11 $grey; Label $s 812 170 '100%' 11 $grey
-Line $s 320 197 840 197 $grey 1
-$rows=@(@(109972,49.94,46.69,47.01),@(138782,43.57,62.98,85.20),@(290379,43.14,59.99,40.44),@(356837,45.92,42.39,76.05),@(430356,35.66,54.65,47.32),@(515983,32.22,45.77,84.01),@(574653,43.55,47.02,42.14),@(646456,39.62,53.09,48.35),@(687998,50.63,41.96,44.91),@(985617,52.89,53.38,27.58))
-for($i=0;$i -lt 10;$i++){ $r=$rows[$i]; $y=210+$i*19; [void](Box $s 55 ($y-7) 100 15 ([string]$r[0]) 10 $grey); Line $s (320+5.2*$r[1]) $y (320+5.2*$r[2]) $y $grey 1; Line $s (320+5.2*$r[2]) $y (320+5.2*$r[3]) $y $grey 1; Dot $s (320+5.2*$r[1]) $y $blue 7; Dot $s (320+5.2*$r[2]) $y $grey 7; Dot $s (320+5.2*$r[3]) $y $rust 8 }
-Dot $s 55 433 $blue 8; Label $s 66 424 'Direct' 12; Dot $s 155 433 $grey 8; Label $s 166 424 'Filler' 12; Dot $s 250 433 $rust 8; Label $s 261 424 'State' 12
-[void](Box $s 545 421 350 34 'State beats both in 3 of 10 seeds' 17 $rust 'Arial' $true)
-$s=Base 'In 2D studies, State can outperform both controls' 'Q1  /  HELD-OUT EXACT MATCH' 'Sources: paired-2d-conditions-20261110/results.md; register-six-seed-replication-20261114/results.md' '字符串 fresh 面板沿用同类未见函数，不是新的训练 seed；三配对 seed 的 State、Direct、Filler 均值分别约98.65%、40.66%、24.51%。寄存器新六 seed 均值89.33%、33.72%、25.91%，每个 seed State 均领先。寄存器 seen 基线尚未充分拟合，因此收益不能纯粹归因于组合泛化。寄存器复现来源：https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md'
-Label $s 55 140 'Same scale · held-out exact match (%)' 16 $ink $true
-Label $s 55 175 'STRING · 3 SEEDS' 14 $rust $true; Label $s 515 175 'REGISTER · 6 SEEDS' 14 $blue $true
-Line $s 190 208 435 208 $grey 1; Line $s 650 208 895 208 $grey 1
-$vals=@(@('Direct',40.66,33.72),@('Filler',24.51,25.91),@('State',98.65,89.33))
-for($i=0;$i -lt 3;$i++){ $r=$vals[$i]; $y=230+$i*65; [void](Box $s 55 $y 120 24 $r[0] 16 $ink); [void](Box $s 515 $y 120 24 $r[0] 16 $ink); $c=if($i -eq 2){$rust}else{$blue}; [void](Rect $s 190 ($y+2) ($r[1]*2.45) 14 $c); [void](Rect $s 650 ($y+2) ($r[2]*2.45) 14 $c); [void](Box $s (195+$r[1]*2.45) ($y-3) 60 24 (('{0:N1}' -f $r[1])+'%') 12 $ink); [void](Box $s (655+$r[2]*2.45) ($y-3) 60 24 (('{0:N1}' -f $r[2])+'%') 12 $ink) }
-Label $s 55 437 'Register controls also have incomplete seen accuracy; gains are not purely compositional.' 14
-$s=Base 'Training mixtures coincide with different outcomes' 'Q1  /  CONDITIONS' 'Source: results/core_three_questions/data/brief_findings.md; results/mechanistic_study/README.md' '共同纯 RC 模板上，State 的 k=0、TC-only、CC-only、Broad 分别为0.04±0.04、77.36±22.36、49.30±44.13、98.68±2.16%。同时训练中 C 的数量和位置分布也改变；这是 State 条件间比较，并不能单独识别覆盖的因果作用，也没有证明何时 State 相对 Direct/Filler 有优势。'
-Label $s 55 140 'Common pure-RC templates · each dot is a trained seed' 16 $ink $true
-Label $s 230 177 '0%' 12 $grey; Label $s 490 177 '50%' 12 $grey; Label $s 740 177 '100%' 12 $grey
-$vals=@(@('k = 0',0.044,0.073,0.000),@('TC-only',76.908,55.222,99.942),@('CC-only',8.883,42.639,96.379),@('Broad',96.190,100.000,99.848))
-for($i=0;$i -lt 4;$i++){ $r=$vals[$i]; $y=230+$i*49; [void](Box $s 55 ($y-10) 130 24 $r[0] 17 $ink); Line $s 240 $y 760 $y $grey 1; for($j=1;$j -le 3;$j++){ Dot $s (240+5.2*$r[$j]) ($y+($j-2)*4) $rust 9 } }
-Label $s 55 437 'Mixtures also change C frequency and position; this is not an isolated coverage effect.' 14
-$s=Base 'A familiar operation can fail inside a program' 'Q2  /  INDIVIDUAL VS COMPOSITION' 'Source: results/core_three_questions/data/brief_findings.md and tables.md' 'Narrow State 三 seed，held-out 每 seed 15,552 行。自然最终 EM 为0.08±0.11%，但给定黄金前驱的目标 C 单步99.63±0.62%，完整程序外部重置97.60±2.19%。这些目标和提示不同，不能把差距视为单一机制的因果估计；结果支持存在上下文或组合相关的失败。'
-Label $s 55 144 'Narrow State · same held-out task family' 16 $ink $true
-Label $s 55 195 'FULL PROGRAM' 14 $rust $true; Label $s 55 230 'input → R → C → answer' 21
-Line $s 470 245 570 245 $rust 2; Label $s 620 220 '0.08%' 33 $rust $true; Label $s 620 263 'natural final EM' 15
-Line $s 55 305 900 305 $grey 1
-Label $s 55 330 'ORACLE PREDECESSOR' 14 $blue $true; Label $s 55 365 'given R output → C only' 21
-Line $s 470 380 570 380 $blue 2; Label $s 620 355 '99.63%' 33 $blue $true; Label $s 620 398 'isolated C accuracy' 15
-[void](Box $s 55 444 820 25 'External resets: 97.60% final EM. Prompts and targets differ.' 14 $ink)
-$s=Base 'Counterfactual edits test whether state matters' 'Q3  /  CONTROLLED INTERVENTION' 'Source: results/core_three_questions/data/brief_findings.md and tables.md' '在首次 RC 的 R 输出处，对六个模型共同正确前缀的1067个案例进行干预。State 一字符和整串替换的反事实跟随率分别98.27±2.24%、96.56±1.77%；Masked 分别0.02±0.04%、0%。Masked 在每层对最终答案查询屏蔽中间段，包含边界位置；State 则可访问。其余参数、目标与数据顺序保持一致。这些是共同 eligible 面板上的受控续写，并不说明所有自然轨迹忠实，也不能量化状态使用对总训练收益的贡献。'
-Label $s 55 140 'Shared eligible panel · 1,067 cases · 3 paired seeds' 16 $ink $true
-Label $s 55 185 'INPUT + R' 14 $grey $true; Label $s 300 185 'EDIT ONE CHARACTER' 14 $rust $true; Label $s 620 185 'CONTINUE WITH C' 14 $grey $true
-Label $s 55 225 'correct prefix' 18; Line $s 210 238 280 238 $ink 2
-Label $s 300 225 'state → altered state' 18 $rust $true; Line $s 530 238 600 238 $ink 2
-Label $s 620 225 'oracle predicts change' 18
-Line $s 55 300 900 300 $grey 1
-Label $s 55 340 'STATE MODEL' 14 $rust $true; Label $s 55 372 '98.27% follows edit' 25 $rust $true
-Label $s 495 340 'MASKED MODEL' 14 $blue $true; Label $s 495 372 '0.02% follows edit' 25 $blue $true
-Label $s 55 435 'Masked: final-answer queries cannot attend to intermediate segments.' 14
-$s=Base 'A second task supports controlled state use' 'Q3  /  REGISTER INTERVENTION' 'Source: submissions/experiments/results/local/semantic-followup-20261117/README.md' '模7寄存器案例中原状态[6,0,5]的答案为4；相关编辑[6,0,6]预测答案5，无关编辑[6,1,5]答案仍为4。2D seed43和44在30k时各144个 held-out 案例同时通过两种编辑和完整反事实后缀。另一个 seed 的历史依赖结果提示更早前缀也可能重要。'
-Label $s 55 160 'Original' 16 $grey $true; Label $s 55 200 '[6, 0, 5]   →   4' 28
-Label $s 55 265 'Relevant edit' 16 $rust $true; [void](Box $s 55 305 92 35 '[6, 0,' 28 $ink); [void](Box $s 147 305 24 35 '6' 28 $rust 'Arial' $true); [void](Box $s 171 305 100 35 ']  →  5' 28 $ink)
-Label $s 515 265 'Irrelevant edit' 16 $blue $true; [void](Box $s 515 305 48 35 '[6,' 28 $ink); [void](Box $s 563 305 24 35 '1' 28 $blue 'Arial' $true); [void](Box $s 587 305 150 35 ', 5]  →  4' 28 $ink)
-Label $s 55 390 'Remaining: R1 ← R0 − R2; R1 ← R0 + R2; query R1 (mod 7)' 15
-Label $s 55 430 'Two 30k checkpoints: 144 / 144 held-out cases each.' 15
-$s=Base 'Execution traces help in some settings—not all' 'TAKEAWAYS' 'Sources: F0 replication; core_three_questions; register replication and semantic follow-up.' '总结：第一，F0 多 seed 不稳定；受控2D和寄存器中 State 优势明显，但受协议限制。第二，黄金前驱和重置对比揭示上下文敏感失败。第三，反事实编辑显示受控条件下状态会影响后续输出。尚未测量这些因果效应解释了多少总体训练收益。组员需确认实际贡献及 AI 使用说明。'
-Label $s 55 150 '01  WHEN?' 14 $rust $true; Label $s 55 183 'Gains depend on training conditions.' 20 $ink $true
-Label $s 55 219 'F0 varies by seed; later 2D and register studies show gains.' 15
-Line $s 55 265 900 265 $grey 1
-Label $s 55 280 '02  WHY FAIL?' 14 $blue $true; Label $s 55 313 'An isolated step can succeed while a full program fails.' 20 $ink $true
-Line $s 55 355 900 355 $grey 1
-Label $s 55 370 '03  IS STATE USED?' 14 $rust $true; Label $s 55 403 'Controlled edits change continuations as the executor predicts.' 20 $ink $true
-Label $s 55 449 'Open: how much of the total training gain does state use explain?' 14 $grey
-
-$s=Base 'Each new register seed favors State' 'BACKUP  /  SIX PAIRED REPLICATIONS' 'Source: register-six-seed-replication-20261114/results.md' '六个新配对 seed，18个模型。每个 seed State 都高于两种对照。每模型 held-out 6144 行，逐行 EM；结果的 seen 基线拟合不足，不能把全部增益归因于组合泛化。'
-Label $s 55 140 'Each row connects three matched models · held-out raw EM' 16 $ink $true
-Label $s 55 176 'SEED' 11 $grey $true; Label $s 230 176 '0%' 11 $grey; Label $s 490 176 '50%' 11 $grey; Label $s 745 176 '100%' 11 $grey
-$rows=@(@(45,24.95,28.06,89.40),@(46,37.78,31.49,93.34),@(47,41.60,27.78,89.50),@(48,36.57,27.46,85.07),@(49,35.95,21.06,80.32),@(50,25.46,19.63,98.32))
-for($i=0;$i -lt 6;$i++){ $r=$rows[$i]; $y=222+$i*36; [void](Box $s 55 ($y-9) 80 18 ([string]$r[0]) 14 $ink); Line $s (240+5.2*$r[1]) $y (240+5.2*$r[2]) $y $grey 1; Line $s (240+5.2*$r[2]) $y (240+5.2*$r[3]) $y $grey 1; Dot $s (240+5.2*$r[1]) $y $blue 9; Dot $s (240+5.2*$r[2]) $y $grey 9; Dot $s (240+5.2*$r[3]) $y $rust 10 }
-Label $s 55 445 'Blue: Direct    Gray: Filler    Rust: State  ·  6,144 cases per model' 14
-$s=Base 'Fresh strings reproduce the same ordering' 'BACKUP  /  ORIGINAL VS FRESH INPUTS' 'Source: paired-2d-conditions-20261110/results.md' '原始与 fresh 是同一组模型的不同输入面板，不是新的训练 seed。各列按相同顺序 Direct、Filler、State。fresh 数据没有引入新函数种类。'
-Label $s 55 140 'Each triplet: Direct / Filler / State, weighted held-out EM (%)' 16 $ink $true
-Label $s 55 195 'SEED' 14 $grey $true; Label $s 235 195 'ORIGINAL INPUTS' 14 $blue $true; Label $s 585 195 'FRESH INPUTS' 14 $rust $true
-$rows=@(@('102','25.81 / 21.23 / 96.34','25.36 / 20.98 / 96.04'),@('103','49.44 / 38.18 / 99.99','49.08 / 38.01 / 100.00'),@('104','47.90 / 14.73 / 99.82','47.55 / 14.54 / 99.90'))
-for($i=0;$i -lt 3;$i++){ $r=$rows[$i]; $y=250+$i*65; Label $s 55 $y $r[0] 19 $ink $true; Label $s 235 $y $r[1] 19; Label $s 585 $y $r[2] 19; Line $s 55 ($y+38) 900 ($y+38) $grey 1 }
-Label $s 55 445 'New inputs evaluate existing models; they are not new training seeds.' 14
-$s=Base 'Correct-looking traces do not ensure a correct answer' 'BACKUP  /  MASKED VS STATE' 'Source: results/core_three_questions/data/brief_findings.md' '相同 held-out 面板，Masked 中间轨迹37.66±2.95%，最终11.05±6.18%；State 最终98.72±2.06%。六模型共同正确前缀1067例中，单字符和整串反事实跟随率分别为 State 98.27和96.56%，Masked 0.02和0%。这些均为三 seed 均值，不能视为独立测试集或独立训练 seed。'
-Label $s 55 145 'NATURAL OUTPUT  ·  weighted held-out mean' 14 $rust $true
-Label $s 55 183 'Masked intermediate  37.66%' 18; Label $s 360 183 'Masked final  11.05%' 18; Label $s 660 183 'State final  98.72%' 18
-Line $s 55 245 900 245 $grey 1
-Label $s 55 280 'COUNTERFACTUAL FOLLOW  ·  shared eligible cases' 14 $blue $true
-Label $s 55 320 'One-character edit' 17; Label $s 55 355 'State 98.27%   /   Masked 0.02%' 22 $ink $true
-Label $s 500 320 'Whole-state replacement' 17; Label $s 500 355 'State 96.56%   /   Masked 0.00%' 22 $ink $true
-Label $s 55 435 '1,067 cases, 1,055 input clusters; interventions are not new model seeds.' 14
-$s=Base 'Dose outcomes vary substantially between seeds' 'BACKUP  /  12 CORRECTED MIXTURES' 'Source: results/mechanistic_study/data/diag3b_tables.md' '横轴为12个实际 late-C 训练比例；每组3点对应原始 seed 102、103、104，共36个不同 checkpoint。主汇总另加15个模型，共51个 checkpoint；不是51个独立数据集。seen状态替换只测后续R/T，不测 held-out C；关联为探索性，并非因果或交叉验证预测。'
-Label $s 55 140 'Held-out EM by dose · seeds 102, 103, 104' 16 $ink $true
-Label $s 55 180 '100%' 11 $grey; Label $s 55 290 '50%' 11 $grey; Label $s 55 400 '0%' 11 $grey
-Line $s 100 190 885 190 $grey 1; Line $s 100 300 885 300 $grey 1; Line $s 100 410 885 410 $grey 1
-$doses=@('0','.5','1','2','5','10','16.6','20','25','33.3','40','50')
-$vals=@(@(.20,.05,0),@(54.83,.31,68.71),@(68.90,56,96.15),@(88.99,36.82,11.71),@(99.72,91.35,99.95),@(99.94,62.64,99.98),@(99.95,62.15,99.91),@(95.78,56.13,99.92),@(99.96,66.16,97.45),@(94.46,74.06,99.63),@(94.81,99.95,3.26),@(91.77,98.59,96.53))
-for($i=0;$i -lt 12;$i++){ $x=120+$i*66; [void](Box $s ($x-14) 420 45 20 $doses[$i] 10 $grey); for($j=0;$j -lt 3;$j++){ Dot $s ($x+($j-1)*5) (410-2.2*$vals[$i][$j]) $rust 7 } }
-Label $s 55 455 'Actual late-C %  ·  36 checkpoints / 3 seed IDs  ·  51-checkpoint analysis adds 15 models' 13
-
-
-$s=Base 'The checkpoint association is weak and exploratory' 'BACKUP  /  51 VS 36 CHECKPOINTS' 'Source: results/mechanistic_study/data/diag3b_tables.md' '跨 checkpoint：常见支持面板上，seen 条件的干预跟随率与 held-out weighted EM 的 Pearson r 为51个模型0.2166，原三个 seed 在12剂量的36个 checkpoint 为0.2734；Spearman 分别0.1427和0.1467。36个 checkpoint 只有3个 seed 身份，非36个独立数据集。seen 干预测试R/T续写而不是 held-out C；这是探索性关联，并非因果证据或交叉验证预测。'
-Label $s 55 150 'Seen intervention follow vs held-out answer EM' 18 $ink $true
-Label $s 55 205 'CHECKPOINT SET' 14 $grey $true; Label $s 430 205 'PEARSON r' 14 $grey $true; Label $s 680 205 'SPEARMAN ρ' 14 $grey $true
-Label $s 55 260 'All corrected-mixture models  ·  51' 18; Label $s 430 260 '0.217' 26 $rust $true; Label $s 680 260 '0.143' 26 $blue $true
-Line $s 55 315 900 315 $grey 1
-Label $s 55 345 'Original seed IDs × 12 doses  ·  36' 18; Label $s 430 345 '0.273' 26 $rust $true; Label $s 680 345 '0.147' 26 $blue $true
-Label $s 55 430 'Same-support exploratory association; 36 checkpoints share three seed identities.' 14
-
-
-$s=Base 'Partial states help differently across program seams' 'BACKUP  /  PARTIAL SUPERVISION' 'Source: results/core_three_questions/data/tables.md' 'Coarse State 只在部分步骤给出状态；Coarse Filler 在对应位置给等长占位符。各三模型配对 seed 102–104。切中首个RC接缝的模板中 Coarse State 平均62.36%，Coarse Filler 8.91%，每模型4608行；未切中的模板中分别为37.22%与22.99%，每模型10368行。两组是不同模板，不可把组间差异解释为在同一模板随机改变监督位置的因果效应；固定更新也不保证 Direct 的目标token预算相同。完整 State、Direct 与等长 Filler 对照在前述页显示。后续受控干预包括可达且无关的寄存器编辑及一致 donor；状态使用证据不能视为总收益的因果分解。'
-Label $s 55 145 'Three paired seeds · weighted held-out answer EM' 16 $ink $true
-Label $s 55 190 'STATE BOUNDARY' 13 $grey $true; Label $s 325 190 'COARSE FILLER' 13 $blue $true; Label $s 620 190 'COARSE STATE' 13 $rust $true
-Label $s 55 245 'Cuts R → C seam' 18 $ink $true; Label $s 55 276 '4,608 cases / model' 13 $grey
-Label $s 325 245 '8.91%' 28 $blue $true; Label $s 620 245 '62.36%' 28 $rust $true
-Line $s 55 320 900 320 $grey 1
-Label $s 55 350 'Leaves seam uncut' 18 $ink $true; Label $s 55 381 '10,368 cases / model' 13 $grey
-Label $s 325 350 '22.99%' 28 $blue $true; Label $s 620 350 '37.22%' 28 $rust $true
-Label $s 55 435 'Different templates: the seam comparison is descriptive, not causal.' 14
-
-foreach($idx in @(1,10)) { $dark=$pres.Slides.Item($idx); $dark.Background.Fill.ForeColor.RGB=$ink; foreach($shape in $dark.Shapes) { if($shape.HasTextFrame -and $shape.TextFrame.HasText) { $fc=$shape.TextFrame.TextRange.Font.Color.RGB; if($fc -ne $rust) { $shape.TextFrame.TextRange.Font.Color.RGB=$paper } } } }
+function Rule($s, $x1, $y1, $x2, $y2, $color=$line, $weight=1) {
+    $shape = $s.Shapes.AddLine($x1, $y1, $x2, $y2)
+    $shape.Line.ForeColor.RGB = $color
+    $shape.Line.Weight = $weight
+}
+function Dot($s, $x, $y, $color, $d=9) {
+    $shape = $s.Shapes.AddShape(9, ($x-$d/2), ($y-$d/2), $d, $d)
+    $shape.Fill.ForeColor.RGB = $color
+    $shape.Line.Visible = 0
+}
+function Link($s, $x, $y, $w, $h, $value, $size, $url) {
+    $shape = Box $s $x $y $w $h $value $size $blue 'Arial' $true
+    $shape.ActionSettings(1).Hyperlink.Address = $url
+}
+function Art($s, $name, $x, $y, $w, $h, $alt) {
+    $path = Join-Path (Join-Path $root 'assets') $name
+    if (!(Test-Path -LiteralPath $path)) { throw "Required image missing: $path" }
+    $shape = $s.Shapes.AddPicture($path, 0, -1, $x, $y, -1, -1)
+    $shape.LockAspectRatio = -1
+    $factor = [Math]::Min($w/$shape.Width, $h/$shape.Height)
+    $shape.Width = $shape.Width * $factor
+    $shape.Left = $x + ($w-$shape.Width)/2
+    $shape.Top = $y + ($h-$shape.Height)/2
+    $shape.AlternativeText = $alt
+}
+function Slide($title, $notes, $source, $url) {
+    $slide = $pres.Slides.Add($pres.Slides.Count+1, 12)
+    $slide.FollowMasterBackground = 0
+    $slide.Background.Fill.ForeColor.RGB = $paper
+    $sections = @('COVER','CONTENTS','PRIOR','SETUP','RESULTS','DISCUSSION','REFERENCES')
+    $sectionBySlide = @(0,1,2,3,4,4,4,4,4,4,5,6)
+    for ($j=0; $j -lt $sections.Count; $j++) {
+        $current = $j -eq $sectionBySlide[$pres.Slides.Count-1]
+        $color = if ($current) { $rust } else { $grey }
+        [void](Box $slide (32+116*$j) 19 110 18 $sections[$j] 9 $color 'Arial' $current)
+    }
+    [void](Box $slide 850 18 90 20 ('{0:D2} / 12' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
+    Rule $slide 36 43 924 43 $ink 1
+    [void](Box $slide 40 58 880 76 $title 29 $ink 'Georgia' $true)
+    Rule $slide 40 489 920 489 $line 1
+    $foot = Box $slide 40 497 875 22 $source 9 $grey
+    if ($url) {
+        $foot.ActionSettings(1).Hyperlink.Address = $url
+        $notes += "`r`nSource: $url"
+    }
+    $slide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = $notes
+    return $slide
+}
+$s=Slide '' '研究主题：中间执行步骤与组合泛化。DATA8014 Principles of Deep Representation Learning，Group 22。' 'HKU · DATA8014 · Group 22 / MedAI2' ''
+Art $s 'hku-logo.png' 40 65 350 75 'Official University of Hong Kong logo.'
+Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $blue $true
+[void](Box $s 40 220 870 120 "When do intermediate execution steps`nimprove compositional generalization?" 37 $ink 'Georgia' $true)
+Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
+$s=Slide 'Contents and research questions' '课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与未来实验分别指向对应页。' 'Course guideline · topic 4.6b' ''
+Text $s 55 145 750 42 '01  Does State beat longer output alone?' 20 $ink $true
+Text $s 840 145 75 30 '05–06' 17 $rust $true
+Text $s 55 205 750 42 '02  Under what conditions does it help?' 20 $ink $true
+Text $s 840 205 75 30 '07' 17 $rust $true
+Text $s 55 265 750 42 '03  Do errors arise in operations or composition?' 20 $ink $true
+Text $s 840 265 75 30 '08' 17 $rust $true
+Text $s 55 325 750 42 '04  Does the model use intermediate states?' 20 $ink $true
+Text $s 840 325 75 30 '09' 17 $rust $true
+Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Register 10  ·  Next 11  ·  References 12' 15 $grey
+$s=Slide 'Prior work motivates our controls' 'Nye等提出显式scratchpad记录计算过程；Pfau等发现无语义填充token也可能支持计算，因此需要等长Filler；Ramesh等在可解释的合成任务中研究未见组合和中间输出；Lanham等通过干预推理过程评估推理链是否忠实。我们的执行器与状态替换提供任务特定因果测试。完整文献见末页。' 'Nye 2021 · Pfau 2024 · Ramesh 2024 · Lanham 2023' ''
+Text $s 48 145 190 27 'NYE · SCRATCHPADS' 13 $rust $true
+Text $s 48 185 190 110 'Intermediate steps can support computation.' 18 $ink $true
+Text $s 265 145 190 27 'PFAU · FILLER' 13 $blue $true
+Text $s 265 185 190 110 'Uninformative tokens can also enable computation.' 18 $ink $true
+Text $s 482 145 190 27 'RAMESH · COMPOSITION' 13 $rust $true
+Text $s 482 185 190 110 'Intermediate outputs help on some unseen compositions.' 18 $ink $true
+Text $s 699 145 195 27 'LANHAM · INTERVENTION' 13 $blue $true
+Text $s 699 185 195 110 'Changing reasoning tests whether it affects answers.' 18 $ink $true
+Rule $s 48 330 912 330 $line 1
+Text $s 48 360 850 65 'Our test: Direct vs length-matched Filler vs State, then intervene on the state.' 20 $ink $true
+$s=Slide 'String task and supervision targets' '本研究主任务是字符串操作的未见组合，不是输入长度外推。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。' 'DATA8014 · Topic 4.6b · Group 22 / MedAI2' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md'
+Text $s 45 145 510 45 'Training excludes adjacent R → C.' 21 $blue $true
+Text $s 45 208 510 30 'bdcdaabdca  → R  acdbaadcdb' 19 $ink $true
+Text $s 45 245 510 30 'acdbaadcdb  → C  acdbbadcdb' 19 $rust $true
+Text $s 45 307 505 65 'R: reverse. C: change a to b when the original left neighbor is b.' 17
+Text $s 45 352 510 28 'Direct:  acdbbadcdb' 15 $ink
+Text $s 45 382 510 28 'Filler:  ########## | acdbbadcdb' 15 $blue
+Text $s 45 412 510 28 'State:  acdbaadcdb | acdbbadcdb' 15 $rust
+Art $s 'string-rule.png' 590 150 300 260 'Illustration of the C rule changing the adjacent letters ba to bb; explanatory artwork, not evidence.'
+$s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
+Text $s 45 138 820 24 'Original learned-absolute positions; each row is one paired seed.' 15 $ink $true
+Text $s 260 168 70 20 '0%' 11 $grey
+Text $s 520 168 70 20 '50%' 11 $grey
+Text $s 780 168 70 20 '100%' 11 $grey
+Rule $s 270 193 790 193 $grey 1
+$rows = @(@(109972,49.94,46.69,47.01),@(138782,43.57,62.98,85.20),@(290379,43.14,59.99,40.44),@(356837,45.92,42.39,76.05),@(430356,35.66,54.65,47.32),@(515983,32.22,45.77,84.01),@(574653,43.55,47.02,42.14),@(646456,39.62,53.09,48.35),@(687998,50.63,41.96,44.91),@(985617,52.89,53.38,27.58))
+for ($i=0; $i -lt 10; $i++) {
+    $row=$rows[$i]
+    $y=210+$i*20
+    Text $s 45 ($y-8) 120 18 ([string]$row[0]) 12 $grey
+    Rule $s (270+5.2*$row[1]) $y (270+5.2*$row[2]) $y $line 1
+    Rule $s (270+5.2*$row[2]) $y (270+5.2*$row[3]) $y $line 1
+    Dot $s (270+5.2*$row[1]) ($y-2) $ink 8
+    Dot $s (270+5.2*$row[2]) ($y+2) $blue 8
+    Dot $s (270+5.2*$row[3]) $y $rust 9
+}
+Text $s 45 425 860 27 'Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.' 14 $ink $true
+$s=Slide 'Broad 2D State beats both controls on all 3 seeds' '字符串Broad 2D fresh heldout：每模型15552行，seed102、103、104配对。State分别96.04、100.00、99.90；Direct为25.36、49.08、47.55；Filler为20.98、38.01、14.54。所有三个State均超过两个对照；新输入不构成新训练seed。原F0独立十seed复现只有3/10同时胜过两对照。例子中真实目标：Direct只输出最终串，Filler使用十个#和分隔符，State输出R状态和分隔符；EOS省略。目标长度匹配不保证FLOPs或固定更新下Direct目标token相等。F0和2D使用不同seed队列与测试输入，不能将差异单独归因于位置编码。首个RC的C影响最终答案的子集占fresh面板权重39.31%，不是样本比例；State在该子集93.46–100%，Direct 9.22–22.45%，Filler 3.55–17.72%，均为三seed范围。' 'Fresh held-out strings · 15,552 rows/model · paired seeds 102–104' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md'
+Text $s 45 137 840 28 '2D = separate within-state and state-index positions · held-out EM (%)' 15 $ink $true
+Text $s 235 172 70 20 '0' 11 $grey
+Text $s 500 172 70 20 '50' 11 $grey
+Text $s 760 172 70 20 '100' 11 $grey
+Rule $s 250 196 780 196 $grey 1
+$vals = @(@(25.36,20.98,96.04), @(49.08,38.01,100), @(47.55,14.54,99.90))
+for ($i=0; $i -lt 3; $i++) {
+    $v = $vals[$i]
+    $y = 225 + $i*38
+    Text $s 45 ($y-9) 130 20 ("Seed "+(102+$i)) 14 $grey
+    Rule $s (250+5.3*$v[1]) $y (250+5.3*$v[2]) $y $line 1
+    Dot $s (250+5.3*$v[0]) ($y-4) $ink 9
+    Dot $s (250+5.3*$v[1]) ($y+4) $blue 9
+    Dot $s (250+5.3*$v[2]) $y $rust 10
+}
+Text $s 45 325 860 22 'Dark: Direct     Blue: Filler     Rust: State' 13 $ink
+Text $s 45 354 860 28 'Deleting C from first RC changes answer: 39.31% of panel weight' 15 $ink $true
+Text $s 45 385 860 30 'State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%' 15 $ink
+Text $s 45 432 870 35 'Same Broad training data; fresh inputs and different seed cohort. Encoding is not isolated.' 14 $grey
+$s=Slide 'Coverage and sparse states show conditional effects' '共同纯RC模板：k=0、TC-only、Broad下State三个seed分别为0.044/0.073/0%、76.908/55.222/99.942%、96.190/100/99.848%。训练集也改变C频率和位置，不能分离覆盖因素。Coarse State和Coarse Filler在接缝切中组为62.36%与8.91%，未切中组37.22%与22.99%；每seed分别4608和10368例。两个组是不同模板，差异不是状态位置的随机因果效应。' 'String held-out · 3 paired seeds · weighted answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md'
+Text $s 45 138 410 26 'COVERAGE · STATE ONLY' 14 $blue $true
+Text $s 520 138 390 26 'SPARSE TARGETS' 14 $rust $true
+Text $s 45 170 430 30 'Coverage = which training contexts include C; each dot a seed' 14
+Text $s 165 192 65 18 '0%' 11 $grey
+Text $s 420 192 65 18 '100%' 11 $grey
+$vals = @(@('k = 0',.044,.073,0), @('TC-only',76.908,55.222,99.942), @('Broad',96.190,100,99.848))
+for ($i=0; $i -lt 3; $i++) {
+    $row = $vals[$i]
+    $y = 222 + $i*62
+    Text $s 45 ($y-9) 120 22 $row[0] 15
+    Rule $s 170 $y 445 $y $line 1
+    for ($j=1; $j -le 3; $j++) {
+        Dot $s (170+2.75*$row[$j]) ($y+($j-2)*4) $rust 9
+    }
+}
+Text $s 520 172 380 45 'One state at step 2; matched filler' 15
+Text $s 520 225 390 28 'Seam cut · State 62.36% / Filler 8.91%' 17 $ink $true
+Text $s 520 270 390 25 '4,608 rows / model' 14 $grey
+Text $s 520 325 390 28 'Uncut · State 37.22% / Filler 22.99%' 17 $ink $true
+Text $s 520 370 390 25 '10,368 rows / model' 14 $grey
+Text $s 45 440 870 30 'Training mixtures differ; seam groups use different templates. Neither contrast isolates a cause.' 14
+$s=Slide 'Isolated C succeeds while full programs fail' 'Narrow State同一批冻结checkpoint：自然完整程序终答EM为0.08%；给定真实R输出后孤立C单步99.63%；外部重置逐步执行的终答97.60%。各为三seed均值，每seed 15552例；单步和整程序目标、提示不同，不能把差距归因于唯一机制。示例seed102：完整RC时R输出正确acdbaadcdb，最终却输出bdcdaabdca；相同前驱上C单步和重置输出正确acdbbadcdb。示例不代表类别频率。来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md' 'Narrow State · 3 seeds · 15,552 held-out rows per seed' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
+Text $s 45 145 840 28 'Same trained models · inputs and context change' 17 $blue $true
+Text $s 45 210 430 30 'Full programs · final EM' 20 $ink $true
+Text $s 45 250 540 30 'R → acdbaadcdb; final → bdcdaabdca' 16
+Text $s 670 225 210 45 '0.08%' 32 $rust $true
+Rule $s 45 305 900 305 $line 1
+Text $s 45 335 500 30 'Correct R state, C alone' 20 $ink $true
+Text $s 45 375 560 30 'acdbaadcdb → C → acdbbadcdb' 17
+Text $s 670 350 210 45 '99.63%' 32 $blue $true
+Text $s 45 445 850 25 'Example: seed 102. Rates: 3-seed means; reset final EM 97.60%. Targets differ.' 15
+$s=Slide 'String state edits change continuations' '在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。' 'String · 1,067 shared correct-prefix cases · 3 paired seeds' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
+Text $s 45 145 850 28 'Same one-character state edit · oracle final answer must change' 17 $ink $true
+Text $s 45 200 460 30 'State sees edited prefix' 19 $ink $true
+Text $s 45 240 450 42 '98.27% follows edit' 26 $rust $true
+Text $s 45 315 460 30 'Masked final query cannot see it' 19 $ink $true
+Text $s 45 355 450 42 '0.02% follows edit' 26 $blue $true
+Art $s 'state-access.png' 560 175 330 230 'Illustration of one token sequence with its middle-state window visible or covered; conceptual only.'
+Text $s 45 442 840 30 'Follow = exact agreement with the edited-state oracle answer.' 14 $grey
+$s=Slide 'Register programs provide secondary validation' '六个新paired seeds 45至50每模型6144 heldout行，State分别89.40、93.34、89.50、85.07、80.32、98.32，均超过对应Direct和Filler；均值分别89.33、33.72、25.91%。Direct和Filler的seen均值72.66%、65.55%，拟合不充分，不能将收益全部归因组合泛化。另一个干预面板的程序初态[0,0,5]，第二步后[6,0,5]，最终R1=(R0+R2) mod7=4；改变R2到6使答案5，改变被覆盖的旧R1不改变答案。该干预来自另两份30k发现seed43和44的checkpoint，不属于六seed复制中的因果统计。' 'Register replication · 6 paired seeds · 6,144 held-out rows/model' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md'
+Text $s 45 140 490 24 'Held-out live MUL → ADD · exact match' 15 $ink $true
+Text $s 185 172 45 18 '0%' 11 $grey
+Text $s 430 172 55 18 '100%' 11 $grey
+$rows = @(@(45,24.95,28.06,89.40),@(46,37.78,31.49,93.34),@(47,41.60,27.78,89.50),@(48,36.57,27.46,85.07),@(49,35.95,21.06,80.32),@(50,25.46,19.63,98.32))
+for ($i=0; $i -lt 6; $i++) {
+    $row=$rows[$i]
+    $y=210+$i*34
+    Text $s 45 ($y-8) 50 20 ([string]$row[0]) 13 $grey
+    Rule $s (190+2.5*$row[1]) $y (190+2.5*$row[2]) $y $line 1
+    Rule $s (190+2.5*$row[2]) $y (190+2.5*$row[3]) $y $line 1
+    Dot $s (190+2.5*$row[1]) ($y-2) $ink 8
+    Dot $s (190+2.5*$row[2]) ($y+2) $blue 8
+    Dot $s (190+2.5*$row[3]) $y $rust 9
+}
+Text $s 45 405 480 24 'Dark: Direct   Blue: Filler   Rust: State' 13 $grey
+Text $s 45 435 480 42 'State > both in 6/6. Means: State 89.33% · Direct 33.72% · Filler 25.91%' 14 $ink $true
+Rule $s 535 145 535 445 $line 1
+Text $s 570 145 325 25 'CONTROLLED EDIT · MOD 7' 14 $blue $true
+Text $s 570 180 330 28 'After step 2: [6, 0, 5]' 19 $ink $true
+Text $s 570 220 335 50 'Final R1 = (R0 + R2) mod 7 = 4' 16
+Text $s 570 275 335 55 'R2 → 6 gives 5; R1 → 1 still gives 4.' 16 $rust $true
+Art $s 'register-bank.png' 620 325 220 105 'Illustration of three registers containing six, zero and five; explanatory artwork, not evidence.'
+Text $s 570 445 325 22 'Seen baselines were not fully fitted.' 13 $grey
+$s=Slide 'Testing where a single state is supervised' '这是尚未实施的预注册候选。两种固定策略均在相同RC-free三至四步训练集、相同顺序、更新和配对seed上训练，仅监督一步状态及终答：策略A写第1步，策略B写第2步；操作保长，因此状态数量与长度相等。一状态格式不含步号，两个位置的Filler都为相同的#字符串加分隔符和答案，故使用一个共享Filler对照。评估共同别名审计heldout面板，RC位于第1、2步，故第1步边界切中RC接缝而第2步未切中。主读数为逐seed配对终答EM的A减B，Filler为共享基线；这是监督策略总体效果，改变学到的状态，不是纯推理机制。无需也不能在RC-free训练中指定不存在的接缝。' 'Proposed experiment · no result has been measured' ''
+Text $s 45 140 850 28 'TRAIN · same RC-free 3–4-step examples, updates and paired seeds' 16 $ink $true
+Text $s 45 185 405 55 'Policy A: supervise after step 1' 19 $rust $true
+Text $s 505 185 405 55 'Policy B: supervise after step 2' 19 $blue $true
+Text $s 45 238 860 35 'One state + final answer; a single shared Filler target has equal length.' 16
+Rule $s 45 285 900 285 $line 1
+Text $s 45 304 865 26 'HELD-OUT · same alias-audited programs; R → C is steps 1–2' 15 $ink $true
+Text $s 160 342 65 42 'R' 25 $ink $true
+Text $s 270 342 60 42 '→' 25 $grey
+Text $s 360 342 65 42 'C' 25 $ink $true
+Text $s 470 342 60 42 '→' 25 $grey
+Text $s 560 342 125 42 '…' 25 $ink $true
+Text $s 170 390 205 30 'A: after R' 15 $rust $true
+Text $s 365 390 205 30 'B: after C' 15 $blue $true
+Text $s 45 430 860 44 'A > B in paired final EM supports seam policy; similar values weaken it.' 15 $ink $true
+$s=Slide 'References' '以下为本项目相关工作的完整标题和可点击来源；实验数值与可复核记录见各数据页链接及报告。' 'Full publication citations · click titles to open' ''
+Link $s 45 136 870 50 'Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models. arXiv:2112.00114.' 15 'https://arxiv.org/abs/2112.00114'
+Rule $s 45 200 900 200 $line 1
+Link $s 45 215 870 50 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models. arXiv:2404.15758." 15 'https://arxiv.org/abs/2404.15758'
+Rule $s 45 280 900 280 $line 1
+Link $s 45 295 870 52 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 15 'https://proceedings.mlr.press/v235/ramesh24a.html'
+Rule $s 45 360 900 360 $line 1
+Link $s 45 375 870 50 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv:2307.13702.' 15 'https://arxiv.org/abs/2307.13702'
 $pres.SaveAs($candidate,24)
-$render=Join-Path $root 'qa-render'; if (!(Test-Path $render)) { New-Item -ItemType Directory $render | Out-Null }
-$pres.Export($render,'PNG',1280,720)
+New-Item -ItemType Directory -Path $renderTemp|Out-Null
+$pres.Export($renderTemp,'PNG',1280,720)
 $pres.Close()
+$qa=Join-Path $root 'qa-render'
+if(!(Test-Path -LiteralPath $qa)){New-Item -ItemType Directory -Path $qa|Out-Null}
+$resolvedRoot=(Resolve-Path -LiteralPath $root).Path
+$resolvedQa=(Resolve-Path -LiteralPath $qa).Path
+if($resolvedQa -ne (Join-Path $resolvedRoot 'qa-render')){throw 'Unexpected QA directory'}
+Get-ChildItem -LiteralPath $qa -File|Where-Object {$_.Extension -in @('.png','.PNG')}|ForEach-Object {Remove-Item -LiteralPath $_.FullName}
+Get-ChildItem -LiteralPath $renderTemp -File|Copy-Item -Destination $qa
+Get-ChildItem -LiteralPath $renderTemp -File|ForEach-Object {Remove-Item -LiteralPath $_.FullName}
+Remove-Item -LiteralPath $renderTemp
 Move-Item -LiteralPath $candidate -Destination $out -Force
 Write-Output "Saved $out"

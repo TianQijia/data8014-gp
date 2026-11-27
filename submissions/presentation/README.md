@@ -2,16 +2,14 @@
 
 [Editable PowerPoint](topic-46b.pptx) · [English slide copy and Chinese speaking notes](storyboard.md)
 
-The deck uses editable PowerPoint text and shapes. The PowerShell source builds the presentation and its notes using Microsoft PowerPoint on Windows. From the repository root, with PowerShell 7 and PowerPoint installed:
+The twelve-slide deck uses editable PowerPoint text, shapes and data marks; it embeds three generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
 
 ```powershell
 pwsh -NoProfile -File submissions/presentation/build.ps1
 ```
 
-The script overwrites `topic-46b.pptx` and exports slide PNGs to `qa-render/` for visual inspection. The source links in the deck point to the repository evidence; the assignment guideline is a locally supplied course document. Design cues draw on [Open Design](https://github.com/nexu-io/open-design/blob/main/design-systems/editorial/DESIGN.md) and [Open CoDesign](https://github.com/OpenCoworkAI/open-codesign/blob/main/apps/desktop/resources/templates/scaffolds/decks/slide-16-9.html).
+The script creates a candidate before replacing the deck and exports fresh slide PNGs to the managed `qa-render/` folder. It preserves image aspect ratios, closes only the presentation it creates and does not quit PowerPoint. The teaching team's notice shared by the user sets a 10-minute presentation limit.
 
-The teaching team's notice shared by the user sets a **10-minute presentation limit**.
+Design reference: [jiji262/claude-design-skill](https://github.com/jiji262/claude-design-skill), read without installation. Its Swiss editorial demo informed the aligned folio and restrained grid; its design principles informed the single accent and readable hierarchy. Research values and caveats link to primary result summaries.
 
-Visual references: [Wattenberg, Viégas and Johnson, *How to Use t-SNE Effectively*](https://distill.pub/2016/misread-tsne/) and [Elhage et al., *A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html). The opening example follows the principle in [Simon Peyton Jones, *How to give a great research talk*](https://www.microsoft.com/en-us/research/academic-program/give-great-research-talk/).
-
-Additional visual reference: [Claude Fable and Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2).
+The cover uses the official HKU identity from the university website: [HKU identity specifications](https://www.hku.hk/en/about-hku/university-identity/basic-specifications).
