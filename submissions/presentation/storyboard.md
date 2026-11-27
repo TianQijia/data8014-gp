@@ -1,145 +1,336 @@
-# DATA 8014 final presentation storyboard
+# DATA8014 final presentation storyboard
 
-Group 22 (MedAI2) · Xinfeng Zhang and Qijia Tian · Draft for group review
+Group 22 (MedAI2) · Xinfeng Zhang and Qijia Tian
 
-English slide copy and Chinese speaker notes. Figures below are source references or layout instructions for the eventual deck.
+English slide copy and Chinese speaker notes, matching the editable deck. Slides 11–16 are data backups.
+
+Design inspiration: [Open Design editorial](https://github.com/nexu-io/open-design/blob/main/design-systems/editorial/DESIGN.md) and [Open CoDesign scaffold](https://github.com/OpenCoworkAI/open-codesign/blob/main/apps/desktop/resources/templates/scaffolds/decks/slide-16-9.html).
 
 ## 1. When do intermediate execution steps improve compositional generalization?
 
-- Execute familiar operations in unseen combinations.
-- Compare Direct, length-matched Filler and State.
-- Measure accuracy, diagnose failures and intervene on a state.
+- Group 22 · MedAI2 · Xinfeng Zhang and Qijia Tian
+- A controlled study of strings and register programs
+- bdcdaabdca   → R   acdbaadcdb   → C   acdbbadcdb
+- Evidence, failure modes, and causal tests of state use
+- Xinfeng Zhang  ·  Qijia Tian
 
 **讲者备注**
 
-开场说明课程选题 4.6b。五个问题分在三个实证主题中：是否提升，额外长度能否解释提升，什么条件下有帮助，错误出在什么场景，以及后续生成是否使用了状态。
+课程问题：中间执行步骤是否改善未见组合？我们比较不同监督方式，并检验失败和状态使用。示例来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
 
-## 2. Two executable tasks and three supervision conditions
+## 2. Three questions, one experimental design
 
-- Strings (RTC) · reverse, rotate, conditional substitution. Hold out audited `RC` compositions at familiar input lengths.
-- Registers · three registers modulo 7. Hold out a multiplication-to-addition data dependency.
-- Direct → answer. Filler → placeholders and answer. State → execution states and answer.
-- State and Filler match target length. Direct uses fewer training tokens.
-
-**Figure**
-
-Use the task, split and supervision panels of the [proposal overview](../proposal/fig_overview.pdf). Add a compact register example showing a multiplication output consumed by addition. Keep the proposal decision-rule schematic off this slide.
-
-**讲者备注**
-
-讲清同函数别名检查、字符串新组合与长度外推的区别。寄存器 held-out 最终查询函数与 seen 不重合，但发现队列审计发现，8/133 个 held-out 查询函数在训练的中间标量里出现过；完整结果是主指标，排除这些函数的 5,696 条子集仅有发现队列补充分析。等长 Filler 控制输出步数和训练 token 数，不自动控制 FLOPs 或学习难度。
-
-## 3. The original string result was unstable across seeds
-
-- F0 · 30k updates, three paired seeds (11, 23, 37).
-- Weighted held-out EM · Direct **46.720%**, Filler **51.849%**, State **51.861%**.
-- State − Direct **+5.141 pp** [4.479, 5.808].
-- State − Filler **+0.012 pp** [−0.640, 0.678].
-- F0 missed its prespecified stability criterion.
-
-**Figure**
-
-Use a three-seed paired effects plot or the exact [F0 table](../../docs/project-records/formal-results.md). The per-seed State − Direct gains were −19.962/+34.439/+0.946 pp and State − Filler gains were −21.775/+36.609/−14.799 pp.
+- Source: ProjectGuidelines.pdf §4.6b.
+- INPUT + PROGRAM
+- bdcdaabdca  +  R → C
+- THREE TRAINING TARGETS
+- Direct   /   Filler   /   State
+- HELD-OUT ANSWER
+- acdbbadcdb
+- 01  Compare accuracy
+- 02  Reset context
+- 03  Edit state
+- When does State help?
+- Where does execution fail?
+- Does continuation use it?
 
 **讲者备注**
 
-每模型 seen 24,192 行，held-out 15,552 行；置信区间来自 10,000 次配对输入 bootstrap，程序和已拟合模型固定，未重抽训练 seed。两种基线的区间下界以及逐 seed 差值都为正才通过。平均差值接近零不等于验证等效。此结果限定于 F0。
+课程原文提出三问：什么条件下监督有帮助？能否区分单步错误与组合错误？什么证据支持模型使用状态而非生成看似合理的轨迹？随后以对照实验、匹配操作和状态替换分别回答。
 
-## 4. State helped in the later Broad 2D string study
+## 3. The control is not merely a shorter answer
 
-| Seed | Direct | Filler | State |
-| --- | ---: | ---: | ---: |
-| 102 | 25.36% | 20.98% | 96.04% |
-| 103 | 49.08% | 38.01% | 100.00% |
-| 104 | 47.55% | 14.54% | 99.90% |
-
-- Fresh weighted held-out panel · 15,552 rows, same three paired model seeds.
-- State gains · **+57.98 pp** vs Direct and **+74.13 pp** vs Filler.
-- On the answer-relevant subset, State had **93.46–100.00%** EM.
-
-**Figure**
-
-[Fixed-2D paired PDF](../figures/paired-2d-conditions-20261110/paired_2d_conditions.pdf) and [answer-relevance PDF](../figures/paired-2d-c-relevance-20261110/c_relevance.pdf). Show the fresh held-out panel with the seed table. Use the relevance figure as backup if space is tight.
+- Sources: docs/register-programs.md; results/core_three_questions/data/examples.md
+- STRING
+- bdcdaabdca → acdbaadcdb
+- R: reverse; then C → acdbbadcdb
+- REGISTER
+- multiply → add dependency
+- DIRECT    answer only
+- FILLER     placeholders + answer
+- STATE       execution states + answer
 
 **讲者备注**
 
-三组 State 模型来自前次固定训练，配对的 Direct/Filler 为新训。新字符串用于同一组未见函数，不能算新增训练 seed。首个 RC 的 C 影响最终答案的子集占新面板权重 39.31%；Direct 对应 9.22–22.45%，Filler 对应 3.55–17.72%。同时保留 slide 3，避免把后期正结果写成原正式实验通过。
+字符串任务使用 reverse、rotate 与条件替换，在熟悉长度上保留未见 RC 组合；寄存器任务为模7的三寄存器程序，保留乘法到加法依赖。State 与 Filler 目标长度匹配，但不保证计算量或学习难度完全一致。字符串示例来源：https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
+Source: https://github.com/TianQijia/data8014-gp/blob/main/docs/register-programs.md
 
-## 5. Register replication held across six new paired seeds
+## 4. F0 replication: the average hides seed variation
 
-- Seeds **45–50**, 18 models, 12k updates, 2D, 6,144 held-out rows per model.
-- Held-out mean ± sample SD · Direct **33.72 ± 6.88%**, Filler **25.91 ± 4.58%**, State **89.33 ± 6.27%**.
-- State led both baselines on every new seed · **+55.61 pp** and **+63.41 pp** paired mean gains.
-- Seen means · Direct **72.66%**, Filler **65.55%**, State **96.09%**.
-
-**Figure**
-
-[Register replication PDF](../figures/register-six-seed-replication-20261114/register-replication.pdf) and [figure data](../figures/register-six-seed-replication-20261114/source-data.csv).
-
-**讲者备注**
-
-图中 seed 42–44 是发现队列，seed 42 参与配置选择，使用的 GPU 也与新队列不同。合并九个 seed 的数字只做描述。新队列按原始逐行 EM，样本标准差不是区间。State 本身在新队列仍有 80.32–98.32% 的跨度；seen 基线拟合不足，atomic 上 State 减 Direct 是 −0.11 pp。说清结果只支持本协议，且 held-out 收益可能包含一般执行能力的提升。
-
-## 6. Coverage, position and optimization can change the outcome
-
-- Broad and Narrow differ in training contexts. State-only coverage sweeps leave relative supervision gains unresolved.
-- RTC State seed 102 · learned absolute **58.80% → 60.24%**, segment-reset 2D **99.85% → 99.80%** from 30k to 60k on the original weighted held-out split.
-- Answer-relevant EM · absolute **33.17% → 35.81%**, 2D **99.83% → 99.77%**.
-- Register State seed 44 with 2D · **5,372/6,144 → 6,141/6,144** from 12k to 30k.
-
-**Figure**
-
-Make a two-line slope chart for the four RTC endpoints using the [semantic follow-up table](https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md). The [register budget figure](https://github.com/TianQijia/data8014-gp/blob/b21cc2b012b17ba67f414ddc24ee0f26d23bc16d/submissions/experiments/results/local/register-budget-diagnostic-20261116/rendered/budget-diagnostic.png) can be used in backup.
+- Source: submissions/figures/f0-ten-seed-replication-20261125/results.md
+- Ten paired seeds · each row is one matched triplet
+- SEED
+- 0%
+- 50%
+- 100%
+- 109972
+- 138782
+- 290379
+- 356837
+- 430356
+- 515983
+- 574653
+- 646456
+- 687998
+- 985617
+- Direct
+- Filler
+- State
+- State beats both in 3 of 10 seeds
 
 **讲者备注**
 
-RTC 用固定原始 split，不是第 4 页 fresh 数据；校验集 12,960、seen 24,192、held-out 15,552，C-relevant 6,173 行，保留原权重。两个编码共享 53 个初始张量但参数量不同；只有 State seed102，没有新的 Direct/Filler 对照。寄存器绝对编码在 seed44 的 30k 也达到 6,139/6,144，而 seed42 只有 5,333/6,144。用 Ramesh 的训练顺序、Kazemnejad 的位置/长度研究和 Power 的延后泛化研究作为设计动机，不宣称充分必要条件，也不把两个预算端点叫作 grokking。
+十个独立新配对 seed，原 F0 设定，30k 更新。State 平均54.30%，但单个 seed 范围27.58–85.20%；State 对 Direct 的差为负的 seed 有五个，对 Filler 为负的 seed 有五个。均值和样本标准差描述 seed 变异，不是置信区间。固定更新次数也不等于目标 token 相等。原三 seed 预设稳定性判据未通过，不能用这十个 seed 改写原结果。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md
 
-## 7. Some operations fail only in the tested context
+## 5. In 2D studies, State can outperform both controls
 
-- Match the operation and oracle operand across isolated and in-context prompts. Score the same destination value.
-- Register State · 12 checkpoint instances from 3 seed identities, 1,200 pairs per checkpoint.
-- Absolute seed 42 at 12k, final-step subset (336 cases) · isolated **100.000%** and in-context **97.533%**, weighted.
-- Same-output restart · in 48 held-out cases, **10** gold-history failures succeeded on restart, with **0** reversals for this checkpoint.
-
-**Figure**
-
-Use the [matched-operand figure](https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/register-matched-ops-20261117/rendered/matched-operand.png) as backup. For the main slide, draw one example showing the same remaining program, state and output format in both restart arms, with different prompts.
-
-**讲者备注**
-
-旧 A/C 非末步输出一个数对三个数，可能混有格式影响；末步都输出标量，仍有差异。新重启两边继续输出同样宽度和分隔符，将比较限定在剩余 2 或 4 步。2D seed44 12k 也出现 4/48 的完整历史失败、重启成功，30k 为零。完整 A/C 四格还有反方向案例，不能把孤立能力当满分 oracle。提示、历史和位置同时改变，不能唯一定位寻址或内部机制。RTC core-v2 未执行，与这两项已完成的寄存器诊断分开。
-
-## 8. Editing a register can change the answer as the executor predicts
-
-- Original after two instructions · **[6,0,5] → answer 4**.
-- Relevant one-token edit · **[6,0,6] → answer 5**, absent from the edited state.
-- Matched irrelevant edit · **[6,1,5] → answer 4**.
-- At 30k, 2D seeds 43 and 44 passed both edits and the full counterfactual suffix on **144/144** held-out cases each.
-
-**Figure**
-
-Draw the three continuation paths from the [recorded example](https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/illustrative-register-case.json), with live and irrelevant edit values clearly identified.
+- Sources: paired-2d-conditions-20261110/results.md; register-six-seed-replication-20261114/results.md
+- Same scale · held-out exact match (%)
+- STRING · 3 SEEDS
+- REGISTER · 6 SEEDS
+- Direct
+- Direct
+- 40.7%
+- 33.7%
+- Filler
+- Filler
+- 24.5%
+- 25.9%
+- State
+- State
+- 98.7%
+- 89.3%
+- Register controls also have incomplete seen accuracy; gains are not purely compositional.
 
 **讲者备注**
 
-初态 [0,0,5]，依次 R0←R2×R2、R0←R0×R2、R1←R0−R2、R1←R0+R2，查询 R1，模 7。288 例先按输入和执行器规则选定，seen/held-out 各 144。两种编辑幅度相同且可由同一前段程序从合法初态到达。2D seed42 30k 的局部相关编辑 88.89%，完整一致 donor 100.00%，显示更早前缀可能重要；自然正确前缀中相关编辑 127/143、无关编辑 139/143。旧 6,336 对 donor 是字符串，不属于这一寄存器面板。
+字符串 fresh 面板沿用同类未见函数，不是新的训练 seed；三配对 seed 的 State、Direct、Filler 均值分别约98.65%、40.66%、24.51%。寄存器新六 seed 均值89.33%、33.72%、25.91%，每个 seed State 均领先。寄存器 seen 基线尚未充分拟合，因此收益不能纯粹归因于组合泛化。寄存器复现来源：https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md
+Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md
 
-## 9. What the experiments establish
+## 6. Training mixtures coincide with different outcomes
 
-- Tested settings where intermediate supervision improved held-out execution, alongside an original comparison that missed its stability criterion.
-- Equal-length Filler comparisons constrain a length-only explanation for the observed gains.
-- Same-operand and same-format restarts expose context-sensitive failures.
-- Oracle-checked edits support semantic state use during controlled continuations.
-- The contribution of visible state use to the total training gain remains unmeasured.
+- Source: results/core_three_questions/data/brief_findings.md; results/mechanistic_study/README.md
+- Common pure-RC templates · each dot is a trained seed
+- 0%
+- 50%
+- 100%
+- k = 0
+- TC-only
+- CC-only
+- Broad
+- Mixtures also change C frequency and position; this is not an isolated coverage effect.
 
 **讲者备注**
 
-回扣三个课程问题和五个实证子问题。不要把受控状态使用扩大为每一条自然轨迹忠实，也不要说模型内部实现与解释器相同。正式提交前补齐组员实际贡献，并确认 AI 在实验工具、核验与写作上的具体用途与人工责任。
+共同纯 RC 模板上，State 的 k=0、TC-only、CC-only、Broad 分别为0.04±0.04、77.36±22.36、49.30±44.13、98.68±2.16%。同时训练中 C 的数量和位置分布也改变；这是 State 条件间比较，并不能单独识别覆盖的因果作用，也没有证明何时 State 相对 Direct/Filler 有优势。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
 
-## Backup figures and checks
+## 7. A familiar operation can fail inside a program
 
-- F0 per-seed tables, fixed-2D seen gains and the answer-relevant stratum. [Formal table](../../docs/project-records/formal-results.md) · [Broad 2D table](../figures/paired-2d-conditions-20261110/results.md)
-- Register replication per-seed numbers and atomic results. [Replication tables](../figures/register-six-seed-replication-20261114/results.md)
-- RTC intervention over 6,336 donor pairs and its next-step noncopy control, kept separate from the register panel. [String intervention record](../../docs/project-records/rq3-2d-state-intervention-20261110.md)
-- New register four-cell tables, raw counts, and RTC endpoint audit. [Follow-up evidence](https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md)
+- Source: results/core_three_questions/data/brief_findings.md and tables.md
+- Narrow State · same held-out task family
+- FULL PROGRAM
+- input → R → C → answer
+- 0.08%
+- natural final EM
+- ORACLE PREDECESSOR
+- given R output → C only
+- 99.63%
+- isolated C accuracy
+- External resets: 97.60% final EM. Prompts and targets differ.
+
+**讲者备注**
+
+Narrow State 三 seed，held-out 每 seed 15,552 行。自然最终 EM 为0.08±0.11%，但给定黄金前驱的目标 C 单步99.63±0.62%，完整程序外部重置97.60±2.19%。这些目标和提示不同，不能把差距视为单一机制的因果估计；结果支持存在上下文或组合相关的失败。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
+
+## 8. Counterfactual edits test whether state matters
+
+- Source: results/core_three_questions/data/brief_findings.md and tables.md
+- Shared eligible panel · 1,067 cases · 3 paired seeds
+- INPUT + R
+- EDIT ONE CHARACTER
+- CONTINUE WITH C
+- correct prefix
+- state → altered state
+- oracle predicts change
+- STATE MODEL
+- 98.27% follows edit
+- MASKED MODEL
+- 0.02% follows edit
+- Masked: final-answer queries cannot attend to intermediate segments.
+
+**讲者备注**
+
+在首次 RC 的 R 输出处，对六个模型共同正确前缀的1067个案例进行干预。State 一字符和整串替换的反事实跟随率分别98.27±2.24%、96.56±1.77%；Masked 分别0.02±0.04%、0%。Masked 在每层对最终答案查询屏蔽中间段，包含边界位置；State 则可访问。其余参数、目标与数据顺序保持一致。这些是共同 eligible 面板上的受控续写，并不说明所有自然轨迹忠实，也不能量化状态使用对总训练收益的贡献。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
+
+## 9. A second task supports controlled state use
+
+- Source: submissions/experiments/results/local/semantic-followup-20261117/README.md
+- Original
+- [6, 0, 5]   →   4
+- Relevant edit
+- [6, 0,
+- 6
+- ]  →  5
+- Irrelevant edit
+- [6,
+- 1
+- , 5]  →  4
+- Remaining: R1 ← R0 − R2; R1 ← R0 + R2; query R1 (mod 7)
+- Two 30k checkpoints: 144 / 144 held-out cases each.
+
+**讲者备注**
+
+模7寄存器案例中原状态[6,0,5]的答案为4；相关编辑[6,0,6]预测答案5，无关编辑[6,1,5]答案仍为4。2D seed43和44在30k时各144个 held-out 案例同时通过两种编辑和完整反事实后缀。另一个 seed 的历史依赖结果提示更早前缀也可能重要。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/experiments/results/local/semantic-followup-20261117/README.md
+
+## 10. Execution traces help in some settings—not all
+
+- Sources: F0 replication; core_three_questions; register replication and semantic follow-up.
+- 01  WHEN?
+- Gains depend on training conditions.
+- F0 varies by seed; later 2D and register studies show gains.
+- 02  WHY FAIL?
+- An isolated step can succeed while a full program fails.
+- 03  IS STATE USED?
+- Controlled edits change continuations as the executor predicts.
+- Open: how much of the total training gain does state use explain?
+
+**讲者备注**
+
+总结：第一，F0 多 seed 不稳定；受控2D和寄存器中 State 优势明显，但受协议限制。第二，黄金前驱和重置对比揭示上下文敏感失败。第三，反事实编辑显示受控条件下状态会影响后续输出。尚未测量这些因果效应解释了多少总体训练收益。组员需确认实际贡献及 AI 使用说明。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
+
+## 11. Each new register seed favors State
+
+- Source: register-six-seed-replication-20261114/results.md
+- Each row connects three matched models · held-out raw EM
+- SEED
+- 0%
+- 50%
+- 100%
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- Blue: Direct    Gray: Filler    Rust: State  ·  6,144 cases per model
+
+**讲者备注**
+
+六个新配对 seed，18个模型。每个 seed State 都高于两种对照。每模型 held-out 6144 行，逐行 EM；结果的 seen 基线拟合不足，不能把全部增益归因于组合泛化。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md
+
+## 12. Fresh strings reproduce the same ordering
+
+- Source: paired-2d-conditions-20261110/results.md
+- Each triplet: Direct / Filler / State, weighted held-out EM (%)
+- SEED
+- ORIGINAL INPUTS
+- FRESH INPUTS
+- 102
+- 25.81 / 21.23 / 96.34
+- 25.36 / 20.98 / 96.04
+- 103
+- 49.44 / 38.18 / 99.99
+- 49.08 / 38.01 / 100.00
+- 104
+- 47.90 / 14.73 / 99.82
+- 47.55 / 14.54 / 99.90
+- New inputs evaluate existing models; they are not new training seeds.
+
+**讲者备注**
+
+原始与 fresh 是同一组模型的不同输入面板，不是新的训练 seed。各列按相同顺序 Direct、Filler、State。fresh 数据没有引入新函数种类。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md
+
+## 13. Correct-looking traces do not ensure a correct answer
+
+- Source: results/core_three_questions/data/brief_findings.md
+- NATURAL OUTPUT  ·  weighted held-out mean
+- Masked intermediate  37.66%
+- Masked final  11.05%
+- State final  98.72%
+- COUNTERFACTUAL FOLLOW  ·  shared eligible cases
+- One-character edit
+- State 98.27%   /   Masked 0.02%
+- Whole-state replacement
+- State 96.56%   /   Masked 0.00%
+- 1,067 cases, 1,055 input clusters; interventions are not new model seeds.
+
+**讲者备注**
+
+相同 held-out 面板，Masked 中间轨迹37.66±2.95%，最终11.05±6.18%；State 最终98.72±2.06%。六模型共同正确前缀1067例中，单字符和整串反事实跟随率分别为 State 98.27和96.56%，Masked 0.02和0%。这些均为三 seed 均值，不能视为独立测试集或独立训练 seed。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
+
+## 14. Dose outcomes vary substantially between seeds
+
+- Source: results/mechanistic_study/data/diag3b_tables.md
+- Held-out EM by dose · seeds 102, 103, 104
+- 100%
+- 50%
+- 0%
+- 0
+- .5
+- 1
+- 2
+- 5
+- 10
+- 16.6
+- 20
+- 25
+- 33.3
+- 40
+- 50
+- Actual late-C %  ·  36 checkpoints / 3 seed IDs  ·  51-checkpoint analysis adds 15 models
+
+**讲者备注**
+
+横轴为12个实际 late-C 训练比例；每组3点对应原始 seed 102、103、104，共36个不同 checkpoint。主汇总另加15个模型，共51个 checkpoint；不是51个独立数据集。seen状态替换只测后续R/T，不测 held-out C；关联为探索性，并非因果或交叉验证预测。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/mechanistic_study/data/diag3b_tables.md
+
+## 15. The checkpoint association is weak and exploratory
+
+- Source: results/mechanistic_study/data/diag3b_tables.md
+- Seen intervention follow vs held-out answer EM
+- CHECKPOINT SET
+- PEARSON r
+- SPEARMAN ρ
+- All corrected-mixture models  ·  51
+- 0.217
+- 0.143
+- Original seed IDs × 12 doses  ·  36
+- 0.273
+- 0.147
+- Same-support exploratory association; 36 checkpoints share three seed identities.
+
+**讲者备注**
+
+跨 checkpoint：常见支持面板上，seen 条件的干预跟随率与 held-out weighted EM 的 Pearson r 为51个模型0.2166，原三个 seed 在12剂量的36个 checkpoint 为0.2734；Spearman 分别0.1427和0.1467。36个 checkpoint 只有3个 seed 身份，非36个独立数据集。seen 干预测试R/T续写而不是 held-out C；这是探索性关联，并非因果证据或交叉验证预测。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/mechanistic_study/data/diag3b_tables.md
+
+## 16. Partial states help differently across program seams
+
+- Source: results/core_three_questions/data/tables.md
+- Three paired seeds · weighted held-out answer EM
+- STATE BOUNDARY
+- COARSE FILLER
+- COARSE STATE
+- Cuts R → C seam
+- 4,608 cases / model
+- 8.91%
+- 62.36%
+- Leaves seam uncut
+- 10,368 cases / model
+- 22.99%
+- 37.22%
+- Different templates: the seam comparison is descriptive, not causal.
+
+**讲者备注**
+
+Coarse State 只在部分步骤给出状态；Coarse Filler 在对应位置给等长占位符。各三模型配对 seed 102–104。切中首个RC接缝的模板中 Coarse State 平均62.36%，Coarse Filler 8.91%，每模型4608行；未切中的模板中分别为37.22%与22.99%，每模型10368行。两组是不同模板，不可把组间差异解释为在同一模板随机改变监督位置的因果效应；固定更新也不保证 Direct 的目标token预算相同。完整 State、Direct 与等长 Filler 对照在前述页显示。后续受控干预包括可达且无关的寄存器编辑及一致 donor；状态使用证据不能视为总收益的因果分解。
+Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md

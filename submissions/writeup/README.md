@@ -1,6 +1,6 @@
 # DATA 8014 final writeup draft
 
-[Draft PDF](main.pdf), [paper source](main.tex) and [presentation storyboard](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has six main-text pages plus one references page. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
+[Draft PDF](main.pdf), [paper source](main.tex) and [presentation slides](../presentation/topic-46b.pptx) and [storyboard](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has seven main-text pages, one references page and three empirical appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
 
 Build from this directory so the shared style and the existing register figure can be located. The proposal's documented Tectonic setup applies.
 
@@ -12,6 +12,9 @@ tectonic main.tex
 
 | Result | Source and scope |
 | --- | --- |
+| Ten-seed F0 replication | [Acceptance and source](../experiments/results/research-cluster/f0-ten-seed-replication-20261125/README.md) · ten paired new seeds; historical cohort separate |
+| Controlled 2D questions | [Report and tables](../../results/core_three_questions/report.md) · seam, coverage, reset, masking and interventions; three seeds per condition |
+| Mechanistic sensitivity | [Study and reproduction](../../results/mechanistic_study/README.md) · corrected three-seed subset is 36 checkpoints across 12 doses; seen R/T interventions are not held-out C |
 | Original formal comparison | [F0 analysis and audit](../../docs/project-records/formal-results.md) · three paired seeds, original weights and prespecified decision rule |
 | Broad 2D string comparison | [Three paired seeds](../../docs/project-records/paired-2d-conditions-20261110.md) · original and fresh weighted splits, inference outputs and C-relevance |
 | Training coverage | [Fixed-moment study](../../docs/project-records/fixed-moment-c-coverage.md) · covered contexts and remaining differences |
@@ -25,3 +28,12 @@ tectonic main.tex
 The fixed URLs for PR #33 and PR #34 identify the evidence revisions used while drafting. Check their public availability and the archive indexes before submission. The paper distinguishes archived prediction re-scoring from reconstruction of training.
 
 Model and optimizer settings come from the [F0 freeze record](../../docs/project-records/formal-freeze.md) and [F0 config](../../configs/formal-30000-candidate.json), the [Broad 2D config](../../configs/state-segment_reset_2d-30000.json), and the [register config](../experiments/results/local/register-programs-20261113/research-segment_reset_2d-12000.json). Each later study's archive records its own overrides, split weights and checkpoint identities.
+
+The empirical appendix tables and dose plot are generated from the tracked CSV summaries using Python with Matplotlib (checked with 3.11.2):
+
+```powershell
+python build_appendix.py
+tectonic main.tex
+```
+
+The appendix reports saved-output analyses; rebuilding it does not rerun model training or generation.
