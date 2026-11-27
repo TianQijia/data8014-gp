@@ -87,7 +87,8 @@ def test_cpu_worker_pause_resume_and_completed_run_is_not_overwritten(tmp_path):
     root = tmp_path / "approved"
     root.mkdir()
     repo = root / "checkout"
-    subprocess.run(["git", "clone", "--quiet", "--local", str(ROOT), str(repo)], check=True)
+    subprocess.run(["git", "clone", "--config", "core.longpaths=true", "--quiet", "--no-hardlinks",
+                    str(ROOT), str(repo)], check=True)
     revision = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
     data = root / "data"
     generate_dataset({"seed": 9, "train_examples": 8, "validation_inputs_per_template_length": 1,

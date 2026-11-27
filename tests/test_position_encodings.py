@@ -188,12 +188,17 @@ def test_checkpoint_roundtrip_reconstructs_buffers_and_outputs(mode):
 @pytest.mark.parametrize("mode", POSITION_ENCODINGS)
 def test_bfloat16_autocast_is_finite_with_gradients(mode):
     model = make(mode)
-    with torch.autocast("cpu", dtype=torch.bfloat16):
-        logits = model(prefix())
-        loss = logits.float().square().mean()
-    assert torch.isfinite(logits).all()
-    loss.backward()
-    assert all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None)
+    # PyTorch 2.8 oneDNN cannot perform BF16 backward on AVX2_VNNI_2.
+    # Exercise the real BF16 graph through the portable kernels in this test.
+    with torch.backends.mkldnn.flags(enabled=False):
+        with torch.autocast("cpu", dtype=torch.bfloat16):
+            logits = model(prefix())
+            loss = logits.float().square().mean()
+        assert logits.dtype == torch.bfloat16
+        assert torch.isfinite(logits).all()
+        loss.backward()
+    gradients = [p.grad for p in model.parameters() if p.grad is not None]
+    assert gradients and all(torch.isfinite(grad).all() for grad in gradients)
 
 
 @pytest.mark.parametrize("options", [
