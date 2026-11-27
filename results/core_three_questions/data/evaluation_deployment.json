@@ -1,0 +1,16 @@
+{
+  "evaluation_source_zip_sha256": "4e173e601417180aec56f9c68cc62f35b062ea0dd5e7e5dee01f443deb09b90b",
+  "plan_sha256": {
+    "natural-02": "e2f143fbb017def3209d263627b125fb3439c8c5c8468f5cdd0d532b4cb3c6a1",
+    "natural-03": "39ff6e74b67b7786d70b1bd3c55079e9fd1eccfaaffb89495f9f7d827b8350c3",
+    "natural-04": "b88b14434343362c1d0e9dc17a1de8721e9aa4b22c0c256c02c314ade9b214dd",
+    "natural-05": "79674036aae4bffa836eaf4da37875471dc7334b770f75ddb065e1a31c1ee2b2",
+    "natural-06": "e45ce108b8b38c483729ce22b1acad97f6ae57b9f4f03c4b13c59aeedd40f414",
+    "natural-08": "fac4ee70cefe78bbcb8b166ad6ed94deb2de4121b831b882ff89117cd2997ea7",
+    "natural06-recovery-01": "80d3b7cc417a0817d6fdf0204351c46808bce2f99f1cfb5aa944ed81968a3729",
+    "q3-masked-03": "b7b30badbab65fd5ee26c46c746b4233d0083d4ac1823e7c0a55eac814e6647f",
+    "q3-masked-103": "d8d5c0ee5da37441116d173f28ee7295e20ef3ff497542327d3f2ad4f5f98a46"
+  },
+  "source_blobs": 42,
+  "note": "Exact code/config snapshots only. Checkpoints and predictions are retained separately in verified local artifacts."
+}

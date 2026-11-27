@@ -1,0 +1,760 @@
+{
+  "panels": {
+    "q1a": {
+      "kind": "points",
+      "title": "Coarse boundary and held-out RC",
+      "conditions": [
+        "Cut",
+        "Uncut"
+      ],
+      "methods": [
+        "Direct",
+        "Atomic State",
+        "Coarse State",
+        "Coarse Filler"
+      ],
+      "values": {
+        "Direct": {
+          "Cut": [
+            0.13680555555555557,
+            0.5092592592592593,
+            0.5127314814814815
+          ],
+          "Uncut": [
+            0.30578823024054985,
+            0.4839812428407789,
+            0.45879868270332186
+          ]
+        },
+        "Atomic State": {
+          "Cut": [
+            0.9666666666666666,
+            1.0,
+            0.9971064814814815
+          ],
+          "Uncut": [
+            0.961358104238259,
+            0.9998926116838489,
+            0.9986397479954182
+          ]
+        },
+        "Coarse State": {
+          "Cut": [
+            0.6516203703703703,
+            0.8203703703703702,
+            0.3989583333333333
+          ],
+          "Uncut": [
+            0.3828572451317297,
+            0.3608247422680413,
+            0.3728164375715923
+          ]
+        },
+        "Coarse Filler": {
+          "Cut": [
+            0.03912037037037037,
+            0.03784722222222222,
+            0.19027777777777777
+          ],
+          "Uncut": [
+            0.1552119129438717,
+            0.13760022909507444,
+            0.3968356242840779
+          ]
+        }
+      }
+    },
+    "q1b": {
+      "kind": "points",
+      "title": "Predecessor coverage on common RC",
+      "conditions": [
+        "0",
+        "1: T",
+        "1: C",
+        "2: T,C"
+      ],
+      "methods": [
+        "Direct",
+        "State"
+      ],
+      "values": {
+        "Direct": {
+          "0": [
+            0.23103780864197532,
+            0.3750964506172839,
+            0.3305941358024691
+          ],
+          "1: T": [
+            0.452662037037037,
+            0.5689429012345679,
+            0.5670524691358024
+          ],
+          "1: C": [
+            0.2228780864197531,
+            0.39249614197530863,
+            0.40488040123456787
+          ],
+          "2: T,C": [
+            0.23748070987654318,
+            0.46001157407407406,
+            0.41986882716049384
+          ]
+        },
+        "State": {
+          "0": [
+            0.0004436728395061728,
+            0.0007330246913580246,
+            0.0
+          ],
+          "1: T": [
+            0.7690779320987654,
+            0.5522183641975309,
+            0.9994212962962962
+          ],
+          "1: C": [
+            0.08883101851851852,
+            0.4263888888888888,
+            0.9637924382716049
+          ],
+          "2: T,C": [
+            0.9619020061728394,
+            1.0,
+            0.9984760802469136
+          ]
+        }
+      }
+    },
+    "q1c": {
+      "kind": "points",
+      "title": "Multiple C and input context",
+      "conditions": [
+        "RC: no prior C",
+        "RC: all",
+        "Multi-C: no CC",
+        "Multi-C: all"
+      ],
+      "methods": [
+        "Direct",
+        "Filler",
+        "State"
+      ],
+      "values": {
+        "Direct": {
+          "RC: no prior C": [
+            0.2539517195767196,
+            0.48546626984126984,
+            0.4295304232804233
+          ],
+          "RC: all": [
+            0.25808979552469136,
+            0.49439380787037035,
+            0.47899787808641975
+          ],
+          "Multi-C: no CC": [
+            0.6553287981859411,
+            0.731859410430839,
+            0.6298185941043084
+          ],
+          "Multi-C: all": [
+            0.6498842592592592,
+            0.7252121913580246,
+            0.621045524691358
+          ]
+        },
+        "Filler": {
+          "RC: no prior C": [
+            0.204646164021164,
+            0.3556382275132275,
+            0.16071428571428573
+          ],
+          "RC: all": [
+            0.21226369598765432,
+            0.381787712191358,
+            0.14731626157407407
+          ],
+          "Multi-C: no CC": [
+            0.6896258503401361,
+            0.6011904761904763,
+            0.6717687074829932
+          ],
+          "Multi-C: all": [
+            0.46170910493827155,
+            0.5186149691358024,
+            0.538966049382716
+          ]
+        },
+        "State": {
+          "RC: no prior C": [
+            0.9729001322751323,
+            0.9999007936507935,
+            0.9983465608465609
+          ],
+          "RC: all": [
+            0.9633849344135802,
+            0.999927662037037,
+            0.9981794945987654
+          ],
+          "Multi-C: no CC": [
+            0.9954648526077099,
+            0.9784580498866214,
+            0.9988662131519275
+          ],
+          "Multi-C: all": [
+            0.9872685185185185,
+            0.9723186728395061,
+            0.9980709876543209
+          ]
+        }
+      }
+    },
+    "q3a": {
+      "kind": "points",
+      "title": "Trace and final answer",
+      "conditions": [
+        "Direct",
+        "Filler",
+        "Masked State",
+        "State"
+      ],
+      "methods": [
+        "Seen final",
+        "Held-out final",
+        "Held-out intermediate trace"
+      ],
+      "values": {
+        "Seen final": {
+          "Direct": [
+            0.9482381687242798,
+            0.9862899466306584,
+            0.9855444637345679
+          ],
+          "Filler": [
+            0.9744928305041153,
+            0.9773200392232511,
+            0.95727639531893
+          ],
+          "Masked State": [
+            0.9685691550925926,
+            0.9439179848251029,
+            0.9482884034207819
+          ],
+          "State": [
+            0.9930394804526749,
+            1.0,
+            0.9998312114197531
+          ]
+        },
+        "Held-out final": {
+          "Direct": [
+            0.25808979552469136,
+            0.49439380787037035,
+            0.47899787808641975
+          ],
+          "Filler": [
+            0.21226369598765432,
+            0.381787712191358,
+            0.14731626157407407
+          ],
+          "Masked State": [
+            0.04275173611111111,
+            0.12486738040123456,
+            0.16391782407407407
+          ],
+          "State": [
+            0.9633849344135802,
+            0.999927662037037,
+            0.9981794945987654
+          ]
+        },
+        "Held-out intermediate trace": {
+          "Direct": null,
+          "Filler": null,
+          "Masked State": [
+            0.3738184799382716,
+            0.34865692515432095,
+            0.4073953510802469
+          ],
+          "State": [
+            0.9860026041666666,
+            1.0,
+            0.9992766203703703
+          ]
+        }
+      },
+      "legend_external": true
+    },
+    "q3b": {
+      "kind": "points",
+      "title": "First RC: replace R output",
+      "conditions": [
+        "One character",
+        "Full state",
+        "Consistent prefix"
+      ],
+      "methods": [
+        "State",
+        "Masked State"
+      ],
+      "values": {
+        "State": {
+          "One character": [
+            0.957410990225885,
+            1.0,
+            0.9907912259101987
+          ],
+          "Full state": [
+            0.957467524309656,
+            0.9858978868815799,
+            0.9534661674916455
+          ],
+          "Consistent prefix": [
+            0.9667516771778185,
+            1.0,
+            0.9992650569109776
+          ]
+        },
+        "Masked State": {
+          "One character": [
+            0.0006218749214804392,
+            0.0,
+            0.0
+          ],
+          "Full state": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Consistent prefix": [
+            0.043883012135983314,
+            0.1137779843714666,
+            0.15623508128344935
+          ]
+        }
+      },
+      "legend_external": true,
+      "ylabel": "Counterfactual follow rate"
+    },
+    "q3c": {
+      "kind": "stacked",
+      "title": "First RC: outcome type",
+      "conditions": [
+        "State\n1-char",
+        "Masked\n1-char",
+        "State\nfull",
+        "Masked\nfull"
+      ],
+      "categories": [
+        "New answer",
+        "Original answer",
+        "Mixed",
+        "Other"
+      ],
+      "values": {
+        "State\n1-char": {
+          "New answer": [
+            0.957410990225885,
+            1.0,
+            0.9907912259101987
+          ],
+          "Original answer": [
+            0.001884469459031634,
+            0.0,
+            0.007625819744214678
+          ],
+          "Mixed": [
+            0.001281439232141511,
+            0.0,
+            0.0
+          ],
+          "Other": [
+            0.03942310108294178,
+            0.0,
+            0.0015829543455865725
+          ]
+        },
+        "Masked\n1-char": {
+          "New answer": [
+            0.0006218749214804392,
+            0.0,
+            0.0
+          ],
+          "Original answer": [
+            0.043550089198221065,
+            0.12944420714088292,
+            0.18017412497801452
+          ],
+          "Mixed": [
+            0.0004899620593482248,
+            0.002864393577728084,
+            0.0017337119023091033
+          ],
+          "Other": [
+            0.9553380738209503,
+            0.8676913992813889,
+            0.8180921631196764
+          ]
+        },
+        "State\nfull": {
+          "New answer": [
+            0.957467524309656,
+            0.9858978868815799,
+            0.9534661674916455
+          ],
+          "Original answer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Mixed": [
+            0.007914771727932863,
+            0.006344380512073167,
+            0.04265182542274931
+          ],
+          "Other": [
+            0.034617703962411116,
+            0.007757732606346893,
+            0.0038820070856051656
+          ]
+        },
+        "Masked\nfull": {
+          "New answer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Original answer": [
+            0.043550089198221065,
+            0.12944420714088292,
+            0.18017412497801452
+          ],
+          "Mixed": [
+            0.009221337219528128,
+            0.012996557702454834,
+            0.024140053770195232
+          ],
+          "Other": [
+            0.9472285735822508,
+            0.8575592351566622,
+            0.7956858212517902
+          ]
+        }
+      },
+      "legend_external": true
+    },
+    "q2a": {
+      "legend_external": true,
+      "kind": "stacked",
+      "per_seed": true,
+      "title": "Target-step error types per seed",
+      "conditions": [
+        "Narrow",
+        "TC only",
+        "CC only",
+        "Broad",
+        "At most one C"
+      ],
+      "categories": [
+        "Upstream",
+        "Primitive",
+        "State-source match",
+        "Context recovery",
+        "Other / format"
+      ],
+      "values": {
+        "Narrow": {
+          "Upstream": [
+            0.0006151545123392758,
+            0.0003861889187917114,
+            0.0
+          ],
+          "Primitive": [
+            0.01089185342436012,
+            0.00028964168909378354,
+            0.0
+          ],
+          "State-source match": [
+            0.24999396907340846,
+            0.07844462412956638,
+            0.04358362268518518
+          ],
+          "Context recovery": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Other / format": [
+            0.7384990229898922,
+            0.920879545262548,
+            0.9564163773148148
+          ]
+        },
+        "TC only": {
+          "Upstream": [
+            0.93591434950274,
+            0.009222623893427458,
+            null
+          ],
+          "Primitive": [
+            0.0,
+            0.0,
+            null
+          ],
+          "State-source match": [
+            0.0,
+            0.0012524550966382965,
+            null
+          ],
+          "Context recovery": [
+            0.0,
+            0.009791921664626682,
+            null
+          ],
+          "Other / format": [
+            0.06408565049725999,
+            0.9797329993453074,
+            null
+          ]
+        },
+        "CC only": {
+          "Upstream": [
+            0.004003885738290276,
+            0.04753839864509724,
+            0.7767776777677766
+          ],
+          "Primitive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "State-source match": [
+            0.0009057971014492755,
+            0.022679047674667604,
+            0.03852385238523852
+          ],
+          "Context recovery": [
+            0.008270321361058602,
+            0.009850298818353483,
+            0.0
+          ],
+          "Other / format": [
+            0.9868199957992019,
+            0.9199322548618818,
+            0.18469846984698465
+          ]
+        },
+        "Broad": {
+          "Upstream": [
+            0.19334719334719333,
+            null,
+            0.05217391304347826
+          ],
+          "Primitive": [
+            0.02203742203742204,
+            null,
+            0.0
+          ],
+          "State-source match": [
+            0.019958419958419956,
+            null,
+            0.20869565217391303
+          ],
+          "Context recovery": [
+            0.001663201663201663,
+            null,
+            0.0
+          ],
+          "Other / format": [
+            0.762993762993763,
+            null,
+            0.7391304347826086
+          ]
+        },
+        "At most one C": {
+          "Upstream": [
+            0.03508771929824561,
+            0.569620253164557,
+            0.0
+          ],
+          "Primitive": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "State-source match": [
+            0.21929824561403508,
+            0.1518987341772152,
+            0.0
+          ],
+          "Context recovery": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Other / format": [
+            0.7456140350877193,
+            0.2784810126582279,
+            1.0
+          ]
+        }
+      }
+    },
+    "q2b": {
+      "legend_external": true,
+      "kind": "points",
+      "title": "Answer and isolated-step probes",
+      "conditions": [
+        "Narrow",
+        "TC only",
+        "CC only",
+        "Broad",
+        "At most one C"
+      ],
+      "methods": [
+        "Standard final",
+        "Isolated target C",
+        "Context reset final"
+      ],
+      "values": {
+        "Standard final": {
+          "Narrow": [
+            0.002013406635802469,
+            0.0004581404320987654,
+            0.0
+          ],
+          "TC only": [
+            0.7561366705246914,
+            0.5238835841049383,
+            0.9981192129629629
+          ],
+          "CC only": [
+            0.08185040509259259,
+            0.37471064814814814,
+            0.9257209683641975
+          ],
+          "Broad": [
+            0.9633849344135802,
+            0.999927662037037,
+            0.9981794945987654
+          ],
+          "At most one C": [
+            0.9872685185185185,
+            0.9723186728395061,
+            0.9980709876543209
+          ]
+        },
+        "Isolated target C": {
+          "Narrow": [
+            0.9891131365740741,
+            0.9997106481481481,
+            1.0
+          ],
+          "TC only": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "CC only": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Broad": [
+            0.9941044560185185,
+            1.0,
+            1.0
+          ],
+          "At most one C": [
+            1.0,
+            0.9988425925925926,
+            1.0
+          ]
+        },
+        "Context reset final": {
+          "Narrow": [
+            0.9571156442901234,
+            0.9707995756172839,
+            1.0
+          ],
+          "TC only": [
+            0.9970823688271604,
+            1.0,
+            1.0
+          ],
+          "CC only": [
+            1.0,
+            1.0,
+            0.999927662037037
+          ],
+          "Broad": [
+            0.9819999035493827,
+            1.0,
+            0.999927662037037
+          ],
+          "At most one C": [
+            0.9984567901234568,
+            0.9907407407407407,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "artifacts/natural-baseline-v2/broad-direct-102-heldout/groups.csv": "b751185a01a7ef171fa9f36f20023c8f95a5b2161b1ede9730b4dcf6587ff976",
+    "artifacts/natural-baseline-v2/broad-direct-102-seen/groups.csv": "473549b2fb18cc345d4ebc1b9f924ecc95f2acbcec9a43541e0970f9886adbb9",
+    "artifacts/natural-baseline-v2/broad-direct-103-heldout/groups.csv": "2c9abfb6d0ea3693056c65c19f85cc9a00498f49e1bd5dd8a54e6960a436ac7d",
+    "artifacts/natural-baseline-v2/broad-direct-103-seen/groups.csv": "c4cfe1e189f4d26451b3bdf9a7e5e03784030aa18c1888383f1100830e048699",
+    "artifacts/natural-baseline-v2/broad-direct-104-heldout/groups.csv": "94966d1d499d80efca89ec53fb2b30c3d7cd4a3871104082b1c50992ce7fb7a1",
+    "artifacts/natural-baseline-v2/broad-direct-104-seen/groups.csv": "c6162f0e01b310ebd9f1a33c77df5077db207686a03b4d1e960fdd1df846d177",
+    "artifacts/natural-baseline-v2/broad-filler-102-heldout/groups.csv": "2e78385140e15ae557acce02695b9183bed653608441dcaf2b9a6948e605d097",
+    "artifacts/natural-baseline-v2/broad-filler-102-seen/groups.csv": "e92cb1e619f038715acc9e99f405f951d7ec89815328fec9c68d5e71decaae6f",
+    "artifacts/natural-baseline-v2/broad-filler-103-heldout/groups.csv": "9419d8b274f5b16d49db701c782662e70224143ddc0ea081ae45a83d6b5428f8",
+    "artifacts/natural-baseline-v2/broad-filler-103-seen/groups.csv": "ad51f2e4b88294d2ab07069cde7ee5984bf965404316090dbb6e7929c123357b",
+    "artifacts/natural-baseline-v2/broad-filler-104-heldout/groups.csv": "b11ec2f90e1a7277a8854a9fa743737e028a0bd698a89b8c45942f705d267eda",
+    "artifacts/natural-baseline-v2/broad-filler-104-seen/groups.csv": "c498cafa171351f0ca1e038f962541e9da9de22f985a6976998ae54f5315b398",
+    "artifacts/natural-baseline-v2/broad-state-102-heldout/groups.csv": "0e4ffade44d2bdce6480364f0bc29750bd941d0c6f6c193df687c65f3f63b43c",
+    "artifacts/natural-baseline-v2/broad-state-102-seen/groups.csv": "b32ea79cd93fef18d650e5b81220b88d21e12f410a47469eb3bcf0918a4aef39",
+    "artifacts/natural-baseline-v2/broad-state-103-heldout/groups.csv": "18ca2e44c882da2fa59f74cb23eb767305d22a63cd9f4c25afebd25fdbea796d",
+    "artifacts/natural-baseline-v2/broad-state-103-seen/groups.csv": "a1841f70758cf692555a0447df919f59e2026b5859a8aa42acfa81f6b264f544",
+    "artifacts/natural-baseline-v2/broad-state-104-heldout/groups.csv": "fd791ed7f0f27822e28745c2acaacae993ff156705ff43b5fda01aeb85dfd2f1",
+    "artifacts/natural-baseline-v2/broad-state-104-seen/groups.csv": "b48981b02ed358a9e954f697de943af135b683861b0943aa0253b665fb6d415d",
+    "artifacts/natural-baseline-v2/narrow-direct-102-heldout/groups.csv": "6d4e98bd2fe179956d220b7fd08126049bea2863f8c3bae251a9132c315cf133",
+    "artifacts/natural-baseline-v2/narrow-direct-103-heldout/groups.csv": "da416735f4be0f50ce53b073e432f6dabf78b708011b83584041d8a32e299a2c",
+    "artifacts/natural-baseline-v2/narrow-direct-104-heldout/groups.csv": "887d7f7351036e43bbedd0a8ec7de1fa0d7253b89b936c571f06294627f5b8fb",
+    "artifacts/natural-baseline-v2/narrow-state-102-heldout/groups.csv": "736f6e051d8c0929aaceac0fceaa79cd2d5fbcae483396b596bc64d2498a8f74",
+    "artifacts/natural-baseline-v2/narrow-state-103-heldout/groups.csv": "67ce7adc546e08566cf4de6daa5dd4f494c7c7b629932ad0b9f58fb964824eab",
+    "artifacts/natural-baseline-v2/narrow-state-104-heldout/groups.csv": "92bde67fe7e57cf5c68c2bc718de3e67812101151d24f443ec55ad57335d96a8",
+    "artifacts/natural-new-v3/at-most-one-c-direct-102-heldout/groups.csv": "5e98981810d39e9b1bfe4658426773d1fb75192a29f677cf9ecfdef9c80dbb8d",
+    "artifacts/natural-new-v3/at-most-one-c-direct-103-heldout/groups.csv": "1fba65c18149d12fb587d1e83a04f6147f986203986708009d0ff3205fb08902",
+    "artifacts/natural-new-v3/at-most-one-c-direct-104-heldout/groups.csv": "d221eb693308bdb87a7bd7ed16f01f074285656f7f96c8073f02c025cfbbf24a",
+    "artifacts/natural-new-v3/at-most-one-c-filler-102-heldout/groups.csv": "a4084797142418dba60aa60d69dfc49f4cf7cea6ec7fba821e1ea20916fdd83a",
+    "artifacts/natural-new-v3/at-most-one-c-filler-103-heldout/groups.csv": "cef2551bbf3aa1c3d02adff05ba56c506dae370295ed018ea3a65a519dada61f",
+    "artifacts/natural-new-v3/at-most-one-c-filler-104-heldout/groups.csv": "b3f106a3fa6c7964e1fbf33458016a1f47b0188410cc31ad0dbf5a1476bdfc8b",
+    "artifacts/natural-new-v3/at-most-one-c-state-102-heldout/groups.csv": "0749782ebd7496ea39e95fe2d99f9dbe46e13dfe7ea7edb97fba304d4207058a",
+    "artifacts/natural-new-v3/at-most-one-c-state-103-heldout/groups.csv": "38055370a58fe578d4c79fe69350d7a0287a8e6679abf880dab2f8bd1fb806b2",
+    "artifacts/natural-new-v3/at-most-one-c-state-104-heldout/groups.csv": "f4a4b05f72f3ba3b1bb6b46096f1301558a6ff0aad5de38d864ef76c7b442d46",
+    "artifacts/natural-new-v3/cc-only-direct-102-heldout/groups.csv": "4116cd423027606c0d079ea703e55ba201524d8fdc6d4d6fcc2b8fabfb319bd1",
+    "artifacts/natural-new-v3/cc-only-direct-103-heldout/groups.csv": "4d7952e88eda62ec7a399fefbbe81c12b30008a5f68157f4bf3e650a193b63a6",
+    "artifacts/natural-new-v3/cc-only-direct-104-heldout/groups.csv": "51ab12ff9e73ee70c0c83d0cd8b03776e5a123e03ed4a19974561922947de306",
+    "artifacts/natural-new-v3/cc-only-state-102-heldout/groups.csv": "8ce6c3acb52178a5730f2c5773ed13fc2a9d38b3d29c03beec2d7cd5f3fd52c9",
+    "artifacts/natural-new-v3/cc-only-state-103-heldout/groups.csv": "74475991ffbf9cf2e05edb19638de7b0ed0590acaa39cefa62e8d4537f51128c",
+    "artifacts/natural-new-v3/cc-only-state-104-heldout/groups.csv": "c69ba2e069397445025279b6d7321b01d17dbc2ab853b3f458832905eadaa93d",
+    "artifacts/natural-new-v3/original-masked-state-102-heldout/groups.csv": "b28b07458841c1f030d0d484c1c6f486cd2ad8ec8a4e61ab621cfb12bcf29677",
+    "artifacts/natural-new-v3/original-masked-state-102-seen/groups.csv": "fe796a000dfc3b21a213bc2a7dbe8c0591f19d86da397ad59f94a10eb057a9ce",
+    "artifacts/natural-new-v3/original-masked-state-103-heldout/groups.csv": "dbf15caf18fa1ea137dc9d402f7dc171ebf22ad7cbd41411bc1950d54625009c",
+    "artifacts/natural-new-v3/original-masked-state-103-seen/groups.csv": "1b1a1c6f9f482b78f526f3a1708088f128b5ebdc5ae1fd6323097c67b4aa3a7c",
+    "artifacts/natural-new-v3/original-masked-state-104-heldout/groups.csv": "10a9082f78ef02df5fd7a9606880e95a60e51430fc772c57165933dc786760e6",
+    "artifacts/natural-new-v3/original-masked-state-104-seen/groups.csv": "24d51f75a8ad7dc43b0a454fc481648b7e3e00e2c7b70129ca02fb18c25b8025",
+    "artifacts/natural-new-v3/tc-only-direct-102-heldout/groups.csv": "e943da4a60a39f0cc2eb422540818dc3e29169f94e686a57206961c3b24b5bba",
+    "artifacts/natural-new-v3/tc-only-direct-103-heldout/groups.csv": "9a61ab32da40cc59706951b9c2c026773f13f67e6d227170d447f9f8ece467d1",
+    "artifacts/natural-new-v3/tc-only-direct-104-heldout/groups.csv": "4a39873519f9d2c6624d2788eee7f871ab9207d0e12ed3f1abfb82e0be6a8891",
+    "artifacts/natural-new-v3/tc-only-state-102-heldout/groups.csv": "7464ba7fd6ed642bd3957338bc0109c85961981c2e4365d324f9d683a9ce7461",
+    "artifacts/natural-new-v3/tc-only-state-103-heldout/groups.csv": "3fa01c55a527e3ec77c29623da9c46ab66db36c5bafb5bc843c1d5aa9f57500c",
+    "artifacts/natural-new-v3/tc-only-state-104-heldout/groups.csv": "2fd35d4eab9f3781e80c2eb9259b4f25fef42f47425c492ed9e5107994d60e05",
+    "data/eval_q3_heldout.json": "a5161a09ff37047ee622dc0e646237afdaeb61745369cd9e912275b5c8afd3f9",
+    "data/eval_q3_seen.json": "129a3fdf2a6d2923c6296b1e13e33c1545b29b5f89c215e85f6c554f2ece3e27",
+    "data/eval_seam_groups.csv": "fbb49bdccfb860186d7011e4d6eb205c03a884eafca7a319f6f7d4aa0acb42f9",
+    "data/eval_q2_target_error_classes.csv": "756a848b3292b3ebd3e5db765d6e1f38c6407f74954160dc090ffaca65fd2372",
+    "data/eval_q2_models.csv": "a28f996485ba75d4dbbe79b7ac03d677b9cdfb1ccdc9bdfa8a8322c7c5b9143e"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "zip_sha256": "10f22280fe50b6f563cbb5241f2afd3b32490aeb2f7fc935f2f9cb31217ce132",
+  "schema": "content-addressed-source-v1",
+  "files": {
+    "results/core_three_questions/code/accept_natural.py": "61f662f4b8613c5768edc62e05fee35dd62bfe2fef06f1a20f563f912e9646cd",
+    "results/core_three_questions/code/accept_training.py": "2dd29a39918798f22aacc677ac2ad9366ef50f3ab8f921728c48ebdd7f024765",
+    "results/core_three_questions/code/analysis_aggregate.py": "64f9460b9639dcdcad19b2c229df29327e5827a63bc9e0b5772c475390ef2e4c",
+    "results/core_three_questions/code/analysis_boundary_errors.py": "c9b651dc06ea4aa104548d1f2371fe21d58a0c24d876459c7755ad8b34c64e47",
+    "results/core_three_questions/code/analysis_collect.py": "3bdc96e84e370ba3e926f9fa1a2dce5a76d5b2dd18963559067a41f78387f478",
+    "results/core_three_questions/code/analysis_device_agreement.py": "97400b479bdd3e68a3ce03d499261d52e63f5b6b0892d70d559a71f63fa1ed6e",
+    "results/core_three_questions/code/analysis_expand_errors.py": "4f348598690842a06568b4a44cf765d8f48dd9802cf838f0bd89b679573da1be",
+    "results/core_three_questions/code/analysis_figure_data.py": "26bef43062d823882df7487b5b3aa416fddf9d8ac034136e4e03d743ef6c59ca",
+    "results/core_three_questions/code/analysis_figures.py": "c7ca4e715380d850fd521d500df9749feff77e74b05944cb001d08f602bc9523",
+    "results/core_three_questions/code/analysis_final_q2.py": "de3f63b89d33909baba0bad47ea2d13d46445652d3a5c17ae0aaf2dcaaa3da1b",
+    "results/core_three_questions/code/analysis_generate.py": "ab963cea8adb540059acc135b2718acfbd01e2bf5354a92e9115f578b4455e54",
+    "results/core_three_questions/code/analysis_interventions.py": "c24193bc187f9097110a08d70f8e7a2df4b5465e29002360237bc80245624c3f",
+    "results/core_three_questions/code/analysis_join_errors.py": "b3de3531ced307fe69cf2427e82f75a792e637647c3eea7ebd5151f60334748e",
+    "results/core_three_questions/code/analysis_mask_audit.py": "58b709b786f03e93eb8e269d77762493ac9f58e4d8e880bdc594fd15d31ea61f",
+    "results/core_three_questions/code/analysis_natural.py": "25ecbb25a4b9371bc879b5282c065033df5cba06bb05add7ff30480b7d58f60b",
+    "results/core_three_questions/code/analysis_preflight.py": "030a0aa1bf367c62c0d0ece76decb00e21b3a4eabf68164e841c70cbe7f16a20",
+    "results/core_three_questions/code/analysis_q2_figure_data.py": "9dfa7378d97dd78802a52b2921f5cfb9bbe6e8292e814c0bb1e62b6f2c78ca63",
+    "results/core_three_questions/code/analysis_q2_tables.py": "805892b15c988417b216076bb5ea2a2352d269839cb2fb95d1fef7af92fe0848",
+    "results/core_three_questions/code/analysis_q3_matched.py": "ee343c8e8329637715bf1ecac4f1cc77adaa61fca7292d453af6d13dc793cdc3",
+    "results/core_three_questions/code/analysis_seam.py": "1ab7d72149d42d992e897f2afc619a25190bccca7e19221ba4c7a3855fd679d2",
+    "results/core_three_questions/code/analysis_source_guard.py": "f85c51029810cd946d7d3dafcb588c8a1235d5b22edf9b9af35cbcaaf524bfd5",
+    "results/core_three_questions/code/analysis_tables.py": "4c8e85293665aa64a72ce040d4155c8c400cdb1590efa86de29d6985e8d12181",
+    "results/core_three_questions/code/analysis_tier3_donor.py": "464f63b9023d514f1a1331056ed4bb03aae5151a561e49747a58ed40f73036f7",
+    "results/core_three_questions/code/audit_200_paths.py": "3442cb889efc3778817ae95c8b219c6fa05a466597f24ef6300eb310a5bc72d3",
+    "results/core_three_questions/code/audit_masked_gate.py": "89d8922241ee77fa19cd21bc6c19e47f47ad9a34c5c5de440654453b37ec5cbb",
+    "results/core_three_questions/code/audit_training_parity.py": "a72604faddf1f9e0dbf30568d9dfebaf9e19835d867fab484f101f2871ad09ec",
+    "results/core_three_questions/code/collect_training.py": "61415a13c01d9d3be56819820de0282e736f975c47f3285777bb76d199b90c45",
+    "results/core_three_questions/code/data_panels.py": "e660cf7247cf2647e13d97d5b9fef45dd31d45632a76b20f49c592b6a4860003",
+    "results/core_three_questions/code/evaluation.py": "7809964e8e7f5fbb160fcfdc688eae48f006f35b3e2b9591dce8f3968cd71e25",
+    "results/core_three_questions/code/model_training.py": "531f599e8b32a6d9b1a6c0bb7e4c84c1ba9db3acb1bff6f6682f376b50f115f3",
+    "results/core_three_questions/code/resource_controller.py": "82627bd853587681f5f6c1de862fa5444fa706382e6792a80ae0aa1e46520f43",
+    "results/core_three_questions/code/restore_checkpoint.py": "690291787c82cbabc8f5ccf2ec189de0cb63be2bab2da9d82ed1f50513e28031",
+    "results/core_three_questions/code/restore_evaluations.py": "0caf857622f7e524ddae2798dab2cb7d7babf53ea067284ca462a5be30bf2aa1",
+    "results/core_three_questions/code/scheduler.py": "8f0736e30a82ae859a613b5c21d048be40e58925659ce36eb8c128ed53d95ef7",
+    "results/core_three_questions/code/stage_natural_evaluation.py": "d0ba9a8e23a4cf915500727cb451a0e97808d0f96982e93566dafe894c611efc",
+    "results/core_three_questions/code/test_data_panels.py": "505d59bd87d44c356783a73ac9767eb7bd856b169cc7e2dd41b61c7a425844ca",
+    "results/core_three_questions/code/watch_natural.py": "06a9136401511f2e24a661c6f21842cf5055f01eb9bc7cdcefddd8abcee54539",
+    "results/core_three_questions/code/watch_training.py": "7864c4393cb57b9ee4a8291dfcda169bab373020d564a1f5aa61c4fa00ed3f51"
+  },
+  "verified_actual_execution_hashes": [
+    "4f348598690842a06568b4a44cf765d8f48dd9802cf838f0bd89b679573da1be",
+    "531f599e8b32a6d9b1a6c0bb7e4c84c1ba9db3acb1bff6f6682f376b50f115f3",
+    "7809964e8e7f5fbb160fcfdc688eae48f006f35b3e2b9591dce8f3968cd71e25",
+    "ab963cea8adb540059acc135b2718acfbd01e2bf5354a92e9115f578b4455e54",
+    "c24193bc187f9097110a08d70f8e7a2df4b5465e29002360237bc80245624c3f",
+    "c9b651dc06ea4aa104548d1f2371fe21d58a0c24d876459c7755ad8b34c64e47"
+  ],
+  "notes": "Raw execution sources; editable working copies may differ in line endings or trailing whitespace. Training source snapshots include additional dependencies.",
+  "editable_copies": {
+    "results/core_three_questions/code/evaluation.py": {
+      "original": "7809964e8e7f5fbb160fcfdc688eae48f006f35b3e2b9591dce8f3968cd71e25",
+      "editable": "7596cf6713117620e26e1529a9e106819c0219674eb430db72730e77cea5f185",
+      "change": "Removed excess blank lines at EOF only."
+    },
+    "results/core_three_questions/code/analysis_expand_errors.py": {
+      "original": "4f348598690842a06568b4a44cf765d8f48dd9802cf838f0bd89b679573da1be",
+      "editable": "9286ccb682bb8da4c8357c3f42eac67024c3621a4596af1c6898082eab4f9f11",
+      "change": "Removed excess blank lines at EOF only."
+    },
+    "results/core_three_questions/code/analysis_boundary_errors.py": {
+      "original": "c9b651dc06ea4aa104548d1f2371fe21d58a0c24d876459c7755ad8b34c64e47",
+      "editable": "44754c2802b202215ff6a161728350576d64fdeb58f07882edf96b582ea0b159",
+      "change": "Removed excess blank lines at EOF only."
+    }
+  },
+  "supplement": {
+    "zip": "frozen_analysis_supplement.zip",
+    "zip_sha256": "bdbba417f9220283cdcd31780f13a056349993c8079a6e5c1cb5a5f9dc8eb6ff",
+    "files": {
+      "results/core_three_questions/code/analysis_examples.py": "e894a7656b797f25da630bea3d9f96da25893d5a66fcffbcdee663e7d4b878aa"
+    }
+  },
+  "superseded_private_supplement_sha256": "31da13e7a2a7629614163365764ec4f19344e16ea89a6b13340c176086844c65",
+  "portability_supplement": {
+    "zip": "frozen_analysis_portability.zip",
+    "zip_sha256": "f5915e800429c93fb0abec809e564c82671dd2593a9af6073063150eeb1a22d6",
+    "files": {
+      "results/core_three_questions/code/analysis_figure_data.py": "d2bb3426f7b1eee15c3edfcf092d3d378d4537ab83903ddbdbe558dad112b62a",
+      "results/core_three_questions/code/analysis_q2_figure_data.py": "04e0b5339ae63a3f054172984d5730ee8a55f6f7b8748a2bfe25b34553a5cb48"
+    },
+    "notes": "Post-execution portability changes; historical source archives remain unchanged."
+  }
+}

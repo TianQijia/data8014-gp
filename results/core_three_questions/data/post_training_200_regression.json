@@ -1,0 +1,1991 @@
+{
+  "scope": "Post-training script regression on actual retained 200-step checkpoints; no gradient update or further training. All three tiers execute on same-length real donors. If a model emits malformed output during a loop, an oracle fixture supplies the next valid input to exercise the remaining calls; this is not a model accuracy.",
+  "executed_at": "2026-11-27T03:47:55.711879+08:00",
+  "script_sha256": "3442cb889efc3778817ae95c8b219c6fa05a466597f24ef6300eb310a5bc72d3",
+  "model_sha256": "531f599e8b32a6d9b1a6c0bb7e4c84c1ba9db3acb1bff6f6682f376b50f115f3",
+  "q2_sha256": "7809964e8e7f5fbb160fcfdc688eae48f006f35b3e2b9591dce8f3968cd71e25",
+  "q3_sha256": "c24193bc187f9097110a08d70f8e7a2df4b5465e29002360237bc80245624c3f",
+  "results": [
+    {
+      "job": "original-coarse-state-102",
+      "seed": 102,
+      "checkpoint_sha256": "41aa120713c9cfc750742feaa578faf11a9a5a4f4180e254832f6bfccd22b3ba",
+      "receipt_sha256": "9013e34001e6e7e308f75542a11798b9531a0b3e0d4b7ee1a895bb2ebc4e9f72",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            9,
+            10,
+            7,
+            9,
+            7,
+            10,
+            8,
+            9,
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            9,
+            10,
+            7,
+            9,
+            7,
+            10,
+            8,
+            9,
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            9,
+            7,
+            8,
+            9,
+            8,
+            8,
+            9,
+            7,
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              7,
+              10,
+              9,
+              7,
+              9,
+              10,
+              2
+            ],
+            "value": "bcadcacd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bcadcacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              9,
+              7,
+              10,
+              9,
+              9,
+              7,
+              2
+            ],
+            "value": "bccadcca",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bccadcca",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              9,
+              9,
+              7,
+              9,
+              9,
+              10,
+              2
+            ],
+            "value": "bcccaccd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "original-coarse-filler-102",
+      "seed": 102,
+      "checkpoint_sha256": "cc3a72e845f9e7417a77dfb82e8bd2925a672abdb74a62afc04cbfa66a1de9c2",
+      "receipt_sha256": "4c3879f7d4b42c2bd6dddb46634f1928617f900ce2935dd48eb16a2d659a17df",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              7,
+              10,
+              9,
+              10,
+              7,
+              9,
+              2
+            ],
+            "value": "bcadcdac",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bcadcdac",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              7,
+              9,
+              10,
+              9,
+              10,
+              7,
+              9,
+              2
+            ],
+            "value": "cacdcdac",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "cacdcdac",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              9,
+              7,
+              9,
+              10,
+              9,
+              9,
+              10,
+              2
+            ],
+            "value": "ccacdccd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "original-masked-state-102",
+      "seed": 102,
+      "checkpoint_sha256": "6484d20644c7f79daa2c7f99e18922dcb8e8f33f4e49bc73947bc9accb6394cc",
+      "receipt_sha256": "1bced6b630e992dc83c8be783fb9f27dd5f8c2ea558948b914be95a2a13c62c0",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            10,
+            9,
+            7,
+            9,
+            7,
+            10,
+            7,
+            10,
+            5,
+            8,
+            10,
+            9,
+            7,
+            9,
+            7,
+            10,
+            8,
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            8,
+            10,
+            7,
+            9,
+            7,
+            9,
+            10,
+            10,
+            5,
+            8,
+            10,
+            9,
+            7,
+            9,
+            7,
+            10,
+            8,
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              10,
+              7,
+              9,
+              7,
+              9,
+              10,
+              9,
+              2
+            ],
+            "value": "bdacacdc",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bdacacdc",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              10,
+              9,
+              7,
+              9,
+              7,
+              9,
+              10,
+              2
+            ],
+            "value": "bdcacacd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bdcacacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              7,
+              9,
+              7,
+              9,
+              7,
+              10,
+              2
+            ],
+            "value": "bcacacad",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "tc-only-direct-102",
+      "seed": 102,
+      "checkpoint_sha256": "e1dd55c690dcf3f755c0c93141cc0909fc84eee0ae7276e92d5472818aa9f602",
+      "receipt_sha256": "ba2ce78fc2a466c67c3bdc419fc9f129451a335ff02c9efcdac419bf31955cf2",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              7,
+              10,
+              7,
+              9,
+              10,
+              8,
+              2
+            ],
+            "value": "bcadacdb",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bcadacdb",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              7,
+              10,
+              7,
+              9,
+              10,
+              8,
+              10,
+              2
+            ],
+            "value": "cadacdbd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "cadacdbd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              7,
+              10,
+              7,
+              10,
+              9,
+              10,
+              7,
+              2
+            ],
+            "value": "cadadcda",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "tc-only-state-102",
+      "seed": 102,
+      "checkpoint_sha256": "ecdca9f3f6c9a7663d06a827cac487f5e1f95b6db70b290865a437a3a3653d74",
+      "receipt_sha256": "63b42c3c5df9b470563a62c0e4e4ebc065addff3d353e66def5da9fbc8ed178b",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            9,
+            10,
+            7,
+            10,
+            7,
+            9,
+            10,
+            8,
+            5,
+            9,
+            10,
+            7,
+            10,
+            7,
+            9,
+            10,
+            8,
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            10,
+            7,
+            9,
+            7,
+            9,
+            10,
+            7,
+            10,
+            5,
+            10,
+            7,
+            9,
+            7,
+            10,
+            7,
+            9,
+            10,
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            8,
+            10,
+            5,
+            8,
+            10,
+            8,
+            9,
+            8,
+            9,
+            8,
+            8,
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              7,
+              9,
+              7,
+              9,
+              7,
+              10,
+              10,
+              2
+            ],
+            "value": "dacacadd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dacacadd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              7,
+              10,
+              7,
+              9,
+              10,
+              7,
+              10,
+              10,
+              2
+            ],
+            "value": "adacdadd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "adacdadd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              7,
+              10,
+              10,
+              7,
+              10,
+              10,
+              10,
+              10,
+              2
+            ],
+            "value": "addadddd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "cc-only-direct-102",
+      "seed": 102,
+      "checkpoint_sha256": "dc5161ba8d134eb35a792d4f1110237f01009ad22c71bf5cb93d612c68ac9163",
+      "receipt_sha256": "383af7fd6e2234a2be2425e37993115253858b6c7015585c76f28eab90b71c1f",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              7,
+              10,
+              7,
+              9,
+              9,
+              10,
+              2
+            ],
+            "value": "bcadaccd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bcadaccd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              8,
+              9,
+              7,
+              9,
+              10,
+              7,
+              9,
+              9,
+              2
+            ],
+            "value": "bcacdacc",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "bcacdacc",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              7,
+              9,
+              9,
+              7,
+              9,
+              9,
+              10,
+              2
+            ],
+            "value": "caccaccd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "cc-only-state-102",
+      "seed": 102,
+      "checkpoint_sha256": "21776da9dd343a875681704f32239230812362f2008cdd39c4a8cc7eac7e82fe",
+      "receipt_sha256": "bca0779e8292658ca182df645a21134f43a002404b16cac80d53440beba2823e",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            10,
+            10,
+            9,
+            7,
+            9,
+            7,
+            9,
+            8,
+            5,
+            10,
+            8,
+            9,
+            7,
+            9,
+            7,
+            10,
+            7,
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            10,
+            10,
+            9,
+            7,
+            9,
+            7,
+            9,
+            8,
+            5,
+            10,
+            8,
+            9,
+            7,
+            9,
+            7,
+            9,
+            10,
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            10,
+            7,
+            9,
+            8,
+            9,
+            8,
+            9,
+            8,
+            5,
+            10,
+            7,
+            9,
+            8,
+            9,
+            8,
+            8,
+            9,
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              8,
+              9,
+              7,
+              9,
+              7,
+              10,
+              7,
+              2
+            ],
+            "value": "dbcacada",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dbcacada",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              7,
+              9,
+              7,
+              7,
+              9,
+              10,
+              7,
+              2
+            ],
+            "value": "dacaacda",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dacaacda",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              7,
+              7,
+              9,
+              7,
+              7,
+              7,
+              10,
+              2
+            ],
+            "value": "daacaaad",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "at-most-one-c-direct-102",
+      "seed": 102,
+      "checkpoint_sha256": "a98084c5d455808bf92e54cce790c25b80ce72b3922059c530d0f608b98af257",
+      "receipt_sha256": "b5f2c50d70c0334c60ee53f7133512e79624229bae38343feb0b1b78083af439",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              9,
+              7,
+              8,
+              7,
+              9,
+              10,
+              8,
+              2
+            ],
+            "value": "dcabacdb",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dcabacdb",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              7,
+              9,
+              7,
+              8,
+              10,
+              8,
+              9,
+              2
+            ],
+            "value": "dacabdbc",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dacabdbc",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              7,
+              9,
+              7,
+              8,
+              10,
+              8,
+              9,
+              2
+            ],
+            "value": "dacabdbc",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "at-most-one-c-filler-102",
+      "seed": 102,
+      "checkpoint_sha256": "7d20a084334f08feeec141579f363e5c7fbd7659670b5389a9638e6ecb735e9a",
+      "receipt_sha256": "7465f2a2294b7cccaf82a051f2d38aa3a60fcf6d18781e4db3b784f3d8230234",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5,
+            9,
+            7,
+            9,
+            7,
+            9,
+            7,
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5,
+            8,
+            9,
+            7,
+            9,
+            10,
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            5,
+            7,
+            9,
+            7,
+            9,
+            7,
+            8,
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              9,
+              7,
+              9,
+              7,
+              9,
+              7,
+              10,
+              2
+            ],
+            "value": "ccacacad",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "ccacacad",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              7,
+              9,
+              2
+            ],
+            "value": "ccccccac",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "ccccccac",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              2
+            ],
+            "value": "cccccccc",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    },
+    {
+      "job": "at-most-one-c-state-102",
+      "seed": 102,
+      "checkpoint_sha256": "f8e79690236cfa5a01f584d9989a14239bd8ed80c65326b7abd525d7b05d545f",
+      "receipt_sha256": "8a8892a38884d835769a8a232eaae8868c2b9209aa010c8808347e46503bff21",
+      "panel_sha256": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+      "id": "validation_seen:RRR:n8:0:RRR",
+      "donor_id": "validation_seen:RRR:n8:1:RRR",
+      "program": "RRR",
+      "q3": {
+        "surgical": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            8,
+            5
+          ],
+          "target": "acabacdb",
+          "generated_token_ids": [
+            10,
+            7,
+            9,
+            7,
+            9,
+            7,
+            10,
+            8,
+            5,
+            9,
+            7,
+            10,
+            7,
+            8,
+            9,
+            7,
+            10,
+            2
+          ]
+        },
+        "swap": {
+          "prefix": [
+            1,
+            8,
+            10,
+            9,
+            7,
+            8,
+            7,
+            9,
+            10,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            10,
+            7,
+            9,
+            7,
+            8,
+            9,
+            7,
+            10,
+            5,
+            9,
+            10,
+            7,
+            8,
+            7,
+            9,
+            7,
+            8,
+            2
+          ]
+        },
+        "consistent": {
+          "prefix": [
+            1,
+            10,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            3,
+            11,
+            11,
+            11,
+            4,
+            7,
+            8,
+            9,
+            8,
+            9,
+            8,
+            7,
+            10,
+            5
+          ],
+          "target": "abcbcbad",
+          "generated_token_ids": [
+            7,
+            8,
+            9,
+            8,
+            8,
+            8,
+            8,
+            9,
+            5,
+            7,
+            8,
+            9,
+            8,
+            8,
+            9,
+            8,
+            8,
+            2
+          ]
+        }
+      },
+      "external_loop": [
+        {
+          "input": "bdcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              8,
+              9,
+              7,
+              8,
+              9,
+              7,
+              10,
+              2
+            ],
+            "value": "dbcabcad",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dbcabcad",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              8,
+              9,
+              7,
+              8,
+              7,
+              9,
+              10,
+              2
+            ],
+            "value": "dbcabacd",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        },
+        {
+          "input": "dbcabacd",
+          "operation": "R",
+          "result": {
+            "tokens": [
+              10,
+              8,
+              9,
+              7,
+              8,
+              10,
+              7,
+              9,
+              2
+            ],
+            "value": "dbcabdac",
+            "boundary": 2,
+            "valid": true
+          },
+          "valid_source": "model"
+        }
+      ],
+      "invalid_step_oracle_fixture_used": false
+    }
+  ]
+}

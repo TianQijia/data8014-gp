@@ -1,0 +1,8 @@
+{
+  "scope": "Training and evaluation shared cluster scheduling; computational settings and model weights unaffected.",
+  "issue": "Multiple independently launched schedulers repeatedly chose the same cooperative CPU locks while otherwise idle GPUs were available.",
+  "resource_wrapper_sha256": "430b5c414f175b4b6632547fd351707308f9aebbe0caf6804ef3efc5ca5f1546",
+  "resolution": "Filter CPU candidates by probing sibling-core cooperative flocks before the original controller performs its own atomic lock and GPU idle checks. New independent evaluation queues start through this wrapper. Existing controllers were handed off only after frozen PID identity, all-queued ledger, empty jobs and zero children checks.",
+  "recovery": "One handoff verified the original frozen PID later disappeared and the daemon lock was free; an independent receipt and retired status record preceded starting the same queued plan. Interrupted training jobs resume the exact verified checkpoint, optimizer and RNG, with original files retained.",
+  "gpu_cpu_policy": "Original cooperative GPU/CPU lock, repeated idle samples, 4 CPU cores and nice10/IO7 are retained. GPU global settings and external processes are not modified."
+}
