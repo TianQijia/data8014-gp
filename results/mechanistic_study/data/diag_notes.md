@@ -75,3 +75,7 @@ cross-validated prediction or establish causality. Model-level predictions are
 streamed to avoid retaining all trajectories in memory; exact counts and
 weighted sums are preserved. `diag3a_matched_tables.md` and `diag3b_tables.md`
 are generated from the validated JSON exports and provide report-ready tables.
+
+The original-three-seed sensitivity cohort is seeds 102, 103 and 104 at
+each of 12 doses, validated as 36 distinct checkpoint hashes. The historical
+`primary` field is true for all 51 rows and does not select this cohort.

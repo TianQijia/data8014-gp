@@ -78,7 +78,7 @@
 
 ## 3B · Seen 状态跟随能否预示未见组合的表现
 
-比较了 51 个不同 checkpoint，覆盖 12 个实际比例。每个模型使用完全相同的 3,672 个可识别干预对，逐项核对了程序、输入、干预步、替换串、反事实后缀和权重。Seen 最终跟随率与 held-out EM 的 Pearson **r=0.217**、Spearman **ρ=0.143**；与答案相关层 EM 的对应值为 **0.219、0.147**。在各比例内分别减去组均值，跟随率与 held-out 的 Pearson 为 0.292。三项分析都没有显示出强的一一对应关系。所有模型共享测试面板，同一 seed 也在多个比例上重复出现。这是 checkpoint 之间的描述性关联，未进行独立样本预测验证。
+比较了 51 个不同 checkpoint，覆盖 12 个实际比例。每个模型使用完全相同的 3,672 个可识别干预对，逐项核对了程序、输入、干预步、替换串、反事实后缀和权重。Seen 最终跟随率与 held-out EM 的 Pearson **r=0.217**、Spearman **ρ=0.143**；与答案相关层 EM 的对应值为 **0.219、0.147**。在各比例内分别减去组均值，跟随率与 held-out 的 Pearson 为 0.292。预定的原三种子敏感性分析明确筛选 seed 102、103、104 的 36 个不同 checkpoint：Pearson **r=0.273**、Spearman **ρ=0.147**。这些分析都没有显示出强的一一对应关系。所有模型共享测试面板，同一 seed 也在多个比例上重复出现。这是 checkpoint 之间的描述性关联，未进行独立样本预测验证。
 
 | 晚位 C 占训练样本比例 | 训练 seed 数 | Held-out 均值 ± SD（%） | 最低至最高（%） |
 |---|---:|---:|---:|
@@ -410,7 +410,7 @@ Rows report counts / eligible count, unweighted rate, and panel-weighted rate. T
 <details>
 <summary>3B · 51 个 checkpoint 与各个混合比例</summary>
 
-Rates are weighted within their indicated panels; counts are the unweighted case counts. The training-template seen score uses only seen programs occurring in each model’s training data. Follow and next refer to the supplied-state intervention; relevant refers to held-out answer-relevant cases. Common support is checked by case ID, replacement, donor, suffix, input, program, and weight. All 42 original seen templates occur in every corrected-mixture arm and have no late C, so this intervention tests suffix R/T execution from a supplied state, not held-out C. Associations are exploratory and not cross-validated predictions.
+Rates are weighted within their indicated panels; counts are the unweighted case counts. The training-template seen score uses only seen programs occurring in each model’s training data. Follow and next refer to the supplied-state intervention; relevant refers to held-out answer-relevant cases. Common support is checked by case ID, replacement, donor, suffix, input, program, and weight. All 42 original seen templates occur in every corrected-mixture arm and have no late C, so this intervention tests suffix R/T execution from a supplied state, not held-out C. Associations are exploratory and not cross-validated predictions. Original-three-seed sensitivity selects seeds 102, 103, and 104 across 12 doses (36 unique checkpoints); primary is not the cohort selector.
 
 | Cohort | Dose | Seed | Seen N | Seen | Intervention N | Follow | Next exact | Held-out N | Held-out | Relevant N | Relevant | Common N | Common follow | Common next |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -567,14 +567,14 @@ Rates are weighted within their indicated panels; counts are the unweighted case
 | within_dose_centered_secondary | all | common | heldout_weighted_rate | 51 | 0.2916 | — | 0.2199 | — |
 | across_checkpoint | all | common | heldout_answer_relevant_weighted_rate | 51 | 0.2193 | 0.1220 | 0.1469 | 0.3037 |
 | within_dose_centered_secondary | all | common | heldout_answer_relevant_weighted_rate | 51 | 0.2880 | — | 0.2322 | — |
-| across_checkpoint | primary_only | intervention | heldout_weighted_rate | 51 | 0.2166 | 0.1269 | 0.1427 | 0.3178 |
-| within_dose_centered_secondary | primary_only | intervention | heldout_weighted_rate | 51 | 0.2916 | — | 0.2199 | — |
-| across_checkpoint | primary_only | intervention | heldout_answer_relevant_weighted_rate | 51 | 0.2193 | 0.1220 | 0.1469 | 0.3037 |
-| within_dose_centered_secondary | primary_only | intervention | heldout_answer_relevant_weighted_rate | 51 | 0.2880 | — | 0.2322 | — |
-| across_checkpoint | primary_only | common | heldout_weighted_rate | 51 | 0.2166 | 0.1269 | 0.1427 | 0.3178 |
-| within_dose_centered_secondary | primary_only | common | heldout_weighted_rate | 51 | 0.2916 | — | 0.2199 | — |
-| across_checkpoint | primary_only | common | heldout_answer_relevant_weighted_rate | 51 | 0.2193 | 0.1220 | 0.1469 | 0.3037 |
-| within_dose_centered_secondary | primary_only | common | heldout_answer_relevant_weighted_rate | 51 | 0.2880 | — | 0.2322 | — |
+| across_checkpoint | original_three_seeds | intervention | heldout_weighted_rate | 36 | 0.2734 | 0.1067 | 0.1467 | 0.3932 |
+| within_dose_centered_secondary | original_three_seeds | intervention | heldout_weighted_rate | 36 | 0.4050 | — | 0.3485 | — |
+| across_checkpoint | original_three_seeds | intervention | heldout_answer_relevant_weighted_rate | 36 | 0.2824 | 0.0952 | 0.1593 | 0.3533 |
+| within_dose_centered_secondary | original_three_seeds | intervention | heldout_answer_relevant_weighted_rate | 36 | 0.4039 | — | 0.3686 | — |
+| across_checkpoint | original_three_seeds | common | heldout_weighted_rate | 36 | 0.2734 | 0.1067 | 0.1467 | 0.3932 |
+| within_dose_centered_secondary | original_three_seeds | common | heldout_weighted_rate | 36 | 0.4050 | — | 0.3485 | — |
+| across_checkpoint | original_three_seeds | common | heldout_answer_relevant_weighted_rate | 36 | 0.2824 | 0.0952 | 0.1593 | 0.3533 |
+| within_dose_centered_secondary | original_three_seeds | common | heldout_answer_relevant_weighted_rate | 36 | 0.4039 | — | 0.3686 | — |
 
 </details>
 

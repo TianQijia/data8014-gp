@@ -27,6 +27,40 @@ def correlations(items,x,y):
     a,b=zip(*values); pr=pearsonr(a,b); sr=spearmanr(a,b)
     return {'n':len(values),'pearson_r':float(pr.statistic),'pearson_p':float(pr.pvalue),'spearman_rho':float(sr.statistic),'spearman_p':float(sr.pvalue)}
 
+
+ORIGINAL_SEEDS = frozenset((102, 103, 104))
+
+def original_three_seed_models(result):
+    """Select the 12-dose historical cohort, validating checkpoint uniqueness."""
+    selected = [r for r in result if r['seed'] in ORIGINAL_SEEDS]
+    hashes = [r['checkpoint_sha256'] for r in selected]
+    identities = [(r['cohort'], r['dose'], r['seed']) for r in selected]
+    doses = {r['dose'] for r in selected}
+    if (len(selected) != 36 or len(set(hashes)) != 36 or
+            len(set(identities)) != 36 or len(doses) != 12 or
+            any({r['seed'] for r in selected if r['dose'] == dose} != ORIGINAL_SEEDS for dose in doses)):
+        raise ValueError('original three-seed cohort must contain 36 unique checkpoints across 12 doses')
+    return selected
+
+def correlation_rows(sample, rs):
+    output=[]
+    for scope in ('intervention','common'):
+        for outcome in ('heldout_weighted_rate','heldout_answer_relevant_weighted_rate'):
+            predictor=scope+'_follow_weighted_rate'
+            output.append({'analysis':'across_checkpoint','sample':sample,'scope':scope,'outcome':outcome,**correlations(rs,predictor,outcome)})
+            cells=defaultdict(list)
+            for row in rs:
+                if row[predictor] is not None and row[outcome] is not None: cells[(row['cohort'],row['dose'])].append(row)
+            centered=[]
+            for members in cells.values():
+                mx=statistics.mean(r[predictor] for r in members); my=statistics.mean(r[outcome] for r in members)
+                centered.extend({'x':r[predictor]-mx,'y':r[outcome]-my} for r in members)
+            secondary=correlations(centered,'x','y')
+            # Correlation p-values do not account for estimating dose means.
+            secondary['pearson_p']=None; secondary['spearman_p']=None
+            output.append({'analysis':'within_dose_centered_secondary','sample':sample,'scope':scope,'outcome':outcome,**secondary})
+    return output
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--registry',required=True);p.add_argument('--output',required=True,type=Path);a=p.parse_args()
     registry=json.loads(Path(a.registry).read_text(encoding='utf-8')); models=registry['models']; identities=set(); intermediate=[]
@@ -91,26 +125,8 @@ def main():
         for metric in metrics:
             vals=[r[metric] for r in rs if r[metric] is not None]
             summaries.append({'cohort':cohort,'dose':dose,'metric':metric,'seed_count':len(vals),'mean':statistics.mean(vals) if vals else None,'sample_sd':statistics.stdev(vals) if len(vals)>1 else None})
-    correlations_out=[]
-    for sample,rs in (('all',result),('primary_only',[r for r in result if r['primary']])):
-        for scope in ('intervention','common'):
-            for outcome in ('heldout_weighted_rate','heldout_answer_relevant_weighted_rate'):
-                predictor=scope+'_follow_weighted_rate'
-                correlations_out.append({'analysis':'across_checkpoint','sample':sample,'scope':scope,'outcome':outcome,**correlations(rs,predictor,outcome)})
-                # Secondary descriptive association after subtracting each dose mean.
-                # Each observation remains a checkpoint, not an independent dataset.
-                cells=defaultdict(list)
-                for row in rs:
-                    if row[predictor] is not None and row[outcome] is not None: cells[(row['cohort'],row['dose'])].append(row)
-                centered=[]
-                for members in cells.values():
-                    mx=statistics.mean(r[predictor] for r in members); my=statistics.mean(r[outcome] for r in members)
-                    centered.extend({'x':r[predictor]-mx,'y':r[outcome]-my} for r in members)
-                secondary=correlations(centered,'x','y')
-                # Standard correlation p-values do not account for estimating
-                # the dose means; report the descriptive coefficients only.
-                secondary['pearson_p']=None; secondary['spearman_p']=None
-                correlations_out.append({'analysis':'within_dose_centered_secondary','sample':sample,'scope':scope,'outcome':outcome,**secondary})
+    correlations_out=correlation_rows('all',result)
+    correlations_out+=correlation_rows('original_three_seeds',original_three_seed_models(result))
     a.output.mkdir(parents=True,exist_ok=True);writecsv(a.output/'diag3b_models.csv',result);writecsv(a.output/'diag3b_group_summary.csv',summaries);writecsv(a.output/'diag3b_correlations.csv',correlations_out)
     (a.output/'diag3b.json').write_text(json.dumps({'registry_sha256':sha(a.registry),'common_n':len(common),'models':result,'groups':summaries,'correlations':correlations_out},indent=2,allow_nan=False)+'\n',encoding='utf-8')
 
