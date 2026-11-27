@@ -17,6 +17,15 @@ spec.loader.exec_module(archive)
 def completed(tmp_path, monkeypatch):
     if not hasattr(os, "O_NOFOLLOW"):
         monkeypatch.setattr(os, "O_NOFOLLOW", 0, raising=False)
+    if os.name == "nt":
+        # On Windows fstat can report the modification time as ctime while
+        # lstat reports creation time. The real archiver is Linux-only; use
+        # the consistent creation time and retain device/inode and other checks.
+        original_metadata = archive.metadata
+        def windows_test_metadata(info):
+            value = original_metadata(info)
+            return value[:4] + (info.st_birthtime_ns,) + value[5:]
+        monkeypatch.setattr(archive, "metadata", windows_test_metadata)
     monkeypatch.setattr(archive, "acquire_locks", lambda root, stack: None)
     root = tmp_path / "root"
     for folder in ("control", "jobs", "code/src", "code/scripts", "code/configs"):
@@ -51,6 +60,18 @@ def completed(tmp_path, monkeypatch):
         state["jobs"][job] = {"status": "completed", "result_sha256": archive.sha(result_path)}
     (root / "control/status.json").write_text(json.dumps(state), encoding="utf-8")
     return root, pin
+
+
+def test_replacement_after_scan_is_rejected(completed):
+    root, _ = completed
+    relative = "code/src/input-0.txt"
+    expected = archive.scan(root, None)[relative]
+    replacement = root / "replacement"
+    replacement.write_bytes((root / relative).read_bytes())
+    os.utime(replacement, ns=(expected[3], expected[3]))
+    os.replace(replacement, root / relative)
+    with pytest.raises(ValueError, match="file changed"):
+        archive.open_checked(root, relative, expected)
 
 
 def test_archive_verifies_all_members_and_preserves_zero_byte_locks(completed, tmp_path):
