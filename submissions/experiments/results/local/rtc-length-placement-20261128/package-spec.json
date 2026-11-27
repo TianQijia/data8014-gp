@@ -1,0 +1,57 @@
+{
+  "tag": "rtc-length-placement-20261128-v1",
+  "source_provenance": "Length generation frozen at 7796471; placement data, trainer and evaluator frozen at 21347d8. The result directories contain exact inference source snapshots and the placement training snapshot. Historical inputs are available from the two indexed Releases.",
+  "notes": "Two portable offline archives. The packager records original and portable byte hashes separately and replaces private user-root prefixes in text metadata. Scientific predictions and checkpoint bytes are preserved. Existing Broad checkpoint and formal data Release assets are reused.",
+  "groups": [
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "sources": [
+        {
+          "root": "runs/rtc-length-placement/length-composition/state-102",
+          "prefix": "runs/rtc-length-placement/length-composition/state-102"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/direct-102",
+          "prefix": "runs/rtc-length-placement/length-composition/direct-102"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/filler-102",
+          "prefix": "runs/rtc-length-placement/length-composition/filler-102"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/state-103",
+          "prefix": "runs/rtc-length-placement/length-composition/state-103"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/direct-103",
+          "prefix": "runs/rtc-length-placement/length-composition/direct-103"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/filler-103",
+          "prefix": "runs/rtc-length-placement/length-composition/filler-103"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/state-104",
+          "prefix": "runs/rtc-length-placement/length-composition/state-104"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/direct-104",
+          "prefix": "runs/rtc-length-placement/length-composition/direct-104"
+        },
+        {
+          "root": "runs/rtc-length-placement/length-composition/filler-104",
+          "prefix": "runs/rtc-length-placement/length-composition/filler-104"
+        }
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "sources": [
+        {
+          "root": "runs/placement-20261128",
+          "prefix": "runs/placement-20261128"
+        }
+      ]
+    }
+  ]
+}
