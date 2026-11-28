@@ -1,8 +1,8 @@
 # 中文配图论文
 
-[编译后的论文 PDF](main.pdf) · [LaTeX 源文件](main.tex) · [补充证据](supplemental-evidence.md)
+[编译后的论文 PDF](main.pdf) · [LaTeX 源文件](main.tex) · [补充证据](supplemental-evidence.md) · [原稿待作者确认](draft-review-notes.md)
 
-中文稿保留原草稿的三个研究问题。三张新定量图从仓库已有验收数据生成，图注保留队列、评测集和分母的差异。Q3 的干预和历史替换两图复用既有矢量源。
+本版本按作者贴在对话中的中文原稿排版，保留措辞、章节顺序和五张表格的原始数值。六张图随文排版，图注注明评测口径。待确认问题见独立说明。
 
 | 论文图 | PDF | 可编辑文件 | 数据 |
 | --- | --- | --- | --- |
@@ -28,4 +28,4 @@ xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 Pop-Location
 ```
 
-已用 Windows MiKTeX 的 XeLaTeX 和 ctex 编译，并用 Python/PyMuPDF 渲染检查九页。图内使用矢量 PDF。文内数据与文献链接可点击；仓库来源受 GitHub 访问权限限制。
+已用 Windows MiKTeX 的 XeLaTeX 和 ctex 编译，并用 Python/PyMuPDF 渲染检查 11 页。图内使用矢量 PDF。上表链接提供独立图件、源码与数据。

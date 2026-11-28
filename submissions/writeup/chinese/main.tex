@@ -1,260 +1,347 @@
 \documentclass[UTF8,11pt,a4paper]{ctexart}
-\usepackage[margin=24mm]{geometry}
+\usepackage[hmargin=19mm,vmargin=20mm]{geometry}
 \usepackage{amsmath,booktabs,tabularx,array,graphicx,placeins}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor,hyperref}
 \definecolor{linkblue}{HTML}{145D80}
-\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdftitle={中间执行步骤何时改善组合泛化？}}
+\hypersetup{colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,
+  pdftitle={中间执行步骤何时改善组合泛化？}}
 \setlength{\parskip}{0.3em}
+\renewcommand{\topfraction}{0.93}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{totalnumber}{4}
+\raggedbottom
 \setlength{\emergencystretch}{2em}
-\renewcommand{\arraystretch}{1.15}
-\newcommand{\op}[1]{\texttt{#1}}
-\newcommand{\pct}[1]{#1\%}
-\newcommand{\repo}[2]{\href{https://github.com/TianQijia/data8014-gp/blob/748a279eb3d1763bca47451da18eb9c6c0a84617/#1}{#2}}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{A}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\title{\bfseries 中间执行步骤何时改善组合泛化？}
-\author{Xinfeng Zhang \enspace Qijia Tian \\ \small DATA8014 研究小组}
-\date{2026 年 11 月}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
 \begin{document}
-\maketitle
+
+\begin{center}{\LARGE\bfseries 中间执行步骤何时改善组合泛化？}\end{center}
 
 \begin{abstract}
-让语言模型在回答前写出中间状态，是否有助于执行由熟悉操作组成的陌生程序？我们在等长字符串变换与有限寄存器程序上，按训练种子比较直接预测（Direct）、真实中间状态（State）与等长占位符（Filler）。学习式一维绝对编码下，State 在十个新配对种子中仅三次同时胜过两项对照。固定 Broad 数据及分段重置二维编码时，State 在新输入留出面板达到 \pct{98.65}，三种子均领先两项对照。普通变长一维 RoPE 在原留出面板也达到 \pct{96.32}。在单状态放置实验中，对留出 \op{RC} 开头程序，监督 \op{R} 后状态比监督 \op{C} 后状态高 21.04--66.87 个百分点。训练时 \op{C} 只出现在首步的 Narrow State，自然终答仅 \pct{0.08}。冻结同一权重，独立执行金标准前驱上的 \op{C} 达 \pct{99.63}，外部逐步重置使整题准确率回升至 \pct{97.60}。在共同正确前缀上，单字符状态编辑使 State 以 \pct{98.27} 的比例生成反事实答案，屏蔽状态访问的对照为 \pct{0.02}。扩大替换范围也会改变生成，说明较早上下文仍能影响模型。
+
+让语言模型在给出最终答案前先写出中间执行步骤，真的能帮它解决“熟悉操作、陌生组合”的难题吗？本文在两类拥有精确规则执行器的符号程序任务——等长字符串变换与有限寄存器算术——上检验这一问题。我们将直接预测答案（Direct）、监督真实中间状态（State）和监督等长无意义占位符（Filler）按随机种子配对比较，并通过函数等价审计清除了训练与测试之间隐藏的等价程序别名。
+
+实验给出了三个明确的结论： 第一，中间步骤监督并非无条件有效。在学习式一维绝对位置编码下，给真实中间状态和给 \# 号占位符几乎没有区别，10 个独立种子里只有 3 个能同时赢过两项对照；换用分段重置二维编码或一维 RoPE 解决跨步对齐后，State 在未见字符串组合上的准确率才跃升至 98.65\% 和 96.32\%，并在寄存器任务上复现优势（89.33\% vs. 33.72\% / 25.91\%）。即便如此，它的泛化依然受三条硬边界约束：受监督的状态如果只给一步，放在未见组合的接缝中间比放在接缝之后高出 21–67 个百分点；若某个操作在训练时只允许出现在第一步，留出准确率会暴跌至 0.08\%；若测试字符串超出训练最大长度，准确率同样归零。 第二，组合失败不等于单步能力缺失。面对留出集仅得 0.08\% 的模型，不改任何权重，把中间字符串抽出来让它单独执行目标操作，准确率高达 99.63\%；用外部循环每步清空历史重新输入，整道题的准确率立刻恢复到 97.60\%。 第三，模型确实在读取自己写下的状态，但并未彻底忘掉更早的历史。固定初始输入、只在中间状态里改一个字母，State 有 98.27\% 的概率精准转向新答案；而物理切断状态读取通道的对照模型虽然在见过的问题上也能写出 99.25\% 准确的轨迹，面对同样干预的跟随率却只有 0.02\%，留出集准确率也跌回 11.05\%。不过，如果只换掉最后一步状态而保留更早的历史，仍有 13\%–28\% 的预测会被旧历史拉偏，说明自回归状态读取并非纯粹的无记忆马尔可夫过程。
+
 \end{abstract}
 
 \section{引言}
-显式执行轨迹可将多步程序 $f_L\circ\dots\circ f_1$ 展开为若干状态更新 $s_t=f_t(s_{t-1})$。然而，更长的输出本身可能提供额外的计算位置；训练样本也可能有与测试程序等价的别名；某个操作未改变最终答案时，跳过它也可能答对。仅观察终答，无法区分模型是否学会单步、是否能将单步串起来，以及是否使用自己写出的状态。
 
-本文用带确定执行器的符号任务回答三个问题。第一，改变位置表示、训练覆盖和监督状态的位置时，State 的留出优势何时出现？第二，同一权重在连续程序中失败时，隔离单步或重置上下文能恢复多少？第三，固定初始输入与程序，只改变已写出的状态能否改变随后预测？我们同时保留 Narrow 的组合失败与训练长度之外的零整串精确匹配等负结果。
+训练或提示语言模型写出中间步骤（Scratchpad 或思维链），已经成为解决多步推理任务的标准做法。背后的直觉很简单：如果一个四步组合程序没见过，只要每一步都把中间结果写出来，原本陌生的复合映射 $f_L \circ \dots \circ f_1$ 就会退化成一串熟悉的单步接力 $s_t = f_t(s_{t-1})$。
+
+麻烦在于，就算你在测试集上看到准确率涨了，也没法直接断定这就是原因。准确率上涨至少有三种平庸的替代解释：第一，多生成的那些字符本身充当了额外的计算缓冲，哪怕里面写的是废话也有用；第二，训练集里可能藏着跟测试题输入—输出完全等价的“马甲程序”；第三，许多操作在随机输入上根本不触发任何改变，模型哪怕直接跳过陌生的那一步，也能蒙对一大半。反过来，当模型算错时，只看最终答案也分不清它到底是“连单步操作都不会”，还是“单步都会，但串在一起就乱套”。
+
+为了把这些混在一起的因素彻底拆开，我们选择在规则完全透明的可控符号环境里做实验。主任务是由反转（R）、循环左移（T）和条件邻位替换（C）组成的字符串变换程序，辅以模运算有限寄存器程序作为跨任务检验。因为每一步都有精确的规则执行器，我们可以做三件在自然语言基准上做不到的事：穷举剔除所有等价函数别名、精确剥离目标操作未生效的“水分样本”、以及在任意中间状态上做单字符级别的反事实手术并算出唯一真解。
+
+顺着这套设计，本文逐层回答三个问题：
+
+\begin{enumerate}
+
+\item 中间步骤监督什么时候才管用？（第 4 节） 它需要四个条件配合：位置编码必须支持跨步对齐（否则真实状态退化为 \# 号占位符）；目标操作在训练时不能只锁死在第一步；输入长度不能超过训练上限；如果只监督部分状态，状态落点需要切开未见的算子接缝。
+
+\item 当它失效时，坏在单步还是坏在组合？（第 5 节） 我们在同一组冻结权重上设计了四步递进探针。实验证明，哪怕模型在连续生成时考出 0.08\% 的极端低分，它的单步原语能力依然高达 99.63\%。故障出在连续多步上下文的拼装上——陌生的程序指令有时在第一步就带偏了输出，更多时候则是在第一步算对之后，卡死在第二步的状态交接上。
+
+\item 模型是真的在读中间状态，还是只把轨迹当副产品吐出来？（第 6 节） 我们专门训练了一个“蒙眼对照模型”（MaskedAns）：允许它写出中间状态，但在算最终答案时用掩码挡住这些状态。在训练见过的模板上，它能写出 99.25\% 准确的完美轨迹，答案也对了 95.36\%，表面上跟真推理一模一样；但一遇到未见组合，它的终答立刻跌到 11.05\%。配合单字符微创干预（98.27\% vs. 0.02\%），我们证实可见状态确实在控制后续计算，同时也测出了早期上下文对当前步骤的残余干扰。
+
+\end{enumerate}
 
 \section{相关工作}
-显式草稿可促进部分多步任务 \cite{nye,ramesh}，执行子目标也可用于程序合成的搜索 \cite{shi}。自回归模型的模式匹配及训练覆盖可能限制多步组合迁移 \cite{dziri,chang}。我们的模型接收完整程序并学习执行，因此可直接检查程序等价、目标操作对终答的作用和监督状态的放置。
 
-位置编码和序列格式会影响算法任务的长度泛化 \cite{kazemnejad,zhou}，图灵机式局部更新也为序列外推提供了不同的结构 \cite{hou}。无语义占位符可以为 Transformer 提供计算位置 \cite{pfau}，轨迹编辑则可以检验预测对轨迹的依赖 \cite{lanham}。本研究对齐 State 与 Filler 的目标长度，并用执行器计算反事实答案，测试单字符编辑及屏蔽访问的作用。
+中间步骤与组合泛化。 Scratchpad 与思维链通过显式化中间计算改善多步任务表现（Nye et al., 2021）。Ramesh et al. (2024) 在合成函数复合中展示了中间输出相对直接预测的泛化优势；Shi et al. (2024) 将执行子目标用于程序合成搜索。另一条线索则指出了自回归模型在多步组合上的模式匹配局限与路径歧义（Dziri et al., 2023; Chang et al., 2026）。不同于根据输入输出猜程序的合成任务，我们的模型直接接收完整程序并学习执行，重点用等长占位符、等价审计和同程序状态放置来界定泛化成立的精确条件。
+
+位置编码与长度边界。 序列格式与位置编码决定了 Transformer 在算法任务上的外推上限（Kazemnejad et al., 2023; Zhou et al., 2024），限制单步视野的局部更新架构则有助于向长输入扩展（Hou et al., 2025）。我们在固定解码器结构下对比一维绝对编码、RoPE 与分段二维编码，并直接检验超长输入下的截断退化。
+
+占位符算力与轨迹忠实度。 Pfau et al. (2024) 证明无语义的 Filler 符号也能提供隐式计算步数；Lanham et al. (2023) 通过修改中间推理链测试模型是否真正依赖思维链。我们将这两种思路结合：在训练端设置严格等长的 Filler 基线，在评测端引入物理阻断状态读取的负对照模型，并把干预粒度推到单个字符与具体变化列。
 
 \section{实验设置}
-\subsection{字符串任务与等价审计}
-给定 $s_0\in\{a,b,c,d\}^n$ 和程序 $p=(f_1,\ldots,f_L)$，从左到右执行，终答为 $y=s_L$。\op{R} 反转字符串，\op{T} 循环左移一位，\op{C} 将左邻是 \op{b} 的所有 \op{a} 同时改成 \op{b}。训练输入长度 $n\in\{8,\ldots,16\}$，程序深度 $L\in\{1,\ldots,4\}$。
 
-留出候选含相邻的 \op{RC}。我们用符号函数审计检查训练长度内的等价关系。可化为非 \op{RC} 程序的候选从留出中移除（例如 \op{RRCR} 等价于 \op{CR}）；与保留留出函数等价的别名也从训练中移除（例如 \op{TRTC} 等价于 \op{RC}）。最终留出为 27 个模板、24 个不同函数。Broad 有 86 个训练模板；Narrow 有 45 个，其中 \op{C} 若出现，仅出现一次且在首步。
+\subsection{字符串变换任务与等价审计}
 
-训练输入长度与程序深度分别均匀采样。给定深度，设含 \op{C} 模板内的平均 \op{C} 次数为 $\mu_L$，抽到该组的概率为 $1/(2\mu_L)$，组内模板等权，每个深度的期望 \op{C} 次数均为 0.5。每个训练集为 8,192 行。正式共享 seen 验证为 12,960 行，Broad 验证为 24,768 行并包含共享验证。独立 seen 测试为 24,192 行、原留出为 15,552 行。训练、验证与测试阶段的输入经隔离检查。新输入面板另有 15,552 行，使用相同留出函数。字符串精确匹配率（EM）使用各面板权重，SD 指训练种子的样本标准差。
+输入为随机字符串 $s_0 \in \{a,b,c,d\}^n$（长度 $n \in \{8,\dots,16\}$ 均匀分布）和从左到右执行的程序 $p = (f_1,\dots,f_L)$（步数 $1 \le L \le 4$ 均匀分布）。每一步产生等长状态 $s_t = f_t(s_{t-1})$，最终答案为 $y=s_L$。三种基础操作为：反转 R、左旋一位 T、以及条件替换 C（把当前串里所有左边紧挨着 b 的 a 同时改成 b）。C 让操作顺序变得敏感：先反转再替换，和先替换再反转，结果截然不同。
 
-\subsection{监督、模型与位置表示}
-给定相同提示 \op{<bos>} $s_0$ \op{<program>} $p$ \op{<target>}，Direct 只预测 $y$ 与 \op{<eos>}；State 在答案前预测 $s_1,\ldots,s_{L-1}$，每段后写 \op{|}；Filler 把中间字符换成同长度的 \op{\#}，保留边界和答案起始位置。State 与 Filler 在训练样本与更新一致时有相同的非填充 token 数，实际计算与优化难度仍可能不同。答案与辅助交叉熵先在每例对应段内求 token 均值，再分别在批内平均，两项以权重 1 相加。无辅助段时该项为零，答案段包括 EOS。
+我们把包含相邻组合 RC 的模板留作未见测试集（Held-out）。为了防止模型靠背诵等价公式作弊，我们用独立执行器在长度 8–16 上做了穷举审计：删掉等价于更短无 RC 程序的测试模板（例如 RRCR 其实就等于 CR），也从训练集里删掉等价于测试程序的别名（例如 TRTC 等于 RC）。审计后，主划分 Broad 包含 86 个训练模板（覆盖全部单步操作和其余 8 种两步组合）；受限划分 Narrow 只保留 C 最多出现一次且必须在第一步的 45 个训练模板。两者共用 27 个留出模板（对应 24 个独立函数）。训练时按步长分层加权，使每条样本期望包含 0.5 次 C 操作。训练集 8,192 行，独立分布内测试集（Seen）24,192 行，留出测试集 15,552 行（主实验同时在固定留出面板与重新采样的同规模新输入面板上核验，两者结果一致），所有分割的输入字符串互不重叠。
 
-图~\ref{fig:architecture} 展示共享解码结构与各监督目标。主模型是 4 层因果 Transformer，隐藏宽 128、4 头、FFN 宽 512（GELU）、词表 14、最大序列 128、dropout 0。主配方为 BF16、batch 128、AdamW 固定学习率 $3\times10^{-4}$、weight decay 0.01、梯度范数裁剪 1.0、30,000 更新，无学习率调度或预热。学习式一维绝对编码版有 813,312 参数，分段重置 2D 有 829,696 参数。2D 版构造
-\[
-h_i=E_{\mathrm{tok}}(x_i)+E_{\mathrm{seg}}(r_i)+E_{\mathrm{col}}(c_i).
-\]
-其中 $r_i$ 为截至 $i$ 的段起始符个数减一（从零开始），$c_i$ 是与最近段起始符的距离。段起始符为 \op{<bos>}、\op{<program>}、\op{<target>} 或 \op{|}。分隔符本身是新段第 0 列，段号计入输入和程序段。坐标仅由可见前缀确定。
+\subsection{三种监督方式、模型结构与位置编码}
 
-\begin{figure}[htbp]
+所有字符串实验使用同一个从头训练的 4 层因果 Transformer（隐藏维 128、4 个注意力头、FFN 维 512、词表 14 个符号、无 dropout，AdamW 固定学习率 $3 \times 10^{-4}$，批大小 128，训练 30,000 步）。给定完全相同的输入提示 \texttt{\textless{}bos\textgreater{}} $s_0$ \texttt{\textless{}program\textgreater{}} p \texttt{\textless{}target\textgreater{}}，三种条件只改变要求模型生成的目标段：
+
+\begin{itemize}
+
+\item Direct：直接输出最终答案 y \texttt{\textless{}eos\textgreater{}}；
+
+\item State：依次输出每步真实状态与答案 $s_1$ \textbar{} ... \textbar{} $s_{L-1}$ \textbar{} y \texttt{\textless{}eos\textgreater{}}；
+
+\item Filler：把中间状态的每个字母都换成 \# 号，保留分隔符 \textbar{}，最后输出 y \texttt{\textless{}eos\textgreater{}}。它与 State 拥有完全相同的生成长度和训练 token 预算，专门用来排除“多算几步带来的隐式算力红利”。
+
+\end{itemize}
+
+State 和 Filler 的训练损失为答案段交叉熵与辅助段交叉熵直接相加（$\mathcal{L}_{\text{ans}}+\mathcal{L}_{\text{aux}}$，两段先在各自样本内对 token 求平均，保证答案监督不被长轨迹稀释）。
+
+我们主要对比两类位置编码：早期基线使用学习式一维绝对位置编码（参数量 81.3 万）；主方案使用分段重置二维编码（Segment-Reset 2D，参数量 83.0 万）——模型每遇到一个分隔符（\texttt{\textless{}bos\textgreater{}}, \texttt{\textless{}program\textgreater{}}, \texttt{\textless{}target\textgreater{}}, \textbar{}），就把段号加一、并把段内列号归零重数，将词向量、段向量与列向量直接相加。整个过程只看当前已生成的前缀，不借助任何外部步数提示。
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/architecture.pdf}
-\caption{字符串任务的共享提示、分段重置 2D 和三种监督目标。每个训练条件独立拟合权重，模型结构与提示格式一致。}
-\label{fig:architecture}
+\caption{字符串任务的共享提示、分段重置 2D 位置编码、因果解码器和三种监督目标。图中的 R、C 及字符串来自一个示例。各条件独立训练。}
+\label{fig:draft-1}
 \end{figure}
 
-\subsection{寄存器任务与答案相关性}
-第二任务使用三个模 7 寄存器。ADD、SUB、MUL 读取两源寄存器后将结果写入目标寄存器。多步程序长度为 2、4 或 6，另有单步训练与诊断。State 的中间标签为完整寄存器三元组，终答是末条指令目标寄存器的值。训练和 seen 不包含 MUL 写入被 ADD 读取的依赖边，留出至少有一条可达最终查询的该边。按全部 $7^3$ 个初始状态上的查询函数签名排除训练、seen 或原子指令的终答等价。训练 33,648 行，seen 12,288 行，留出 6,144 行。六种子复验训练 12,000 次更新。去重敏感性另排除与训练中间标量函数重合的八个留出函数，保留 5,696 行。
+\subsection{第二任务与“水分样本”剥离}
 
-在新输入字符串留出面板，用执行器只删除首个 \op{RC} 中的 \op{C}，仍然答对 \pct{60.69}。按该步在真实前驱上是否改写，以及删除后最终答案是否变化，划分为未生效、被后续抹掉、影响终答，权重分别为 \pct{49.42}、\pct{11.27} 与 \pct{39.31}。
+为了检验结论是否只适用于字符串，我们引入有限寄存器程序作为第二任务：3 个模 7 寄存器 R0–R2，支持 ADD、SUB、MUL 三种指令（步长 2/4/6），State 每步输出三个寄存器的完整值，终答为最后一条指令目标寄存器的值。训练集（33,648 行）禁止出现“MUL 的输出被后续 ADD 读取”的数据依赖边，留出集（6,144 行）则必须包含该依赖边，同样经过全状态空间函数签名去重，独立训练 6 个随机种子。
+
+在字符串任务中，随机串里常常本来就没有 ba。如果把留出程序里第一个 RC 的 C 直接删掉不执行，光靠瞎蒙也能拿 60.69\% 的整串精确匹配率（EM）。为了不被这六成“免试样本”误导，我们预先把留出集拆成三层：目标 C 未生效层（占权重 49.42\%）、改写被后续步骤抹掉层（11.27\%），以及真正决定成败的影响终答层（39.31\%）。
 
 \FloatBarrier
-\section{Q1：中间步骤监督何时有效？}
-\subsection{主要基线与位置编码}
-表~\ref{tab:base}并列各批次。字符串主批次的 seen 均值约为 96.0--99.8\%。原绝对编码 F0 未达到预声明的稳定优势标准。十新种子中，State 的留出范围为 \pct{27.58}--\pct{85.20}，只在 3/10 个种子同时领先两个对照。单模型续训诊断中，绝对方案从 30k 到 60k 由 \pct{58.80} 升至 \pct{60.24}。
 
-\begin{table}[htbp]\centering\small
-\caption{主要配对结果。Seen 依次为 Direct／Filler／State。留出为均值或均值 $\pm$ 样本 SD（\%）。F0 为原面板，Broad 2D 为新输入面板。}
-\label{tab:base}
-\begin{tabularx}{\linewidth}{@{}Y r l r r r r@{}}
+\section{Q1：中间步骤监督什么时候才有效？}
+
+\subsection{前提是跨步空间对齐，而非仅仅拉长序列}
+
+把中间状态写出来，并不会自动带来组合泛化。表 1 对比了字符串和寄存器任务在分布内（Seen）与留出集（Held-out）上的表现。先看 Seen 列：不管是哪种位置编码、哪种监督方式，字符串任务在见过的程序上准确率全都高达 96.0\%–99.8\%。也就是说，所有模型都把训练集里的熟悉套路学透了。
+
+真正的分野发生在遇到陌生组合的留出集上：
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\caption{字符串与有限寄存器任务的主基线及多随机种子复验（精确匹配率 EM, \%）。}
+\label{tab:draft-1}
+\begin{tabularx}{\linewidth}{@{}A{3.0cm} Z A{3.15cm} Z Z Z Z@{}}
 \toprule
-实验 & Seed 数 & Seen EM & Direct & Filler & State & 双胜\\
+任务与位置表示 & 独立种子数 & Seen（Direct / Filler / State） & 留出 Direct & 留出 Filler & 留出 State & State 同赢双对照 \\
 \midrule
-F0 初测（绝对） & 3 & 97.43/95.96/99.74 & 46.72 & 51.85 & 51.86 & 1/3\\
-F0 十种子复验 & 10 & 97.91/96.16/99.77 & $43.72\pm6.58$ & $50.79\pm7.19$ & $54.30\pm19.97$ & 3/10\\
-Broad 2D & 3 & 97.34/96.97/99.76 & $40.66\pm13.28$ & $24.51\pm12.12$ & $\mathbf{98.65}\pm2.26$ & 3/3\\
-寄存器全部 & 6 & 72.66/65.55/96.09 & $33.72\pm6.88$ & $25.91\pm4.58$ & $\mathbf{89.33}\pm6.27$ & 6/6\\
-寄存器去重 & 6 & --- & $32.87\pm6.64$ & $25.34\pm4.27$ & $\mathbf{89.13}\pm6.30$ & 6/6\\
+字符串：1D 绝对编码（初测） & 3 & 97.43 / 95.96 / 99.74 & 46.72 & 51.85 & 51.86 & 1 / 3 \\
+字符串：1D 绝对编码（扩充复验） & 10 & 97.91 / 96.16 / 99.77 & 43.72 ± 6.58 & 50.79 ± 7.19 & 54.30 ± 19.97 & 3 / 10 \\
+字符串：分段重置 2D 编码 & 3 & 97.34 / 96.97 / 99.76 & 40.66 ± 13.28 & 24.51 ± 12.09 & \textbf{98.65 ± 2.26} & \textbf{3 / 3} \\
+有限寄存器程序（全留出集） & 6 & 72.66 / 65.55 / 96.09 & 33.72 ± 6.88 & 25.91 ± 4.58 & \textbf{89.33 ± 6.27} & \textbf{6 / 6} \\
+有限寄存器（剔除中间函数重合子集） & 6 & — & 32.87 ± 6.64 & 25.34 ± 4.27 & \textbf{89.13 ± 6.30} & \textbf{6 / 6} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Broad 2D 的新输入留出面板中，State 相对 Direct 和 Filler 的配对均值分别高 57.98 和 74.13 个百分点。若只在同三个 seed 的 State 内比较绝对与二维版本，fresh 留出分别从 \pct{44.83}、\pct{74.89}、\pct{39.93} 变为 \pct{96.04}、\pct{100.00}、\pct{99.90}。原留出上 Broad 2D 的 State 为 \pct{98.72}；空间表示对照中的普通变长一维 RoPE 为 \pct{96.32}（SD 2.29）。这些观察与跨步对齐有帮助的解释相容，但比较的是整套编码实现。寄存器复验在全部六种子中同方向，去重后仍成立。其 seen 拟合已存在差异，因此不能把全部差距归于留出组合。
+在一维绝对位置编码下，给真实中间状态的 State（51.86\%）和给一堆 \# 号的 Filler（51.85\%）几乎一模一样。为了确认这不是巧合，我们重跑了 10 个全新种子：State 在 27.58\% 到 85.20\% 之间剧烈摇摆，10 次里只有 3 次能同时赢过 Direct 和 Filler；把步数翻倍训到 60,000 步也几乎不动（58.80\% $\to$ 60.24\%）。原因并不难理解：因为输入字符串长度在 8 到 16 之间随机变化，在一维绝对坐标里，“上一步的第 k 个字母”距离当前位置的跨度每道题都在变，模型很难稳定对齐前后两步的对应字符。
 
-\begin{figure}[htbp]\centering
+一旦换用分段重置 2D 编码，让每一段状态的列号重新从头对齐，Broad State 在新采样留出集上立刻跳到 98.65\%（原留出面板为 98.72\%，同一种子从 1D 切到 2D 分别从 44.83\%、74.89\%、39.93\% 跃升至 96.04\%、100.00\%、99.90\%）。这也不是二维网格独有的特权：我们在 5 组编码对比中发现，普通变长一维 RoPE 同样能拿到 96.32 ± 2.29\%。关键在于位置表示必须提供相对或按段对齐的结构（而整套编码方案的收益包含了列重置与嵌入表参数）。在有限寄存器任务上，State 同样在全部 6 个复验种子里大幅击败两项对照（89.33\% vs. 33.72\% / 25.91\%；即使剔除 8 个终答标量碰巧与训练期某中间状态同函数的留出子集，仍达 89.13\%，不过寄存器任务的 Seen 拟合基线本身也存在差距）。
+
+如果再把留出集里那六成“不执行目标 C 也能蒙对”的样本剥掉（表 2），差距会更加悬殊：Direct 看似有 40.66\% 的总分，其实超过八成来自前两层免试样本；一旦进入真正需要执行 C 的影响终答层，Direct 暴跌到 9.22\%–22.45\%（错题里最高有一半直接等于漏做目标 C），Filler 只有 3.55\%–17.72\%，只有 State 稳在 93.46\%–100.00\%。
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\caption{分段重置 2D 下按首个 RC 中目标 C 是否影响终答分层（3 种子范围, EM \%）。}
+\label{tab:draft-2}
+\begin{tabularx}{\linewidth}{@{}A{2.25cm} Z Z Z@{}}
+\toprule
+监督方式 & 未生效层（权重 49.42\%） & 被后续抹掉层（11.27\%） & 影响终答层（39.31\%） \\
+\midrule
+Direct & 38.96 – 75.13 & 21.99 – 49.60 & 9.22 – 22.45 \\
+Filler & 24.15 – 54.51 & 10.75 – 36.40 & 3.55 – 17.72 \\
+State & 97.76 – 100.00 & 97.46 – 100.00 & \textbf{93.46 – 100.00} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
 \includegraphics[width=\linewidth]{figures/q1-performance.pdf}
-\caption{原 F0 十种子与 Broad 2D 三种子的条件比较。两组用各自冻结的留出面板，配对只在各组内部成立。分层面板只统计 Broad 2D 的答案相关样本。}
-\label{fig:performance}
+\caption{原 F0 十新种子与 Broad 2D 三种子的留出表现，以及 Broad 2D 的答案相关层。连线对应同一训练种子；不同面板使用各自的条件、队列和评估集。}
+\label{fig:draft-2}
 \end{figure}
 
-图~\ref{fig:performance} 保留各模型的种子点。Broad 2D 的影响终答层上，State 为 \pct{93.46}--\pct{100.00}，Direct 为 \pct{9.22}--\pct{22.45}，Filler 为 \pct{3.55}--\pct{17.72}（表~\ref{tab:strata}）。Direct 正确答案权重中的 \pct{81.44}--\pct{87.04} 来自前两层。在影响终答层的加权错误中，匹配只删目标 \op{C} 的答案者占 \pct{21.81}、\pct{51.79}、\pct{37.37}（102--104）。匹配表征输出行为，无法确定内部算法。
+\subsection{状态放在哪：切开陌生接缝才有效}
 
-\begin{table}[htbp]\centering\small
-\caption{Broad 2D 新留出面板中首个 \op{RC} 的目标 \op{C} 分层。各格为三个配对种子的加权 EM 范围（\%）。}
-\label{tab:strata}
-\begin{tabular}{@{}lrrr@{}}
+在实际应用里，我们往往不会把每一步原子状态全都写出来，而是隔几步写一个阶段性结果。那么，中间状态落在哪个位置有区别吗？
+
+我们先测了每两步给一个状态的隔步监督（Coarse-State）：当这个状态恰好落在 R 和 C 之间、把陌生的 RC 一刀切开时，留出准确率为 62.36\%；没切开时只有 37.22\%（在影响终答层是 41.82\% 对 4.73\%）。不过这两组对比的是不同模板。
+
+为了彻底排除模板差异，我们做了一组更严格的同程序单状态配对实验（表 3）：用完全相同的 4,091 条训练数据、相同随机种子和 6,000 步预算，规定每道题只准监督一个中间状态。在全部以 RC 开头的多步留出程序（6,912 行）上，策略一把它放在第 1 步（R 之后，正好切开 RC），策略二把它放在第 2 步（C 之后，模型第一步就得硬跨过整组 RC）。
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\caption{RC 开头程序的单状态监督位置配对比较（留出集 N=6,912；影响终答层 N=2,434；EM \%）。}
+\label{tab:draft-3}
+\begin{tabularx}{\linewidth}{@{}A{0.8cm} Z Z Z Z Z Z@{}}
 \toprule
-监督方式 & 未生效（49.42\%） & 被抹掉（11.27\%） & 影响终答（39.31\%）\\
+Seed & Seen（步 1 / 步 2 / Filler） & 留出：放 \texttt{R} 后（步 1） & 留出：放 \texttt{C} 后（步 2） & 留出：Filler & 留出差值（步 1 − 步 2） & 影响终答层（步 1 / 步 2 / Filler） \\
 \midrule
-Direct & 38.96--75.13 & 21.99--49.60 & 9.22--22.45\\
-Filler & 24.15--54.51 & 19.90--36.40 & 3.55--17.72\\
-State & 97.76--100.00 & 97.46--100.00 & \textbf{93.46--100.00}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{单状态监督的放置}
-隔步监督的 Coarse State 在监督状态切开 \op{RC} 的程序组达 \pct{62.36}，未切开组为 \pct{37.22}；影响终答层为 \pct{41.82} 与 \pct{4.73}。两组模板和深度不同。后续同程序实验固定 4,091 个训练样本、同种子的初始化与样本顺序、目标长度、6,000 次更新，每个策略只监督一次。两种放置的 Filler 目标完全相同，使用一个共享对照。
-
-\begin{table}[htbp]\centering\small
-\caption{单状态放置。留出 \op{RC} 居首程序共 6,912 行，其中影响终答 2,434 行。三元组为步 1（\op{R} 后）／步 2（\op{C} 后）／Filler，单位为 \%。}
-\label{tab:placement}
-\begin{tabular}{@{}r l l r l@{}}
-\toprule
-Seed & Seen & 留出 & 步 1 $-$ 步 2（pp） & 影响终答\\
-\midrule
-102 & 90.46 / 95.45 / 67.02 & 65.75 / 1.21 / 13.61 & +64.54 & 43.34 / 0.47 / 5.67\\
-103 & 94.43 / 86.59 / 84.77 & 66.97 / 0.10 / 16.44 & +66.87 & 43.28 / 0.00 / 4.54\\
-104 & 84.17 / 86.43 / 87.98 & 32.07 / 11.03 / 3.66 & +21.04 & 17.07 / 2.74 / 0.69\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-监督 \op{R} 后状态比监督 \op{C} 后状态高 21.04--66.87 个百分点，影响终答层上也逐种子领先。实验估计整个监督策略的效果，放置同时改变所预测的内容和难度。结论限于 \op{RC} 居首、该训练预算和所测种子。
-
-\subsection{训练覆盖、状态分布与长度边界}
-历史 Narrow State 为 \pct{0.08}；两种相对二维变体为 \pct{1.69} 和 \pct{2.53}。另一批历史 Narrow 的 fresh Direct 为 \pct{21.69}--\pct{32.52}，对应 State 为 \pct{0.00}--\pct{0.30}。在固定总行数及各深度 \op{C} 总次数的八臂设计中，含晚位 \op{C} 的训练行数从 0 增至 744、2,757，State 从 \pct{0.06} 变为 \pct{90.90}、\pct{98.64}。其他设计显示覆盖内容也有作用：仅扩充 \op{TC} 到 1:1 时，三个种子的终点为 \pct{11.31}--\pct{23.43}；扩充晚位模板支持的混合中，\pct{40} 剂量仍有一个种子跌至 \pct{3.26}。在共同 10,368 行 \op{RC} 子集上，Narrow、TC-only、CC-only、Broad 的 State 均值分别为 \pct{0.04}、\pct{77.36}、\pct{49.30}、\pct{98.68}。不同设计的位置、模板和重复 \op{C} 暴露可能同时变化。
-
-状态分布改变也可与成功迁移共存。训练时每程序至多一个 \op{C}，多 \op{C} 的 2,952 行留出集上 State 得 \pct{98.59}。在第二个 \op{C} 实际改写的 651 行上，Direct、Filler、State 分别得 \pct{6.72}、\pct{11.84}、\pct{97.74}。
-
-图~\ref{fig:conditions} 并列监督放置、晚位覆盖和长度探针。九个 Broad 2D 权重的长度对照中，14--16 字符的 \op{RC} 上 State 分别答对 186、192、192/192。17--19 字符时，所有模型对所测单步、seen \op{TC}/\op{RT} 和留出 \op{RC} 的整串 EM 均为零；给足金标准反转也未恢复终答。长串单步 \op{R} 与先截取前 16 个输入字符再反转的结果吻合 187、192、191/192 例。需要在前 16 位改写的 87 例中，金反转前驱下的 \op{C} 续写分别有 81、87、87 例正确输出前 16 位。完整匹配失败可以与部分正确的局部更新并存。
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{figures/q1-conditions.pdf}
-\caption{Q1 放置、训练覆盖与长度实验。放置在同一留出子集上比较；覆盖臂及长度探针使用各自的训练或评测面板。}
-\label{fig:conditions}
-\end{figure}
-
-\FloatBarrier
-\section{Q2：单步失败，还是连续组合失败？}
-同权重的诊断依次观察自然生成、原程序提示中的金标准前驱续写、同串独立单步及外部逐步重置。重置每步只提示当前操作与模型自身上一步的合法输出，同时改变了上下文、位置和调度。表~\ref{tab:reset} 中同串列以目标 \op{C} 的输出状态为终点，另两列是整程序终答。
-
-\begin{table}[htbp]\centering\small
-\caption{同权重诊断（均值 $\pm$ 样本 SD，\%）。单步 \op{C} 的输入为对应案例的金标准前驱。}
-\label{tab:reset}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-State 训练划分 & 自然终答 & 同串单步 \op{C} & 重置终答 & 行数／seed\\
-\midrule
-Narrow & $0.08\pm0.11$ & $99.63\pm0.62$ & $97.60\pm2.19$ & 15,552\\
-TC-only & $75.94\pm23.71$ & $100.00\pm0.00$ & $99.90\pm0.17$ & 15,552\\
-CC-only & $46.08\pm42.85$ & $100.00\pm0.00$ & $100.00\pm0.00$ & 15,552\\
-Broad & $98.72\pm2.06$ & $99.80\pm0.34$ & $99.40\pm1.04$ & 15,552\\
-至多一次 \op{C}（测多次） & $98.59\pm1.29$ & $99.96\pm0.07$ & $99.64\pm0.50$ & 2,952\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-图~\ref{fig:diagnosis} 对比每个 Narrow 模型在三种评测方式下的表现。三个种子的自然终答为 \pct{0.20}、\pct{0.05}、\pct{0.00}，重置后为 \pct{95.71}、\pct{97.08}、\pct{100.00}。因此同一模型在独立提示中具备目标单步能力，仍可在连续程序里失败。只在纯 Narrow 上采用历史掩码、指令交错或反事实增强时，常规生成最高是组合改造的 \pct{10.17}，未重现外部重置的恢复幅度。
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=.93\linewidth]{figures/q2-diagnosis.pdf}
-\caption{历史 Narrow State 的同权重诊断。不同颜色代表不同评测方式；目标 \op{C} 单步与整程序终答测量的目标不同。}
-\label{fig:diagnosis}
-\end{figure}
-
-\begin{table}[htbp]\centering\small
-\caption{历史 Narrow 2D State seed 102 的两条原留出 \op{RC} 轨迹。ID 前缀为 \op{test\_heldout:f007:}，末尾为 \op{:RC}。}
-\label{tab:cases}
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
-\toprule
-字段 & 首步错误（\op{n8:0}） & 首步正确、终答错误（\op{n10:0}）\\
-\midrule
-输入 & \op{babadcda} & \op{bdcdaabdca}\\
-金标准轨迹 & \op{adcdabab | adcdabbb} & \op{acdbaadcdb | acdbbadcdb}\\
-自然生成 & \op{adbcdabb | bbbbdcda} & \op{acdbaadcdb | bdcdaabdca}\\
-独立目标步 & \op{R} $\to$ \op{adcdabab} & \op{C} $\to$ \op{acdbbadcdb}\\
-逐步重置 & \op{adcdabab} $\to$ \op{adcdabbb} & \op{acdbaadcdb} $\to$ \op{acdbbadcdb}\\
+102 & 90.46 / 95.45 / 67.02 & \textbf{65.75} & 1.21 & 13.61 & \textbf{+64.54 pp} & \textbf{43.34} / 0.47 / 5.67 \\
+103 & 94.43 / 86.59 / 84.77 & \textbf{66.97} & 0.10 & 16.44 & \textbf{+66.87 pp} & \textbf{43.28} / 0.00 / 4.54 \\
+104 & 84.17 / 86.43 / 87.98 & \textbf{32.07} & 11.03 & 3.66 & \textbf{+21.04 pp} & \textbf{17.07} / 2.74 / 0.69 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-表~\ref{tab:cases}的第一例在完整 \op{RC} 提示下就预测错 \op{R}；第二例即使在原提示中供给金标准前驱，仍然输出 \op{bdcdaabdca}。该输出既等于原输入，也等于 $C(s_0)$（原输入没有 \op{ba}），因而无法区分复制与在原输入上执行 \op{C}。
+结果非常干脆：在训练见过的模板上，放第 1 步和放第 2 步都能学到 84\%–95\%；但一到 RC 开头的留出集上，放在 R 后面比放在 C 后面高出 21.04 到 66.87 个百分点；在影响终答层上，放在 C 后面的准确率几乎归零（0.00\%–2.74\%）。当然，改变监督位置本身也改变了那一步目标串的预测难度，但作为完整策略对比，它清楚地说明：在 RC 居首的条件下，只有把受监督状态垫在陌生组合的接缝中间、把一步未见跳跃拆成两步熟悉操作，中间步骤才能发挥作用。
 
-恰好 \op{RC} 的 576 行/种子上，历史组第一段正确数为 264、0、18；固定矩组为 66、14、96。历史组的 282 条正确第一段输出中，280 条终答错误（29 条第二段缺失，251 条第二段合法但错误）。固定矩组为 176/176。两组错答的 $C(s_0)$ 匹配数为 55/280 和 45/176；要求 $C(s_0)$ 实际改写原输入时为 10/280 和 0/176。固定点探针改用满足 $R(s_0)=s_0$ 的输入后，恰好 \op{RC} 的答案相关层三个种子为 \pct{26.86}、\pct{2.12} 与 \pct{0.00}（各 283 行，原面板均为零）。固定点约束改变了输入分布，只恢复了部分预测。
+\subsection{三个边界检验：位置锁死、前驱覆盖与长度越界}
+
+即便给齐了每步状态和分段 2D 编码，State 依然不是万能的。我们测试了另外三个边界条件，得到了“两死一活”的结果：
+
+\begin{itemize}
+
+\item 死穴一：训练位置锁死（Narrow）与剂量分岔。 如果训练时 C 只在第一步出现过（Narrow），哪怕有 2D 编码，State 在留出集上也会摔到 0.08\%——比什么中间状态都不写的 Direct（21.69\%–32.52\%）还惨，换用二维相对位置编码也救不回来（1.69\%–2.53\%）。往训练集里逐步掺入“非首步 C”可以恢复表现：在固定总行数与各深度 C 频次的 8 梯度实验里，晚位样本从 0 增加到 744 行和 2,757 行时，均值稳步爬升到 90.90\% 和 98.64\%。但光堆数量不够，覆盖什么样的上下文同样致命：如果只把晚位限制在单一的 TC 扩充上，哪怕掺到 1:1，留出准确率也只有 11\%–23\%；在多模板混合曲线上，不同随机种子还会出现剧烈的非单调跳水（例如 40\% 混合比例下，两个种子考了 94.8\% 和 99.95\%，第三个种子却突然掉到 3.26\%）。同样，在完全剔除 CC 和 TC 的公共 RC 测试集上，晚位只见过 TC 或只见过 CC 的模型虽然都能跑出超过 96\% 的满分种子，但也伴随着低至 8.88\% 的失败种子；直到同时见过 \{T, C\} 两种前驱（Broad），三个种子才一致收敛到 98.68 ± 2.16\%。
+
+\item 死穴二：输入长度越界。 模型在长度 8–16 上训练。拿长度 14–16 的 RC 测试，三个种子几乎全对（186、192、192/192）；但只要把测试字符串拉长到 17–19 个字符，不管是未见的 RC 还是最简单的单步 R/T/C，整串精确匹配率全部变成 0/192。打开输出一看：模型在超长输入上普遍只吐出 16 个字符就停了，而且这 16 个字符的内容几乎严丝合缝地等于“先把输入砍成前 16 个字母再按规则执行”（单步 R 有 187–192/192 例完全吻合）。二维分段编码解决了段内对齐，但跨不过训练见过的最大列号边界。
+
+\item 反例（未失效）：上游操作改变字符串统计分布。 R 和 T 不会改变字母分布，而 C 会把沿途的 ba 大量消灭掉。如果训练时规定每个程序最多只能用一次 C（因此 C 在第 1–4 步全见过，但吃到的输入永远是均匀随机串），测试时突然让它连做两次以上的 C，第二个 C 会不会因为没见过这种“缺少 ba 的畸变分布”而失灵？实验结果是完全不会：在真正触发第二次 C 改写的样本上，Direct 和 Filler 跌到了 6.72\% 和 11.84\%，而 State 依然高达 97.74\%。因为 C 只看相邻两个字母，只要中间状态显式写了出来，全局统计分布的变化并不会干扰局部规则执行。
+
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/q1-conditions.pdf}
+\caption{监督位置、晚位 C 覆盖和输入长度的三个检验。面板 a 为同程序单状态放置，b 为固定各程序深度 C 总次数的覆盖臂，c 为同一组 State 权重在各长度上的 RC 逐行精确匹配。}
+\label{fig:draft-3}
+\end{figure}
 
 \FloatBarrier
-\section{Q3：模型是否使用可见的中间状态？}
-\subsection{屏蔽对照与反事实干预}
-MaskedAns 在 Broad 上独立训练，保留真实轨迹监督，在答案预测通路中屏蔽中间状态内容。其 seen 轨迹/终答 EM 为 \pct{99.25}/\pct{95.36}；留出为 \pct{37.66}/\pct{11.05}。因此可见轨迹正确与答案对轨迹的依赖需要分别检验。
 
-在两组共六个模型均正确生成原干预前缀的样本上，固定程序；单字符与整串干预保留 $s_0$，一致前缀替换同时更换初始输入及截至干预处的状态。等长替换后重算二维坐标，从修改后的前缀完整前向。依照执行器得到反事实答案 $y'$。留出专看首个 \op{RC} 的 \op{R} 输出；Seen 涵盖一般步位，两组评测结构不同。
+\section{Q2：0.08\% 的惨败，是不会单步操作，还是不会组合？}
 
-\begin{table}[htbp]\centering\small
-\caption{共同正确前缀上的反事实跟随率（均值 $\pm$ 样本 SD，\%）。每档每 seed 的留出为 1,067 个案例（1,055 输入簇），Seen 为 1,816 个干预案例（755 输入簇）。}
-\label{tab:interventions}
-\begin{tabular}{@{}llrrr@{}}
+回到 Narrow 模型在留出集上 0.08\% 的极端失败。表面上看，模型面对含 RC 的新程序几乎一道题都不会做。它到底是没学会 C 这个操作本身，还是没法在连续上下文里把 R 和 C 串起来？
+
+我们不改一行模型权重，直接在同一组冻结权重上做了四步对比诊断：先看自然连续生成；再把正确的中间状态塞进原提示里看能不能接上；接着把这同一个中间字符串单独拎出来，作为一道全新的单步题喂给它；最后写一个外部循环，每算完一步就把输出拿出来作为下一步的新输入重头调用。
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\caption{同一组冻结权重在自然连续生成、同串独立单步与外部逐步重置下的表现（EM, \%）。}
+\label{tab:draft-4}
+\begin{tabularx}{\linewidth}{@{}A{3.6cm} Z Z Z Z@{}}
 \toprule
-面板 & 模型 & 单字符 & 整串 & 一致前缀\\
+State 训练划分 & 自然连续生成终答 & 同串独立执行单步 \texttt{C} & 外部逐步重置终答 & 评估行数 / seed \\
 \midrule
-留出首次 \op{RC} & Broad State & $98.27\pm2.24$ & $96.56\pm1.77$ & $98.87\pm1.90$\\
- & MaskedAns & $0.02\pm0.04$ & $0.00\pm0.00$ & $10.46\pm5.67$\\
-Seen 全步位 & Broad State & $93.41\pm8.53$ & $73.48\pm23.84$ & $99.93\pm0.12$\\
- & MaskedAns & $0.00\pm0.00$ & $0.00\pm0.00$ & $95.19\pm1.44$\\
+Narrow（无晚位 \texttt{C}） & 0.08 ± 0.11 & \textbf{99.63 ± 0.62} & \textbf{97.60 ± 2.19} & 15,552 \\
+TC-only & 75.94 ± 23.71 & 100.00 ± 0.00 & 99.90 ± 0.17 & 15,552 \\
+CC-only & 46.08 ± 42.85 & 100.00 ± 0.00 & 100.00 ± 0.00 & 15,552 \\
+Broad & 98.72 ± 2.06 & 99.80 ± 0.34 & 99.40 ± 1.04 & 15,552 \\
+至多一次 \texttt{C}（测多次 \texttt{C}） & 98.59 ± 1.29 & 99.96 ± 0.07 & 99.64 ± 0.50 & 2,952 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-图~\ref{fig:faithfulness} 并列自然准确率、反事实跟随与逐列准确率。留出 State 的单字符变化列和未受影响列正确率分别为 \pct{99.53} 和 \pct{99.84}；MaskedAns 为 \pct{19.32} 与 \pct{47.67}。固定初始输入时，MaskedAns 的输出可以保持其原预测，而原预测也可能错误。在一致前缀对照中，MaskedAns 可以从替换后的输入得到 donor 对应预测。有限寄存器的 144 例编辑中，两个 30k 2D 种子相关编辑跟随及无关编辑保持均为 \pct{100}/\pct{100}，另一种子为 \pct{88.89}/\pct{97.22}。证据支持可见状态对所测预测的因果作用；独立训练的模型无法估计该通路解释了多少训练增益。
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../../../results/core_three_questions/figures/fig3_q3_state_faithfulness.pdf}
-\caption{状态干预的留出证据。自然评估展示三种监督及屏蔽对照，干预比较 State 与 MaskedAns 的反事实跟随及逐列准确率。图复用 Q3 归档。}
-\label{fig:faithfulness}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.93\linewidth]{figures/q2-diagnosis.pdf}
+\caption{历史 Narrow State 三种子在自然连续生成、金前驱上的独立 C 单步与外部逐步重置中的表现。连线连接同一权重在各评测设置下的读数；单步输出与终答是不同预测目标。}
+\label{fig:draft-4}
 \end{figure}
 
-\subsection{较早的上下文仍会影响预测}
-逐层替换的结果见图~\ref{fig:context}。在独立的 6,336 个 donor 配对案例中，只替换末段时，按步位汇总的 seen 跟随为 \pct{72.15}--\pct{72.83}，留出为 \pct{78.05}--\pct{86.60}。一致前缀替换之后总体分别为 \pct{99.95} 和 \pct{98.90}。留出干预步为 2、3 时，只换最近两段分别达到 \pct{98.79}、\pct{99.12}，继续扩大替换范围并非每组都上升。
+表 4 的反差一目了然：Narrow 模型在自然连续提示下只有 0.08\%，但把完全相同的中间字符串单独拿出来让它做单步 C，准确率是 99.63\%；把整道多步测试题改成外部逐步重置调用，三个种子的终答准确率立刻从 0.20\%、0.05\%、0.00\% 飙升到 95.71\%、97.08\% 和 100.00\%（TC-only 和 CC-only 里掉队的种子也直接恢复到 99.9\%–100\%）。
 
-只换末段时，留出下一步 \op{R}/\op{T}/\op{C} 的整串正确率为 \pct{41.74}/\pct{98.38}/\pct{97.60}。留出「其他输出」组的可解析下一步错误列中，\pct{53.82} 专属匹配原路径，\pct{10.95} 专属复制替换字符，\pct{12.57} 两者都匹配。固定替换状态时，调整更早上下文仍可改变预测。各操作组使用不同程序，对比无法定位具体的内部读取位置。
+这里必须把话说明白：外部逐步重置不仅清空了前序历史，还顺手替模型做好了步调度，并把每一步操作重新放回了模型最熟悉的“第一步”位置坐标上，因此不能把这 97 个百分点的恢复单纯归功于某一个注意力机制（我们在纯 Narrow 上单独尝试过训练期历史掩码、指令交错和反事实增强，未配外部步数停止时最高只有 10.17\%）。但作为故障定位证据，它把结论钉得很死：模型肚子里的单步原语能力几乎毫发无损，0.08\% 的崩溃完全发生在连续多步提示的组合衔接上。
 
-\begin{figure}[htbp]\centering
+那么在连续生成时，链条具体断在了哪一环？我们调出 Narrow 模型（seed 102）在两步程序 RC 上的真实预测记录，发现了两种截然不同的死法：
+
+死法一：还没走到第二步，陌生的程序指令在第一步就把 R 带偏了（样本 f007:n8:0:RC）
+
+\begin{itemize}
+
+\item 输入串 $s_0$：babadcda（标准答案：先反转得 $s_1$= adcdabab，再替换得 y= adcdabbb）
+
+\item 连续提示 RC 下的自然输出：adbcdabb \textbar{} bbbbdcda —— 第一步反转就已经算错。
+
+\item 同权重拆解：单独喂 R 输出 adcdabab（正确）；通过外部逐步重置输出 adcdabab $\to$ adcdabbb（完全正确）。
+
+\item 全局占比：在全套 576 道恰好两步 RC 题上，三个种子能在第一步正确写出 $R(s_0)$ 的分别只有 264、0 和 18 道（另一批固定矩重训权重也只有 66、14、96 道）。仅仅因为指令栏里多写了一个没见过的晚位 C，很多时候连早已练熟的首步 R 都算不出来了。
+
+\end{itemize}
+
+死法二：第一步 R 算得丝毫不差，但在第二步交接时彻底失灵（样本 f007:n10:0:RC）
+
+\begin{itemize}
+
+\item 输入串 $s_0$：bdcdaabdca（标准答案：$s_1$= acdbaadcdb，y= acdbbadcdb）
+
+\item 连续提示 RC 下的自然输出：acdbaadcdb \textbar{} bdcdaabdca —— 第一步完美算出 $s_1$，但第二步无视 $s_1$，直接把含 ba 的原始输入 $s_0$ 原封不动抄了一遍（甚至不是 $C(s_0)$）。哪怕在原提示里强行喂给它黄金 $s_1$，它依然输出 bdcdaabdca；而单独测 $C(s_1)$ 或做外部重置，立刻输出正确终答 acdbbadcdb。
+
+\item 全局占比：在三模型合计 282 道第一步已经算对的 RC 题里，有 280 道倒在了第二步（29 道算完 R 直接提前结束，251 道吐出错误的字符段；重训组则是 176/176 全军覆没）。即便我们专门挑选回文串输入（使 $R(s_0)=s_0$，强行消除首步与初始串的差异，见本地补充诊断 8b2d5af），也只能帮一个种子在影响终答层恢复到 26.86\%，另一个种子依然是 0.00\%。
+
+\end{itemize}
+
+\FloatBarrier
+
+\section{Q3：模型真的读了中间状态，还是在“演戏”？}
+
+\subsection{蒙眼对照模型与单字符微创手术}
+
+哪怕一个模型在测试集上把中间状态写得全对、最终答案也全对，依然有一个尖锐的质疑：它会不会只是顺手把中间轨迹背出来应付监督损失，而算最终答案走的是另一条直接看输入 $s_0$ 的暗道？
+
+为了看看这种“伪推理”长什么样，我们在 Broad 数据上专门训练了一个物理蒙眼对照模型（MaskedAns）：它的架构、训练数据和损失函数跟标准 Broad State 完全一样，生成中间状态时也完全正常，唯独在预测最终答案的那一刻，我们用注意力掩码把前面所有的中间状态全遮住，逼它只能看最初的输入 ($s_0$, p)。
+
+结果很有意思：在见过的程序（Seen）上，MaskedAns 写出的中间轨迹准确率高达 99.25\%，最终答案也对了 95.36\%——如果只看分布内的表现和推理过程质量，你根本看不出它其实“一眼都没看自己写的中间步骤”。但一拉到没见过的留出组合上，它的终答准确率瞬间摔到了 11.05\%。
+
+为了直接测量可见状态到底有没有控制后续计算，我们挑出全部 6 个模型（Broad State 与 MaskedAns 各三个种子）原始中间前缀都算对了的共同案例，重算二维坐标并从头前向推理（不复用旧缓存），对比三种改法（表 5）：
+
+\begin{enumerate}
+
+\item 单字符微创：保持初始输入 $s_0$ 不动，只在中间状态里精准改 1 个字母，使下游真解从 y 变成 $y'$；
+
+\item 整串替换：保持 $s_0$ 不动，把中间状态整串换成另一道题的状态；
+
+\item 一致前缀替换：把初始输入 $s_0$ 和中间状态一起换成另一道题的自洽前缀。
+
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\caption{共同正确前缀上的反事实状态干预跟随率 $P(\hat{y}=y')$ 与逐列精度（\%）。}
+\label{tab:draft-5}
+\begin{tabularx}{\linewidth}{@{}A{4.5cm} Z Z Z Z Z@{}}
+\toprule
+评测切片与模型 & 单字符微创跟随 $y'$ & 整串替换跟随 $y'$ & 一致前缀跟随 $y'$ & 微创引发变化列正确 & 未受影响列保持不变 \\
+\midrule
+\textbf{留出集首次 \texttt{RC} 切口（N=1,067）} · Broad State & \textbf{98.27 ± 2.24} & \textbf{96.56 ± 1.77} & 98.87 ± 1.90 & \textbf{99.53 ± 0.41} & \textbf{99.84 ± 0.27} \\
+\textbf{留出集首次 \texttt{RC} 切口（N=1,067）} · MaskedAns & 0.02 ± 0.04 & 0.00 ± 0.00 & 10.46 ± 5.67 & 19.32 ± 1.96 & 47.67 ± 8.60 \\
+\textbf{Seen 全步位汇总（N=1,816）} · Broad State & \textbf{93.41 ± 8.53} & \textbf{73.48 ± 23.84} & 99.93 ± 0.12 & — & — \\
+\textbf{Seen 全步位汇总（N=1,816）} · MaskedAns & 0.00 ± 0.00 & 0.00 ± 0.00 & \textbf{95.19 ± 1.44} & — & — \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../../../results/core_three_questions/figures/fig3_q3_state_faithfulness.pdf}
+\caption{Broad State 与 MaskedAns 的留出干预。反事实跟随和变化列、未受影响列的读数基于共同正确前缀。自然生成结果与干预结果的分母不同。}
+\label{fig:draft-5}
+\end{figure}
+
+表 5 同时说清了两件事： 第一，看最后一行——为什么验证模型忠实度时绝不能把初始输入 $s_0$ 一起换掉？在 Seen 面板上，物理蒙住眼睛的 MaskedAns 在“一致前缀替换”下照样拿到了 95.19\% 的跟随率，因为它直接看新换进来的输入 $s'_0$ 就把新答案算出来了（在留出集上拿 10.46\% 也是因为它逐题复现了自己对新题目的低分预测）。 第二，一旦锁死原输入 $s_0$ 只改中间状态，真假立判：MaskedAns 在单字符和整串干预下的跟随率是 0.00\%–0.02\%，雷打不动地输出原答案；而 Broad State 在留出集首次 RC 切口处，只改一个字母就有 98.27\% 的概率精准算出新答案 $y'$——受牵连该变的列对了 99.53\%，其余不该动的列稳在 99.84\%（有限寄存器任务的编辑测试同样如此：两个种子相关编辑跟随与无关编辑保持均达 100\%/100\%，另一个种子为 88.89\%/97.22\%）。这确证在所测合格前缀上，可见中间状态的内容对后续预测起到了直接的因果作用（至于训练期辅助损失对内部表征的塑造占多大功劳，这里不做切分）。
+
+\subsection{读了当前状态，不代表彻底忘了过去}
+
+细看表 5 倒数第二行，你会注意到一个细节：在 Seen 全步位上做幅度更大的“整串替换”时，Broad State 的跟随率从单字符微创的 93.41\% 掉到了 73.48\%。
+
+为了查清那二十多个百分点的落差去了哪，我们在 6,336 个配对案例上系统测试了替换范围：如果只换最后一步状态（导致新状态和前面的历史明显冲突），Seen 和留出集的终答跟随率分别在 72.15\%–72.83\% 和 78.05\%–86.60\%；一旦把全部前序历史换成一致的，立刻回到 99.95\% 和 98.90\%；而且在第 2、3 步处，往往只需要把最近两步状态一起换掉，留出跟随率就能恢复到 98.79\%–99.12\%。
+
+拆开紧接着的下一步操作看更清楚：换掉末段状态后，如果下一步是局部操作 T 或 C，单步正确率高达 98.38\% 和 97.60\%；但如果下一步是需要全局倒序的 R，正确率就跌到了 41.74\%，且在可解析的错误字符里，有 53.82\% 写出的恰恰是未替换前那条旧路径上的字符。换句话说，Transformer 确实在读最新的状态，但全历史可见的注意力机制让它始终留着对前两步上下文的记忆；当新状态和旧历史冲突太大时，旧历史依然会伸手把预测往回拽。
+
+\begin{figure}[!htbp]
+\centering
 \includegraphics[width=\linewidth]{../../figures/rq3-2d-context-scopes-20261110/scope_response.pdf}
-\caption{更早上下文与反事实跟随。每个步位内比较替换末段、替换更多中间段及一致前缀。不同步位对应不同合格样本。图复用逐层替换归档。}
-\label{fig:context}
+\caption{同一干预步位的替换范围与反事实跟随率。已见和留出面板独立分组。较早步位缺少某些历史段，部分替换范围相同。}
+\label{fig:draft-6}
 \end{figure}
 
 \FloatBarrier
+
 \section{局限与结论}
-分段重置 2D 同时加入段嵌入并改变段内坐标，不能把差异单独归于其中之一。放置对照同时改变状态内容和目标难度。外部重置改变提示格式、位置和调度。状态干预限于可比较的前缀，未估计自然轨迹的普遍忠实性，也未确定训练期辅助损失的中介作用。训练重复是配对 seed，评测行、状态或重复使用的权重不增加独立训练次数。
 
-总体而言，中间监督可改善所测的一部分未见组合，但大小取决于训练覆盖、编码与监督位置，且不自动扩展到未见长度。同一权重可在单步环境中执行目标原语，仍在原程序连续生成的首步或转接处出错。与仅检查轨迹准确率相比，固定输入后的状态编辑揭示了可见状态内容在后续计算中的因果作用；这种作用仍受较早上下文影响。
+局限与解释边界。 本文所有结论均严格锚定在受测的符号任务与协议之内：第一，分段重置 2D 相对一维绝对编码的大幅提升对应整套编码实现，我们没有将段重置、列嵌入和微小的参数增量拆开单独归因；第二，单状态放置实验在 RC 居首、6,000 步预算下证明了放 R 后优于放 C 后，但改变监督位置不可避免地同时改变了该步目标内容本身的学习难度；第三，外部逐步重置在清除历史的同时也重置了位置坐标与停止时机，它用来证明“同一权重具备单步能力”，而非指认某一条内部注意力回路；第四，反事实干预只能在模型原本算对了前缀的样本上进行，尚未覆盖前缀本身已损坏的错误轨迹，也没有量化训练期辅助损失的表征红利占了多少份额。
 
-\section*{数据与复现}
-\repo{docs/project-records/formal-results.md}{原 F0}、
-\repo{submissions/experiments/results/research-cluster/f0-ten-seed-replication-20261125/README.md}{十种子复验}、
-\repo{submissions/figures/paired-2d-c-relevance-20261110/results.md}{Broad 2D 分层}、
-\repo{docs/project-records/fixed-moment-c-coverage.md}{晚位覆盖}、
-\repo{submissions/experiments/results/local/rtc-length-placement-20261128/README.md}{放置与长度}、
-\repo{results/core_three_questions/report.md}{Q1--Q3 数据}、
-\repo{results/core_three_questions/data/examples.md}{案例}、
-\repo{submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/report.md}{逐层替换}、
-\repo{submissions/experiments/results/research-cluster/register-six-seed-replication-20261114/README.md}{寄存器复验}。
-Narrow 的离线轨迹分析与固定点诊断取自本地归档提交 \op{636b3cf} 和 \op{8b2d5af}，正文汇报主要统计。新图的源码、数据和补充证据随本稿保存。
+结论。 把中间执行步骤写出来能不能改善组合泛化？答案是：它不是免费的魔法，而是一套有严格前提的拆解机制。它要求位置表示能对齐跨步状态、各个操作在训练中不止步于首个位置、测试长度不越界，并且受监督的状态恰好垫在陌生操作组合的接缝上。当缺少晚位曝光导致留出表现归零时，坏掉的并不是模型里的单步原语（单测仍达 99.63\%），而是连续上下文里的指令干扰与状态交接；最后，单字符微创干预与蒙眼对照模型共同证明，真正支撑未见组合泛化的模型确实在逐列读取可见状态推进计算——哪怕它的余光依然没有完全离开更早之前的历史上下文。
 
-\begin{thebibliography}{9}
-\bibitem{nye} Nye, M., et al. \href{https://arxiv.org/abs/2112.00114}{Show Your Work: Scratchpads for Intermediate Computation with Language Models}. 2021.
-\bibitem{ramesh} Ramesh, R., et al. \href{https://proceedings.mlr.press/v235/ramesh24a.html}{Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks}. ICML, 2024.
-\bibitem{shi} Shi, K., et al. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/c43b2989b1ba055aa713a4abbe4a8b05-Abstract-Conference.html}{ExeDec: Execution Decomposition for Compositional Generalization in Neural Program Synthesis}. ICLR, 2024.
-\bibitem{dziri} Dziri, N., et al. \href{https://arxiv.org/abs/2305.18654}{Faith and Fate: Limits of Transformers on Compositionality}. NeurIPS, 2023.
-\bibitem{chang} Chang, et al. \href{https://openreview.net/forum?id=VCjlm003WL}{Characterizing Pattern Matching and Its Limits on Compositional Task Structures}. ICLR, 2026.
-\bibitem{kazemnejad} Kazemnejad, A., et al. \href{https://arxiv.org/abs/2305.19466}{The Impact of Positional Encoding on Length Generalization in Transformers}. NeurIPS, 2023.
-\bibitem{zhou} Zhou, H., et al. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/45ed1a72597594c097152ef9cc187762-Abstract-Conference.html}{What Algorithms Can Transformers Learn? A Study in Length Generalization}. ICLR, 2024.
-\bibitem{hou} Hou, et al. \href{https://proceedings.mlr.press/v267/hou25a.html}{Universal Length Generalization with Turing Programs}. ICML, 2025.
-\bibitem{pfau} Pfau, J., Merrill, W., and Bowman, S. R. \href{https://arxiv.org/abs/2404.15758}{Let's Think Dot by Dot: Hidden Computation in Transformer Language Models}. 2024.
-\bibitem{lanham} Lanham, T., et al. \href{https://arxiv.org/abs/2307.13702}{Measuring Faithfulness in Chain-of-Thought Reasoning}. 2023.
-\end{thebibliography}
 \end{document}
