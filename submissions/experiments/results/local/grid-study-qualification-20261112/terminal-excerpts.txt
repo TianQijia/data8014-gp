@@ -1,0 +1,53 @@
+Historical stdout excerpts. Line endings normalized; unrelated output omitted.
+
+Runtime status (captured 2026-11-11T18:20:20.525Z):
+--- runtime summary ---
+
+status          : qualification_failed
+wall_seconds    : 2457.016
+completed_at    : 2026/11/12 2:20:09
+phase_count     : 162
+phase_completed : 162
+phase_failed    : 0
+source_revision : 13f98f031f02a5e0b94c930b61144e3946af01fc
+source_sha256   : 31c242aae40be0065e008c13c322fdca96374919f1cd84c64963e8a357ecd3fd
+device_memory   : unmeasured
+cpu_rss         : unmeasured
+
+Qualification totals (captured 2026-11-11T18:20:33.254Z):
+qualification top levels: 12000, 4000, 8000
+
+step      : 12000
+groups    : 18
+passed    : 11
+failed    : 7
+threshold : 0.95
+
+step      : 4000
+groups    : 18
+passed    : 8
+failed    : 10
+threshold : 0.95
+
+step      : 8000
+groups    : 18
+passed    : 10
+failed    : 8
+threshold : 0.95
+
+Independent final check command excerpts (captured 2026-11-11T18:21:07.665Z, exit code 0):
+assert s["retention_criterion_met"] is False and s["test_panels_opened"] is False
+assert len(r["phases"])==162 and all(p["status"]=="completed" and "/test_" not in p["name"] for p in r["phases"])
+
+Independent final check stdout (captured 2026-11-11T18:21:07.665Z):
+4000 {'direct': 1, 'state': 6, 'filler': 1}
+8000 {'direct': 2, 'state': 6, 'filler': 2}
+12000 {'direct': 3, 'state': 5, 'filler': 3}
+101/filler {'P_active': (12, 24), 'P_inactive': (12, 24), 'seen_active': (88, 176), 'seen_inactive': (88, 176), 'seen_overall': (176, 352)}
+211/filler {'P_active': (12, 24), 'P_inactive': (12, 24), 'seen_active': (88, 176), 'seen_inactive': (88, 176), 'seen_overall': (176, 352)}
+307/direct {'P_active': (12, 24), 'P_inactive': (12, 24), 'seen_active': (88, 176), 'seen_inactive': (88, 176), 'seen_overall': (176, 352)}
+307/filler {'P_active': (6, 24), 'P_inactive': (20, 24), 'seen_active': (73, 176), 'seen_inactive': (94, 176), 'seen_overall': (167, 352)}
+401/direct {'P_active': (12, 24), 'P_inactive': (12, 24), 'seen_active': (88, 176), 'seen_inactive': (88, 176), 'seen_overall': (176, 352)}
+601/direct {'P_active': (12, 24), 'P_inactive': (12, 24), 'seen_active': (88, 176), 'seen_inactive': (88, 176), 'seen_overall': (176, 352)}
+601/state {'P_active': (12, 24), 'P_inactive': (4, 24)}
+wall 2457.0160000000033 manifest 7857957876054659dafb9049f136466ed521d9181482e5e93e4e48d3c1d0a954 summary_sha 058a810f0f8d70b0da21d6d0c60ec43d9c71c9cee66e7ebf0356c653e487eec3
