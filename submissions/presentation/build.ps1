@@ -111,50 +111,128 @@ Text $s 45 352 510 28 'Direct:  acdbbadcdb' 15 $ink
 Text $s 45 382 510 28 'Filler:  ########## | acdbbadcdb' 15 $blue
 Text $s 45 412 510 28 'State:  acdbaadcdb | acdbbadcdb' 15 $rust
 Art $s 'string-rule.png' 590 150 300 260 'Illustration of the C rule changing the adjacent letters ba to bb; explanatory artwork, not evidence.'
-# Reuse the native map as editable shapes inside the common slide frame.
+# Slide 5: explicit editable geometry, using the standalone map as the scientific master.
 $mapNotes = "Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.`r`n`r`n2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。`r`n`r`nLength transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。"
-$s = Slide 'Decoder-only Transformer study map' $mapNotes 'Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)' ''
+$s = Slide 'Decoder-only Transformer' $mapNotes 'Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)' ''
 Text $s 40 100 880 18 'd_model = 128  ·  pre-LN  ·  four decoder blocks' 11 $grey
-$mapPath = Join-Path $root 'assets/transformer-study-map.pptx'
-if (!(Test-Path -LiteralPath $mapPath)) { throw "Required native slide missing: $mapPath" }
-$inserted = $pres.Slides.InsertFromFile($mapPath, $pres.Slides.Count, 1, 1)
-if ($inserted -ne 1) { throw 'Expected exactly one architecture map slide' }
-$mapSlide = $pres.Slides.Item($pres.Slides.Count)
-# Remove the standalone heading and legend: the deck frame supplies the title.
-foreach ($name in @('title','subtitle','legend-title','legend-forward','legend-forward-arrow','legend-skip','legend-skip-line')) { $mapSlide.Shapes.Item($name).Delete() }
-$mapSlide.Shapes.Range().Copy()
-$pasted = $s.Shapes.Paste()
-$group = $pasted.Group()
-$group.LockAspectRatio = -1
-$group.Width = $group.Width * 0.70
-$group.Left = (960 - $group.Width) / 2
-$group.Top = 119
-$items = $group.Ungroup()
-# Open the side columns while retaining circular badges and the native font sizes.
-foreach ($shape in $items) {
-    if ($shape.Name -match '^(note|head|body)-(training|coverage|position|density)$') { $shape.Left -= 80 }
-    if ($shape.Name -match '^(note|head|body)-(reprompt|edit|mask|register)$' -or $shape.Name -match '^(node-loss|loss-title|loss-detail|loc-training|loc-density)$') { $shape.Left += 80 }
-    # PowerPoint scales the geometry of grouped text, but not its font size.
-    if ($shape.HasTextFrame -and $shape.TextFrame.HasText) {
-        $factor = if ($shape.Name -match '^(head|body|note)-') { 0.88 } else { 0.72 }
-        $shape.TextFrame.TextRange.Font.Size = [single]($shape.TextFrame.TextRange.Font.Size * $factor)
-    }
-    if ($shape.Name -eq 'loc-position') { $shape.Left += 8 }
-    if ($shape.Name -eq 'input-label') { $shape.Left += 8 }
-    if ($shape.Name -eq 'loss-title') { $shape.Left += 18 }
-    if ($shape.Name -eq 'loss-detail') { $shape.Left += 8 }
-    # Expand text frames to their actual rendered bounds; preserve alignment.
-    if ($shape.Type -eq 17 -and $shape.TextFrame.HasText) {
-        $neededWidth = $shape.TextFrame.TextRange.BoundWidth + 3
-        if ($neededWidth -gt $shape.Width) {
-            if ($shape.Name -eq 'head-label') { $shape.Left -= ($neededWidth - $shape.Width) / 2 }
-            $shape.Width = $neededWidth
-        }
-        $neededHeight = $shape.TextFrame.TextRange.BoundHeight + 2
-        if ($neededHeight -gt $shape.Height) { $shape.Height = $neededHeight }
-    }
+# All figure text is freshly created in Arial. Badge fills match the source palette.
+$mapPath=Join-Path $root 'assets/transformer-study-map.pptx'
+if (!(Test-Path -LiteralPath $mapPath)) { throw "Required native master missing: $mapPath" }
+if ($pres.Slides.InsertFromFile($mapPath,$pres.Slides.Count,1,1) -ne 1) { throw 'Expected one native master slide' }
+$master=$pres.Slides.Item($pres.Slides.Count)
+$green=$master.Shapes.Item('note-coverage').Fill.ForeColor.RGB
+$pink=$master.Shapes.Item('note-training').Fill.ForeColor.RGB
+$sky=$master.Shapes.Item('note-reprompt').Fill.ForeColor.RGB
+$orange=$master.Shapes.Item('note-edit').Fill.ForeColor.RGB
+$purple=$master.Shapes.Item('note-register').Fill.ForeColor.RGB
+$nodeBlue=$master.Shapes.Item('node-attention').Fill.ForeColor.RGB
+$master.Delete()
+function MapText($s,$name,$x,$y,$w,$h,$value,$size,$bold=$false,$align=1) {
+    $shape=Box $s $x $y $w $h $value $size $ink 'Arial' $bold
+    $shape.Name=$name
+    $shape.TextFrame2.TextRange.Font.Spacing=0
+    $shape.TextFrame.AutoSize=0; $shape.TextFrame.WordWrap=0
+    $shape.TextFrame.TextRange.ParagraphFormat.Alignment=$align
+    $shape.TextFrame.TextRange.ParagraphFormat.SpaceWithin=1
+    return $shape
 }
-$mapSlide.Delete()
+function Badge($s,$name,$x,$y,$label,$fill,$d=20) {
+    $shape=$s.Shapes.AddShape(9,$x,$y,$d,$d); $shape.Name=$name
+    $shape.Fill.ForeColor.RGB=$fill; $shape.Line.Visible=0
+    $shape.TextFrame.MarginLeft=0; $shape.TextFrame.MarginRight=0; $shape.TextFrame.MarginTop=0; $shape.TextFrame.MarginBottom=0
+    $shape.TextFrame.VerticalAnchor=3
+    $shape.TextFrame2.TextRange.Font.Spacing=0
+    $r=$shape.TextFrame.TextRange; $r.Text=$label; $r.Font.Name='Arial'; $r.Font.Size=11; $r.Font.Bold=-1; $r.Font.Color.RGB=$ink; $r.ParagraphFormat.Alignment=2
+    return $shape
+}
+function Callout($s,$x,$y,$label,$fill,$title,$body) {
+    $key=@{'1'='training'; '2a'='coverage'; '2b'='position'; '2c'='density'; '3'='reprompt'; '4a'='edit'; '4b'='mask'; '5'='register'}[$label]
+    [void](Badge $s ("note-$key") $x $y $label $fill)
+    [void](MapText $s ("head-$key") ($x+26) ($y+1) 210 19 $title 14 $true)
+    [void](MapText $s ("body-$key") ($x+26) ($y+21) 215 48 $body 12)
+}
+Callout $s 40 128 '1' $pink 'Training targets' "Direct: answer only.`rFiller: length-matched # + answer.`rState: intermediate states + answer."
+Callout $s 40 210 '2a' $green 'Training input coverage' "Narrow or Broad inputs;`rR → C is held out."
+Callout $s 40 292 '2b' $green 'Position encoding' "Learned absolute or segment-reset`r2D position embeddings."
+Callout $s 40 374 '2c' $green 'Target density' "Dense: every state. Coarse:`rstep 2 in 3–4-step programs."
+Callout $s 697 128 '3' $sky 'Frozen re-prompt' "Run C on gold predecessor, or`rreset each step to prior prediction."
+Callout $s 697 210 '4a' $orange 'Inference intervention' "Edit the generated R-state prefix`rand re-decode."
+Callout $s 697 292 '4b' $orange 'Masked State attention' "Separate model blocks final queries`rfrom trace keys in every layer."
+Callout $s 697 374 '5' $purple 'Supplementary register task' "14 string / 22 register tokens.`rFresh decoder, own vocab and head;`rheld out: live MUL → ADD."
+[void](MapText $s 'legend-forward' 40 449 67 14 'Forward path' 10)
+$leg=$s.Shapes.AddLine(110,456,136,456); $leg.Name='legend-arrow'; $leg.Line.ForeColor.RGB=$ink; $leg.Line.EndArrowheadStyle=2
+[void](MapText $s 'legend-residual' 40 468 85 14 'Residual bypass' 10)
+Rule $s 129 475 155 475 $ink 1
+function Node($s,$name,$x,$y,$w,$h,$fill=0xFFFFFF) {
+    $q=$s.Shapes.AddShape(5,$x,$y,$w,$h); $q.Name=$name
+    $q.Fill.ForeColor.RGB=$fill; $q.Line.ForeColor.RGB=$ink; $q.Line.Weight=1
+    $q.Adjustments.Item(1)=0.025
+    return $q
+}
+function Center($s,$name,$x,$y,$w,$h,$value,$size=12,$bold=$true) {
+    [void](MapText $s $name $x $y $w $h $value $size $bold 2)
+}
+function Arrow($s,$name,$from,$fromSite,$to,$toSite) {
+    $q=$s.Shapes.AddConnector(1,0,0,10,10); $q.Name=$name
+    $q.Line.ForeColor.RGB=$ink; $q.Line.Weight=1; $q.Line.EndArrowheadStyle=2
+    $q.ConnectorFormat.BeginConnect($from,$fromSite); $q.ConnectorFormat.EndConnect($to,$toSite)
+    return $q
+}
+# Decoder stack: the two residual bypasses are editable paths, labelled in place.
+$frame=Node $s 'decoder-frame' 291 193 365 213 0xF7F7F7
+Center $s 'decoder-title' 302 196 154 18 'Decoder block ×4' 12 $true
+Center $s 'pre-ln' 563 197 70 16 'pre-LN' 10 $false
+$input=Node $s 'input' 316 120 315 25
+[void](Badge $s 'loc-2a' 320 123 '2a' $green 19); [void](Badge $s 'loc-reprompt' 342 123 '3' $sky 19); [void](Badge $s 'loc-4a' 364 123 '4a' $orange 19)
+Center $s 'input-label' 396 124 220 17 'Input token sequence' 12
+$embed=Node $s 'embedding' 328 153 291 30
+Center $s 'embedding-title' 335 155 277 15 'Token embedding + positional embedding' 11
+Center $s 'embedding-detail' 335 169 277 12 '2D: token + segment + local offset' 10 $false
+[void](Badge $s 'loc-2b' 629 158 '2b' $green 20)
+$ln1=Node $s 'ln1' 371 220 205 21
+Center $s 'ln1-text' 375 223 197 15 'LayerNorm' 12
+$attn=Node $s 'attention' 371 251 205 32 $nodeBlue
+Center $s 'attention-title' 375 253 197 15 'Causal self-attention' 12
+Center $s 'attention-detail' 375 268 197 12 'Q, K, V  ·  4 heads' 10 $false
+[void](Badge $s 'loc-4b' 586 257 '4b' $orange 20)
+$plus1=Node $s 'add-attention' 463 290 21 21
+$plus1.AutoShapeType=9; Center $s 'plus1-text' 463 291 21 18 '+' 14
+$ln2=Node $s 'ln2' 371 315 205 21
+Center $s 'ln2-text' 375 318 197 15 'LayerNorm' 12
+$ffn=Node $s 'ffn' 371 343 205 32 $nodeBlue
+Center $s 'ffn-title' 375 345 197 15 'Feed-forward network' 12
+Center $s 'ffn-detail' 375 360 197 12 '128 → 512 → 128  ·  GELU' 10 $false
+$plus2=Node $s 'add-ffn' 463 380 21 21
+$plus2.AutoShapeType=9; Center $s 'plus2-text' 463 381 21 18 '+' 14
+$final=Node $s 'final-ln' 371 412 205 21
+Center $s 'final-ln-text' 375 415 197 15 'Final LayerNorm' 12
+$head=Node $s 'vocab-head' 371 438 205 21
+Center $s 'head-text' 375 441 197 15 'Linear vocabulary head' 12
+[void](Badge $s 'loc-register' 586 439 '5' $purple 20)
+$logits=Node $s 'logits' 371 464 205 20
+Center $s 'logits-text' 375 466 197 15 'Next-token logits' 12
+$loss=Node $s 'loss' 697 462 221 24
+[void](Badge $s 'loc-training' 704 464 '1' $pink 18); [void](Badge $s 'loc-2c' 726 464 '2c' $green 18)
+Center $s 'loss-title' 749 462 165 15 'Training targets / loss' 11
+Center $s 'loss-detail' 749 475 165 11 'Logits + labels → cross-entropy' 9 $false
+[void](Arrow $s 'input-embed' $input 3 $embed 1)
+[void](Arrow $s 'embed-ln1' $embed 3 $ln1 1)
+[void](Arrow $s 'ln1-attention' $ln1 3 $attn 1)
+[void](Arrow $s 'attention-add' $attn 3 $plus1 1)
+[void](Arrow $s 'add-ln2' $plus1 5 $ln2 1)
+[void](Arrow $s 'ln2-ffn' $ln2 3 $ffn 1)
+[void](Arrow $s 'ffn-add' $ffn 3 $plus2 1)
+[void](Arrow $s 'add-final' $plus2 5 $final 1)
+[void](Arrow $s 'final-head' $final 3 $head 1)
+[void](Arrow $s 'head-logits' $head 3 $logits 1)
+[void](Arrow $s 'logits-loss' $logits 4 $loss 2)
+# Residual routes are simple editable line segments with arrowheads at the add nodes.
+Rule $s 339 214 339 300 $ink 1; Rule $s 339 214 473 214 $ink 1
+$r=$s.Shapes.AddLine(339,300,463,300); $r.Name='residual-attention'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
+Rule $s 610 312 610 390 $ink 1; Rule $s 473 312 610 312 $ink 1
+$r=$s.Shapes.AddLine(610,390,484,390); $r.Name='residual-ffn'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
+[void](MapText $s 'residual-label-1' 296 268 45 12 'residual' 9)
+[void](MapText $s 'residual-label-2' 612 353 45 12 'residual' 9)
 $s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
 Text $s 45 138 820 24 'Original learned-absolute positions; each row is one paired seed.' 15 $ink $true
 Text $s 260 168 70 20 '0%' 11 $grey

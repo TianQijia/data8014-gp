@@ -8,7 +8,7 @@ The thirteen-slide deck presents the string experiments, including the frozen-mo
 pwsh -NoProfile -File submissions/presentation/build.ps1
 ```
 
-The script inserts the native map from the repository-relative asset path, requests TrueType font embedding, creates a candidate before replacing the deck and exports fresh slide PNGs to the managed `qa-render/` folder. It preserves image aspect ratios, closes only the presentation it creates and does not quit PowerPoint. The teaching team's notice shared by the user sets a 10-minute presentation limit.
+The script reads the native map from the repository-relative asset path for its palette and rebuilds slide 5 with editable PowerPoint shapes, requests TrueType font embedding, creates a candidate before replacing the deck and exports fresh slide PNGs to the managed `qa-render/` folder. It preserves image aspect ratios, closes only the presentation it creates and does not quit PowerPoint. The teaching team's notice shared by the user sets a 10-minute presentation limit.
 
 Design reference: [jiji262/claude-design-skill](https://github.com/jiji262/claude-design-skill), read without installation. Its Swiss editorial demo informed the aligned folio and restrained grid; its design principles informed the single accent and readable hierarchy. Research values and caveats link to primary result summaries.
 

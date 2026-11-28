@@ -62,9 +62,18 @@ Source: https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf
 主任务是字符串操作的未见组合；新增分析在模型支持的上下文内交叉比较训练内长度与更长输入。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。Direct只监督答案，Filler与State均输出等长的中间段及答案。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
 
-## 5. Decoder-only Transformer study map
+## 5. Decoder-only Transformer
 
 - [Editable architecture and supervision map](assets/transformer-study-map.pptx).
+- d_model = 128 · pre-LN · four decoder blocks
+- 1 Training targets: Direct answers only; Filler emits length-matched # tokens plus answer; State emits intermediate states plus answer.
+- 2a Training input coverage: Narrow or Broad inputs; R → C held out.
+- 2b Position encoding: learned absolute or segment-reset 2D embeddings.
+- 2c Target density: every state or step 2 in 3–4-step programs.
+- 3 Frozen re-prompt: C on gold predecessor or reset each step to the prior prediction.
+- 4a Inference intervention: edit generated R-state prefix and re-decode.
+- 4b Masked State attention: a separate model blocks final queries from trace keys in every layer.
+- 5 Supplementary register task: 14 string / 22 register tokens; fresh decoder with its own vocabulary and head; live MUL → ADD held out.
 - Length transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。
 
 **Speaker notes (about 15 seconds)**
