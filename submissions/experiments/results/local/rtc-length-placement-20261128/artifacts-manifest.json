@@ -1,0 +1,1848 @@
+{
+  "assets": [
+    {
+      "bytes": 2220485,
+      "name": "rtc-length-evaluation-v1.zip",
+      "sha256": "3b8969fa1d33fd1198f0208f006b5d611b49f33dd253026acda351cce83eda8e"
+    },
+    {
+      "bytes": 128033463,
+      "name": "rtc-fixed-placement-v1.zip",
+      "sha256": "7f989dd58d64c9d404bc80849e22c90877932195b36bf6cfb63abe256e9dd123"
+    }
+  ],
+  "files": [
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/state-102/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 3064328,
+      "original_sha256": "a416827f446dc6a408204369b9582715992b85fbb615fdda689ceeed1c159049",
+      "path": "runs/rtc-length-placement/length-composition/state-102/predictions.jsonl",
+      "published_bytes": 3064328,
+      "published_sha256": "a416827f446dc6a408204369b9582715992b85fbb615fdda689ceeed1c159049",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 92131,
+      "original_sha256": "2ed8c836853c41198af148121eab3286ba0d4f0e2b594d656eb8d831053dc375",
+      "path": "runs/rtc-length-placement/length-composition/state-102/summary.json",
+      "published_bytes": 92131,
+      "published_sha256": "9291e758e311f9eb25c2971daca67337f6f5a71f0fbbf3f56ab937607a05f9cb",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/state-102/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/state-102/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/direct-102/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 1562488,
+      "original_sha256": "60821d3d9fc7cedfc449fe33e262180f242a0ed22ac1c867f386db3afc312468",
+      "path": "runs/rtc-length-placement/length-composition/direct-102/predictions.jsonl",
+      "published_bytes": 1562488,
+      "published_sha256": "60821d3d9fc7cedfc449fe33e262180f242a0ed22ac1c867f386db3afc312468",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 71642,
+      "original_sha256": "ead560f8abe805b9ebd96e7c62324603112ca599e0117cd773a78d5a40691b1d",
+      "path": "runs/rtc-length-placement/length-composition/direct-102/summary.json",
+      "published_bytes": 71642,
+      "published_sha256": "32cba2b80ad2716f3db42248c129632aa826db64ea09a60c49e199cd22275397",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/direct-102/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/direct-102/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/filler-102/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 1638553,
+      "original_sha256": "fed3fd997ce9cbf7f616cf138e811de1424fd46abdb497c869a985c3e82e89ce",
+      "path": "runs/rtc-length-placement/length-composition/filler-102/predictions.jsonl",
+      "published_bytes": 1638553,
+      "published_sha256": "fed3fd997ce9cbf7f616cf138e811de1424fd46abdb497c869a985c3e82e89ce",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 71633,
+      "original_sha256": "decee0dfc5e94fa859ad0d1acefecc469a2345ff705c61a63f35d8e63c87c70c",
+      "path": "runs/rtc-length-placement/length-composition/filler-102/summary.json",
+      "published_bytes": 71633,
+      "published_sha256": "f2cf614d3bc8871b3d9f280e7a82eb5ef3aa947a437d83bc7a76543e37e05749",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/filler-102/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/filler-102/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/state-103/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 3064320,
+      "original_sha256": "4bf54d901b9a82023f27bf826763a77bb03ff72e96f9909b8be5c3e6edb3dbf2",
+      "path": "runs/rtc-length-placement/length-composition/state-103/predictions.jsonl",
+      "published_bytes": 3064320,
+      "published_sha256": "4bf54d901b9a82023f27bf826763a77bb03ff72e96f9909b8be5c3e6edb3dbf2",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 89420,
+      "original_sha256": "ac2583fe52143b2e7645636e9e395533feda6357de5692a8ae93d80a8c72d9fb",
+      "path": "runs/rtc-length-placement/length-composition/state-103/summary.json",
+      "published_bytes": 89420,
+      "published_sha256": "76e4dfe07f9f904aef1311b1d0912e39f3a38d80db28db4f42a939fafb9f9542",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/state-103/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/state-103/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/direct-103/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 1562504,
+      "original_sha256": "b93d0782afcb229ed2bdd20455f0d719db1b632bebb55debde528f74b83b90aa",
+      "path": "runs/rtc-length-placement/length-composition/direct-103/predictions.jsonl",
+      "published_bytes": 1562504,
+      "published_sha256": "b93d0782afcb229ed2bdd20455f0d719db1b632bebb55debde528f74b83b90aa",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 71332,
+      "original_sha256": "4aca71a82145e0677d356a0de7f30c5235ecd16e8842b2b917f1b4249481cdee",
+      "path": "runs/rtc-length-placement/length-composition/direct-103/summary.json",
+      "published_bytes": 71332,
+      "published_sha256": "5d855484cb726679a977a09b62ccad1fc569c3882b55919ccbdb8056be96e152",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/direct-103/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/direct-103/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/filler-103/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 1638524,
+      "original_sha256": "00fbc53d52cad5faa17dc7728cdd15254069b922d6f0d8f53e9889ab26d8d6b0",
+      "path": "runs/rtc-length-placement/length-composition/filler-103/predictions.jsonl",
+      "published_bytes": 1638524,
+      "published_sha256": "00fbc53d52cad5faa17dc7728cdd15254069b922d6f0d8f53e9889ab26d8d6b0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 71602,
+      "original_sha256": "7b82b2c252a790e9190a38d985f860f761b33dddb88b0c05bf53f061fca70af3",
+      "path": "runs/rtc-length-placement/length-composition/filler-103/summary.json",
+      "published_bytes": 71602,
+      "published_sha256": "50e861784a20ae40d2ccb5d4ae857692615476fe77bbc9cced6758add0a42cfe",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/filler-103/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/filler-103/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/state-104/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 3064320,
+      "original_sha256": "10fdc51b76deccc7b45d678450546b982bdc7a24b4afa1368164527600a3adc1",
+      "path": "runs/rtc-length-placement/length-composition/state-104/predictions.jsonl",
+      "published_bytes": 3064320,
+      "published_sha256": "10fdc51b76deccc7b45d678450546b982bdc7a24b4afa1368164527600a3adc1",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 89419,
+      "original_sha256": "4d278c075201b51fd3ccaa404b027f4419c5607f32a680a10085111d85f0a93f",
+      "path": "runs/rtc-length-placement/length-composition/state-104/summary.json",
+      "published_bytes": 89419,
+      "published_sha256": "7471dd0d57af56815750d77f2a051df1b90ef1839dc3947f2601af5e578a6abd",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/state-104/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/state-104/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/direct-104/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 1562510,
+      "original_sha256": "6c598b7aae683c766487313f4da494743aa42207119ebf2ec06761a416d515f4",
+      "path": "runs/rtc-length-placement/length-composition/direct-104/predictions.jsonl",
+      "published_bytes": 1562510,
+      "published_sha256": "6c598b7aae683c766487313f4da494743aa42207119ebf2ec06761a416d515f4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 71620,
+      "original_sha256": "e3585214349f1f11d48353886cc946aae45960f3a9e96de7904afed3a1467000",
+      "path": "runs/rtc-length-placement/length-composition/direct-104/summary.json",
+      "published_bytes": 71620,
+      "published_sha256": "e3db6d9e860efbda563526353d56fff5226f7716ca96ee7958b5e36095a2faea",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/direct-104/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/direct-104/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 126189,
+      "original_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "path": "runs/rtc-length-placement/length-composition/filler-104/inference-source.zip",
+      "published_bytes": 126189,
+      "published_sha256": "41801868804baf29ebc1d69b9d19ac2035c52b9f75a2e2a3f64f800a83a6f2f5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 1638633,
+      "original_sha256": "f52c8e5a3cd55228d3e67c7e7a0a41b84b254631ad618f3fc2c3e52f4e0a517c",
+      "path": "runs/rtc-length-placement/length-composition/filler-104/predictions.jsonl",
+      "published_bytes": 1638633,
+      "published_sha256": "f52c8e5a3cd55228d3e67c7e7a0a41b84b254631ad618f3fc2c3e52f4e0a517c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 71439,
+      "original_sha256": "4287cee3b7116a976773644c11407875af3545ea4e2514c2a8c08e6f650f820d",
+      "path": "runs/rtc-length-placement/length-composition/filler-104/summary.json",
+      "published_bytes": 71439,
+      "published_sha256": "a64f854b8d708a47d15b9cd5639d96bb8554a8355b5b670d5354380cb4ad117e",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 6065,
+      "original_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "path": "runs/rtc-length-placement/length-composition/filler-104/training-audit.json",
+      "published_bytes": 6065,
+      "published_sha256": "7fd55d9ef263209b1b93c6c54709fcf47d476d6cdfb2096b3820befad8fcf437",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-length-evaluation-v1.zip",
+      "original_bytes": 8330,
+      "original_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "path": "runs/rtc-length-placement/length-composition/filler-104/training-manifest.json",
+      "published_bytes": 8330,
+      "published_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 2962771,
+      "original_sha256": "13dd5a9074599f0b9529ecd72d739d85f14664b61c4d94323df9bf5a1b5e3a91",
+      "path": "runs/placement-20261128/data/heldout_step1.jsonl",
+      "published_bytes": 2962771,
+      "published_sha256": "13dd5a9074599f0b9529ecd72d739d85f14664b61c4d94323df9bf5a1b5e3a91",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 2962771,
+      "original_sha256": "84a45c31b1e7c76893330a472015d3853752b0c31c77e80f11fb59bcee02c9d9",
+      "path": "runs/placement-20261128/data/heldout_step2.jsonl",
+      "published_bytes": 2962771,
+      "published_sha256": "84a45c31b1e7c76893330a472015d3853752b0c31c77e80f11fb59bcee02c9d9",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 4084,
+      "original_sha256": "94165fcaa425f58c22a6a942b1ce7d0c86899a544196552abdfbc0a8e279e7b0",
+      "path": "runs/placement-20261128/data/manifest.json",
+      "published_bytes": 4084,
+      "published_sha256": "94165fcaa425f58c22a6a942b1ce7d0c86899a544196552abdfbc0a8e279e7b0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8471088,
+      "original_sha256": "3b2ecf0d1f9e704eeb9523da07db5fb4bb141481bd7c70b9337d1cdb257c25a8",
+      "path": "runs/placement-20261128/data/seen_step1.jsonl",
+      "published_bytes": 8471088,
+      "published_sha256": "3b2ecf0d1f9e704eeb9523da07db5fb4bb141481bd7c70b9337d1cdb257c25a8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8471088,
+      "original_sha256": "da9fe3407502771c33654dcaa772b3cf641fbd74e28c427682523b3a973604db",
+      "path": "runs/placement-20261128/data/seen_step2.jsonl",
+      "published_bytes": 8471088,
+      "published_sha256": "da9fe3407502771c33654dcaa772b3cf641fbd74e28c427682523b3a973604db",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 1465174,
+      "original_sha256": "e347caf1fcaf155fbce4892ba929751c823432676721f6cf15027d769c561c02",
+      "path": "runs/placement-20261128/data/train_step1.jsonl",
+      "published_bytes": 1465174,
+      "published_sha256": "e347caf1fcaf155fbce4892ba929751c823432676721f6cf15027d769c561c02",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 1465174,
+      "original_sha256": "408b69b4b3b8e53d9cca0bcd35990c8d86e6a642fbfdda9f36c2c47e5ab6e833",
+      "path": "runs/placement-20261128/data/train_step2.jsonl",
+      "published_bytes": 1465174,
+      "published_sha256": "408b69b4b3b8e53d9cca0bcd35990c8d86e6a642fbfdda9f36c2c47e5ab6e833",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 89136,
+      "original_sha256": "aeca1ff7893705c7c759461aeb9960aeded08ea4de298f4df64847d989430012",
+      "path": "runs/placement-20261128/execution-ledger.json",
+      "published_bytes": 89136,
+      "published_sha256": "aeca1ff7893705c7c759461aeb9960aeded08ea4de298f4df64847d989430012",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 17750,
+      "original_sha256": "99c18c690715ac277022f225439aca04ea8245bdc887053b9efeaf659fc12961",
+      "path": "runs/placement-20261128/independent-verification-posthoc.json",
+      "published_bytes": 17750,
+      "published_sha256": "99c18c690715ac277022f225439aca04ea8245bdc887053b9efeaf659fc12961",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8912,
+      "original_sha256": "0ab9e4611630822f1ccf777c9680727e31b71e07ffe582a8109d1138ce4b2d61",
+      "path": "runs/placement-20261128/logs/seed102-filler-heldout.evaluation.console.log",
+      "published_bytes": 8912,
+      "published_sha256": "0ab9e4611630822f1ccf777c9680727e31b71e07ffe582a8109d1138ce4b2d61",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19792,
+      "original_sha256": "42214d4638c6e68e25e665aad2e35db55011d6bfe9c673dada1a70b62ee31eee",
+      "path": "runs/placement-20261128/logs/seed102-filler-seen.evaluation.console.log",
+      "published_bytes": 19792,
+      "published_sha256": "42214d4638c6e68e25e665aad2e35db55011d6bfe9c673dada1a70b62ee31eee",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8578,
+      "original_sha256": "c9ef7a399660abc3eeebbbf963919d20a57e4ce6e520e44cb2ef7666a9b6058b",
+      "path": "runs/placement-20261128/logs/seed102-step1-heldout.evaluation.console.log",
+      "published_bytes": 8578,
+      "published_sha256": "c9ef7a399660abc3eeebbbf963919d20a57e4ce6e520e44cb2ef7666a9b6058b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19131,
+      "original_sha256": "46c5f28594da3857496241f9211a9f61a643c4b77fa7f80a75c9f53c67ab0fe6",
+      "path": "runs/placement-20261128/logs/seed102-step1-seen.evaluation.console.log",
+      "published_bytes": 19131,
+      "published_sha256": "46c5f28594da3857496241f9211a9f61a643c4b77fa7f80a75c9f53c67ab0fe6",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 9059,
+      "original_sha256": "74eaab504630dd12c87999b7b3b7ac4ccb43a631adbda87640f2f8228353da03",
+      "path": "runs/placement-20261128/logs/seed102-step2-heldout.evaluation.console.log",
+      "published_bytes": 9059,
+      "published_sha256": "74eaab504630dd12c87999b7b3b7ac4ccb43a631adbda87640f2f8228353da03",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19414,
+      "original_sha256": "d054b80382772b8e418ebf56061e7c0957b56a6bec4f6511ec9c0103a177af1a",
+      "path": "runs/placement-20261128/logs/seed102-step2-seen.evaluation.console.log",
+      "published_bytes": 19414,
+      "published_sha256": "d054b80382772b8e418ebf56061e7c0957b56a6bec4f6511ec9c0103a177af1a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8857,
+      "original_sha256": "99f44fab4e6021f4ba99dc834935c20aa1a051ccb7de3b764598e7820121e348",
+      "path": "runs/placement-20261128/logs/seed103-filler-heldout.evaluation.console.log",
+      "published_bytes": 8857,
+      "published_sha256": "99f44fab4e6021f4ba99dc834935c20aa1a051ccb7de3b764598e7820121e348",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19656,
+      "original_sha256": "9d5deb197fefc29ed346a4479b3432fb1b8cbf46c2249377b71fead5d0ba0a15",
+      "path": "runs/placement-20261128/logs/seed103-filler-seen.evaluation.console.log",
+      "published_bytes": 19656,
+      "published_sha256": "9d5deb197fefc29ed346a4479b3432fb1b8cbf46c2249377b71fead5d0ba0a15",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 57655,
+      "original_sha256": "a23a47552cf630ae9c8d3eb4cb095714a91195b42536bb8397adf8ac18d273e8",
+      "path": "runs/placement-20261128/logs/seed103-filler.console.log",
+      "published_bytes": 57655,
+      "published_sha256": "a23a47552cf630ae9c8d3eb4cb095714a91195b42536bb8397adf8ac18d273e8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8852,
+      "original_sha256": "92011b3573a6750945631a4270ea0f3b85472455aad687569dbe98423c854fb1",
+      "path": "runs/placement-20261128/logs/seed103-step1-heldout.evaluation.console.log",
+      "published_bytes": 8852,
+      "published_sha256": "92011b3573a6750945631a4270ea0f3b85472455aad687569dbe98423c854fb1",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19319,
+      "original_sha256": "0f62743861be37c7d942644a04c0285c2060abe9b5f090acdd047fac681edb54",
+      "path": "runs/placement-20261128/logs/seed103-step1-seen.evaluation.console.log",
+      "published_bytes": 19319,
+      "published_sha256": "0f62743861be37c7d942644a04c0285c2060abe9b5f090acdd047fac681edb54",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 57241,
+      "original_sha256": "050500794d186d51211f8f309dddd553febbefefea77da9f65b980810a549d99",
+      "path": "runs/placement-20261128/logs/seed103-step1.console.log",
+      "published_bytes": 57241,
+      "published_sha256": "050500794d186d51211f8f309dddd553febbefefea77da9f65b980810a549d99",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8647,
+      "original_sha256": "daab281c73b58163e8c88c557cad593bb64f58d85ac66c409a7cd01fd28ec41b",
+      "path": "runs/placement-20261128/logs/seed103-step2-heldout.evaluation.console.log",
+      "published_bytes": 8647,
+      "published_sha256": "daab281c73b58163e8c88c557cad593bb64f58d85ac66c409a7cd01fd28ec41b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19421,
+      "original_sha256": "50b29e2aa6c5bef3c58dc87553dc654be4db0584cbdd86c05bb81c6e5b6b58f1",
+      "path": "runs/placement-20261128/logs/seed103-step2-seen.evaluation.console.log",
+      "published_bytes": 19421,
+      "published_sha256": "50b29e2aa6c5bef3c58dc87553dc654be4db0584cbdd86c05bb81c6e5b6b58f1",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 57163,
+      "original_sha256": "879edff45fa3258d6ba50db3703fba76cd143f7c94adb9c96cb8b09c6c85b30b",
+      "path": "runs/placement-20261128/logs/seed103-step2.console.log",
+      "published_bytes": 57163,
+      "published_sha256": "879edff45fa3258d6ba50db3703fba76cd143f7c94adb9c96cb8b09c6c85b30b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8741,
+      "original_sha256": "237ab63f9b864ba93fdab211ea397183a461ff4515abdbe10cf75d4d2b2f4eb2",
+      "path": "runs/placement-20261128/logs/seed104-filler-heldout.evaluation.console.log",
+      "published_bytes": 8741,
+      "published_sha256": "237ab63f9b864ba93fdab211ea397183a461ff4515abdbe10cf75d4d2b2f4eb2",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19331,
+      "original_sha256": "67499d0588d7e328716dc113fbff330c9a75c4a7b98a60ed563cfe11892956e8",
+      "path": "runs/placement-20261128/logs/seed104-filler-seen.evaluation.console.log",
+      "published_bytes": 19331,
+      "published_sha256": "67499d0588d7e328716dc113fbff330c9a75c4a7b98a60ed563cfe11892956e8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 57269,
+      "original_sha256": "0336f17812cb7ef9c77a589094bb8176c42b869b79307fcd76a338693aedbd6b",
+      "path": "runs/placement-20261128/logs/seed104-filler.console.log",
+      "published_bytes": 57269,
+      "published_sha256": "0336f17812cb7ef9c77a589094bb8176c42b869b79307fcd76a338693aedbd6b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8825,
+      "original_sha256": "1f295f33f1c414300988f2d5e4a78ef5e9708e61dad3580e1172e14886357c46",
+      "path": "runs/placement-20261128/logs/seed104-step1-heldout.evaluation.console.log",
+      "published_bytes": 8825,
+      "published_sha256": "1f295f33f1c414300988f2d5e4a78ef5e9708e61dad3580e1172e14886357c46",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19797,
+      "original_sha256": "7e7334e82270f12b885087ae6167b519fa693a5ef92052cb1588cf0c7c950df0",
+      "path": "runs/placement-20261128/logs/seed104-step1-seen.evaluation.console.log",
+      "published_bytes": 19797,
+      "published_sha256": "7e7334e82270f12b885087ae6167b519fa693a5ef92052cb1588cf0c7c950df0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 57195,
+      "original_sha256": "35d82447af1a5dc4da461aa24dd72e067c219e168762972b6b38185a715e8a26",
+      "path": "runs/placement-20261128/logs/seed104-step1.console.log",
+      "published_bytes": 57195,
+      "published_sha256": "35d82447af1a5dc4da461aa24dd72e067c219e168762972b6b38185a715e8a26",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 8622,
+      "original_sha256": "4e146dccf3ebf2e6e2012e54bb9ecd2b7b4270a7759b200e5824304dbef86597",
+      "path": "runs/placement-20261128/logs/seed104-step2-heldout.evaluation.console.log",
+      "published_bytes": 8622,
+      "published_sha256": "4e146dccf3ebf2e6e2012e54bb9ecd2b7b4270a7759b200e5824304dbef86597",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 19209,
+      "original_sha256": "ae647da71be3c47ac7833f2314c07e0775520fbe38eff44e9d2db6c508a6e25d",
+      "path": "runs/placement-20261128/logs/seed104-step2-seen.evaluation.console.log",
+      "published_bytes": 19209,
+      "published_sha256": "ae647da71be3c47ac7833f2314c07e0775520fbe38eff44e9d2db6c508a6e25d",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 57253,
+      "original_sha256": "95b6d6393ae2bcfb5413f6f49dd774a71af72b300f20239eea920201decf9580",
+      "path": "runs/placement-20261128/logs/seed104-step2.console.log",
+      "published_bytes": 57253,
+      "published_sha256": "95b6d6393ae2bcfb5413f6f49dd774a71af72b300f20239eea920201decf9580",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 206787,
+      "original_sha256": "9d311bf1c98f800cb8a062bb376cecf3c4a28dda7a147a0a18966be7d6cc60f3",
+      "path": "runs/placement-20261128/placement-source.zip",
+      "published_bytes": 206787,
+      "published_sha256": "9d311bf1c98f800cb8a062bb376cecf3c4a28dda7a147a0a18966be7d6cc60f3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 17451,
+      "original_sha256": "84f7b246cac542e3cb1e1cdbe308cf376168e85eb44741a646952c522695fa2b",
+      "path": "runs/placement-20261128/process-ledger.jsonl",
+      "published_bytes": 17451,
+      "published_sha256": "84f7b246cac542e3cb1e1cdbe308cf376168e85eb44741a646952c522695fa2b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "4fecc02d7387a662621df829a582fb4b596f7d8070e501f3508abb86d4e46906",
+      "path": "runs/placement-20261128/seed102-filler/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "4fecc02d7387a662621df829a582fb4b596f7d8070e501f3508abb86d4e46906",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed102-filler/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352699,
+      "original_sha256": "5260cef8498d64ad9de04321c7639345418e88e6a92773f5ff7fcba23cd7c73c",
+      "path": "runs/placement-20261128/seed102-filler/initial.pt",
+      "published_bytes": 3352699,
+      "published_sha256": "5260cef8498d64ad9de04321c7639345418e88e6a92773f5ff7fcba23cd7c73c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 554,
+      "original_sha256": "033bce6f22c0364af0d31e071329c32856bac4d1c1b64c1c6af852b0cf9ba206",
+      "path": "runs/placement-20261128/seed102-filler/invocation.json",
+      "published_bytes": 554,
+      "published_sha256": "033bce6f22c0364af0d31e071329c32856bac4d1c1b64c1c6af852b0cf9ba206",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035211,
+      "original_sha256": "7e79a850a2ef75eca31a5937066caca7819e9a09d615c50aa6748cf50682c32d",
+      "path": "runs/placement-20261128/seed102-filler/last.pt",
+      "published_bytes": 10035211,
+      "published_sha256": "7e79a850a2ef75eca31a5937066caca7819e9a09d615c50aa6748cf50682c32d",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34957,
+      "original_sha256": "e562e35aba02d0a816d203fd941c7fab2381b305a6bf19f37a0a6cd278d9f99f",
+      "path": "runs/placement-20261128/seed102-filler/metrics.jsonl",
+      "published_bytes": 34957,
+      "published_sha256": "e562e35aba02d0a816d203fd941c7fab2381b305a6bf19f37a0a6cd278d9f99f",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13389,
+      "original_sha256": "2e12312b8583d206bef056590b6847f5f62aa00cdd1ef7bd4c2a167e1524d1ab",
+      "path": "runs/placement-20261128/seed102-filler/run.json",
+      "published_bytes": 13389,
+      "published_sha256": "2e12312b8583d206bef056590b6847f5f62aa00cdd1ef7bd4c2a167e1524d1ab",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 205,
+      "original_sha256": "edc18ce39a326d8e477c5aa7907c0c940db1986ec63118a45436cd4fe4a82f04",
+      "path": "runs/placement-20261128/seed102-filler/status.json",
+      "published_bytes": 205,
+      "published_sha256": "edc18ce39a326d8e477c5aa7907c0c940db1986ec63118a45436cd4fe4a82f04",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 594,
+      "original_sha256": "c49066e5a5794324d16d33c83b0f5ff850f6cc5b4db751ec36a0702345bbd4fd",
+      "path": "runs/placement-20261128/seed102-filler/wrapper_measurement-073f683cc58746f795b8b42c5c82b61e.json",
+      "published_bytes": 594,
+      "published_sha256": "c49066e5a5794324d16d33c83b0f5ff850f6cc5b4db751ec36a0702345bbd4fd",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18813,
+      "original_sha256": "7b507292b7c8155e2bd55cf1654a9ca997b1e58d6a2fbc3bc04b2190928570a8",
+      "path": "runs/placement-20261128/seed102-filler-heldout/metrics.json",
+      "published_bytes": 18813,
+      "published_sha256": "3dc11bd708df28f2e3eb62ab07425d30b1799f34a6e254c8f0bf3eddae7791e2",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5288223,
+      "original_sha256": "3a28bd7e1870207c2a1a17af715cd03164932292076ee91c7bd241578bfd9fca",
+      "path": "runs/placement-20261128/seed102-filler-heldout/predictions.jsonl",
+      "published_bytes": 5288223,
+      "published_sha256": "3a28bd7e1870207c2a1a17af715cd03164932292076ee91c7bd241578bfd9fca",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 23262,
+      "original_sha256": "0804813f526149c6fc9f4fd8e9348c6cee973fabac7e97c2eb55297b0bdae3eb",
+      "path": "runs/placement-20261128/seed102-filler-seen/metrics.json",
+      "published_bytes": 23262,
+      "published_sha256": "f5a7dbd243fc28d9b60a0e6694a0353b3fe52056b634fb80387ac348f56c4166",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15432710,
+      "original_sha256": "a8a039f2223c88bea76cf4a5ea943c595e045b52923af2fb81a8e4e8ef595ffe",
+      "path": "runs/placement-20261128/seed102-filler-seen/predictions.jsonl",
+      "published_bytes": 15432710,
+      "published_sha256": "a8a039f2223c88bea76cf4a5ea943c595e045b52923af2fb81a8e4e8ef595ffe",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "e36b1d10bef5958814b777aa4f91adbc9d5d8692e4d3ef7232660ff68ca632ca",
+      "path": "runs/placement-20261128/seed102-step1/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "e36b1d10bef5958814b777aa4f91adbc9d5d8692e4d3ef7232660ff68ca632ca",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed102-step1/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352699,
+      "original_sha256": "143728e724b463f15345a5867a924e53cc4ef10ce9846198bb6ad4b46fd24114",
+      "path": "runs/placement-20261128/seed102-step1/initial.pt",
+      "published_bytes": 3352699,
+      "published_sha256": "143728e724b463f15345a5867a924e53cc4ef10ce9846198bb6ad4b46fd24114",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 552,
+      "original_sha256": "519ddbfcd833b0e8d370f2fa46682b0fa1aeafd0dd59837df64423d8208b9e96",
+      "path": "runs/placement-20261128/seed102-step1/invocation.json",
+      "published_bytes": 552,
+      "published_sha256": "519ddbfcd833b0e8d370f2fa46682b0fa1aeafd0dd59837df64423d8208b9e96",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035211,
+      "original_sha256": "58ad7076612aa8457261dc0fb0f5309f736f4f5edd1b8bd6e7ec83f5846877d4",
+      "path": "runs/placement-20261128/seed102-step1/last.pt",
+      "published_bytes": 10035211,
+      "published_sha256": "58ad7076612aa8457261dc0fb0f5309f736f4f5edd1b8bd6e7ec83f5846877d4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34793,
+      "original_sha256": "1c7d993b44427f33a41233f2f6d8f93562e545a98e92f295a7c27324569e80ed",
+      "path": "runs/placement-20261128/seed102-step1/metrics.jsonl",
+      "published_bytes": 34793,
+      "published_sha256": "1c7d993b44427f33a41233f2f6d8f93562e545a98e92f295a7c27324569e80ed",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13347,
+      "original_sha256": "a89004fbd40c6ecc65eddd7bc51f55d6e77655aae9b0bc8c55b592d9d74a0a7a",
+      "path": "runs/placement-20261128/seed102-step1/run.json",
+      "published_bytes": 13347,
+      "published_sha256": "a89004fbd40c6ecc65eddd7bc51f55d6e77655aae9b0bc8c55b592d9d74a0a7a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 203,
+      "original_sha256": "d0181e7146e6d9f2955ccc9aa8de198ed163086a84df77b1f074e20cc2f1a3be",
+      "path": "runs/placement-20261128/seed102-step1/status.json",
+      "published_bytes": 203,
+      "published_sha256": "d0181e7146e6d9f2955ccc9aa8de198ed163086a84df77b1f074e20cc2f1a3be",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 595,
+      "original_sha256": "cedf9d246857f2ba22f51428a4d789fa1d0a8bb62aa8326d2872ac3a5689e0d6",
+      "path": "runs/placement-20261128/seed102-step1/wrapper_measurement-40b2bb10a08d4e2e9a5cf6df836ad453.json",
+      "published_bytes": 595,
+      "published_sha256": "cedf9d246857f2ba22f51428a4d789fa1d0a8bb62aa8326d2872ac3a5689e0d6",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18476,
+      "original_sha256": "6e08e055ed7d3ffe37e49566abc4963ad8716a72c49f9d284138061f570c8377",
+      "path": "runs/placement-20261128/seed102-step1-heldout/metrics.json",
+      "published_bytes": 18476,
+      "published_sha256": "7e64f9d5f1193eca103f5f08465e6466a1fc12ebac9437464d568bc731842fe1",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5293064,
+      "original_sha256": "381398cf4b2e3a9cadf13f9db34b3371b482d18484b0e626530f501891680e63",
+      "path": "runs/placement-20261128/seed102-step1-heldout/predictions.jsonl",
+      "published_bytes": 5293064,
+      "published_sha256": "381398cf4b2e3a9cadf13f9db34b3371b482d18484b0e626530f501891680e63",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 22822,
+      "original_sha256": "e94254dc8baf2873b26bde518270474514d5726b02e785f765b1e4f7be6b2bbc",
+      "path": "runs/placement-20261128/seed102-step1-seen/metrics.json",
+      "published_bytes": 22822,
+      "published_sha256": "dc909cda84f3049cfaa6127df17db8e39a62a8b3ee5d1e67332caaee3201149d",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15454828,
+      "original_sha256": "ef7bbe5958342436a03438aa02b64846526abd115d795298ac7660da95f60d99",
+      "path": "runs/placement-20261128/seed102-step1-seen/predictions.jsonl",
+      "published_bytes": 15454828,
+      "published_sha256": "ef7bbe5958342436a03438aa02b64846526abd115d795298ac7660da95f60d99",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "7a839fad09b0d7acb21e8f726a55ae6ac91eb7bc7c71adb46ef460d2eafbbbd3",
+      "path": "runs/placement-20261128/seed102-step2/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "7a839fad09b0d7acb21e8f726a55ae6ac91eb7bc7c71adb46ef460d2eafbbbd3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed102-step2/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352699,
+      "original_sha256": "5befb9aadaec2698e8a610464af602fa18494246875b4a42956027a34900d019",
+      "path": "runs/placement-20261128/seed102-step2/initial.pt",
+      "published_bytes": 3352699,
+      "published_sha256": "5befb9aadaec2698e8a610464af602fa18494246875b4a42956027a34900d019",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 552,
+      "original_sha256": "14c1c395452ee73d8a5fa529ba43330c883b87b9d0486b4ba8ea00da5eaaf946",
+      "path": "runs/placement-20261128/seed102-step2/invocation.json",
+      "published_bytes": 552,
+      "published_sha256": "14c1c395452ee73d8a5fa529ba43330c883b87b9d0486b4ba8ea00da5eaaf946",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035211,
+      "original_sha256": "a094f78efdd22c048c720f48cde2f31861a1fedcdab3ca4ff066b17565f71013",
+      "path": "runs/placement-20261128/seed102-step2/last.pt",
+      "published_bytes": 10035211,
+      "published_sha256": "a094f78efdd22c048c720f48cde2f31861a1fedcdab3ca4ff066b17565f71013",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34806,
+      "original_sha256": "dbd423f92096e350cd6da0c4b81c0246afeaf4f6cefe3cc29dbdf9c37455027e",
+      "path": "runs/placement-20261128/seed102-step2/metrics.jsonl",
+      "published_bytes": 34806,
+      "published_sha256": "dbd423f92096e350cd6da0c4b81c0246afeaf4f6cefe3cc29dbdf9c37455027e",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13386,
+      "original_sha256": "d74b9256137729d6b6060451cb4c08ee1ef1840017d762ae2bea95abc3fc53cb",
+      "path": "runs/placement-20261128/seed102-step2/run.json",
+      "published_bytes": 13386,
+      "published_sha256": "d74b9256137729d6b6060451cb4c08ee1ef1840017d762ae2bea95abc3fc53cb",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 203,
+      "original_sha256": "bccd6b1c80e5ab041d0db9b99361e5bb37a0c446a65504ad8a33142293d92b39",
+      "path": "runs/placement-20261128/seed102-step2/status.json",
+      "published_bytes": 203,
+      "published_sha256": "bccd6b1c80e5ab041d0db9b99361e5bb37a0c446a65504ad8a33142293d92b39",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 595,
+      "original_sha256": "fdf5152aea70e4e4a2845bb84e03e0202806aa2c2d44b2d1d0af1918aa11ae7a",
+      "path": "runs/placement-20261128/seed102-step2/wrapper_measurement-516d789a24384a79bfab5e480b2074ea.json",
+      "published_bytes": 595,
+      "published_sha256": "fdf5152aea70e4e4a2845bb84e03e0202806aa2c2d44b2d1d0af1918aa11ae7a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18842,
+      "original_sha256": "61361b2bc118364a81e74f603a8a9f99d4be4e1e6dade6349056e8c780d52f16",
+      "path": "runs/placement-20261128/seed102-step2-heldout/metrics.json",
+      "published_bytes": 18842,
+      "published_sha256": "922308f222db786ffcac4c0988f07020860f80add6d3fbaa108251dc1a8cef67",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5304494,
+      "original_sha256": "d59f5ce57ee7a47f9cb1afa6cedf03e5f0f5e070065d6a57f46f64a4f8a88abe",
+      "path": "runs/placement-20261128/seed102-step2-heldout/predictions.jsonl",
+      "published_bytes": 5304494,
+      "published_sha256": "d59f5ce57ee7a47f9cb1afa6cedf03e5f0f5e070065d6a57f46f64a4f8a88abe",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 22998,
+      "original_sha256": "77e251af711c27c31ca59b7d16037250c4ac968f884faf9440e94564f2db6146",
+      "path": "runs/placement-20261128/seed102-step2-seen/metrics.json",
+      "published_bytes": 22998,
+      "published_sha256": "199431a34d464667072b1c67d5857cb68946de30264ca3ecbc6e273c3dd66ab2",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15454076,
+      "original_sha256": "cf74c6bf3fed5d6ec72345408a534b5e4e3ef5b3b07663dbb71fb6cf789a084b",
+      "path": "runs/placement-20261128/seed102-step2-seen/predictions.jsonl",
+      "published_bytes": 15454076,
+      "published_sha256": "cf74c6bf3fed5d6ec72345408a534b5e4e3ef5b3b07663dbb71fb6cf789a084b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "100ddce5306098ecd27f38470977dc3628b0d3da40a3c809c0024bdf99131e81",
+      "path": "runs/placement-20261128/seed103-filler/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "100ddce5306098ecd27f38470977dc3628b0d3da40a3c809c0024bdf99131e81",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed103-filler/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352635,
+      "original_sha256": "c17bb63dae177287c2c33a0b1bf76bb97c5207ac7c29a1025e5765ea0a8ac76d",
+      "path": "runs/placement-20261128/seed103-filler/initial.pt",
+      "published_bytes": 3352635,
+      "published_sha256": "c17bb63dae177287c2c33a0b1bf76bb97c5207ac7c29a1025e5765ea0a8ac76d",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 559,
+      "original_sha256": "6e8a7be933ae3b242f8148b33e71b0f6605cbfe4f14dfbf83bc6aca27abd7fb0",
+      "path": "runs/placement-20261128/seed103-filler/invocation.json",
+      "published_bytes": 559,
+      "published_sha256": "6e8a7be933ae3b242f8148b33e71b0f6605cbfe4f14dfbf83bc6aca27abd7fb0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035147,
+      "original_sha256": "3aa3a0c94676c6dd8f154acd2fa685f4dfec488d5ec18be812578f3a1ccee045",
+      "path": "runs/placement-20261128/seed103-filler/last.pt",
+      "published_bytes": 10035147,
+      "published_sha256": "3aa3a0c94676c6dd8f154acd2fa685f4dfec488d5ec18be812578f3a1ccee045",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 35013,
+      "original_sha256": "f5e28991320717af644dd6b732694d48a28fcfce74e7eb5739cf3c4e36725589",
+      "path": "runs/placement-20261128/seed103-filler/metrics.jsonl",
+      "published_bytes": 35013,
+      "published_sha256": "f5e28991320717af644dd6b732694d48a28fcfce74e7eb5739cf3c4e36725589",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13465,
+      "original_sha256": "a534d3f51bdd52bcde6fa92b601adc936fa93225e0edb7b04e599df0d204aa8d",
+      "path": "runs/placement-20261128/seed103-filler/run.json",
+      "published_bytes": 13465,
+      "published_sha256": "a534d3f51bdd52bcde6fa92b601adc936fa93225e0edb7b04e599df0d204aa8d",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 204,
+      "original_sha256": "2d63b35fd8b0689e019344b7b4bab23952270ca29e16da2cf8a9cd21fa6e7672",
+      "path": "runs/placement-20261128/seed103-filler/status.json",
+      "published_bytes": 204,
+      "published_sha256": "2d63b35fd8b0689e019344b7b4bab23952270ca29e16da2cf8a9cd21fa6e7672",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 594,
+      "original_sha256": "68b9a7dfc603f685feda54d423870295ab468dd9d507e579a84330e149b7167a",
+      "path": "runs/placement-20261128/seed103-filler/wrapper_measurement-4cf33479e5c947b5b675e908c5ef451b.json",
+      "published_bytes": 594,
+      "published_sha256": "68b9a7dfc603f685feda54d423870295ab468dd9d507e579a84330e149b7167a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18792,
+      "original_sha256": "026fafc9451ad6d5da82fa01c9e97d74098424537509d70f3732ebb67e96da82",
+      "path": "runs/placement-20261128/seed103-filler-heldout/metrics.json",
+      "published_bytes": 18792,
+      "published_sha256": "76b054ca4f11f059423b873ad7153e85888fb313ce8a34654c4c6aa121dd5578",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5289128,
+      "original_sha256": "e182f67b9098a680b02a28a46e43de1f2a29367511be556c9b10e5100b5b03c6",
+      "path": "runs/placement-20261128/seed103-filler-heldout/predictions.jsonl",
+      "published_bytes": 5289128,
+      "published_sha256": "e182f67b9098a680b02a28a46e43de1f2a29367511be556c9b10e5100b5b03c6",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 23084,
+      "original_sha256": "8c53776d19993fa2f1a5ff98c220eedb8a4288dec6f096072c4fdaf88993a62a",
+      "path": "runs/placement-20261128/seed103-filler-seen/metrics.json",
+      "published_bytes": 23084,
+      "published_sha256": "c3108fe1e60d3b9038b83b6896d486e1ecbf17813f255c5207a86670b93d9a0d",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15434706,
+      "original_sha256": "663d4b2062e6f260d72f88ad5eb41a91bb44dc9eaf4909fce0c3cb9277a859e9",
+      "path": "runs/placement-20261128/seed103-filler-seen/predictions.jsonl",
+      "published_bytes": 15434706,
+      "published_sha256": "663d4b2062e6f260d72f88ad5eb41a91bb44dc9eaf4909fce0c3cb9277a859e9",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "8a87f23399406277c79adcf5aaa0aa06b71f05ef8ac507b7530aacc85814a627",
+      "path": "runs/placement-20261128/seed103-step1/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "8a87f23399406277c79adcf5aaa0aa06b71f05ef8ac507b7530aacc85814a627",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed103-step1/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352635,
+      "original_sha256": "dd3d787d13d865348f921c6eec7629d6c71c8b213fe6938a48d7671d29e3fe28",
+      "path": "runs/placement-20261128/seed103-step1/initial.pt",
+      "published_bytes": 3352635,
+      "published_sha256": "dd3d787d13d865348f921c6eec7629d6c71c8b213fe6938a48d7671d29e3fe28",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 557,
+      "original_sha256": "1d2a514ad36bb47c6734a4b78b839aeb12e64a6cfc657c5e8f8c6c6b7cc19c68",
+      "path": "runs/placement-20261128/seed103-step1/invocation.json",
+      "published_bytes": 557,
+      "published_sha256": "1d2a514ad36bb47c6734a4b78b839aeb12e64a6cfc657c5e8f8c6c6b7cc19c68",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035147,
+      "original_sha256": "f75ddfa5084b6f08d5b50c298d347ed8ae9b8f02af2c6f0192458faf838cfa40",
+      "path": "runs/placement-20261128/seed103-step1/last.pt",
+      "published_bytes": 10035147,
+      "published_sha256": "f75ddfa5084b6f08d5b50c298d347ed8ae9b8f02af2c6f0192458faf838cfa40",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34762,
+      "original_sha256": "1ad8371a6cd3d55f7349a0878aea8d0dd9b582a7a32806cd7b417acdbe56ecdd",
+      "path": "runs/placement-20261128/seed103-step1/metrics.jsonl",
+      "published_bytes": 34762,
+      "published_sha256": "1ad8371a6cd3d55f7349a0878aea8d0dd9b582a7a32806cd7b417acdbe56ecdd",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13429,
+      "original_sha256": "40b9e5fe31f22e93af075c1c241f442b0adc579dfb6212a790ae4c8793d5f1d5",
+      "path": "runs/placement-20261128/seed103-step1/run.json",
+      "published_bytes": 13429,
+      "published_sha256": "40b9e5fe31f22e93af075c1c241f442b0adc579dfb6212a790ae4c8793d5f1d5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 204,
+      "original_sha256": "03bb07a07a8e2d7a5634d5886f3425c05d0f23ffbcbc7a5da38026499a1bb9d6",
+      "path": "runs/placement-20261128/seed103-step1/status.json",
+      "published_bytes": 204,
+      "published_sha256": "03bb07a07a8e2d7a5634d5886f3425c05d0f23ffbcbc7a5da38026499a1bb9d6",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 595,
+      "original_sha256": "d1e1b493a6cf88336759ea5fb9e8cea6006338e7dd10ee0817ff8f030f73982f",
+      "path": "runs/placement-20261128/seed103-step1/wrapper_measurement-871d4f5475974c7fb0769b33107a7581.json",
+      "published_bytes": 595,
+      "published_sha256": "d1e1b493a6cf88336759ea5fb9e8cea6006338e7dd10ee0817ff8f030f73982f",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18750,
+      "original_sha256": "165053aa5df85ab9115148c36a8eca349f44f5c55194b72a2aa5523da295a201",
+      "path": "runs/placement-20261128/seed103-step1-heldout/metrics.json",
+      "published_bytes": 18750,
+      "published_sha256": "9d791126023ab9df3970fd0ab507bc030f195d5c7c107e58e506c0866b61b21d",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5292551,
+      "original_sha256": "8ee3795c5cf717de927e24a9f63209aa101de067f03144c697c7bb17dab582db",
+      "path": "runs/placement-20261128/seed103-step1-heldout/predictions.jsonl",
+      "published_bytes": 5292551,
+      "published_sha256": "8ee3795c5cf717de927e24a9f63209aa101de067f03144c697c7bb17dab582db",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 22903,
+      "original_sha256": "596742eed1fcb52cafa6a42074a39509a325aa4ea76df9056c6c1b6c906cfb33",
+      "path": "runs/placement-20261128/seed103-step1-seen/metrics.json",
+      "published_bytes": 22903,
+      "published_sha256": "4bd17a4992797ad1cd94ac122dd8ddbf9301eb05209aea2a3f55724f349f5959",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15453949,
+      "original_sha256": "b7d7ce55b3f73d52a44b5004fb48afc0fbde7b533c7293435d36954af7149467",
+      "path": "runs/placement-20261128/seed103-step1-seen/predictions.jsonl",
+      "published_bytes": 15453949,
+      "published_sha256": "b7d7ce55b3f73d52a44b5004fb48afc0fbde7b533c7293435d36954af7149467",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "836dfae5cb4e13ca3ae32a51302d850c571c6bb601e1d72df12c2de269b73695",
+      "path": "runs/placement-20261128/seed103-step2/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "836dfae5cb4e13ca3ae32a51302d850c571c6bb601e1d72df12c2de269b73695",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed103-step2/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352635,
+      "original_sha256": "7cb96e5289b19850df5315e7372d5df44b3ef960e0fe8f3f90952e25d0aca108",
+      "path": "runs/placement-20261128/seed103-step2/initial.pt",
+      "published_bytes": 3352635,
+      "published_sha256": "7cb96e5289b19850df5315e7372d5df44b3ef960e0fe8f3f90952e25d0aca108",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 557,
+      "original_sha256": "ba1cb2d07f0cb0a605490d45fbe981870aa060c7028d7fdce15c80b5d17f6231",
+      "path": "runs/placement-20261128/seed103-step2/invocation.json",
+      "published_bytes": 557,
+      "published_sha256": "ba1cb2d07f0cb0a605490d45fbe981870aa060c7028d7fdce15c80b5d17f6231",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035147,
+      "original_sha256": "a48ca327c7f5262af1f48be34f23206b6bb19d0f4f65871edc5c0e0e5700823b",
+      "path": "runs/placement-20261128/seed103-step2/last.pt",
+      "published_bytes": 10035147,
+      "published_sha256": "a48ca327c7f5262af1f48be34f23206b6bb19d0f4f65871edc5c0e0e5700823b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34698,
+      "original_sha256": "b8f82034614f28ddf324f74d685250015ed9735af8ceb22f5f8cca16ff196895",
+      "path": "runs/placement-20261128/seed103-step2/metrics.jsonl",
+      "published_bytes": 34698,
+      "published_sha256": "b8f82034614f28ddf324f74d685250015ed9735af8ceb22f5f8cca16ff196895",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13462,
+      "original_sha256": "821d3616a4af1961ed65a427e508ca397dc86b3c67946915c9b17e1a18d862ab",
+      "path": "runs/placement-20261128/seed103-step2/run.json",
+      "published_bytes": 13462,
+      "published_sha256": "821d3616a4af1961ed65a427e508ca397dc86b3c67946915c9b17e1a18d862ab",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 203,
+      "original_sha256": "cefc4f7ae8eb9a2cd6c24c0c6af9e6c512dc03677d5911f6f3a8278d00860ce2",
+      "path": "runs/placement-20261128/seed103-step2/status.json",
+      "published_bytes": 203,
+      "published_sha256": "cefc4f7ae8eb9a2cd6c24c0c6af9e6c512dc03677d5911f6f3a8278d00860ce2",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 596,
+      "original_sha256": "3f66b4f33cb1eb89b19866294816ce04e930180a43fc6ac29441ce552529f371",
+      "path": "runs/placement-20261128/seed103-step2/wrapper_measurement-83f38659189b40c7b3bd1233d34a8464.json",
+      "published_bytes": 596,
+      "published_sha256": "3f66b4f33cb1eb89b19866294816ce04e930180a43fc6ac29441ce552529f371",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18450,
+      "original_sha256": "976082aa6fadf1b63dbe9bcaf5e3f98ec5cc3f1deb7988e61ff44a8503cdecd5",
+      "path": "runs/placement-20261128/seed103-step2-heldout/metrics.json",
+      "published_bytes": 18450,
+      "published_sha256": "f89795ccc4b6d3eb9ea88c793bf5876c6b12776cf8eea757db0b78bc7285e041",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5304122,
+      "original_sha256": "c40c19416c721edfe2a6d25c42507c54a11bbff6de0ff0f671d0a836763b4b14",
+      "path": "runs/placement-20261128/seed103-step2-heldout/predictions.jsonl",
+      "published_bytes": 5304122,
+      "published_sha256": "c40c19416c721edfe2a6d25c42507c54a11bbff6de0ff0f671d0a836763b4b14",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 22908,
+      "original_sha256": "d170b9a015deb7abccbb4e52345442a9729bb546e3cd7b33aa6c5e6e25b6719e",
+      "path": "runs/placement-20261128/seed103-step2-seen/metrics.json",
+      "published_bytes": 22908,
+      "published_sha256": "d110e41c4c1640d24a41f80e92172821dcb1de08b94b5966d130a59523193a9d",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15457572,
+      "original_sha256": "ecc2256e4109ce3de87b48d4189d2ee9e489090c22b1e2d62be4390a9f671db4",
+      "path": "runs/placement-20261128/seed103-step2-seen/predictions.jsonl",
+      "published_bytes": 15457572,
+      "published_sha256": "ecc2256e4109ce3de87b48d4189d2ee9e489090c22b1e2d62be4390a9f671db4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "21248861903efa621e4f3fb7e20f6abfe48710c52ace5aae43edb46aea96b7e4",
+      "path": "runs/placement-20261128/seed104-filler/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "21248861903efa621e4f3fb7e20f6abfe48710c52ace5aae43edb46aea96b7e4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed104-filler/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352571,
+      "original_sha256": "6cfe0898c23f579bf9ce734dbea07233823a5dc951bc2118e2e4272a213dad33",
+      "path": "runs/placement-20261128/seed104-filler/initial.pt",
+      "published_bytes": 3352571,
+      "published_sha256": "6cfe0898c23f579bf9ce734dbea07233823a5dc951bc2118e2e4272a213dad33",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 559,
+      "original_sha256": "a5ecd9b580057aed4294f02f2144b2495338cc76790a15a82edb32e4b38575da",
+      "path": "runs/placement-20261128/seed104-filler/invocation.json",
+      "published_bytes": 559,
+      "published_sha256": "a5ecd9b580057aed4294f02f2144b2495338cc76790a15a82edb32e4b38575da",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035083,
+      "original_sha256": "229a4a6ea47b6837b621f57484aab81be1d86af9d32199fc6a733b470e0d07c5",
+      "path": "runs/placement-20261128/seed104-filler/last.pt",
+      "published_bytes": 10035083,
+      "published_sha256": "229a4a6ea47b6837b621f57484aab81be1d86af9d32199fc6a733b470e0d07c5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34990,
+      "original_sha256": "079551d297c60c4ccba369ebe626ce8cf3fb7c02aa803a5ae1de457f887e47a4",
+      "path": "runs/placement-20261128/seed104-filler/metrics.jsonl",
+      "published_bytes": 34990,
+      "published_sha256": "079551d297c60c4ccba369ebe626ce8cf3fb7c02aa803a5ae1de457f887e47a4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13465,
+      "original_sha256": "8525a2a0b7e94d4364af015bf258c2f1548364be4190977445201b7b71442807",
+      "path": "runs/placement-20261128/seed104-filler/run.json",
+      "published_bytes": 13465,
+      "published_sha256": "8525a2a0b7e94d4364af015bf258c2f1548364be4190977445201b7b71442807",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 204,
+      "original_sha256": "584b8eea4e8a3e0b338561a2f4bf1954b1ca1542b8c6df25ff85d65ddd79dd80",
+      "path": "runs/placement-20261128/seed104-filler/status.json",
+      "published_bytes": 204,
+      "published_sha256": "584b8eea4e8a3e0b338561a2f4bf1954b1ca1542b8c6df25ff85d65ddd79dd80",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 594,
+      "original_sha256": "7cdd9ef2d7c41acab60fde002f6b5ffdfdf2f4d3f2805d64e0d0b612f73c5855",
+      "path": "runs/placement-20261128/seed104-filler/wrapper_measurement-19c9060e995c41cda37eb105bd554105.json",
+      "published_bytes": 594,
+      "published_sha256": "7cdd9ef2d7c41acab60fde002f6b5ffdfdf2f4d3f2805d64e0d0b612f73c5855",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18676,
+      "original_sha256": "4d8bb6fad46fdf75b2c94e466796500e68e4be7d8cd2043fc937fce1be1aa5ba",
+      "path": "runs/placement-20261128/seed104-filler-heldout/metrics.json",
+      "published_bytes": 18676,
+      "published_sha256": "75e9fd6584ecc8614f770c3c7db3850b389dd613e8358ea2934563c1077fcc16",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5290328,
+      "original_sha256": "fa8fa9049fd96cb956aead33be6adff582529843eeeaeb09124dce86d08a5964",
+      "path": "runs/placement-20261128/seed104-filler-heldout/predictions.jsonl",
+      "published_bytes": 5290328,
+      "published_sha256": "fa8fa9049fd96cb956aead33be6adff582529843eeeaeb09124dce86d08a5964",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 22851,
+      "original_sha256": "784f9490459c3d21d579ec15773d3683a04a75d0062ee6f1b9e82079d32a51a5",
+      "path": "runs/placement-20261128/seed104-filler-seen/metrics.json",
+      "published_bytes": 22851,
+      "published_sha256": "8b4733a64e614015bd12d849bc848514074916f1b51a199102785e3b5ab4b663",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15434238,
+      "original_sha256": "640ab52a9541bb1c1aae7febcac72738ee97b8aa94af3f142167498af4fbaffc",
+      "path": "runs/placement-20261128/seed104-filler-seen/predictions.jsonl",
+      "published_bytes": 15434238,
+      "published_sha256": "640ab52a9541bb1c1aae7febcac72738ee97b8aa94af3f142167498af4fbaffc",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "ba3651bd0bcb8f6e1f08abd7a20978c90ec110769470a6724f87c8f1cb425ac9",
+      "path": "runs/placement-20261128/seed104-step1/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "ba3651bd0bcb8f6e1f08abd7a20978c90ec110769470a6724f87c8f1cb425ac9",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed104-step1/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352571,
+      "original_sha256": "2e1ab1dfc83c5e9c7ec5b328a27926a875eaaea456513ba5eb38bb93959323aa",
+      "path": "runs/placement-20261128/seed104-step1/initial.pt",
+      "published_bytes": 3352571,
+      "published_sha256": "2e1ab1dfc83c5e9c7ec5b328a27926a875eaaea456513ba5eb38bb93959323aa",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 557,
+      "original_sha256": "2c53f0909bde75d69f3ad3fac6e147b5ee19d0d88fabb589e840c33f2f8ec552",
+      "path": "runs/placement-20261128/seed104-step1/invocation.json",
+      "published_bytes": 557,
+      "published_sha256": "2c53f0909bde75d69f3ad3fac6e147b5ee19d0d88fabb589e840c33f2f8ec552",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035083,
+      "original_sha256": "447609c032ba2bde704249e713778741acdd0c711c15559a582a25f511363db4",
+      "path": "runs/placement-20261128/seed104-step1/last.pt",
+      "published_bytes": 10035083,
+      "published_sha256": "447609c032ba2bde704249e713778741acdd0c711c15559a582a25f511363db4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34720,
+      "original_sha256": "ddf171e171c767b1e1157f77451b2ac9bf7792bd488e2dd643a39cc758e4515b",
+      "path": "runs/placement-20261128/seed104-step1/metrics.jsonl",
+      "published_bytes": 34720,
+      "published_sha256": "ddf171e171c767b1e1157f77451b2ac9bf7792bd488e2dd643a39cc758e4515b",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13462,
+      "original_sha256": "ede3e030965fd4514e475acacd8d966127640043d78355f7a240bd2942c0d5a3",
+      "path": "runs/placement-20261128/seed104-step1/run.json",
+      "published_bytes": 13462,
+      "published_sha256": "ede3e030965fd4514e475acacd8d966127640043d78355f7a240bd2942c0d5a3",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 204,
+      "original_sha256": "4fd96c378fbe9d10faf064813150a1842dbdd618acbaa171e21acb9046fa6e76",
+      "path": "runs/placement-20261128/seed104-step1/status.json",
+      "published_bytes": 204,
+      "published_sha256": "4fd96c378fbe9d10faf064813150a1842dbdd618acbaa171e21acb9046fa6e76",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 594,
+      "original_sha256": "60f3d42bf1f37b84a70d53f76dfd10b01c8737eec22a9059268055bab899d863",
+      "path": "runs/placement-20261128/seed104-step1/wrapper_measurement-e529282b937f4467a615d963df951c22.json",
+      "published_bytes": 594,
+      "published_sha256": "60f3d42bf1f37b84a70d53f76dfd10b01c8737eec22a9059268055bab899d863",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18762,
+      "original_sha256": "5cf4cea126b86209642c4b7522c7958099ff408e4240a340b6be2c97dc054f6f",
+      "path": "runs/placement-20261128/seed104-step1-heldout/metrics.json",
+      "published_bytes": 18762,
+      "published_sha256": "04275aef04d7eb83544eb6d059499b40d73c89589065750cc3626de1e683b961",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5295527,
+      "original_sha256": "0d859e8793996f96c3a81253f9f33c07c84af8171b637f4785ca1717f28b72e5",
+      "path": "runs/placement-20261128/seed104-step1-heldout/predictions.jsonl",
+      "published_bytes": 5295527,
+      "published_sha256": "0d859e8793996f96c3a81253f9f33c07c84af8171b637f4785ca1717f28b72e5",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 23233,
+      "original_sha256": "f65bf8013b30abfa42e52ffde21ab641ed2fbe01e7a911586df21c865726aeb9",
+      "path": "runs/placement-20261128/seed104-step1-seen/metrics.json",
+      "published_bytes": 23233,
+      "published_sha256": "14daa90bb7d1de9fa2d8dd48574c712bf511ca5fd4a108b7f1dd6177356516ce",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15456256,
+      "original_sha256": "e5d976c7951639f0b8b1a2e9bbd9c7af044fe6c99bf68750edf5cbd9894cd104",
+      "path": "runs/placement-20261128/seed104-step1-seen/predictions.jsonl",
+      "published_bytes": 15456256,
+      "published_sha256": "e5d976c7951639f0b8b1a2e9bbd9c7af044fe6c99bf68750edf5cbd9894cd104",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 384,
+      "original_sha256": "5a5ca458ea3841b047cd3809cc9c02228e5091d463ca15ab69f8ab5a07408602",
+      "path": "runs/placement-20261128/seed104-step2/batching.json",
+      "published_bytes": 384,
+      "published_sha256": "5a5ca458ea3841b047cd3809cc9c02228e5091d463ca15ab69f8ab5a07408602",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 226,
+      "original_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "path": "runs/placement-20261128/seed104-step2/graph_execution.json",
+      "published_bytes": 226,
+      "published_sha256": "e38c1cdf5b5382921c76b53c0ca5e1cf73f549a333172f82109e055bad1b468c",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 3352571,
+      "original_sha256": "bf20d2d56bbe08d0f763e5dca1a2d2f0826c280e91fe2aab1f7d938c0ac42fc0",
+      "path": "runs/placement-20261128/seed104-step2/initial.pt",
+      "published_bytes": 3352571,
+      "published_sha256": "bf20d2d56bbe08d0f763e5dca1a2d2f0826c280e91fe2aab1f7d938c0ac42fc0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 557,
+      "original_sha256": "67ce1c5a8702a5bba7e158215e085a51285e66c598b4eb455f6ea56f6a1e5fe4",
+      "path": "runs/placement-20261128/seed104-step2/invocation.json",
+      "published_bytes": 557,
+      "published_sha256": "67ce1c5a8702a5bba7e158215e085a51285e66c598b4eb455f6ea56f6a1e5fe4",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 10035083,
+      "original_sha256": "5317b444ca70297e9be82045b2c60ca401e7cb7c3f1d8f595b2fcc2d469581e8",
+      "path": "runs/placement-20261128/seed104-step2/last.pt",
+      "published_bytes": 10035083,
+      "published_sha256": "5317b444ca70297e9be82045b2c60ca401e7cb7c3f1d8f595b2fcc2d469581e8",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 34779,
+      "original_sha256": "d1017a2a951b1a78e7395baf03b7ee350b54a995f2367b39befbba384a9b6f6a",
+      "path": "runs/placement-20261128/seed104-step2/metrics.jsonl",
+      "published_bytes": 34779,
+      "published_sha256": "d1017a2a951b1a78e7395baf03b7ee350b54a995f2367b39befbba384a9b6f6a",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 13462,
+      "original_sha256": "8f56858f96f97abe69a6d6443066f0e171628e722e227a7c47f17d762e0496d0",
+      "path": "runs/placement-20261128/seed104-step2/run.json",
+      "published_bytes": 13462,
+      "published_sha256": "8f56858f96f97abe69a6d6443066f0e171628e722e227a7c47f17d762e0496d0",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 203,
+      "original_sha256": "c0cbada079844dab210eee6cfe5ca5b14b596558f59a24f612435e421f793ace",
+      "path": "runs/placement-20261128/seed104-step2/status.json",
+      "published_bytes": 203,
+      "published_sha256": "c0cbada079844dab210eee6cfe5ca5b14b596558f59a24f612435e421f793ace",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 595,
+      "original_sha256": "21919ee97f2cbf3ca66bc9a5e67a684f6977398dd20d29fdac679b60368f1e87",
+      "path": "runs/placement-20261128/seed104-step2/wrapper_measurement-56544d40909843c58c6efbb612115818.json",
+      "published_bytes": 595,
+      "published_sha256": "21919ee97f2cbf3ca66bc9a5e67a684f6977398dd20d29fdac679b60368f1e87",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 18554,
+      "original_sha256": "41185909de6b5f031cfe0390c0a39b38b1094b51336b16d441ab109a77d962e4",
+      "path": "runs/placement-20261128/seed104-step2-heldout/metrics.json",
+      "published_bytes": 18554,
+      "published_sha256": "5c7175e9fd727cd45853a727c1736e8b7d66f0f418c0bac35712804da586879c",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 5302704,
+      "original_sha256": "15f9589d7543bc4837c74e104891577a95fc95ca69f8f8a35d101f7a95f21927",
+      "path": "runs/placement-20261128/seed104-step2-heldout/predictions.jsonl",
+      "published_bytes": 5302704,
+      "published_sha256": "15f9589d7543bc4837c74e104891577a95fc95ca69f8f8a35d101f7a95f21927",
+      "transformations": []
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 22827,
+      "original_sha256": "24ea3dcac6ce6b40ce5a5bee2a26ab35c4de0da991695fb290fedca1acd803e4",
+      "path": "runs/placement-20261128/seed104-step2-seen/metrics.json",
+      "published_bytes": 22827,
+      "published_sha256": "4ef87108965457dbf6b71c2cd45324fe997beb1aab7e88e4098245985ba835b8",
+      "transformations": [
+        "replace machine-specific user-root prefix"
+      ]
+    },
+    {
+      "asset": "rtc-fixed-placement-v1.zip",
+      "original_bytes": 15456763,
+      "original_sha256": "8108593acd9b12b0d0eea005a53e03f239777422fe70a781c816ad1de00a192e",
+      "path": "runs/placement-20261128/seed104-step2-seen/predictions.jsonl",
+      "published_bytes": 15456763,
+      "published_sha256": "8108593acd9b12b0d0eea005a53e03f239777422fe70a781c816ad1de00a192e",
+      "transformations": []
+    }
+  ],
+  "format_version": 1,
+  "notes": "Two portable offline archives. The packager records original and portable byte hashes separately and replaces private user-root prefixes in text metadata. Scientific predictions and checkpoint bytes are preserved. Existing Broad checkpoint and formal data Release assets are reused.",
+  "packager_sha256": "38c621cf2e0cf03f5a36db57a4a9e5dd9e81c60a4ff3b05ebbc47972d073db91",
+  "source_provenance": "Length generation frozen at 7796471; placement data, trainer and evaluator frozen at 21347d8. The result directories contain exact inference source snapshots and the placement training snapshot. Historical inputs are available from the two indexed Releases.",
+  "tag": "rtc-length-placement-20261128-v1"
+}

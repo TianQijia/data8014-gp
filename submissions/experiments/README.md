@@ -23,6 +23,7 @@
 | 核对本地归档与下载件的 SHA、链接和汇总 | [归档核验工具](tools/README.md) |
 | 寄存器同操作数诊断与指南问题证据 | [诊断结果](results/local/register-matched-ops-20261117/README.md)、[指南问题证据](../../docs/project-records/guideline-evidence-20261117.md) |
 | 预算、同操作数、语义干预与 RTC 后续实验原始工件 | [后续实验 Release 索引](results/local/followup-releases-20261117/README.md) |
+| 字符串长度 × 组合的同权重对照，以及固定第 1 / 2 步监督的配对训练 | [数据、逐种子结果和重跑命令](results/local/rtc-length-placement-20261128/README.md) |
 
 ## 实验系列
 

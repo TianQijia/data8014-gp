@@ -1,6 +1,6 @@
 # DATA 8014 final writeup draft
 
-[Draft PDF](main.pdf), [paper source](main.tex) and [presentation slides](../presentation/topic-46b.pptx) and [storyboard](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has seven main-text pages, one references page and four appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
+[Draft PDF](main.pdf), [paper source](main.tex), [presentation slides](../presentation/topic-46b.pptx) and [speaker notes](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has eight main-text pages, one references page and four appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
 
 Build from this directory so the shared style and the existing register figure can be located. The proposal's documented Tectonic setup applies.
 
@@ -17,6 +17,8 @@ tectonic main.tex
 | Mechanistic sensitivity | [Study and reproduction](../../results/mechanistic_study/README.md) · corrected three-seed subset is 36 checkpoints across 12 doses; seen R/T interventions are not held-out C |
 | Original formal comparison | [F0 analysis and audit](../../docs/project-records/formal-results.md) · three paired seeds, original weights and prespecified decision rule |
 | Broad 2D string comparison | [Three paired seeds](../../docs/project-records/paired-2d-conditions-20261110.md) · original and fresh weighted splits, inference outputs and C-relevance |
+| Length and composition | [Frozen-checkpoint panel and raw-token re-scoring](../experiments/results/local/rtc-length-placement-20261128/README.md#frozen-checkpoint-panel) · nine released models, 384 shared inputs, raw counts by length, program, seed and C activity |
+| Placement of one supervised state | [Matched placement training and evaluation](../experiments/results/local/rtc-length-placement-20261128/README.md#matched-placement-policies) · three paired training seeds, one state after step 1 or 2, one shared Filler, 6,000 updates per model |
 | Training coverage | [Fixed-moment study](../../docs/project-records/fixed-moment-c-coverage.md) · covered contexts and remaining differences |
 | Register discovery and replication | [Discovery](../experiments/results/local/register-programs-20261113/README.md) · [discovery Release](https://github.com/TianQijia/data8014-gp/releases/tag/register-programs-20261113-v1) · [six new seeds](../experiments/results/research-cluster/register-six-seed-replication-20261114/README.md) |
 | Register budget | [PR #33 at b21cc2b](https://github.com/TianQijia/data8014-gp/blob/b21cc2b012b17ba67f414ddc24ee0f26d23bc16d/submissions/experiments/results/local/register-budget-diagnostic-20261116/README.md) · two encoding configurations, three seed identities and two State checkpoints per trajectory |

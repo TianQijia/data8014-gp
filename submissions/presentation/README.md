@@ -2,7 +2,7 @@
 
 [Editable PowerPoint](topic-46b.pptx) · [English slide copy and Chinese speaking notes](storyboard.md)
 
-The twelve-slide deck uses editable PowerPoint text, shapes and data marks; it embeds three generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
+The twelve-slide deck presents the string experiments, including the frozen-model length comparison and single-state placement comparison; register programs are a separate short supplement. It uses editable PowerPoint text, shapes and data marks, with generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
 
 ```powershell
 pwsh -NoProfile -File submissions/presentation/build.ps1
