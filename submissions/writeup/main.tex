@@ -4,7 +4,7 @@
 \def\input@path{{../proposal/}}
 \makeatother
 \usepackage{iclr2027_conference,times}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{amsmath,amssymb,booktabs,graphicx,pdflscape}
 \usepackage[hidelinks]{hyperref}
 \iclrfinalcopy
 
@@ -53,6 +53,19 @@ A program acts left to right on a string over \(\{a,b,c,d\}\), of length 8 throu
 All three conditions use the same task prompt. Direct targets just the answer, State emits the oracle intermediate states before the answer, and Filler substitutes a constant symbol for each state token, keeping separators and answer placement. State and Filler match target length per example and non-padding training tokens when examples and updates are matched. Direct uses fewer target tokens, and an equal-total-token Direct comparison is not tested here. Token matching leaves optimization difficulty and realized computation open. The answer loss is normalized separately from the auxiliary segment, with unit auxiliary weight in the main configurations. Training seeds are paired within each comparative cohort.
 
 The main studies use four-layer decoder-only Transformers of width 128 with four attention heads and zero dropout. The configured string context limit is 128 tokens. The main configurations use AdamW, learning rate \(3\times10^{-4}\), weight decay 0.01 and unit auxiliary loss weight. The original formal string experiment (F0) and the Broad-data segment-reset 2D comparison (Broad 2D) use batch 128 and BF16 training. F0 and Broad 2D use the same Broad training file, but different seed cohorts and position-encoding configurations. Segment-reset 2D represents each token by its segment index and its position within that segment, whereas learned absolute encoding uses sequence position. The learned position embeddings add parameters. We treat the resulting models as complete encoding configurations.
+
+Figure~\ref{fig:transformer-map} locates the study changes at the input, attention and supervision sites of the model.
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{../presentation/assets/transformer-study-map.pdf}
+\caption{Transformer study map. Numbered markers locate the changes for the four string-model questions. Letters distinguish sites within a question. The supplementary register model (5) uses its own vocabulary and output head.}
+\label{fig:transformer-map}
+\end{figure}
+\clearpage
+\end{landscape}
 
 \paragraph{Metrics and evidence.}
 The primary metric is greedy final-answer exact match (EM). Original string analyses weight held-out functions, templates within function, and input lengths equally, and weight the seen split by its specified program-length, template and input-length distribution. The fresh string panel retains the held-out weighting scheme. The fixed string budget analysis uses the original split's recorded generator weights. We compare paired results within each study and display the metrics under their original definitions. The original F0 intervals use paired test-input bootstrap resampling. Later seed summaries are descriptive.
@@ -227,7 +240,7 @@ The \href{https://github.com/TianQijia/data8014-gp}{code repository} contains th
 \textbf{Draft placeholder requiring both authors' confirmation.} Record the contributions of Xinfeng Zhang and Qijia Tian to study design, implementation, experiment execution, checking and interpretation, and writing. Verify the specific assignments against project records before submission.
 
 \section*{AI use disclosure}
-\textbf{Draft to confirm and complete.} ChatGPT assisted in developing follow-up experiment designs and directing tool implementation and execution. OpenAI Codex assisted with coding and debugging experiment tools, experiment execution and review, evidence checks, and drafting the paper, slide storyboard and presentation slides. OpenAI ImageGen generated three explanatory presentation illustrations: a string-rule window, state-access shutters and a register bank. The authors are responsible for verifying the reported results, approving the interpretation, and confirming the scope of AI use before submission.
+\textbf{Draft to confirm and complete.} ChatGPT assisted in developing follow-up experiment designs and directing tool implementation and execution. OpenAI Codex assisted with coding and debugging experiment tools, experiment execution and review, evidence checks, and drafting the paper, slide storyboard and presentation slides. OpenAI ImageGen generated three explanatory presentation illustrations: a string-rule window, state-access shutters and a register bank. ImageGen also generated a visual reference for the Transformer study map, which was reconstructed as editable native objects using Scientific Illustrator. The authors are responsible for verifying the reported results, approving the interpretation, and confirming the scope of AI use before submission.
 
 \clearpage
 \begin{thebibliography}{9}

@@ -1,8 +1,8 @@
 # DATA 8014 final writeup draft
 
-[Draft PDF](main.pdf), [paper source](main.tex), [presentation slides](../presentation/topic-46b.pptx) and [speaker notes](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has eight main-text pages, one references page and four appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
+[Draft PDF](main.pdf), [paper source](main.tex), [presentation slides](../presentation/topic-46b.pptx) and [speaker notes](../presentation/storyboard.md) are working materials for Group 22, topic 4.6b. The draft uses the ICLR 2027 style shipped with the [proposal](../proposal/main.tex) and has nine main-text pages, one references page and four appendix pages. The course guideline allows up to nine main-text pages excluding references and permits appendices. The HKU campus final writeup is due December 4, 2026, Hong Kong time. Confirm the author contributions and AI-use disclosure before submitting.
 
-Build from this directory so the shared style and the existing register figure can be located. The proposal's documented Tectonic setup applies.
+The Transformer study map is available as an [editable PowerPoint master](../presentation/assets/transformer-study-map.pptx) and a [vector PDF](../presentation/assets/transformer-study-map.pdf). To revise it, edit the master and re-export the slide at its original size as a vector PDF with fonts embedded (use the PowerPoint PDF/A option when available). Build from this directory so the shared style and figures can be located. The proposal's documented Tectonic setup applies.
 
 ```powershell
 tectonic main.tex
