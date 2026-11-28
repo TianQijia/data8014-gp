@@ -14,22 +14,16 @@ English slide copy and Chinese speaker notes, matching the editable thirteen-sli
 
 研究主题：中间执行步骤与组合泛化。DATA8014 Principles of Deep Representation Learning，Group 22。
 
-## 2. Contents and research questions
+## 2. Contents
 
-- Course guideline · topic 4.6b
-- 01  Does State beat longer output alone?
-- 06–07
-- 02  Under what conditions does it help?
-- 08, 12
-- 03  Do errors arise in operations or composition?
-- 09
-- 04  Does the model use intermediate states?
-- 10
-- Prior 03  ·  String task 04  ·  Map 05  ·  Register 11  ·  Placement 12  ·  References 13
+- 03–05 · Background and setup
+- 06–09 · String generalization
+- 10–12 · State use and register programs
+- 13 · References
 
 **讲者备注**
 
-课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与位置实验分别指向对应页。
+课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献。
 
 ## 3. What might break as strings get longer?
 

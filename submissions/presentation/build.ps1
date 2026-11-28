@@ -2,6 +2,8 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $MyInvocation.MyCommand.Path
 $out=Join-Path $root 'topic-46b.pptx'
 $candidate=Join-Path $root ('candidate-'+[guid]::NewGuid().ToString()+'.pptx')
+$pdfOut=Join-Path $root 'topic-46b.pdf'
+$pdfCandidate=Join-Path $root ('candidate-'+[guid]::NewGuid().ToString()+'.pdf')
 $renderTemp=Join-Path $root ('qa-candidate-'+[guid]::NewGuid().ToString())
 $app=New-Object -ComObject PowerPoint.Application
 $app.Visible=-1
@@ -85,16 +87,7 @@ Art $s 'hku-logo.png' 40 65 350 75 'Official University of Hong Kong logo.'
 Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $blue $true
 [void](Box $s 40 220 870 120 "When do intermediate execution steps`nimprove compositional generalization?" 37 $ink 'Georgia' $true)
 Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
-$s=Slide 'Contents and research questions' '课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与位置实验分别指向对应页。' 'Course guideline · topic 4.6b' ''
-Text $s 55 145 750 42 '01  Does State beat longer output alone?' 20 $ink $true
-Text $s 840 145 75 30 '06–07' 17 $rust $true
-Text $s 55 205 750 42 '02  Under what conditions does it help?' 20 $ink $true
-Text $s 840 205 75 30 '08, 12' 17 $rust $true
-Text $s 55 265 750 42 '03  Do errors arise in operations or composition?' 20 $ink $true
-Text $s 840 265 75 30 '09' 17 $rust $true
-Text $s 55 325 750 42 '04  Does the model use intermediate states?' 20 $ink $true
-Text $s 840 325 75 30 '10' 17 $rust $true
-Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Map 05  ·  Register 11  ·  Placement 12  ·  References 13' 15 $grey
+$s=Slide 'Contents' '课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献。' 'Course guideline · topic 4.6b' ''
 $s=Slide 'What might break as strings get longer?' 'Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。' 'Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5' 'https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf'
 Text $s 48 145 405 25 'WEISS · REVERSE ADDRESS' 14 $rust $true
 Text $s 48 183 405 105 'Reverse selects position n−1−i. Our C rule uses the original left neighbor.' 19 $ink $true
@@ -114,7 +107,7 @@ Art $s 'string-rule.png' 590 150 300 260 'Illustration of the C rule changing th
 # Slide 5: explicit editable geometry, using the standalone map as the scientific master.
 $mapNotes = "Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.`r`n`r`n2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。`r`n`r`nLength transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。"
 $s = Slide 'Decoder-only Transformer' $mapNotes 'Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)' ''
-Text $s 40 100 880 18 'd_model = 128  ·  pre-LN  ·  four decoder blocks' 11 $grey
+Text $s 40 100 265 18 'd_model = 128  ·  pre-LN  ·  four decoder blocks' 11 $grey
 # All figure text is freshly created in Arial. Badge fills match the source palette.
 $mapPath=Join-Path $root 'assets/transformer-study-map.pptx'
 if (!(Test-Path -LiteralPath $mapPath)) { throw "Required native master missing: $mapPath" }
@@ -148,7 +141,11 @@ function Badge($s,$name,$x,$y,$label,$fill,$d=20) {
 function Callout($s,$x,$y,$label,$fill,$title,$body) {
     $key=@{'1'='training'; '2a'='coverage'; '2b'='position'; '2c'='density'; '3'='reprompt'; '4a'='edit'; '4b'='mask'; '5'='register'}[$label]
     [void](Badge $s ("note-$key") $x $y $label $fill)
-    [void](MapText $s ("head-$key") ($x+26) ($y+1) 210 19 $title 14 $true)
+    $heading=MapText $s ("head-$key") ($x+26) ($y+1) 210 19 $title 14 $true
+    # Increase only word spaces; preserve the lettering and searchable ASCII text.
+    for ($i=0; $i -lt $title.Length; $i++) {
+        if ($title[$i] -eq ' ') { $heading.TextFrame2.TextRange.Characters($i+1,1).Font.Spacing=[single]2.5 }
+    }
     [void](MapText $s ("body-$key") ($x+26) ($y+21) 215 48 $body 12)
 }
 Callout $s 40 128 '1' $pink 'Training targets' "Direct: answer only.`rFiller: length-matched # + answer.`rState: intermediate states + answer."
@@ -174,41 +171,41 @@ function Center($s,$name,$x,$y,$w,$h,$value,$size=12,$bold=$true) {
 }
 function Arrow($s,$name,$from,$fromSite,$to,$toSite) {
     $q=$s.Shapes.AddConnector(1,0,0,10,10); $q.Name=$name
-    $q.Line.ForeColor.RGB=$ink; $q.Line.Weight=1; $q.Line.EndArrowheadStyle=2
+    $q.Line.ForeColor.RGB=$ink; $q.Line.Weight=[single]1.2; $q.Line.EndArrowheadStyle=2; $q.Line.EndArrowheadLength=1; $q.Line.EndArrowheadWidth=2
     $q.ConnectorFormat.BeginConnect($from,$fromSite); $q.ConnectorFormat.EndConnect($to,$toSite)
     return $q
 }
 # Decoder stack: the two residual bypasses are editable paths, labelled in place.
-$frame=Node $s 'decoder-frame' 291 193 365 213 0xF7F7F7
-Center $s 'decoder-title' 302 196 154 18 'Decoder block ×4' 12 $true
-Center $s 'pre-ln' 563 197 70 16 'pre-LN' 10 $false
-$input=Node $s 'input' 316 120 315 25
-[void](Badge $s 'loc-2a' 320 123 '2a' $green 19); [void](Badge $s 'loc-reprompt' 342 123 '3' $sky 19); [void](Badge $s 'loc-4a' 364 123 '4a' $orange 19)
-Center $s 'input-label' 396 124 220 17 'Input token sequence' 12
-$embed=Node $s 'embedding' 328 153 291 30
-Center $s 'embedding-title' 335 155 277 15 'Token embedding + positional embedding' 11
-Center $s 'embedding-detail' 335 169 277 12 '2D: token + segment + local offset' 10 $false
-[void](Badge $s 'loc-2b' 629 158 '2b' $green 20)
-$ln1=Node $s 'ln1' 371 220 205 21
-Center $s 'ln1-text' 375 223 197 15 'LayerNorm' 12
-$attn=Node $s 'attention' 371 251 205 32 $nodeBlue
-Center $s 'attention-title' 375 253 197 15 'Causal self-attention' 12
-Center $s 'attention-detail' 375 268 197 12 'Q, K, V  ·  4 heads' 10 $false
-[void](Badge $s 'loc-4b' 586 257 '4b' $orange 20)
-$plus1=Node $s 'add-attention' 463 290 21 21
-$plus1.AutoShapeType=9; Center $s 'plus1-text' 463 291 21 18 '+' 14
-$ln2=Node $s 'ln2' 371 315 205 21
-Center $s 'ln2-text' 375 318 197 15 'LayerNorm' 12
-$ffn=Node $s 'ffn' 371 343 205 32 $nodeBlue
-Center $s 'ffn-title' 375 345 197 15 'Feed-forward network' 12
-Center $s 'ffn-detail' 375 360 197 12 '128 → 512 → 128  ·  GELU' 10 $false
-$plus2=Node $s 'add-ffn' 463 380 21 21
-$plus2.AutoShapeType=9; Center $s 'plus2-text' 463 381 21 18 '+' 14
-$final=Node $s 'final-ln' 371 412 205 21
-Center $s 'final-ln-text' 375 415 197 15 'Final LayerNorm' 12
-$head=Node $s 'vocab-head' 371 438 205 21
-Center $s 'head-text' 375 441 197 15 'Linear vocabulary head' 12
-[void](Badge $s 'loc-register' 586 439 '5' $purple 20)
+$frame=Node $s 'decoder-frame' 291 165 365 225 0xF7F7F7
+Center $s 'decoder-title' 302 167 154 18 'Decoder block ×4' 12 $true
+Center $s 'pre-ln' 563 168 70 16 'pre-LN' 10 $false
+$input=Node $s 'input' 316 100 315 20
+[void](Badge $s 'loc-2a' 320 100 '2a' $green 19); [void](Badge $s 'loc-reprompt' 342 100 '3' $sky 19); [void](Badge $s 'loc-4a' 364 100 '4a' $orange 19)
+Center $s 'input-label' 396 102 220 17 'Input token sequence' 12
+$embed=Node $s 'embedding' 328 133 291 26
+Center $s 'embedding-title' 335 133 277 15 'Token embedding + positional embedding' 11
+Center $s 'embedding-detail' 335 147 277 12 '2D: token + segment + local offset' 10 $false
+[void](Badge $s 'loc-2b' 629 136 '2b' $green 20)
+$ln1=Node $s 'ln1' 371 187 205 19
+Center $s 'ln1-text' 375 189 197 15 'LayerNorm' 12
+$attn=Node $s 'attention' 371 219 205 30 $nodeBlue
+Center $s 'attention-title' 375 220 197 15 'Causal self-attention' 12
+Center $s 'attention-detail' 375 234 197 12 'Q, K, V  ·  4 heads' 10 $false
+[void](Badge $s 'loc-4b' 586 224 '4b' $orange 20)
+$plus1=Node $s 'add-attention' 465 262 17 17
+$plus1.AutoShapeType=9; Center $s 'plus1-text' 465 262 17 17 '+' 14
+$ln2=Node $s 'ln2' 371 292 205 19
+Center $s 'ln2-text' 375 294 197 15 'LayerNorm' 12
+$ffn=Node $s 'ffn' 371 324 205 30 $nodeBlue
+Center $s 'ffn-title' 375 325 197 15 'Feed-forward network' 12
+Center $s 'ffn-detail' 375 339 197 12 '128 → 512 → 128  ·  GELU' 10 $false
+$plus2=Node $s 'add-ffn' 465 367 17 17
+$plus2.AutoShapeType=9; Center $s 'plus2-text' 465 367 17 17 '+' 14
+$final=Node $s 'final-ln' 371 399 205 19
+Center $s 'final-ln-text' 375 401 197 15 'Final LayerNorm' 12
+$head=Node $s 'vocab-head' 371 431 205 20
+Center $s 'head-text' 375 433 197 15 'Linear vocabulary head' 12
+[void](Badge $s 'loc-register' 586 431 '5' $purple 20)
 $logits=Node $s 'logits' 371 464 205 20
 Center $s 'logits-text' 375 466 197 15 'Next-token logits' 12
 $loss=Node $s 'loss' 697 462 221 24
@@ -226,13 +223,15 @@ Center $s 'loss-detail' 749 475 165 11 'Logits + labels → cross-entropy' 9 $fa
 [void](Arrow $s 'final-head' $final 3 $head 1)
 [void](Arrow $s 'head-logits' $head 3 $logits 1)
 [void](Arrow $s 'logits-loss' $logits 4 $loss 2)
-# Residual routes are simple editable line segments with arrowheads at the add nodes.
-Rule $s 339 214 339 300 $ink 1; Rule $s 339 214 473 214 $ink 1
-$r=$s.Shapes.AddLine(339,300,463,300); $r.Name='residual-attention'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
-Rule $s 610 312 610 390 $ink 1; Rule $s 473 312 610 312 $ink 1
-$r=$s.Shapes.AddLine(610,390,484,390); $r.Name='residual-ffn'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
-[void](MapText $s 'residual-label-1' 296 268 45 12 'residual' 9)
-[void](MapText $s 'residual-label-2' 612 353 45 12 'residual' 9)
+# Residual branches start on the forward path and meet the add-node centres.
+$r=$s.Shapes.AddLine(339,184,473.5,184); $r.Name='residual-attention-top'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(339,184,339,270.5); $r.Name='residual-attention-side'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(339,270.5,465,270.5); $r.Name='residual-attention'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
+$r=$s.Shapes.AddLine(473.5,285,610,285); $r.Name='residual-ffn-top'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(610,285,610,375.5); $r.Name='residual-ffn-side'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(610,375.5,482,375.5); $r.Name='residual-ffn'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
+[void](MapText $s 'residual-label-1' 296 228 42 12 'residual' 9)
+[void](MapText $s 'residual-label-2' 612 330 43 12 'residual' 9)
 $s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
 [void](Badge $s 'result-position-f0' 45 138 '2b' $green)
 [void](MapText $s 'result-position-f0-label' 71 138 794 24 'Original learned-absolute positions; each row is one paired seed.' 15 $true)
@@ -387,7 +386,33 @@ Link $s 45 245 870 38 'Nye et al. (2021). Show Your Work: Scratchpads for Interm
 Link $s 45 295 870 38 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
 Link $s 45 345 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
 Link $s 45 395 870 38 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
+# Group ranges use actual slide indices; both the number and label link to the first slide.
+$contents=$pres.Slides.Item(2)
+$groups=@(
+    @{First=3; Last=5; Label='Background and setup'},
+    @{First=6; Last=9; Label='String generalization'},
+    @{First=10; Last=12; Label='State use and register programs'},
+    @{First=13; Last=13; Label='References'}
+)
+for ($index=0; $index -lt $groups.Count; $index++) {
+    $group=$groups[$index]
+    $target=$pres.Slides.Item($group.First)
+    $end=$pres.Slides.Item($group.Last)
+    $page=if ($target.SlideIndex -eq $end.SlideIndex) { '{0:D2}' -f $target.SlideIndex } else { '{0:D2}–{1:D2}' -f $target.SlideIndex,$end.SlideIndex }
+    $y=150+$index*62
+    $number=Box $contents 55 $y 100 30 $page 20 $rust 'Arial' $true
+    $number.Name=('contents-page-{0:D2}' -f $target.SlideIndex)
+    $entry=Box $contents 170 $y 700 30 $group.Label 20 $ink 'Arial'
+    $entry.Name=('contents-title-{0:D2}' -f $target.SlideIndex)
+    $entry.TextFrame.AutoSize=0; $entry.TextFrame.WordWrap=0
+    if ($entry.TextFrame.TextRange.BoundWidth -gt $entry.Width -or $entry.TextFrame.TextRange.BoundHeight -gt $entry.Height) { throw "Contents entry for slide $($target.SlideIndex) does not fit" }
+    foreach ($link in @($number,$entry)) {
+        $link.ActionSettings(1).Action=7
+        $link.ActionSettings(1).Hyperlink.SubAddress=('{0},{1},{2}' -f $target.SlideID,$target.SlideIndex,$target.Name)
+    }
+}
 $pres.SaveAs($candidate,24,-1)
+$pres.SaveCopyAs($pdfCandidate,32)
 New-Item -ItemType Directory -Path $renderTemp|Out-Null
 $pres.Export($renderTemp,'PNG',1280,720)
 $pres.Close()
@@ -401,4 +426,5 @@ Get-ChildItem -LiteralPath $renderTemp -File|Copy-Item -Destination $qa
 Get-ChildItem -LiteralPath $renderTemp -File|ForEach-Object {Remove-Item -LiteralPath $_.FullName}
 Remove-Item -LiteralPath $renderTemp
 Move-Item -LiteralPath $candidate -Destination $out -Force
-Write-Output "Saved $out"
+Move-Item -LiteralPath $pdfCandidate -Destination $pdfOut -Force
+Write-Output "Saved $out and $pdfOut"
