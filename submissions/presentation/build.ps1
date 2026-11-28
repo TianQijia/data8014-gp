@@ -234,7 +234,8 @@ $r=$s.Shapes.AddLine(610,390,484,390); $r.Name='residual-ffn'; $r.Line.ForeColor
 [void](MapText $s 'residual-label-1' 296 268 45 12 'residual' 9)
 [void](MapText $s 'residual-label-2' 612 353 45 12 'residual' 9)
 $s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
-Text $s 45 138 820 24 'Original learned-absolute positions; each row is one paired seed.' 15 $ink $true
+[void](Badge $s 'result-position-f0' 45 138 '2b' $green)
+[void](MapText $s 'result-position-f0-label' 71 138 794 24 'Original learned-absolute positions; each row is one paired seed.' 15 $true)
 Text $s 260 168 70 20 '0%' 11 $grey
 Text $s 520 168 70 20 '50%' 11 $grey
 Text $s 780 168 70 20 '100%' 11 $grey
@@ -250,9 +251,11 @@ for ($i=0; $i -lt 10; $i++) {
     Dot $s (270+5.2*$row[2]) ($y+2) $blue 8
     Dot $s (270+5.2*$row[3]) $y $rust 9
 }
-Text $s 45 425 860 27 'Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.' 14 $ink $true
+[void](Badge $s 'result-targets-f0' 45 425 '1' $pink)
+[void](MapText $s 'result-targets-f0-label' 71 425 834 27 'Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.' 14 $true)
 $s=Slide 'Broad 2D State beats both controls on all 3 seeds' '字符串Broad 2D fresh heldout：每模型15552行，seed102、103、104配对。State分别96.04、100.00、99.90；Direct为25.36、49.08、47.55；Filler为20.98、38.01、14.54。所有三个State均超过两个对照；新输入不构成新训练seed。原F0独立十seed复现只有3/10同时胜过两对照。例子中真实目标：Direct只输出最终串，Filler使用十个#和分隔符，State输出R状态和分隔符；EOS省略。目标长度匹配不保证FLOPs或固定更新下Direct目标token相等。F0和2D使用不同seed队列与测试输入，不能将差异单独归因于位置编码。首个RC的C影响最终答案的子集占fresh面板权重39.31%，不是样本比例；State在该子集93.46–100%，Direct 9.22–22.45%，Filler 3.55–17.72%，均为三seed范围。' 'Fresh held-out strings · 15,552 rows/model · paired seeds 102–104' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md'
-Text $s 45 137 840 28 '2D = separate within-state and state-index positions · held-out EM (%)' 15 $ink $true
+[void](Badge $s 'result-position-2d' 45 137 '2b' $green)
+[void](MapText $s 'result-position-2d-label' 71 137 814 28 '2D = separate within-state and state-index positions · held-out EM (%)' 15 $true)
 Text $s 235 172 70 20 '0' 11 $grey
 Text $s 500 172 70 20 '50' 11 $grey
 Text $s 760 172 70 20 '100' 11 $grey
@@ -267,13 +270,16 @@ for ($i=0; $i -lt 3; $i++) {
     Dot $s (250+5.3*$v[1]) ($y+4) $blue 9
     Dot $s (250+5.3*$v[2]) $y $rust 10
 }
-Text $s 45 325 860 22 'Dark: Direct     Blue: Filler     Rust: State' 13 $ink
+[void](Badge $s 'result-targets-2d' 45 324 '1' $pink)
+[void](MapText $s 'result-targets-2d-label' 71 325 834 22 'Dark: Direct     Blue: Filler     Rust: State' 13)
 Text $s 45 354 860 28 'Deleting C from first RC changes answer: 39.31% of panel weight' 15 $ink $true
 Text $s 45 385 860 30 'State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%' 15 $ink
 Text $s 45 432 870 35 'Same Broad training data; fresh inputs and different seed cohort. Encoding is not isolated.' 14 $grey
 $s=Slide 'Coverage and sparse states show conditional effects' '共同纯RC模板：k=0、TC-only、Broad下State三个seed分别为0.044/0.073/0%、76.908/55.222/99.942%、96.190/100/99.848%。训练集也改变C频率和位置，不能分离覆盖因素。Coarse State和Coarse Filler在接缝切中组为62.36%与8.91%，未切中组37.22%与22.99%；每seed分别4608和10368例。两个组是不同模板，差异不是状态位置的随机因果效应。' 'String held-out · 3 paired seeds · weighted answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md'
-Text $s 45 138 410 26 'COVERAGE · STATE ONLY' 14 $blue $true
-Text $s 520 138 390 26 'SPARSE TARGETS' 14 $rust $true
+[void](Badge $s 'result-coverage' 45 137 '2a' $green)
+$label=Box $s 71 138 384 26 'COVERAGE · STATE ONLY' 14 $blue 'Arial' $true; $label.Name='result-coverage-label'
+[void](Badge $s 'result-density-sparse' 520 137 '2c' $green)
+$label=Box $s 546 138 364 26 'SPARSE TARGETS' 14 $rust 'Arial' $true; $label.Name='result-density-sparse-label'
 Text $s 45 170 430 30 'Coverage = which training contexts include C; each dot a seed' 14
 Text $s 165 192 65 18 '0%' 11 $grey
 Text $s 420 192 65 18 '100%' 11 $grey
@@ -297,7 +303,8 @@ $s=Slide 'Long answers stop after 16 characters' '同一批Broad 2D State冻结�
 Text $s 45 137 860 24 'Broad 2D State · exact matches / 192 per seed; ranges across three models' 15 $ink $true
 Text $s 45 177 200 24 'Input length' 15 $grey $true
 Text $s 260 177 140 24 'R alone' 15 $grey $true
-Text $s 415 177 160 24 'C on gold R' 15 $grey $true
+[void](Badge $s 'result-gold-predecessor' 390 176 '3' $sky)
+$label=Box $s 415 177 160 24 'C on gold R' 15 $grey 'Arial' $true; $label.Name='result-gold-predecessor-label'
 Text $s 600 177 135 24 'Free RC' 15 $grey $true
 Text $s 750 177 155 24 'Seen TC / RT' 15 $grey $true
 Rule $s 45 205 910 205 $line 1
@@ -317,15 +324,18 @@ Text $s 45 356 860 28 'R equals reverse(first 16 of input): 187 / 192 / 191 of 1
 Text $s 45 390 860 28 'C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192' 16 $ink
 Text $s 45 438 860 30 'On long RC, Direct and Filler also scored 0/192 per seed. State scored 0/192 even with the correct reversal.' 14 $grey
 $s=Slide 'String state edits change continuations' '在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。' 'String · 1,067 shared correct-prefix cases · 3 paired seeds' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
-Text $s 45 145 850 28 'Same one-character state edit · oracle final answer must change' 17 $ink $true
+[void](Badge $s 'result-state-edit' 45 145 '4a' $orange)
+[void](MapText $s 'result-state-edit-label' 71 145 824 28 'Same one-character state edit · oracle final answer must change' 17 $true)
 Text $s 45 200 460 30 'State sees edited prefix' 19 $ink $true
 Text $s 45 240 450 42 '98.27% follows edit' 26 $rust $true
-Text $s 45 315 460 30 'Masked final query cannot see it' 19 $ink $true
+[void](Badge $s 'result-masked-attention' 45 316 '4b' $orange)
+[void](MapText $s 'result-masked-attention-label' 71 315 434 30 'Masked final query cannot see it' 19 $true)
 Text $s 45 355 450 42 '0.02% follows edit' 26 $blue $true
 Art $s 'state-access.png' 560 175 330 230 'Illustration of one token sequence with its middle-state window visible or covered; conceptual only.'
 Text $s 45 442 840 30 'Follow = exact agreement with the edited-state oracle answer.' 14 $grey
 $s=Slide 'Register programs provide secondary validation' '六个新paired seeds 45至50每模型6144 heldout行，State分别89.40、93.34、89.50、85.07、80.32、98.32，均超过对应Direct和Filler；均值分别89.33、33.72、25.91%。Direct和Filler的seen均值72.66%、65.55%，拟合不充分，不能将收益全部归因组合泛化。另一个干预面板的程序初态[0,0,5]，第二步后[6,0,5]，最终R1=(R0+R2) mod7=4；改变R2到6使答案5，改变被覆盖的旧R1不改变答案。该干预来自另两份30k发现seed43和44的checkpoint，不属于六seed复制中的因果统计。' 'Register replication · 6 paired seeds · 6,144 held-out rows/model' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md'
-Text $s 45 140 490 24 'Held-out live MUL → ADD · exact match' 15 $ink $true
+[void](Badge $s 'result-register' 45 140 '5' $purple)
+[void](MapText $s 'result-register-label' 71 140 464 24 'Held-out live MUL → ADD · exact match' 15 $true)
 Text $s 185 172 45 18 '0%' 11 $grey
 Text $s 430 172 55 18 '100%' 11 $grey
 $rows = @(@(45,24.95,28.06,89.40),@(46,37.78,31.49,93.34),@(47,41.60,27.78,89.50),@(48,36.57,27.46,85.07),@(49,35.95,21.06,80.32),@(50,25.46,19.63,98.32))
@@ -339,7 +349,8 @@ for ($i=0; $i -lt 6; $i++) {
     Dot $s (190+2.5*$row[2]) ($y+2) $blue 8
     Dot $s (190+2.5*$row[3]) $y $rust 9
 }
-Text $s 45 405 480 24 'Dark: Direct   Blue: Filler   Rust: State' 13 $grey
+[void](Badge $s 'result-register-targets' 45 404 '1' $pink)
+$label=Box $s 71 405 454 24 'Dark: Direct   Blue: Filler   Rust: State' 13 $grey; $label.Name='result-register-targets-label'
 Text $s 45 435 480 42 'State > both in 6/6. Means: State 89.33% · Direct 33.72% · Filler 25.91%' 14 $ink $true
 Rule $s 535 145 535 445 $line 1
 Text $s 570 145 325 25 'CONTROLLED EDIT · MOD 7' 14 $blue $true
@@ -350,7 +361,10 @@ Art $s 'register-bank.png' 620 325 220 105 'Illustration of three registers cont
 Text $s 570 445 325 22 'Seen baselines were not fully fitted.' 13 $grey
 $s=Slide 'A state after step 1 helps on this held-out panel' '新训练的三组配对seed 102、103、104共享4091条RC-free训练例及顺序，每模型6000次更新；一个状态加终答，状态分别监督在第1步或第2步。保长操作令状态长度相同，共享一个等长Filler。评估同一别名审计的heldout面板，每模型6912行，RC位于第1、2步。逐seed加权终答EM：step1为65.75、66.97、32.07%，step2为1.21、0.10、11.03%，共享Filler为13.61、16.44、3.66%；step1减step2为64.54、66.87、21.04个百分点。删去目标C会改变答案的2434行上，step1也在三个seed领先。每模型20736行seen评估中step2在seed102和104超过step1，因此效果依赖测试组合。此前接缝切中与未切中组使用不同模板，不能隔离位置；新实验在同一测试面板比较独立训练的监督策略，但step1学习首个基本操作，而step2在测试时必须写出已组合的RC，所以结果不能归因于单一推理机制，且只支持该面板与训练预算。' 'New matched triplets · weighted held-out final EM · 6,912 rows/model' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json'
 Text $s 45 140 860 30 'Same 4,091 training examples and order · 6,000 updates per model' 16 $ink $true
-Text $s 45 178 860 30 'One state after step 1 or 2; one shared length-matched Filler' 16 $ink
+[void](Badge $s 'result-placement-targets' 45 178 '1' $pink)
+[void](MapText $s 'result-placement-targets-label' 71 178 435 25 'Step 1, step 2 or shared length-matched Filler' 15)
+[void](Badge $s 'result-placement-density' 520 178 '2c' $green)
+[void](MapText $s 'result-placement-density-label' 546 178 364 25 'Density fixed at one intermediate segment' 15)
 Rule $s 45 220 910 220 $line 1
 Text $s 45 238 140 25 'SEED' 14 $grey $true
 Text $s 210 238 190 25 'STEP 1' 14 $rust $true

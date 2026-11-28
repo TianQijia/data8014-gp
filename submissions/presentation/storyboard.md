@@ -87,7 +87,7 @@ Markers 2a, 2b and 2c show where we vary training coverage, position encoding an
 ## 6. F0 string replication varies sharply by seed
 
 - Original F0 replication · 10 matched seeds · weighted held-out answer EM
-- Original learned-absolute positions; each row is one paired seed.
+- 2b · Original learned-absolute positions; each row is one paired seed.
 - 0%
 - 50%
 - 100%
@@ -101,7 +101,7 @@ Markers 2a, 2b and 2c show where we vary training coverage, position encoding an
 - 646456
 - 687998
 - 985617
-- Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.
+- 1 · Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.
 
 **讲者备注**
 
@@ -111,14 +111,14 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f
 ## 7. Broad 2D State beats both controls on all 3 seeds
 
 - Fresh held-out strings · 15,552 rows/model · paired seeds 102–104
-- 2D = separate within-state and state-index positions · held-out EM (%)
+- 2b · 2D = separate within-state and state-index positions · held-out EM (%)
 - 0
 - 50
 - 100
 - Seed 102
 - Seed 103
 - Seed 104
-- Dark: Direct     Blue: Filler     Rust: State
+- 1 · Dark: Direct     Blue: Filler     Rust: State
 - Deleting C from first RC changes answer: 39.31% of panel weight
 - State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%
 - Same Broad training data; fresh inputs and different seed cohort. Encoding is not isolated.
@@ -131,8 +131,8 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/p
 ## 8. Coverage and sparse states show conditional effects
 
 - String held-out · 3 paired seeds · weighted answer EM
-- COVERAGE · STATE ONLY
-- SPARSE TARGETS
+- 2a · COVERAGE · STATE ONLY
+- 2c · SPARSE TARGETS
 - Coverage = which training contexts include C; each dot a seed
 - 0%
 - 100%
@@ -155,7 +155,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 
 - Frozen Broad 2D State · seeds 102–104 · exact match
 - Broad 2D State · exact matches / 192 per seed; ranges across three models
-- Input length | R alone | C on gold R | Free RC | Seen TC / RT
+- Input length | R alone | 3 · C on gold R | Free RC | Seen TC / RT
 - 14–16 · in range | 188–192 | 191–192 | 186–192 | 188–192
 - 17–19 · longer | 0 | 0 | 0 | 0
 - POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match
@@ -172,10 +172,10 @@ Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176
 ## 10. String state edits change continuations
 
 - String · 1,067 shared correct-prefix cases · 3 paired seeds
-- Same one-character state edit · oracle final answer must change
+- 4a · Same one-character state edit · oracle final answer must change
 - State sees edited prefix
 - 98.27% follows edit
-- Masked final query cannot see it
+- 4b · Masked final query cannot see it
 - 0.02% follows edit
 - Follow = exact agreement with the edited-state oracle answer.
 
@@ -187,7 +187,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 ## 11. Register programs provide secondary validation
 
 - Register replication · 6 paired seeds · 6,144 held-out rows/model
-- Held-out live MUL → ADD · exact match
+- 5 · Held-out live MUL → ADD · exact match
 - 0%
 - 100%
 - 45
@@ -196,7 +196,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 - 48
 - 49
 - 50
-- Dark: Direct   Blue: Filler   Rust: State
+- 1 · Dark: Direct   Blue: Filler   Rust: State
 - State > both in 6/6. Means: State 89.33% · Direct 33.72% · Filler 25.91%
 - CONTROLLED EDIT · MOD 7
 - After step 2: [6, 0, 5]
@@ -213,7 +213,8 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/r
 
 - New matched triplets · weighted held-out final EM · 6,912 rows/model
 - Same 4,091 training examples and order · 6,000 updates per model
-- One state after step 1 or 2; one shared length-matched Filler
+- 1 · Step 1, step 2 or shared length-matched Filler
+- 2c · Density fixed at one intermediate segment
 - SEED | STEP 1 | STEP 2 | SHARED FILLER
 - 102 | 65.75% | 1.21% | 13.61%
 - 103 | 66.97% | 0.10% | 16.44%
