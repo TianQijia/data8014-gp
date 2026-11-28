@@ -17,7 +17,7 @@ https://github.com/TianQijia/data8014-gp/blob/e9d7e9e65caa5994d88533df725ed2d372
 
 Generation prompts
 
-A-journal.png
+A-journal.png — original ImageGen rendering
 Image 1 — sources/decoder-layout.png
 
 Use case: style-transfer. The supplied image is the technical master schematic of the user's actual research model. Produce one polished landscape 16:9 figure by redesigning the visual appearance, preserving its scientific content and wiring with very high fidelity. It must remain a concrete decoder-only Transformer anatomy, with numbered experiments pinned to the parts they change. Preserve every number-to-location mapping and all English technical labels/terms. Keep the sequence input → token + position embeddings → ONE pre-LN decoder block repeated four times → final LayerNorm → linear vocabulary head → next-token logits → training targets/loss. Inside the repeat box are two distinct sublayers in order: LayerNorm → 4-head causal self-attention (Q,K,V) → residual add, then LayerNorm → GELU FFN (128 → 512 → 128) → residual add. Both residual bypass branches split off on the input wire BEFORE their respective LayerNorm and lead FORWARD into a plus symbol. The two plus signs are required. Do not place an arrow at the source of a residual wire. Logits and external labels feed cross-entropy, arrow points from logits into the training objective.
@@ -102,3 +102,42 @@ Separate vocabulary and output head: 14 string tokens versus 22 register tokens.
 Keep the numbers even in a condensed setting, with [4] in orange. No drawn frames around any note.
 
 BOTTOM RIGHT. A small real, unboxed scientific table, no grid. Title "Mask at query 25" and next to it, or on the next line, typeset "Input bdcdaabdca · Program RC". Copy this ten-letter input exactly: b d c d a a b d c a, joined as bdcdaabdca. Add a legible short caption "The delimiter at 25 predicts the first answer token (zero-based)." Three data columns in this exact order with one empty label column on the left. Column heads: "0–14 prompt" / "15–24 R-state" / "25 delimiter". First row: "State" / "Read" / "Read" / "Read". Second row: "Masked State" / "Read" / "Blocked" / "Read". Only middle cell in second row is blocked. The table needs only two very fine horizontal rules and no outer border. Avoid redundant footers, promotional labels or made-up symbols. Keep all text large enough to read at full size. Return only the finished figure.
+
+A-journal.png — circular intervention labels on the original Journal Schematics artwork
+Tool: built-in OpenAI ImageGen, single-image reference edit.
+Image 1 — original A-journal.png, SHA-256 38ac8eb74b6ff382dd0c7db4c1b3fa705b93a781a6fc4e60ab8909dbd571f2c3.
+Source image: https://github.com/TianQijia/data8014-gp/blob/416976528da8e6594866dc9066e51ada68820039/outputs/transformer-experiment-map-20261128/A-journal.png
+
+Edit the attached original A-journal.png IN PLACE as a precise reference-preserving image edit. The attached image is the actual artwork to keep. It is the selected Journal Schematics version with the upper-left serif title, sans-serif scientific lettering, two light-blue modules inside the pre-LN decoder and black right-angled residual lines. Make a restrained final print pass. Preserve the entire composition, original landscape aspect, scale, font character, upper-left title and subtitle, white field, central diagram positions, line weights, blue fills and bottom-left legend. Do not create a new design, center the title, or convert the center to a different flowchart. Everything on the finished figure is English.
+
+Change the circular study markers and the two side annotation columns only.
+
+1. Replace the orange study markers everywhere with flat, softly colored CIRCLES with high-contrast dark ink lettering. They are all circles of the same family and size. No square, star, pill, white-on-orange disk, multilayer halo or shadow. Use a muted academic pastel palette: (1) dusty rose pink, (2a, 2b, 2c) one identical sage green, (3) muted sky blue, (4a, 4b) one identical apricot, (5) pale lavender. Keep each alphanumeric code on one line in a single circle. There are EIGHT distinct codes in total: 1, 2a, 2b, 2c, 3, 4a, 4b, 5. Each must appear once with its side note and once at its actual model location.
+
+2. On the central model, change ONLY the badge groups. Beside “Input token sequence” place exactly three circles, labelled 2a, 3, 4a. Beside “Token embedding + positional embedding” place only the circle 2b. At “Causal self-attention” relabel the badge 4b. Beside “Linear vocabulary head” place the lavender circle 5. Next to the bottom-right “Training targets / loss” place the two circles 1 and 2c. Leave the figure’s existing attention label Q, K, V · 4 heads, feed-forward width 128 → 512 → 128 with GELU, four repeated blocks and two residual additions intact. Preserve the exact original wiring, especially the first skip branching from the vertical wire visibly ABOVE the first LayerNorm and entering the first plus from the left. The second skip starts just below the first plus, above the next LayerNorm, and enters the second plus from the right. The bottom logits-to-loss arrow and cross-entropy label remain. Keep the small black plus signs inside their own neutral math circles.
+
+3. Reorder only the notes and remove ALL horizontal separator lines on both outer columns. No cards, frames, rounded panels or divider rules around side notes. Keep the original direct journal typography: a circular badge tucked beside a bold heading with a short note beneath. Align four entries down each side, using airy but even whitespace to separate them. LEFT column top-to-bottom is 1, 2a, 2b, 2c. RIGHT column top-to-bottom is 3, 4a, 4b, 5. Use this copy in the side columns, fitting the lines naturally without shrinking type:
+
+LEFT
+(1) Training targets
+Direct: answer only.
+Filler: length-matched # tokens + answer.
+State: true intermediate states + answer.
+(2a) Training input coverage
+Narrow or Broad training inputs. R → C is held out.
+(2b) Position encoding
+Learned absolute or segment-reset 2D position embeddings.
+(2c) Target density
+Dense targets keep every intermediate state. Coarse targets keep step 2 in 3–4-step programs.
+
+RIGHT
+(3) Frozen re-prompt
+Run C on the gold predecessor, or reset each operation using the prior prediction.
+(4a) Inference intervention
+Edit the generated R-state prefix and re-decode.
+(4b) Masked State attention
+A separately trained model blocks final-answer queries from reading trace keys in every layer.
+(5) Supplementary register task
+14 string tokens versus 22 register tokens. A fresh decoder has its own vocabulary and head. Held out: live MUL → ADD.
+
+Preserve the recognizable original A figure at first glance. No extra words, artwork, color legends, new captions or plots. Return the finished single raster image.
