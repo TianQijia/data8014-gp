@@ -2,13 +2,13 @@
 
 [Editable PowerPoint](topic-46b.pptx) · [English slide copy and Chinese speaking notes](storyboard.md)
 
-The twelve-slide deck presents the string experiments, including the frozen-model length comparison and single-state placement comparison; register programs are a separate short supplement. It uses editable PowerPoint text, shapes and data marks, with generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
+The thirteen-slide deck presents the string experiments, including the frozen-model length comparison and single-state placement comparison; register programs are a separate short supplement. The native [architecture map](assets/transformer-study-map.pptx) on slide 5 contains editable text, shapes and connectors. The presentation also uses editable data marks, generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
 
 ```powershell
 pwsh -NoProfile -File submissions/presentation/build.ps1
 ```
 
-The script creates a candidate before replacing the deck and exports fresh slide PNGs to the managed `qa-render/` folder. It preserves image aspect ratios, closes only the presentation it creates and does not quit PowerPoint. The teaching team's notice shared by the user sets a 10-minute presentation limit.
+The script inserts the native map from the repository-relative asset path, requests TrueType font embedding, creates a candidate before replacing the deck and exports fresh slide PNGs to the managed `qa-render/` folder. It preserves image aspect ratios, closes only the presentation it creates and does not quit PowerPoint. The teaching team's notice shared by the user sets a 10-minute presentation limit.
 
 Design reference: [jiji262/claude-design-skill](https://github.com/jiji262/claude-design-skill), read without installation. Its Swiss editorial demo informed the aligned folio and restrained grid; its design principles informed the single accent and readable hierarchy. Research values and caveats link to primary result summaries.
 

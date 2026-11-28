@@ -62,13 +62,13 @@ function Slide($title, $notes, $source, $url) {
     $slide.FollowMasterBackground = 0
     $slide.Background.Fill.ForeColor.RGB = $paper
     $sections = @('COVER','CONTENTS','PRIOR','SETUP','RESULTS','DISCUSSION','REFERENCES')
-    $sectionBySlide = @(0,1,2,3,4,4,4,4,4,4,5,6)
+    $sectionBySlide = @(0,1,2,3,3,4,4,4,4,4,4,5,6)
     for ($j=0; $j -lt $sections.Count; $j++) {
         $current = $j -eq $sectionBySlide[$pres.Slides.Count-1]
         $color = if ($current) { $rust } else { $grey }
         [void](Box $slide (32+116*$j) 19 110 18 $sections[$j] 9 $color 'Arial' $current)
     }
-    [void](Box $slide 850 18 90 20 ('{0:D2} / 12' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
+    [void](Box $slide 850 18 90 20 ('{0:D2} / 13' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
     Rule $slide 36 43 924 43 $ink 1
     [void](Box $slide 40 58 880 76 $title 29 $ink 'Georgia' $true)
     Rule $slide 40 489 920 489 $line 1
@@ -87,14 +87,14 @@ Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $
 Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
 $s=Slide 'Contents and research questions' '课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与位置实验分别指向对应页。' 'Course guideline · topic 4.6b' ''
 Text $s 55 145 750 42 '01  Does State beat longer output alone?' 20 $ink $true
-Text $s 840 145 75 30 '05–06' 17 $rust $true
+Text $s 840 145 75 30 '06–07' 17 $rust $true
 Text $s 55 205 750 42 '02  Under what conditions does it help?' 20 $ink $true
-Text $s 840 205 75 30 '07, 11' 17 $rust $true
+Text $s 840 205 75 30 '08, 12' 17 $rust $true
 Text $s 55 265 750 42 '03  Do errors arise in operations or composition?' 20 $ink $true
-Text $s 840 265 75 30 '08' 17 $rust $true
+Text $s 840 265 75 30 '09' 17 $rust $true
 Text $s 55 325 750 42 '04  Does the model use intermediate states?' 20 $ink $true
-Text $s 840 325 75 30 '09' 17 $rust $true
-Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Register 10  ·  Placement 11  ·  References 12' 15 $grey
+Text $s 840 325 75 30 '10' 17 $rust $true
+Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Map 05  ·  Register 11  ·  Placement 12  ·  References 13' 15 $grey
 $s=Slide 'What might break as strings get longer?' 'Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。' 'Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5' 'https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf'
 Text $s 48 145 405 25 'WEISS · REVERSE ADDRESS' 14 $rust $true
 Text $s 48 183 405 105 'Reverse selects position n−1−i. Our C rule uses the original left neighbor.' 19 $ink $true
@@ -111,6 +111,13 @@ Text $s 45 352 510 28 'Direct:  acdbbadcdb' 15 $ink
 Text $s 45 382 510 28 'Filler:  ########## | acdbbadcdb' 15 $blue
 Text $s 45 412 510 28 'State:  acdbaadcdb | acdbbadcdb' 15 $rust
 Art $s 'string-rule.png' 590 150 300 260 'Illustration of the C rule changing the adjacent letters ba to bb; explanatory artwork, not evidence.'
+# Insert the source slide at its original geometry.
+$mapPath = Join-Path $root 'assets/transformer-study-map.pptx'
+if (!(Test-Path -LiteralPath $mapPath)) { throw "Required native slide missing: $mapPath" }
+$inserted = $pres.Slides.InsertFromFile($mapPath, $pres.Slides.Count, 1, 1)
+if ($inserted -ne 1) { throw 'Expected exactly one architecture map slide' }
+$mapSlide = $pres.Slides.Item($pres.Slides.Count)
+$mapSlide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = "Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.`r`n`r`n2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。"
 $s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
 Text $s 45 138 820 24 'Original learned-absolute positions; each row is one paired seed.' 15 $ink $true
 Text $s 260 168 70 20 '0%' 11 $grey
@@ -251,7 +258,7 @@ Link $s 45 245 870 38 'Nye et al. (2021). Show Your Work: Scratchpads for Interm
 Link $s 45 295 870 38 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
 Link $s 45 345 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
 Link $s 45 395 870 38 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
-$pres.SaveAs($candidate,24)
+$pres.SaveAs($candidate,24,-1)
 New-Item -ItemType Directory -Path $renderTemp|Out-Null
 $pres.Export($renderTemp,'PNG',1280,720)
 $pres.Close()

@@ -2,7 +2,7 @@
 
 Group 22 (MedAI2) · Xinfeng Zhang and Qijia Tian
 
-English slide copy and Chinese speaker notes, matching the editable twelve-slide deck. Generated images are explanatory, not experimental evidence.
+English slide copy and Chinese speaker notes, matching the editable thirteen-slide deck. Generated images are explanatory, not experimental evidence.
 
 ## 1. When do intermediate execution steps improve compositional generalization?
 
@@ -18,14 +18,14 @@ English slide copy and Chinese speaker notes, matching the editable twelve-slide
 
 - Course guideline · topic 4.6b
 - 01  Does State beat longer output alone?
-- 05–06
+- 06–07
 - 02  Under what conditions does it help?
-- 07, 11
+- 08, 12
 - 03  Do errors arise in operations or composition?
-- 08
-- 04  Does the model use intermediate states?
 - 09
-- Prior 03  ·  String task 04  ·  Register 10  ·  Placement 11  ·  References 12
+- 04  Does the model use intermediate states?
+- 10
+- Prior 03  ·  String task 04  ·  Map 05  ·  Register 11  ·  Placement 12  ·  References 13
 
 **讲者备注**
 
@@ -62,7 +62,19 @@ Source: https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf
 主任务是字符串操作的未见组合；新增分析在模型支持的上下文内交叉比较训练内长度与更长输入。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。Direct只监督答案，Filler与State均输出等长的中间段及答案。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
 
-## 5. F0 string replication varies sharply by seed
+## 5. Transformer study map
+
+- [Editable architecture and supervision map](assets/transformer-study-map.pptx).
+
+**Speaker notes (about 15 seconds)**
+
+Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.
+
+**讲者备注**
+
+2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。
+
+## 6. F0 string replication varies sharply by seed
 
 - Original F0 replication · 10 matched seeds · weighted held-out answer EM
 - Original learned-absolute positions; each row is one paired seed.
@@ -86,7 +98,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md
 
-## 6. Broad 2D State beats both controls on all 3 seeds
+## 7. Broad 2D State beats both controls on all 3 seeds
 
 - Fresh held-out strings · 15,552 rows/model · paired seeds 102–104
 - 2D = separate within-state and state-index positions · held-out EM (%)
@@ -106,7 +118,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f
 字符串Broad 2D fresh heldout：每模型15552行，seed102、103、104配对。State分别96.04、100.00、99.90；Direct为25.36、49.08、47.55；Filler为20.98、38.01、14.54。所有三个State均超过两个对照；新输入不构成新训练seed。原F0独立十seed复现只有3/10同时胜过两对照。例子中真实目标：Direct只输出最终串，Filler使用十个#和分隔符，State输出R状态和分隔符；EOS省略。目标长度匹配不保证FLOPs或固定更新下Direct目标token相等。F0和2D使用不同seed队列与测试输入，不能将差异单独归因于位置编码。首个RC的C影响最终答案的子集占fresh面板权重39.31%，不是样本比例；State在该子集93.46–100%，Direct 9.22–22.45%，Filler 3.55–17.72%，均为三seed范围。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md
 
-## 7. Coverage and sparse states show conditional effects
+## 8. Coverage and sparse states show conditional effects
 
 - String held-out · 3 paired seeds · weighted answer EM
 - COVERAGE · STATE ONLY
@@ -129,7 +141,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/p
 共同纯RC模板：k=0、TC-only、Broad下State三个seed分别为0.044/0.073/0%、76.908/55.222/99.942%、96.190/100/99.848%。训练集也改变C频率和位置，不能分离覆盖因素。Coarse State和Coarse Filler在接缝切中组为62.36%与8.91%，未切中组37.22%与22.99%；每seed分别4608和10368例。两个组是不同模板，差异不是状态位置的随机因果效应。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md
 
-## 8. Long answers stop after 16 characters
+## 9. Long answers stop after 16 characters
 
 - Frozen Broad 2D State · seeds 102–104 · exact match
 - Exact matches / 192 per seed; ranges across the same three models
@@ -147,7 +159,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 
 Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json
 
-## 9. String state edits change continuations
+## 10. String state edits change continuations
 
 - String · 1,067 shared correct-prefix cases · 3 paired seeds
 - Same one-character state edit · oracle final answer must change
@@ -162,7 +174,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176
 在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
 
-## 10. Register programs provide secondary validation
+## 11. Register programs provide secondary validation
 
 - Register replication · 6 paired seeds · 6,144 held-out rows/model
 - Held-out live MUL → ADD · exact match
@@ -187,7 +199,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 六个新paired seeds 45至50每模型6144 heldout行，State分别89.40、93.34、89.50、85.07、80.32、98.32，均超过对应Direct和Filler；均值分别89.33、33.72、25.91%。Direct和Filler的seen均值72.66%、65.55%，拟合不充分，不能将收益全部归因组合泛化。另一个干预面板的程序初态[0,0,5]，第二步后[6,0,5]，最终R1=(R0+R2) mod7=4；改变R2到6使答案5，改变被覆盖的旧R1不改变答案。该干预来自另两份30k发现seed43和44的checkpoint，不属于六seed复制中的因果统计。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md
 
-## 11. A state after step 1 helps on this held-out panel
+## 12. A state after step 1 helps on this held-out panel
 
 - New matched triplets · weighted held-out final EM · 6,912 rows/model
 - Same 4,091 training examples and order · 6,000 updates per model
@@ -204,7 +216,7 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/r
 
 Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json
 
-## 12. References
+## 13. References
 
 - Full publication citations · click titles to open
 - Weiss, Goldberg & Yahav (2021). Thinking Like Transformers. ICML / PMLR 139.
