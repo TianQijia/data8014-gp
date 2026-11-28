@@ -65,3 +65,40 @@ Use case: style-transfer. Image 1 is the verified ENGLISH scientific reference. 
 Keep the full decoder's forward path across the top and its exact experiment marker mapping from the reference. Input sequence [2,3,4,5] → token + position embeddings [2,5] → pre-LN decoder block ×4 [4], width 128 and 4 heads → final LayerNorm → vocabulary head [5] → next-token logits → training targets / loss [1,2]. The left detail area shows precisely: z = LN(x), projections into Q/K/V, P = softmax(QKᵀ / √32 + M), head = P V, concatenate four heads and apply W_O. Distinguish the 128-wide residual stream from the 32-dimensional head. Retain both pre-LN residual equations and the GELU FFN dimensions 128 → 512 → 128. On the right are the five experimental callouts in clean English, tied to the same number markers: (1) Direct, length-matched Filler and true State targets; (2) Narrow/Broad coverage, absolute/segment-reset 2D positions, dense/coarse targets; (3) gold-predecessor C and external single-op reset with frozen weights; (4) edit the R-state prefix and mask final-answer queries from intermediate-state keys; (5) register replication with task vocabulary/head, 14 string vs 22 register tokens.
 
 Highlight the worked example in a legible small panel. Exact text data: "Input bdcdaabdca · Program RC" and "Query 25 predicts the first answer token" (zero-based). Prefer a compact three-column visibility table if space allows: column headings "0–14: prompt", "15–24: R-state", "25: delimiter"; first row "State" / "Read" / "Read" / "Read"; second row "Masked State" / "Read" / "Blocked" / "Read". If you use the original lines instead, preserve "State: 0–25" and "Masked State: 0–14 and 25" exactly. Keep masks additive inside softmax. No non-English characters, results, logos, fake charts or stray decorations. Deliver a precise scientific diagram, not prose about a diagram.
+
+D-attention.png — unboxed journal revision
+Tool: built-in ImageGen, single-image edit.
+Image 1 — previous D-attention.png (edit target), at https://github.com/TianQijia/data8014-gp/blob/416976528da8e6594866dc9066e51ada68820039/outputs/transformer-experiment-map-20261128/D-attention.png
+
+Redesign the supplied D figure, "Inside causal self-attention", into one finished 16:9 landscape, all-English academic figure. It is a real Transformer experiment map. Recompose the typography from scratch; keep the scientific meaning and all five numbered study anchors. Make it look drawn and typeset by the researchers for a paper. The biggest change is removal of the dashboard-like rounded cards. Use white paper, charcoal ink, a restrained burnt-orange accent only for the access mask M, its study number 4, and the word Blocked. No enclosing borders, boxes around equations or nodes, cards, backgrounds, pills, numbered circles, lozenges, shadows, gradients, icons, textures or ornamental motifs. Do not merely square off the original boxes. Build hierarchy with whitespace, alignment, crisp type and a few fine horizontal rules. Fine arrows between actual operations are welcome.
+
+Aim for a calm, legible journal layout with a moderate-weight serif title, a slightly smaller readable serif for equations, clean sans-serif labels and mono for the input. Use a generous but economical margin. Under the title a full-width left-to-right signal path in seven unboxed text groups joined by thin arrows. Give the long labels two lines if appropriate. Bracketed numerals immediately under or alongside each operation are references to the five experiments, not step numbers. Write:
+Input sequence [2, 3, 4, 5] → Token + position embeddings [2, 5] → Pre-LN decoder block ×4 [4] → Final LayerNorm → Vocabulary head [5] → Next-token logits → Training targets / loss [1, 2].
+Make the decoder node visually distinct by typographic weight. Below the path make two open text columns. In each column text should align to a strong left edge. No tall divider. Leave enough breathing room to see the sections clearly without drawing boxes.
+
+LEFT COLUMN. Section "Causal self-attention" with the compact dimension line "Width 128 · 4 heads · 32 dimensions per head". Align math as a short derivation with real italics, true subscripts and superscript T. Labels like "Project", "Attend" and "Combine" in the left margin are optional. Use exactly the mathematical relationships:
+z = LN(x)
+Q = zW_Q      K = zW_K      V = zW_V
+P = softmax(QKᵀ / √32 + M)
+head = P V
+Attn(z) = Concat(head₁, …, head₄) W_O
+Typeset √32 so its bar spans both digits of 32 only; + M is INSIDE the softmax parentheses and outside the root and fraction. Set M in burnt orange; put the study reference [4] in the margin of this line, not as an index on M. One short note: "M combines causal and optional access masks. Projection biases omitted."
+Next an unboxed subheading "Residual stream" and two equations:
+h = x + Attn(LN(x))
+y = h + FFN(LN(h))
+Then a small line "Feed-forward width 128 → 512 → 128 · GELU".
+
+RIGHT COLUMN. Heading "Experimental interventions". Five numbered notes flush left, using small plain bracketed numbers in a narrow gutter, aligned with the first line of each note. Short bold lead term and plain text. Use this tightly edited copy:
+[1] Training targets
+Direct: answer only. Filler: length-matched # tokens + answer. State: true intermediate states + answer.
+[2] Coverage, positions and target density
+Narrow / Broad; absolute / segment-reset 2D positions; dense / coarse targets.
+[3] Frozen re-prompt
+One-step C from the gold predecessor, or reset each step using the previous prediction. Weights stay frozen.
+[4] Prefix edit and access mask
+Edit the R-state prefix and re-decode. Separately train Masked State to block answer queries from state keys in every layer.
+[5] Register task
+Separate vocabulary and output head: 14 string tokens versus 22 register tokens.
+Keep the numbers even in a condensed setting, with [4] in orange. No drawn frames around any note.
+
+BOTTOM RIGHT. A small real, unboxed scientific table, no grid. Title "Mask at query 25" and next to it, or on the next line, typeset "Input bdcdaabdca · Program RC". Copy this ten-letter input exactly: b d c d a a b d c a, joined as bdcdaabdca. Add a legible short caption "The delimiter at 25 predicts the first answer token (zero-based)." Three data columns in this exact order with one empty label column on the left. Column heads: "0–14 prompt" / "15–24 R-state" / "25 delimiter". First row: "State" / "Read" / "Read" / "Read". Second row: "Masked State" / "Read" / "Blocked" / "Read". Only middle cell in second row is blocked. The table needs only two very fine horizontal rules and no outer border. Avoid redundant footers, promotional labels or made-up symbols. Keep all text large enough to read at full size. Return only the finished figure.
