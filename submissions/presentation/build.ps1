@@ -2,6 +2,8 @@ $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $MyInvocation.MyCommand.Path
 $out=Join-Path $root 'topic-46b.pptx'
 $candidate=Join-Path $root ('candidate-'+[guid]::NewGuid().ToString()+'.pptx')
+$pdfOut=Join-Path $root 'topic-46b.pdf'
+$pdfCandidate=Join-Path $root ('candidate-'+[guid]::NewGuid().ToString()+'.pdf')
 $renderTemp=Join-Path $root ('qa-candidate-'+[guid]::NewGuid().ToString())
 $app=New-Object -ComObject PowerPoint.Application
 $app.Visible=-1
@@ -62,13 +64,13 @@ function Slide($title, $notes, $source, $url) {
     $slide.FollowMasterBackground = 0
     $slide.Background.Fill.ForeColor.RGB = $paper
     $sections = @('COVER','CONTENTS','PRIOR','SETUP','RESULTS','DISCUSSION','REFERENCES')
-    $sectionBySlide = @(0,1,2,3,4,4,4,4,4,4,5,6)
+    $sectionBySlide = @(0,1,2,3,3,4,4,4,4,4,4,5,6)
     for ($j=0; $j -lt $sections.Count; $j++) {
         $current = $j -eq $sectionBySlide[$pres.Slides.Count-1]
         $color = if ($current) { $rust } else { $grey }
         [void](Box $slide (32+116*$j) 19 110 18 $sections[$j] 9 $color 'Arial' $current)
     }
-    [void](Box $slide 850 18 90 20 ('{0:D2} / 12' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
+    [void](Box $slide 850 18 90 20 ('{0:D2} / 13' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
     Rule $slide 36 43 924 43 $ink 1
     [void](Box $slide 40 58 880 76 $title 29 $ink 'Georgia' $true)
     Rule $slide 40 489 920 489 $line 1
@@ -85,16 +87,7 @@ Art $s 'hku-logo.png' 40 65 350 75 'Official University of Hong Kong logo.'
 Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $blue $true
 [void](Box $s 40 220 870 120 "When do intermediate execution steps`nimprove compositional generalization?" 37 $ink 'Georgia' $true)
 Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
-$s=Slide 'Contents and research questions' '课程正文包含四问：学习状态是否改善泛化而非仅提供长输出；什么条件下有帮助；失败是操作还是组合；以及状态是否被使用。任务、寄存器次要验证与位置实验分别指向对应页。' 'Course guideline · topic 4.6b' ''
-Text $s 55 145 750 42 '01  Does State beat longer output alone?' 20 $ink $true
-Text $s 840 145 75 30 '05–06' 17 $rust $true
-Text $s 55 205 750 42 '02  Under what conditions does it help?' 20 $ink $true
-Text $s 840 205 75 30 '07, 11' 17 $rust $true
-Text $s 55 265 750 42 '03  Do errors arise in operations or composition?' 20 $ink $true
-Text $s 840 265 75 30 '08' 17 $rust $true
-Text $s 55 325 750 42 '04  Does the model use intermediate states?' 20 $ink $true
-Text $s 840 325 75 30 '09' 17 $rust $true
-Text $s 55 405 850 28 'Prior 03  ·  String task 04  ·  Register 10  ·  Placement 11  ·  References 12' 15 $grey
+$s=Slide 'Contents' '课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献。' 'Course guideline · topic 4.6b' ''
 $s=Slide 'What might break as strings get longer?' 'Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。' 'Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5' 'https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf'
 Text $s 48 145 405 25 'WEISS · REVERSE ADDRESS' 14 $rust $true
 Text $s 48 183 405 105 'Reverse selects position n−1−i. Our C rule uses the original left neighbor.' 19 $ink $true
@@ -111,8 +104,137 @@ Text $s 45 352 510 28 'Direct:  acdbbadcdb' 15 $ink
 Text $s 45 382 510 28 'Filler:  ########## | acdbbadcdb' 15 $blue
 Text $s 45 412 510 28 'State:  acdbaadcdb | acdbbadcdb' 15 $rust
 Art $s 'string-rule.png' 590 150 300 260 'Illustration of the C rule changing the adjacent letters ba to bb; explanatory artwork, not evidence.'
+# Slide 5: explicit editable geometry, using the standalone map as the scientific master.
+$mapNotes = "Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.`r`n`r`n2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。`r`n`r`nLength transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。"
+$s = Slide 'Decoder-only Transformer' $mapNotes 'Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)' ''
+Text $s 40 100 265 18 'd_model = 128  ·  pre-LN  ·  four decoder blocks' 11 $grey
+# All figure text is freshly created in Arial. Badge fills match the source palette.
+$mapPath=Join-Path $root 'assets/transformer-study-map.pptx'
+if (!(Test-Path -LiteralPath $mapPath)) { throw "Required native master missing: $mapPath" }
+if ($pres.Slides.InsertFromFile($mapPath,$pres.Slides.Count,1,1) -ne 1) { throw 'Expected one native master slide' }
+$master=$pres.Slides.Item($pres.Slides.Count)
+$green=$master.Shapes.Item('note-coverage').Fill.ForeColor.RGB
+$pink=$master.Shapes.Item('note-training').Fill.ForeColor.RGB
+$sky=$master.Shapes.Item('note-reprompt').Fill.ForeColor.RGB
+$orange=$master.Shapes.Item('note-edit').Fill.ForeColor.RGB
+$purple=$master.Shapes.Item('note-register').Fill.ForeColor.RGB
+$nodeBlue=$master.Shapes.Item('node-attention').Fill.ForeColor.RGB
+$master.Delete()
+function MapText($s,$name,$x,$y,$w,$h,$value,$size,$bold=$false,$align=1) {
+    $shape=Box $s $x $y $w $h $value $size $ink 'Arial' $bold
+    $shape.Name=$name
+    $shape.TextFrame2.TextRange.Font.Spacing=0
+    $shape.TextFrame.AutoSize=0; $shape.TextFrame.WordWrap=0
+    $shape.TextFrame.TextRange.ParagraphFormat.Alignment=$align
+    $shape.TextFrame.TextRange.ParagraphFormat.SpaceWithin=1
+    return $shape
+}
+function Badge($s,$name,$x,$y,$label,$fill,$d=20) {
+    $shape=$s.Shapes.AddShape(9,$x,$y,$d,$d); $shape.Name=$name
+    $shape.Fill.ForeColor.RGB=$fill; $shape.Line.Visible=0
+    $shape.TextFrame.MarginLeft=0; $shape.TextFrame.MarginRight=0; $shape.TextFrame.MarginTop=0; $shape.TextFrame.MarginBottom=0
+    $shape.TextFrame.VerticalAnchor=3
+    $shape.TextFrame2.TextRange.Font.Spacing=0
+    $r=$shape.TextFrame.TextRange; $r.Text=$label; $r.Font.Name='Arial'; $r.Font.Size=11; $r.Font.Bold=-1; $r.Font.Color.RGB=$ink; $r.ParagraphFormat.Alignment=2
+    return $shape
+}
+function Callout($s,$x,$y,$label,$fill,$title,$body) {
+    $key=@{'1'='training'; '2a'='coverage'; '2b'='position'; '2c'='density'; '3'='reprompt'; '4a'='edit'; '4b'='mask'; '5'='register'}[$label]
+    [void](Badge $s ("note-$key") $x $y $label $fill)
+    $heading=MapText $s ("head-$key") ($x+26) ($y+1) 210 19 $title 14 $true
+    # Increase only word spaces; preserve the lettering and searchable ASCII text.
+    for ($i=0; $i -lt $title.Length; $i++) {
+        if ($title[$i] -eq ' ') { $heading.TextFrame2.TextRange.Characters($i+1,1).Font.Spacing=[single]2.5 }
+    }
+    [void](MapText $s ("body-$key") ($x+26) ($y+21) 215 48 $body 12)
+}
+Callout $s 40 128 '1' $pink 'Training targets' "Direct: answer only.`rFiller: length-matched # + answer.`rState: intermediate states + answer."
+Callout $s 40 210 '2a' $green 'Training input coverage' "Narrow or Broad inputs;`rR → C is held out."
+Callout $s 40 292 '2b' $green 'Position encoding' "Learned absolute or segment-reset`r2D position embeddings."
+Callout $s 40 374 '2c' $green 'Target density' "Dense: every state. Coarse:`rstep 2 in 3–4-step programs."
+Callout $s 697 128 '3' $sky 'Frozen re-prompt' "Run C on gold predecessor, or`rreset each step to prior prediction."
+Callout $s 697 210 '4a' $orange 'Inference intervention' "Edit the generated R-state prefix`rand re-decode."
+Callout $s 697 292 '4b' $orange 'Masked State attention' "Separate model blocks final queries`rfrom trace keys in every layer."
+Callout $s 697 374 '5' $purple 'Supplementary register task' "14 string / 22 register tokens.`rFresh decoder, own vocab and head;`rheld out: live MUL → ADD."
+[void](MapText $s 'legend-forward' 40 449 67 14 'Forward path' 10)
+$leg=$s.Shapes.AddLine(110,456,136,456); $leg.Name='legend-arrow'; $leg.Line.ForeColor.RGB=$ink; $leg.Line.EndArrowheadStyle=2
+[void](MapText $s 'legend-residual' 40 468 85 14 'Residual bypass' 10)
+Rule $s 129 475 155 475 $ink 1
+function Node($s,$name,$x,$y,$w,$h,$fill=0xFFFFFF) {
+    $q=$s.Shapes.AddShape(5,$x,$y,$w,$h); $q.Name=$name
+    $q.Fill.ForeColor.RGB=$fill; $q.Line.ForeColor.RGB=$ink; $q.Line.Weight=1
+    $q.Adjustments.Item(1)=0.025
+    return $q
+}
+function Center($s,$name,$x,$y,$w,$h,$value,$size=12,$bold=$true) {
+    [void](MapText $s $name $x $y $w $h $value $size $bold 2)
+}
+function Arrow($s,$name,$from,$fromSite,$to,$toSite) {
+    $q=$s.Shapes.AddConnector(1,0,0,10,10); $q.Name=$name
+    $q.Line.ForeColor.RGB=$ink; $q.Line.Weight=[single]1.2; $q.Line.EndArrowheadStyle=2; $q.Line.EndArrowheadLength=1; $q.Line.EndArrowheadWidth=2
+    $q.ConnectorFormat.BeginConnect($from,$fromSite); $q.ConnectorFormat.EndConnect($to,$toSite)
+    return $q
+}
+# Decoder stack: the two residual bypasses are editable paths, labelled in place.
+$frame=Node $s 'decoder-frame' 291 165 365 225 0xF7F7F7
+Center $s 'decoder-title' 302 167 154 18 'Decoder block ×4' 12 $true
+Center $s 'pre-ln' 563 168 70 16 'pre-LN' 10 $false
+$input=Node $s 'input' 316 100 315 20
+[void](Badge $s 'loc-2a' 320 100 '2a' $green 19); [void](Badge $s 'loc-reprompt' 342 100 '3' $sky 19); [void](Badge $s 'loc-4a' 364 100 '4a' $orange 19)
+Center $s 'input-label' 396 102 220 17 'Input token sequence' 12
+$embed=Node $s 'embedding' 328 133 291 26
+Center $s 'embedding-title' 335 133 277 15 'Token embedding + positional embedding' 11
+Center $s 'embedding-detail' 335 147 277 12 '2D: token + segment + local offset' 10 $false
+[void](Badge $s 'loc-2b' 629 136 '2b' $green 20)
+$ln1=Node $s 'ln1' 371 187 205 19
+Center $s 'ln1-text' 375 189 197 15 'LayerNorm' 12
+$attn=Node $s 'attention' 371 219 205 30 $nodeBlue
+Center $s 'attention-title' 375 220 197 15 'Causal self-attention' 12
+Center $s 'attention-detail' 375 234 197 12 'Q, K, V  ·  4 heads' 10 $false
+[void](Badge $s 'loc-4b' 586 224 '4b' $orange 20)
+$plus1=Node $s 'add-attention' 465 262 17 17
+$plus1.AutoShapeType=9; Center $s 'plus1-text' 465 262 17 17 '+' 14
+$ln2=Node $s 'ln2' 371 292 205 19
+Center $s 'ln2-text' 375 294 197 15 'LayerNorm' 12
+$ffn=Node $s 'ffn' 371 324 205 30 $nodeBlue
+Center $s 'ffn-title' 375 325 197 15 'Feed-forward network' 12
+Center $s 'ffn-detail' 375 339 197 12 '128 → 512 → 128  ·  GELU' 10 $false
+$plus2=Node $s 'add-ffn' 465 367 17 17
+$plus2.AutoShapeType=9; Center $s 'plus2-text' 465 367 17 17 '+' 14
+$final=Node $s 'final-ln' 371 399 205 19
+Center $s 'final-ln-text' 375 401 197 15 'Final LayerNorm' 12
+$head=Node $s 'vocab-head' 371 431 205 20
+Center $s 'head-text' 375 433 197 15 'Linear vocabulary head' 12
+[void](Badge $s 'loc-register' 586 431 '5' $purple 20)
+$logits=Node $s 'logits' 371 464 205 20
+Center $s 'logits-text' 375 466 197 15 'Next-token logits' 12
+$loss=Node $s 'loss' 697 462 221 24
+[void](Badge $s 'loc-training' 704 464 '1' $pink 18); [void](Badge $s 'loc-2c' 726 464 '2c' $green 18)
+Center $s 'loss-title' 749 462 165 15 'Training targets / loss' 11
+Center $s 'loss-detail' 749 475 165 11 'Logits + labels → cross-entropy' 9 $false
+[void](Arrow $s 'input-embed' $input 3 $embed 1)
+[void](Arrow $s 'embed-ln1' $embed 3 $ln1 1)
+[void](Arrow $s 'ln1-attention' $ln1 3 $attn 1)
+[void](Arrow $s 'attention-add' $attn 3 $plus1 1)
+[void](Arrow $s 'add-ln2' $plus1 5 $ln2 1)
+[void](Arrow $s 'ln2-ffn' $ln2 3 $ffn 1)
+[void](Arrow $s 'ffn-add' $ffn 3 $plus2 1)
+[void](Arrow $s 'add-final' $plus2 5 $final 1)
+[void](Arrow $s 'final-head' $final 3 $head 1)
+[void](Arrow $s 'head-logits' $head 3 $logits 1)
+[void](Arrow $s 'logits-loss' $logits 4 $loss 2)
+# Residual branches start on the forward path and meet the add-node centres.
+$r=$s.Shapes.AddLine(339,184,473.5,184); $r.Name='residual-attention-top'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(339,184,339,270.5); $r.Name='residual-attention-side'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(339,270.5,465,270.5); $r.Name='residual-attention'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
+$r=$s.Shapes.AddLine(473.5,285,610,285); $r.Name='residual-ffn-top'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(610,285,610,375.5); $r.Name='residual-ffn-side'; $r.Line.ForeColor.RGB=$ink
+$r=$s.Shapes.AddLine(610,375.5,482,375.5); $r.Name='residual-ffn'; $r.Line.ForeColor.RGB=$ink; $r.Line.EndArrowheadStyle=2
+[void](MapText $s 'residual-label-1' 296 228 42 12 'residual' 9)
+[void](MapText $s 'residual-label-2' 612 330 43 12 'residual' 9)
 $s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
-Text $s 45 138 820 24 'Original learned-absolute positions; each row is one paired seed.' 15 $ink $true
+[void](Badge $s 'result-position-f0' 45 138 '2b' $green)
+[void](MapText $s 'result-position-f0-label' 71 138 794 24 'Original learned-absolute positions; each row is one paired seed.' 15 $true)
 Text $s 260 168 70 20 '0%' 11 $grey
 Text $s 520 168 70 20 '50%' 11 $grey
 Text $s 780 168 70 20 '100%' 11 $grey
@@ -128,9 +250,11 @@ for ($i=0; $i -lt 10; $i++) {
     Dot $s (270+5.2*$row[2]) ($y+2) $blue 8
     Dot $s (270+5.2*$row[3]) $y $rust 9
 }
-Text $s 45 425 860 27 'Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.' 14 $ink $true
+[void](Badge $s 'result-targets-f0' 45 425 '1' $pink)
+[void](MapText $s 'result-targets-f0-label' 71 425 834 27 'Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.' 14 $true)
 $s=Slide 'Broad 2D State beats both controls on all 3 seeds' '字符串Broad 2D fresh heldout：每模型15552行，seed102、103、104配对。State分别96.04、100.00、99.90；Direct为25.36、49.08、47.55；Filler为20.98、38.01、14.54。所有三个State均超过两个对照；新输入不构成新训练seed。原F0独立十seed复现只有3/10同时胜过两对照。例子中真实目标：Direct只输出最终串，Filler使用十个#和分隔符，State输出R状态和分隔符；EOS省略。目标长度匹配不保证FLOPs或固定更新下Direct目标token相等。F0和2D使用不同seed队列与测试输入，不能将差异单独归因于位置编码。首个RC的C影响最终答案的子集占fresh面板权重39.31%，不是样本比例；State在该子集93.46–100%，Direct 9.22–22.45%，Filler 3.55–17.72%，均为三seed范围。' 'Fresh held-out strings · 15,552 rows/model · paired seeds 102–104' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md'
-Text $s 45 137 840 28 '2D = separate within-state and state-index positions · held-out EM (%)' 15 $ink $true
+[void](Badge $s 'result-position-2d' 45 137 '2b' $green)
+[void](MapText $s 'result-position-2d-label' 71 137 814 28 '2D = separate within-state and state-index positions · held-out EM (%)' 15 $true)
 Text $s 235 172 70 20 '0' 11 $grey
 Text $s 500 172 70 20 '50' 11 $grey
 Text $s 760 172 70 20 '100' 11 $grey
@@ -145,13 +269,16 @@ for ($i=0; $i -lt 3; $i++) {
     Dot $s (250+5.3*$v[1]) ($y+4) $blue 9
     Dot $s (250+5.3*$v[2]) $y $rust 10
 }
-Text $s 45 325 860 22 'Dark: Direct     Blue: Filler     Rust: State' 13 $ink
+[void](Badge $s 'result-targets-2d' 45 324 '1' $pink)
+[void](MapText $s 'result-targets-2d-label' 71 325 834 22 'Dark: Direct     Blue: Filler     Rust: State' 13)
 Text $s 45 354 860 28 'Deleting C from first RC changes answer: 39.31% of panel weight' 15 $ink $true
 Text $s 45 385 860 30 'State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%' 15 $ink
 Text $s 45 432 870 35 'Same Broad training data; fresh inputs and different seed cohort. Encoding is not isolated.' 14 $grey
 $s=Slide 'Coverage and sparse states show conditional effects' '共同纯RC模板：k=0、TC-only、Broad下State三个seed分别为0.044/0.073/0%、76.908/55.222/99.942%、96.190/100/99.848%。训练集也改变C频率和位置，不能分离覆盖因素。Coarse State和Coarse Filler在接缝切中组为62.36%与8.91%，未切中组37.22%与22.99%；每seed分别4608和10368例。两个组是不同模板，差异不是状态位置的随机因果效应。' 'String held-out · 3 paired seeds · weighted answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md'
-Text $s 45 138 410 26 'COVERAGE · STATE ONLY' 14 $blue $true
-Text $s 520 138 390 26 'SPARSE TARGETS' 14 $rust $true
+[void](Badge $s 'result-coverage' 45 137 '2a' $green)
+$label=Box $s 71 138 384 26 'COVERAGE · STATE ONLY' 14 $blue 'Arial' $true; $label.Name='result-coverage-label'
+[void](Badge $s 'result-density-sparse' 520 137 '2c' $green)
+$label=Box $s 546 138 364 26 'SPARSE TARGETS' 14 $rust 'Arial' $true; $label.Name='result-density-sparse-label'
 Text $s 45 170 430 30 'Coverage = which training contexts include C; each dot a seed' 14
 Text $s 165 192 65 18 '0%' 11 $grey
 Text $s 420 192 65 18 '100%' 11 $grey
@@ -171,11 +298,12 @@ Text $s 520 270 390 25 '4,608 rows / model' 14 $grey
 Text $s 520 325 390 28 'Uncut · State 37.22% / Filler 22.99%' 17 $ink $true
 Text $s 520 370 390 25 '10,368 rows / model' 14 $grey
 Text $s 45 440 870 30 'Training mixtures differ; seam groups use different templates. Neither contrast isolates a cause.' 14
-$s=Slide 'Long answers stop after 16 characters' '同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。' 'Frozen Broad 2D State · seeds 102–104 · exact match' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json'
-Text $s 45 137 860 24 'Exact matches / 192 per seed; ranges across the same three models' 15 $ink $true
+$s=Slide 'Long answers stop after 16 characters' '同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；长RC上Direct和Filler每seed也均为0/192，即使给State正确R前缀也为0/192。自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。' 'Frozen Broad 2D State · seeds 102–104 · exact match' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json'
+Text $s 45 137 860 24 'Broad 2D State · exact matches / 192 per seed; ranges across three models' 15 $ink $true
 Text $s 45 177 200 24 'Input length' 15 $grey $true
 Text $s 260 177 140 24 'R alone' 15 $grey $true
-Text $s 415 177 160 24 'C on gold R' 15 $grey $true
+[void](Badge $s 'result-gold-predecessor' 390 176 '3' $sky)
+$label=Box $s 415 177 160 24 'C on gold R' 15 $grey 'Arial' $true; $label.Name='result-gold-predecessor-label'
 Text $s 600 177 135 24 'Free RC' 15 $grey $true
 Text $s 750 177 155 24 'Seen TC / RT' 15 $grey $true
 Rule $s 45 205 910 205 $line 1
@@ -193,17 +321,20 @@ Rule $s 45 306 910 306 $line 1
 Text $s 45 322 860 24 'POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match' 14 $blue $true
 Text $s 45 356 860 28 'R equals reverse(first 16 of input): 187 / 192 / 191 of 192' 16 $ink
 Text $s 45 390 860 28 'C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192' 16 $ink
-Text $s 45 438 860 30 'All long final answers end after 16 characters; longer inputs reuse the same weights.' 14 $grey
+Text $s 45 438 860 30 'On long RC, Direct and Filler also scored 0/192 per seed. State scored 0/192 even with the correct reversal.' 14 $grey
 $s=Slide 'String state edits change continuations' '在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。' 'String · 1,067 shared correct-prefix cases · 3 paired seeds' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
-Text $s 45 145 850 28 'Same one-character state edit · oracle final answer must change' 17 $ink $true
+[void](Badge $s 'result-state-edit' 45 145 '4a' $orange)
+[void](MapText $s 'result-state-edit-label' 71 145 824 28 'Same one-character state edit · oracle final answer must change' 17 $true)
 Text $s 45 200 460 30 'State sees edited prefix' 19 $ink $true
 Text $s 45 240 450 42 '98.27% follows edit' 26 $rust $true
-Text $s 45 315 460 30 'Masked final query cannot see it' 19 $ink $true
+[void](Badge $s 'result-masked-attention' 45 316 '4b' $orange)
+[void](MapText $s 'result-masked-attention-label' 71 315 434 30 'Masked final query cannot see it' 19 $true)
 Text $s 45 355 450 42 '0.02% follows edit' 26 $blue $true
 Art $s 'state-access.png' 560 175 330 230 'Illustration of one token sequence with its middle-state window visible or covered; conceptual only.'
 Text $s 45 442 840 30 'Follow = exact agreement with the edited-state oracle answer.' 14 $grey
 $s=Slide 'Register programs provide secondary validation' '六个新paired seeds 45至50每模型6144 heldout行，State分别89.40、93.34、89.50、85.07、80.32、98.32，均超过对应Direct和Filler；均值分别89.33、33.72、25.91%。Direct和Filler的seen均值72.66%、65.55%，拟合不充分，不能将收益全部归因组合泛化。另一个干预面板的程序初态[0,0,5]，第二步后[6,0,5]，最终R1=(R0+R2) mod7=4；改变R2到6使答案5，改变被覆盖的旧R1不改变答案。该干预来自另两份30k发现seed43和44的checkpoint，不属于六seed复制中的因果统计。' 'Register replication · 6 paired seeds · 6,144 held-out rows/model' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md'
-Text $s 45 140 490 24 'Held-out live MUL → ADD · exact match' 15 $ink $true
+[void](Badge $s 'result-register' 45 140 '5' $purple)
+[void](MapText $s 'result-register-label' 71 140 464 24 'Held-out live MUL → ADD · exact match' 15 $true)
 Text $s 185 172 45 18 '0%' 11 $grey
 Text $s 430 172 55 18 '100%' 11 $grey
 $rows = @(@(45,24.95,28.06,89.40),@(46,37.78,31.49,93.34),@(47,41.60,27.78,89.50),@(48,36.57,27.46,85.07),@(49,35.95,21.06,80.32),@(50,25.46,19.63,98.32))
@@ -217,7 +348,8 @@ for ($i=0; $i -lt 6; $i++) {
     Dot $s (190+2.5*$row[2]) ($y+2) $blue 8
     Dot $s (190+2.5*$row[3]) $y $rust 9
 }
-Text $s 45 405 480 24 'Dark: Direct   Blue: Filler   Rust: State' 13 $grey
+[void](Badge $s 'result-register-targets' 45 404 '1' $pink)
+$label=Box $s 71 405 454 24 'Dark: Direct   Blue: Filler   Rust: State' 13 $grey; $label.Name='result-register-targets-label'
 Text $s 45 435 480 42 'State > both in 6/6. Means: State 89.33% · Direct 33.72% · Filler 25.91%' 14 $ink $true
 Rule $s 535 145 535 445 $line 1
 Text $s 570 145 325 25 'CONTROLLED EDIT · MOD 7' 14 $blue $true
@@ -228,7 +360,10 @@ Art $s 'register-bank.png' 620 325 220 105 'Illustration of three registers cont
 Text $s 570 445 325 22 'Seen baselines were not fully fitted.' 13 $grey
 $s=Slide 'A state after step 1 helps on this held-out panel' '新训练的三组配对seed 102、103、104共享4091条RC-free训练例及顺序，每模型6000次更新；一个状态加终答，状态分别监督在第1步或第2步。保长操作令状态长度相同，共享一个等长Filler。评估同一别名审计的heldout面板，每模型6912行，RC位于第1、2步。逐seed加权终答EM：step1为65.75、66.97、32.07%，step2为1.21、0.10、11.03%，共享Filler为13.61、16.44、3.66%；step1减step2为64.54、66.87、21.04个百分点。删去目标C会改变答案的2434行上，step1也在三个seed领先。每模型20736行seen评估中step2在seed102和104超过step1，因此效果依赖测试组合。此前接缝切中与未切中组使用不同模板，不能隔离位置；新实验在同一测试面板比较独立训练的监督策略，但step1学习首个基本操作，而step2在测试时必须写出已组合的RC，所以结果不能归因于单一推理机制，且只支持该面板与训练预算。' 'New matched triplets · weighted held-out final EM · 6,912 rows/model' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json'
 Text $s 45 140 860 30 'Same 4,091 training examples and order · 6,000 updates per model' 16 $ink $true
-Text $s 45 178 860 30 'One state after step 1 or 2; one shared length-matched Filler' 16 $ink
+[void](Badge $s 'result-placement-targets' 45 178 '1' $pink)
+[void](MapText $s 'result-placement-targets-label' 71 178 435 25 'Step 1, step 2 or shared length-matched Filler' 15)
+[void](Badge $s 'result-placement-density' 520 178 '2c' $green)
+[void](MapText $s 'result-placement-density-label' 546 178 364 25 'Density fixed at one intermediate segment' 15)
 Rule $s 45 220 910 220 $line 1
 Text $s 45 238 140 25 'SEED' 14 $grey $true
 Text $s 210 238 190 25 'STEP 1' 14 $rust $true
@@ -251,7 +386,33 @@ Link $s 45 245 870 38 'Nye et al. (2021). Show Your Work: Scratchpads for Interm
 Link $s 45 295 870 38 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
 Link $s 45 345 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
 Link $s 45 395 870 38 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
-$pres.SaveAs($candidate,24)
+# Group ranges use actual slide indices; both the number and label link to the first slide.
+$contents=$pres.Slides.Item(2)
+$groups=@(
+    @{First=3; Last=5; Label='Background and setup'},
+    @{First=6; Last=9; Label='String generalization'},
+    @{First=10; Last=12; Label='State use and register programs'},
+    @{First=13; Last=13; Label='References'}
+)
+for ($index=0; $index -lt $groups.Count; $index++) {
+    $group=$groups[$index]
+    $target=$pres.Slides.Item($group.First)
+    $end=$pres.Slides.Item($group.Last)
+    $page=if ($target.SlideIndex -eq $end.SlideIndex) { '{0:D2}' -f $target.SlideIndex } else { '{0:D2}–{1:D2}' -f $target.SlideIndex,$end.SlideIndex }
+    $y=150+$index*62
+    $number=Box $contents 55 $y 100 30 $page 20 $rust 'Arial' $true
+    $number.Name=('contents-page-{0:D2}' -f $target.SlideIndex)
+    $entry=Box $contents 170 $y 700 30 $group.Label 20 $ink 'Arial'
+    $entry.Name=('contents-title-{0:D2}' -f $target.SlideIndex)
+    $entry.TextFrame.AutoSize=0; $entry.TextFrame.WordWrap=0
+    if ($entry.TextFrame.TextRange.BoundWidth -gt $entry.Width -or $entry.TextFrame.TextRange.BoundHeight -gt $entry.Height) { throw "Contents entry for slide $($target.SlideIndex) does not fit" }
+    foreach ($link in @($number,$entry)) {
+        $link.ActionSettings(1).Action=7
+        $link.ActionSettings(1).Hyperlink.SubAddress=('{0},{1},{2}' -f $target.SlideID,$target.SlideIndex,$target.Name)
+    }
+}
+$pres.SaveAs($candidate,24,-1)
+$pres.SaveCopyAs($pdfCandidate,32)
 New-Item -ItemType Directory -Path $renderTemp|Out-Null
 $pres.Export($renderTemp,'PNG',1280,720)
 $pres.Close()
@@ -265,4 +426,5 @@ Get-ChildItem -LiteralPath $renderTemp -File|Copy-Item -Destination $qa
 Get-ChildItem -LiteralPath $renderTemp -File|ForEach-Object {Remove-Item -LiteralPath $_.FullName}
 Remove-Item -LiteralPath $renderTemp
 Move-Item -LiteralPath $candidate -Destination $out -Force
-Write-Output "Saved $out"
+Move-Item -LiteralPath $pdfCandidate -Destination $pdfOut -Force
+Write-Output "Saved $out and $pdfOut"
