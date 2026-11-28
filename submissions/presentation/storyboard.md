@@ -62,9 +62,10 @@ Source: https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf
 主任务是字符串操作的未见组合；新增分析在模型支持的上下文内交叉比较训练内长度与更长输入。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。Direct只监督答案，Filler与State均输出等长的中间段及答案。
 Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
 
-## 5. Transformer study map
+## 5. Decoder-only Transformer study map
 
 - [Editable architecture and supervision map](assets/transformer-study-map.pptx).
+- Length transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。
 
 **Speaker notes (about 15 seconds)**
 
@@ -144,18 +145,18 @@ Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_qu
 ## 9. Long answers stop after 16 characters
 
 - Frozen Broad 2D State · seeds 102–104 · exact match
-- Exact matches / 192 per seed; ranges across the same three models
+- Broad 2D State · exact matches / 192 per seed; ranges across three models
 - Input length | R alone | C on gold R | Free RC | Seen TC / RT
 - 14–16 · in range | 188–192 | 191–192 | 186–192 | 188–192
 - 17–19 · longer | 0 | 0 | 0 | 0
 - POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match
 - R equals reverse(first 16 of input): 187 / 192 / 191 of 192
 - C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192
-- All long final answers end after 16 characters; longer inputs reuse the same weights.
+- On long RC, Direct and Filler also scored 0/192 per seed. State scored 0/192 even with the correct reversal.
 
 **讲者备注**
 
-同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。
+同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；长RC上Direct和Filler每seed也均为0/192，即使给State正确R前缀也为0/192。自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。
 
 Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json
 

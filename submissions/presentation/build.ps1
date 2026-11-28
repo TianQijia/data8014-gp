@@ -111,13 +111,50 @@ Text $s 45 352 510 28 'Direct:  acdbbadcdb' 15 $ink
 Text $s 45 382 510 28 'Filler:  ########## | acdbbadcdb' 15 $blue
 Text $s 45 412 510 28 'State:  acdbaadcdb | acdbbadcdb' 15 $rust
 Art $s 'string-rule.png' 590 150 300 260 'Illustration of the C rule changing the adjacent letters ba to bb; explanatory artwork, not evidence.'
-# Insert the source slide at its original geometry.
+# Reuse the native map as editable shapes inside the common slide frame.
+$mapNotes = "Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.`r`n`r`n2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。`r`n`r`nLength transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。"
+$s = Slide 'Decoder-only Transformer study map' $mapNotes 'Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)' ''
+Text $s 40 100 880 18 'd_model = 128  ·  pre-LN  ·  four decoder blocks' 11 $grey
 $mapPath = Join-Path $root 'assets/transformer-study-map.pptx'
 if (!(Test-Path -LiteralPath $mapPath)) { throw "Required native slide missing: $mapPath" }
 $inserted = $pres.Slides.InsertFromFile($mapPath, $pres.Slides.Count, 1, 1)
 if ($inserted -ne 1) { throw 'Expected exactly one architecture map slide' }
 $mapSlide = $pres.Slides.Item($pres.Slides.Count)
-$mapSlide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text = "Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.`r`n`r`n2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。"
+# Remove the standalone heading and legend: the deck frame supplies the title.
+foreach ($name in @('title','subtitle','legend-title','legend-forward','legend-forward-arrow','legend-skip','legend-skip-line')) { $mapSlide.Shapes.Item($name).Delete() }
+$mapSlide.Shapes.Range().Copy()
+$pasted = $s.Shapes.Paste()
+$group = $pasted.Group()
+$group.LockAspectRatio = -1
+$group.Width = $group.Width * 0.70
+$group.Left = (960 - $group.Width) / 2
+$group.Top = 119
+$items = $group.Ungroup()
+# Open the side columns while retaining circular badges and the native font sizes.
+foreach ($shape in $items) {
+    if ($shape.Name -match '^(note|head|body)-(training|coverage|position|density)$') { $shape.Left -= 80 }
+    if ($shape.Name -match '^(note|head|body)-(reprompt|edit|mask|register)$' -or $shape.Name -match '^(node-loss|loss-title|loss-detail|loc-training|loc-density)$') { $shape.Left += 80 }
+    # PowerPoint scales the geometry of grouped text, but not its font size.
+    if ($shape.HasTextFrame -and $shape.TextFrame.HasText) {
+        $factor = if ($shape.Name -match '^(head|body|note)-') { 0.88 } else { 0.72 }
+        $shape.TextFrame.TextRange.Font.Size = [single]($shape.TextFrame.TextRange.Font.Size * $factor)
+    }
+    if ($shape.Name -eq 'loc-position') { $shape.Left += 8 }
+    if ($shape.Name -eq 'input-label') { $shape.Left += 8 }
+    if ($shape.Name -eq 'loss-title') { $shape.Left += 18 }
+    if ($shape.Name -eq 'loss-detail') { $shape.Left += 8 }
+    # Expand text frames to their actual rendered bounds; preserve alignment.
+    if ($shape.Type -eq 17 -and $shape.TextFrame.HasText) {
+        $neededWidth = $shape.TextFrame.TextRange.BoundWidth + 3
+        if ($neededWidth -gt $shape.Width) {
+            if ($shape.Name -eq 'head-label') { $shape.Left -= ($neededWidth - $shape.Width) / 2 }
+            $shape.Width = $neededWidth
+        }
+        $neededHeight = $shape.TextFrame.TextRange.BoundHeight + 2
+        if ($neededHeight -gt $shape.Height) { $shape.Height = $neededHeight }
+    }
+}
+$mapSlide.Delete()
 $s=Slide 'F0 string replication varies sharply by seed' '独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。' 'Original F0 replication · 10 matched seeds · weighted held-out answer EM' 'https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md'
 Text $s 45 138 820 24 'Original learned-absolute positions; each row is one paired seed.' 15 $ink $true
 Text $s 260 168 70 20 '0%' 11 $grey
@@ -178,8 +215,8 @@ Text $s 520 270 390 25 '4,608 rows / model' 14 $grey
 Text $s 520 325 390 28 'Uncut · State 37.22% / Filler 22.99%' 17 $ink $true
 Text $s 520 370 390 25 '10,368 rows / model' 14 $grey
 Text $s 45 440 870 30 'Training mixtures differ; seam groups use different templates. Neither contrast isolates a cause.' 14
-$s=Slide 'Long answers stop after 16 characters' '同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。' 'Frozen Broad 2D State · seeds 102–104 · exact match' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json'
-Text $s 45 137 860 24 'Exact matches / 192 per seed; ranges across the same three models' 15 $ink $true
+$s=Slide 'Long answers stop after 16 characters' '同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；长RC上Direct和Filler每seed也均为0/192，即使给State正确R前缀也为0/192。自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。' 'Frozen Broad 2D State · seeds 102–104 · exact match' 'https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json'
+Text $s 45 137 860 24 'Broad 2D State · exact matches / 192 per seed; ranges across three models' 15 $ink $true
 Text $s 45 177 200 24 'Input length' 15 $grey $true
 Text $s 260 177 140 24 'R alone' 15 $grey $true
 Text $s 415 177 160 24 'C on gold R' 15 $grey $true
@@ -200,7 +237,7 @@ Rule $s 45 306 910 306 $line 1
 Text $s 45 322 860 24 'POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match' 14 $blue $true
 Text $s 45 356 860 28 'R equals reverse(first 16 of input): 187 / 192 / 191 of 192' 16 $ink
 Text $s 45 390 860 28 'C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192' 16 $ink
-Text $s 45 438 860 30 'All long final answers end after 16 characters; longer inputs reuse the same weights.' 14 $grey
+Text $s 45 438 860 30 'On long RC, Direct and Filler also scored 0/192 per seed. State scored 0/192 even with the correct reversal.' 14 $grey
 $s=Slide 'String state edits change continuations' '在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。' 'String · 1,067 shared correct-prefix cases · 3 paired seeds' 'https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md'
 Text $s 45 145 850 28 'Same one-character state edit · oracle final answer must change' 17 $ink $true
 Text $s 45 200 460 30 'State sees edited prefix' 19 $ink $true
