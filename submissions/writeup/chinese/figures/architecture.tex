@@ -1,0 +1,183 @@
+% 核心结论：同一程序提示经分段二维位置表示输入独立训练的因果解码器，三组目标保留不同的中间监督。
+% 图原型与档位：原创横流 | 中等 | 目标印刷宽 15.5cm。
+% 证据层级：位置编码和解码器为视觉主体，左侧为提示、右侧为各训练目标。
+% 删除测试：不重复展示模型层内部框图或训练结果。
+% =====================================================================
+% TikZ Unified Preamble & Canonical Styles (Single Source of Truth)
+% Cross-platform XeLaTeX portable (macOS / Windows / Linux / Overleaf)
+% Aesthetic: Authentic draw.io Classic Palette (neither overly neon nor
+% foggy/desaturated) + crisp black text + clear data-viz colors + zero shadows.
+% =====================================================================
+
+\documentclass[tikz,border=18pt]{standalone}
+\usepackage{xcolor,tikz,amsmath,amssymb}
+% Optional for cryptography brackets \llbracket \rrbracket:
+% \usepackage{stmaryrd}
+
+% --- Portable Static Sans-Serif Typography (Never Variable Fonts) ---
+\usepackage[UTF8,fontset=none]{ctex}
+\IfFontExistsTF{Helvetica Neue}{\setsansfont{Helvetica Neue}\setmainfont{Helvetica Neue}}{%
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}\setmainfont{Arial}}{%
+    \IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}\setmainfont{Liberation Sans}}{%
+      \IfFontExistsTF{DejaVu Sans}{\setsansfont{DejaVu Sans}\setmainfont{DejaVu Sans}}{}}}}
+\IfFontExistsTF{PingFang SC}{\setCJKmainfont{PingFang SC}\setCJKsansfont{PingFang SC}}{%
+  \IfFontExistsTF{Source Han Sans SC}{\setCJKmainfont{Source Han Sans SC}\setCJKsansfont{Source Han Sans SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}\setCJKsansfont{Noto Sans CJK SC}}{%
+      \IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont{Microsoft YaHei}\setCJKsansfont{Microsoft YaHei}}{%
+        \IfFontExistsTF{FandolHei}{\setCJKmainfont{FandolHei}\setCJKsansfont{FandolHei}}{}}}}}
+
+% bending is REQUIRED so arrowheads align cleanly on bent/rounded paths
+\usetikzlibrary{arrows.meta, bending, positioning, fit, backgrounds, calc, matrix, chains, shapes.geometric}
+
+% --- Crisp Ink Colors (Authentic draw.io high-contrast text, zero haze) ---
+\definecolor{inkMain}{HTML}{000000}       % Crisp pure black box/body text
+\definecolor{inkSub}{HTML}{333333}        % Dark neutral arrows & subtitles
+\definecolor{inkMuted}{HTML}{555555}      % Clear axis ticks & secondary notes
+
+% --- Official draw.io Classic Palette (Exact Standard Hex Pairs) ---
+\definecolor{acaBlueLine}{HTML}{6C8EBF}   \definecolor{acaBlueFill}{HTML}{DAE8FC}   \definecolor{acaBlueBg}{HTML}{F5F9FF}
+\definecolor{acaGreenLine}{HTML}{82B366}  \definecolor{acaGreenFill}{HTML}{D5E8D4}  \definecolor{acaGreenBg}{HTML}{F4FAF4}
+\definecolor{acaOrangeLine}{HTML}{D79B00} \definecolor{acaOrangeFill}{HTML}{FFE6CC} \definecolor{acaOrangeBg}{HTML}{FFFBF4}
+\definecolor{acaPurpleLine}{HTML}{9673A6} \definecolor{acaPurpleFill}{HTML}{E1D5E7} \definecolor{acaPurpleBg}{HTML}{F9F6FB}
+\definecolor{acaRedLine}{HTML}{B85450}    \definecolor{acaRedFill}{HTML}{F8CECC}    \definecolor{acaRedBg}{HTML}{FEF6F6}
+\definecolor{acaGoldLine}{HTML}{D6B656}   \definecolor{acaGoldFill}{HTML}{FFF2CC}   \definecolor{acaGoldBg}{HTML}{FFFDF5}
+\definecolor{acaTealLine}{HTML}{4D9E93}   \definecolor{acaTealFill}{HTML}{D4F0EC}   \definecolor{acaTealBg}{HTML}{F4FBFA}
+\definecolor{acaGreyLine}{HTML}{666666}   \definecolor{acaGreyFill}{HTML}{F5F5F5}   \definecolor{acaGreyBg}{HTML}{FAFAFA}
+
+% Clear data-visualization palette (original cool/crisp contrast for embedded plots)
+\definecolor{vizBlue}{HTML}{3B82F6}
+\definecolor{vizPurple}{HTML}{8B5CF6}
+\definecolor{vizGreen}{HTML}{22C55E}
+\definecolor{vizTeal}{HTML}{14B8A6}
+\definecolor{vizAmber}{HTML}{F59E0B}
+\definecolor{vizRose}{HTML}{EF4444}
+\definecolor{heatLo}{HTML}{DBEAFE}
+\definecolor{heatMid}{HTML}{93C5FD}
+\definecolor{heatHi}{HTML}{3B82F6}
+\definecolor{maskLo}{HTML}{EDE9FE}
+\definecolor{maskHi}{HTML}{6D28D9}
+
+% Direct draw.io token aliases
+\colorlet{drawBlueFill}{acaBlueFill}     \colorlet{drawBlueLine}{acaBlueLine}
+\colorlet{drawGreenFill}{acaGreenFill}   \colorlet{drawGreenLine}{acaGreenLine}
+\colorlet{drawOrangeFill}{acaOrangeFill} \colorlet{drawOrangeLine}{acaOrangeLine}
+\colorlet{drawPurpleFill}{acaPurpleFill} \colorlet{drawPurpleLine}{acaPurpleLine}
+\colorlet{drawRedFill}{acaRedFill}       \colorlet{drawRedLine}{acaRedLine}
+\colorlet{drawGoldFill}{acaGoldFill}     \colorlet{drawGoldLine}{acaGoldLine}
+\colorlet{drawGreyFill}{acaGreyFill}     \colorlet{drawGreyLine}{acaGreyLine}
+
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+
+% --- Canonical Styles (Single Source of Truth) ---
+\tikzset{
+    every node/.style={font=\sffamily\footnotesize, text=inkMain},
+    base_box/.style={
+        rectangle, rounded corners=4pt, align=center,
+        minimum height=0.85cm, inner xsep=8pt, inner ysep=6pt,
+        line width=0.85pt, text=inkMain,
+    },
+    hero_box/.style={
+        base_box, rounded corners=5pt, line width=1.3pt,
+        fill=acaPurpleFill, draw=acaPurpleLine,
+    },
+    blue_node/.style={base_box, fill=acaBlueFill, draw=acaBlueLine},
+    green_node/.style={base_box, fill=acaGreenFill, draw=acaGreenLine},
+    orange_node/.style={base_box, fill=acaOrangeFill, draw=acaOrangeLine},
+    purple_node/.style={base_box, fill=acaPurpleFill, draw=acaPurpleLine},
+    red_node/.style={base_box, fill=acaRedFill, draw=acaRedLine},
+    gold_node/.style={base_box, fill=acaGoldFill, draw=acaGoldLine},
+    teal_node/.style={base_box, fill=acaTealFill, draw=acaTealLine},
+    grey_node/.style={base_box, fill=acaGreyFill, draw=acaGreyLine},
+    zone_box/.style={
+        rectangle, rounded corners=6pt, line width=0.8pt,
+        inner sep=10pt,
+    },
+    zone_pill/.style={
+        rectangle, rounded corners=3pt, inner xsep=7pt, inner ysep=2.5pt,
+        font=\sffamily\scriptsize\bfseries, line width=0.7pt, text=inkMain,
+    },
+    % Canonical arrows: tip scales automatically with line width (never hand-write Stealth[scale=...])
+    arrow/.style={
+        -{Stealth[length=5pt 1.3, width'=0pt 0.58, sep=0pt 0.4]},
+        line width=0.95pt, shorten >=2pt, shorten <=1pt, color=inkSub,
+    },
+    arrow thick/.style={arrow, line width=1.4pt, color=inkMain},
+    arrow thin/.style={arrow, line width=0.65pt, color=inkMuted},
+    arrow short/.style={
+        -{Stealth[length=3.2pt 1.0, width'=0pt 0.55, sep=0pt 0.3]},
+        line width=0.8pt, shorten >=1pt, shorten <=0.5pt, color=inkSub,
+    },
+    biarrow/.style={
+        {Stealth[length=4.5pt 1.2, width'=0pt 0.58]}-{Stealth[length=4.5pt 1.2, width'=0pt 0.58]},
+        line width=0.95pt, shorten >=2pt, shorten <=2pt, color=inkSub,
+    },
+    residual/.style={
+        -{Stealth[length=4.2pt 1.2, width'=0pt 0.58]},
+        line width=0.9pt, densely dashed, rounded corners=5pt,
+        shorten >=2pt, color=acaPurpleLine!80!black,
+    },
+    leader/.style={
+        densely dotted, line width=0.55pt, color=inkMuted,
+        shorten >=2pt, shorten <=2pt,
+    },
+    fan_trunk/.style={line width=0.95pt, color=inkSub},
+    fan_stub/.style={
+        -{Stealth[length=4.8pt 1.3, width'=0pt 0.58, sep=0pt 0.4]},
+        line width=0.95pt, shorten >=2pt, shorten <=0pt, color=inkSub,
+    },
+    tag/.style={font=\sffamily\scriptsize, text=inkSub, inner sep=2pt},
+    annot/.style={font=\sffamily\scriptsize, text=inkMuted, inner sep=2pt},
+}
+
+
+\begin{document}
+\begin{tikzpicture}[node distance=0.68cm and 1.05cm]
+\tikzset{
+  flow/.style={base_box, text width=3.10cm, minimum height=2.05cm, inner xsep=5pt},
+  format/.style={base_box, text width=3.95cm, minimum height=1.02cm, inner xsep=5pt, inner ysep=4pt, align=left},
+  headline/.style={font=\sffamily\footnotesize\bfseries, text=inkMain, align=center},
+}
+% The example is the verified two-step RC record used in the manuscript.
+\node[blue_node,flow] (prompt) {
+  \textbf{共同输入提示}\\[4pt]
+  \texttt{<bos> bdcdaabdca}\\
+  \texttt{<program> RC <target>}
+};
+\node[purple_node,flow,right=of prompt] (embedding) {
+  \textbf{分段重置二维编码}\\[4pt]
+  $h_i=E_{\rm token}(x_i)$\\
+  $+E_{\rm column}(c_i)+E_{\rm segment}(r_i)$\\[2pt]
+  {\scriptsize 分隔符处列号归零}
+};
+\node[hero_box,flow,right=of embedding] (decoder) {
+  \textbf{因果解码器 $\times 4$}\\[4pt]
+  掩码自注意力 $\rightarrow$ 前馈网络\\
+  {\scriptsize 宽度 128；4 个注意力头}\\[2pt]
+  {\scriptsize 同一架构，各条件独立训练}
+};
+
+\node[green_node,format,right=1.12cm of decoder,yshift=1.36cm,align=center] (direct) {
+  \textbf{Direct}\\[-1pt]
+  {\scriptsize\texttt{acdbbadcdb <eos>}}
+};
+\node[orange_node,format,below=0.20cm of direct,align=center] (filler) {
+  \textbf{Filler}\\[-1pt]
+  {\scriptsize\texttt{\#\#\#\#\#\#\#\#\#\# | acdbbadcdb <eos>}}
+};
+\node[blue_node,format,below=0.20cm of filler,align=center] (state) {
+  \textbf{State}\\[-1pt]
+  {\scriptsize\texttt{acdbaadcdb | acdbbadcdb <eos>}}
+};
+\node[headline,above=0.14cm of direct] {训练目标（$s_1=R(s_0)$，$y=C(s_1)$）};
+\draw[arrow short] (prompt.east) -- (embedding.west);
+\draw[arrow short] (embedding.east) -- (decoder.west);
+% A fork shows alternative targets, not a shared multi-head model.
+\coordinate (fork) at ($(decoder.east)+(0.53,0)$);
+\draw[fan_trunk] (decoder.east) -- (fork);
+\draw[fan_trunk] (fork |- direct.west) -- (fork |- state.west);
+\draw[fan_stub] (fork |- direct.west) -- (direct.west);
+\draw[fan_stub] (fork |- filler.west) -- (filler.west);
+\draw[fan_stub] (fork |- state.west) -- (state.west);
+\end{tikzpicture}
+\end{document}
