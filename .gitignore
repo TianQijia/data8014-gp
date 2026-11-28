@@ -25,7 +25,22 @@ __pycache__/
 
 # Datasets and experiment output; submissions remain trackable
 /data/
-/outputs/
+/outputs/**
+!/outputs/experiment-pipeline-20261128/
+!/outputs/experiment-pipeline-20261128/01-journal.png
+!/outputs/experiment-pipeline-20261128/02-transit.png
+!/outputs/experiment-pipeline-20261128/03-letterpress.png
+!/outputs/experiment-pipeline-20261128/04-blueprint.png
+!/outputs/experiment-pipeline-20261128/imagegen-prompts.txt
+!/outputs/transformer-experiment-map-20261128/
+!/outputs/transformer-experiment-map-20261128/A-journal.png
+!/outputs/transformer-experiment-map-20261128/B-residuals.png
+!/outputs/transformer-experiment-map-20261128/C-cutaway.png
+!/outputs/transformer-experiment-map-20261128/D-attention.png
+!/outputs/transformer-experiment-map-20261128/imagegen-prompts.txt
+!/outputs/transformer-experiment-map-20261128/sources/
+!/outputs/transformer-experiment-map-20261128/sources/decoder-layout.png
+!/outputs/transformer-experiment-map-20261128/sources/attention-layout.png
 /runs/
 /checkpoints/
 /wandb/
