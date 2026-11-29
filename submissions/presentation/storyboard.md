@@ -2,7 +2,7 @@
 
 Group 22 (MedAI2) · Xinfeng Zhang and Qijia Tian
 
-English slide copy and Chinese speaker notes, matching the editable thirteen-slide deck. Generated images are explanatory, not experimental evidence.
+English slide copy and Chinese speaker notes, matching the editable seventeen-slide deck. Generated images are explanatory, not experimental evidence.
 
 ## 1. When do intermediate execution steps improve compositional generalization?
 
@@ -20,10 +20,11 @@ English slide copy and Chinese speaker notes, matching the editable thirteen-sli
 - 06–09 · String generalization
 - 10–12 · State use and register programs
 - 13 · References
+- 14–17 · Q&A backup
 
 **讲者备注**
 
-课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献。
+课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献；第14–17页为问答备用。
 
 ## 3. What might break as strings get longer?
 
@@ -234,3 +235,57 @@ Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176
 **讲者备注**
 
 以下为本项目相关工作的完整标题和可点击来源；实验数值与可复核记录见各数据页链接及报告。
+
+## 14. The 2D run fits its training batches sooner
+
+- Post hoc Broad State · seed 102 · same data, order and batch 128.
+- Updates to first logged mini-batch total loss below 0.1: Segment-reset 2D 1,000; Learned absolute 2,500.
+- Updates to first logged mini-batch total loss below 0.01: Segment-reset 2D 2,000; Learned absolute 7,000.
+- Loss recorded every 500 updates for one matched pair (seed 102).
+- Held-out weighted final EM, 2D / absolute: 30k updates 99.85% / 58.80%; 60k updates 99.80% / 60.24%.
+
+**讲者备注**
+
+事后配对预算诊断：Broad State，seed 102，相同训练数据、顺序和 batch 128；两次独立从头训练，2D 具有额外位置参数。日志每 500 次更新记录一次小批次总训练损失；表中是首次记录低于阈值的更新次数，不是完整数据集损失，也不是墙钟速度。1,000 次更新时 2D 与 absolute 损失分别为 0.060 和 0.534；2,000 次时分别为 0.009 和 0.159。30k 和 60k 留出终答加权 EM 为独立评估指标。只有一个配对 seed，不能推广为普遍训练速度或将差异完全归因于位置编码。
+
+Sources: https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md · https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1
+
+## 15. A readable state conditions the next token
+
+- Autoregressive decoding: p(next token | input, program, prefix so far).
+- Training: gold prefix (teacher forcing). Inference: generated prefix (autoregressive decoding).
+- The executor applies C to the supplied state: R-state bbacddcc → C bbbcddcc; editing its second character b→a gives baacddcc → C bbacddcc. After the same answer prefix bb, the third token changes from b to a. This is a worked executor example, separate from the test.
+- Counterfactual test: edit one character in a correct R-state; greedily decode the full answer and compare it with the edited-state oracle.
+- Exact match to the edited-state answer in 1,067 cases: readable state 98.27% · masked access 0.02%. Weighted means, seeds 102–104; the Masked model was separately trained.
+
+**讲者备注**
+
+训练采用 teacher forcing：每个目标 token 以前面的真实目标为条件；推理时使用模型已生成的前缀。在首次 RC 的 R 状态处，对六个模型共同正确的 1,067 个前缀做单字符编辑；原始终答不必正确。随后贪心解码，跟随表示整条终答精确等于编辑后状态的执行器答案。State 和独立训练的 Masked 模型分别为 98.27% 和 0.02%，为 seed 102–104 的加权均值。Masked 在每层屏蔽最终答案查询对中间轨迹的注意力；这一结果不证明所有自然轨迹都忠实。执行器示例中，两条答案均以 bb 开头，第三个字符从 b 变为 a；示例并非模型预测，独立于下方的整串跟随测试。
+
+Source: https://github.com/TianQijia/data8014-gp/blob/25f419674c8bdeeb890e5c15a7243db291abb882/results/core_three_questions/data/brief_findings.md
+
+## 16. Knowing when to stop helps on familiar programs
+
+- Frozen Narrow interleaved State · seeds 102–104 · weighted final-answer EM.
+- The model writes every letter. After a full state, if it proposes a boundary, the rule uses program length to select continue or stop.
+- Equal-seed mean weighted final EM, natural → controlled: seen (378 per model) 22.19% → 97.93%; RC held-out (243 per model) 0.05% → 0.31%.
+- On unseen reversal followed by substitution, the same rule adds less than one percentage point.
+
+**讲者备注**
+
+冻结的 Narrow interleaved State 模型，seed 102、103、104；每个模型在相同样本上比较自然生成和程序长度 oracle 控制。每段恰好生成 n 个合法字符后，只有模型提出 EOS 或分隔符时，oracle 才依据已知程序长度纠正边界；它不生成或替换字符。Seen 每模型 378 例，RC held-out 每模型 243 例，表为原设计权重的终答精确匹配，三个 seed 等权均值。逐 seed seen 自然到控制为 24.78 到 99.81、17.49 到 96.18、24.29 到 97.81%；held-out 为 0.00 到 0.62、0.00 到 0.00、0.15 到 0.31%。控制对这些 checkpoint 的已见程序帮助很大，对未见 RC 组合帮助很小；这是额外 oracle 控制，并非原模型自然分数。
+
+Source: https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_stop_diagnostic.md
+
+## 17. Models can follow edits and still fail on a new order
+
+- Narrow State, paired seeds 102–104. Some training states are replaced. The remaining targets are recomputed from each replacement.
+- Follows the edit on familiar programs, 756 eligible per seed: baseline 72.15% → DoAugment 100.00%.
+- Solves unseen RC without help, 15,552 per seed: baseline 0.08% → DoAugment 0.10%.
+- Values are means across seeds of weighted outcomes. In Narrow training, an edited state can be reversed or rotated, but never precedes substitution.
+
+**讲者备注**
+
+历史 Narrow State 基线与 DoAugment 比较，配对 seed 102–104，完整三 seed 队列。DoAugment 对每个合格多步训练样本以 25% 的概率随机替换中间状态，并由执行器重标后续状态和答案；保留原程序顺序及训练覆盖范围。Narrow 训练中，替换后的状态可以被反转或旋转，但不会接在字符替换操作之前。Seen 编辑状态跟随为编辑后最终答案的精确匹配，按面板抽样权重计算，每 seed 有 756 个合格例；自然生成的未见 RC 终答 EM 每 seed 有 15,552 例。三个 seed 等权均值分别为 72.15% 到 100.00%，以及 0.08% 到 0.10%。熟悉程序中恢复编辑状态与未见操作顺序上的失败可以同时存在。
+
+Source: https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_tables.md

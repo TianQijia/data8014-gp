@@ -370,4 +370,96 @@ The six new seeds use 2D models trained for 12,000 updates. Appendix A, Table~\r
 
 In a register intervention panel of 144 held-out cases, reachable one-token edits to a relevant register change the oracle answer; matched equal-magnitude edits to an irrelevant register preserve it. At 30k, 2D seeds 43 and 44 returned the exact relevant-edit answer and preserved the irrelevant-edit answer on all 144 cases; seed 42 achieved 88.89\% and 97.22\%, respectively. For an archived example, the supplied state is \([R_0,R_1,R_2]=[6,0,5]\); the final update sets \(R_1\leftarrow R_0+R_2\), yielding \(4\) modulo 7. Changing \(R_2\) to 6 changes the answer to 5, whereas changing the old \(R_1\) to 1 leaves the answer 4 because it is overwritten. Fully consistent donor histories and natural-prefix checks add controls, but the selected panel does not prove universal faithfulness. A separate same-operand analysis compares isolated instructions with gold full histories on 1,200 cases per checkpoint; prompts and positions also differ. See the \href{\fixed{1fc9d762bbc978ffc51a183094db6842a0194a87}/submissions/experiments/results/local/semantic-followup-20261117/README.md}{intervention and restart record} and \href{\fixed{1fc9d762bbc978ffc51a183094db6842a0194a87}/submissions/experiments/results/local/register-matched-ops-20261117/README.md}{same-operand record} for denominators, checkpoints and remaining cases.
 
+\clearpage
+\section{What the training logs and state edits tell us}
+\label{app:lessons}
+
+\paragraph{How early does the model fit the training examples?}
+Consider two Broad string State models trained on the same minibatches with seed 102. One used learned absolute positions. The other used a segment index and a character position that restarted in each segment. This gives, for example, the third character of the input and the third character of a written state the same within-segment coordinate. Both models had four layers of width 128. The extra position table brought the parameter count from 813,312 to 829,696.
+
+The 2D model had lower training loss at each of the first ten logged updates. Table~\ref{tab:early-fit} shows how soon each run first registered a low loss. Each value comes from the current minibatch, with answer and intermediate-token cross-entropies averaged separately and then added. The logs sample every 500 updates, so a crossing between samples is unobserved.
+
+\begin{table}[h]
+\centering
+\caption{Early fitting in one matched training pair. The thresholds were chosen after training.}
+\label{tab:early-fit}
+\begin{tabular}{lrr}
+\toprule
+Training readout & Learned absolute & Segment-reset 2D\\
+\midrule
+Loss at update 1,000 & 0.534 & 0.060\\
+Loss at update 2,000 & 0.159 & 0.009\\
+First logged update with loss below 0.10 & 2,500 & 1,000\\
+First logged update with loss below 0.01 & 7,000 & 2,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We evaluated transfer at two later checkpoints on the same 15,552 held-out examples. At 30,000 updates, weighted answer EM was 99.85\% for 2D and 58.80\% for absolute positions. At 60,000 updates it was 99.80\% and 60.24\%, respectively. The \href{https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1}{archived training logs} measure early fitting in updates. The \href{\fixed{1fc9d762bbc978ffc51a183094db6842a0194a87}/submissions/experiments/results/local/semantic-followup-20261117/README.md}{paired evaluation} measures accuracy at those two budgets. The time or update at which either run reached a particular held-out accuracy is unknown.
+
+\paragraph{How can a written state guide the next token?}
+During training, the model learns to predict each token given the correct preceding tokens, including the intermediate state. At inference, it reads its own generated state. For prompt \(x\), written state \(s\) and answer prefix \(y_{<t}\), the next answer token has distribution \(p_\theta(y_t\mid x,s,y_{<t})\). Editing \(s\) while keeping \(x\) and \(y_{<t}\) fixed lets us ask whether the decoder uses the state content.
+
+Consider an example from the executor. The program \op{RC} reverses the input and then changes each \op{a} whose left neighbor was \op{b} into \op{b}. We edit just the second character of the reversal.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+& Supplied reversal & Executor's answer & Next token after \op{bb}\\
+\midrule
+Original & \op{bbacddcc} & \op{bbbcddcc} & \op{b}\\
+Edited   & \op{baacddcc} & \op{bbacddcc} & \op{a}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both answers begin with \op{bb}. The third character of the supplied state is still \op{a}, but the edit changes its left neighbor. A model that uses the written state can therefore continue correctly from an edited state even when that continuation is wrong for the original input.
+
+The \href{\fixed{1992d908455e7a7ca029cac9e12c63886c5fdd83}/results/core_three_questions/data/brief_findings.md}{one-character intervention} tests this idea on 1,067 held-out cases where all six models generated the correct original prefix. The greedy final answer matched the executor's edited-state answer on 98.27\% for State and 0.02\% for the separately trained masked-access control (weighted means over seeds 102--104). This measures how often a whole continuation followed the edit. The size of a change in token probability, and how faithfully an ordinary trace reflects the model's internal computation, remain open.
+
+\clearpage
+\section{What do stopping errors and state-replacement practice explain?}
+\label{app:stopping-augmentation}
+
+\paragraph{A stopping error can hide a correctly executed familiar program.}
+In the interleaved string model, each instruction arrives when its turn begins. After writing a state, the model must either request the next instruction with a separator or end the answer. An incorrect choice can spoil an otherwise correct execution. To measure this effect, we decoded the same examples twice with each of three frozen Narrow models. On the second pass, an external rule used the known number of instructions to choose between the separator and the end token. It acted only after the model had written a full string of legal characters and had itself proposed one of those two tokens. The model supplied every character in both passes.
+
+\begin{table}[h]
+\centering
+\caption{Weighted final-answer exact match (\%) for the interleaved models. Each seed saw the same 378 familiar and 243 held-out cases under both decoding conditions.}
+\label{tab:stop-lesson}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Familiar programs} & \multicolumn{2}{c}{Held-out programs with \op{RC}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Seed & Native & With stop rule & Native & With stop rule\\
+\midrule
+102 & 24.78 & 99.81 & 0.00 & 0.62\\
+103 & 17.49 & 96.18 & 0.00 & 0.00\\
+104 & 24.29 & 97.81 & 0.15 & 0.31\\
+\midrule
+Mean & 22.19 & 97.93 & 0.05 & 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On familiar programs, correcting that one decision brought every seed above 96\% exact match. On the held-out programs, which put substitution immediately after reversal, even the best of the three reached only 0.62\% with the same help. This isolates a large cost of the stopping decision on familiar programs and shows how much of the transfer problem persists when that decision is supplied. The \href{\fixed{7c851341155e4a0e50ac09d3736cdd16492f5ab5}/results/mechanistic_study/stop_diagnostic_protocol.md}{control protocol} selected one input per program template and length before examining outputs. The \href{\fixed{7c851341155e4a0e50ac09d3736cdd16492f5ab5}/results/mechanistic_study/data/narrow_stop_paired.csv}{paired results} give the original design weights and each seed's outcomes.
+
+\paragraph{Recovery on familiar instructions can improve while transfer to a new order stays poor.}
+In a second experiment, two sets of Narrow State models used the same 2D architecture, seeds and 30,000 training updates. The augmented models had a 25\% chance per multi-step example of replacing one intermediate state with a random string of the same length. The executor recomputed the remaining targets and the model learned to predict that suffix. The program itself stayed the same. In Narrow training, substitution (\op{C}) occurred only as a first instruction, so replacement gave the model practice reversing or rotating a new state. Applying \op{C} after reversal remained unseen.
+
+\begin{table}[h]
+\centering
+\caption{Final-answer scores (\%), averaged equally over seeds 102--104 after weighting each panel. The seen edit changes the correct answer. The held-out test starts from the original prompt.}
+\label{tab:augmentation-lesson}
+\begin{tabular}{lrrr}
+\toprule
+Readout & Cases per seed & Standard State & Augmented State\\
+\midrule
+Follows edit on familiar programs & 756 & 72.15 & 100.00\\
+Solves unseen \op{RC} programs unaided & 15,552 & 0.08 & 0.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every augmented model followed every scored edit on the familiar programs. On the unaided held-out test, two seeds scored below their baseline and one scored above it. All three remained below 0.2\%. The models had learned to continue from a different state under familiar instructions, while the missing operation order remained a separate obstacle. The \href{\fixed{7c851341155e4a0e50ac09d3736cdd16492f5ab5}/results/mechanistic_study/data/narrow_tables.md}{per-seed comparison} includes the historical Narrow State baseline and both evaluation panels.
+
 \end{document}

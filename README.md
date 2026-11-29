@@ -179,7 +179,7 @@ git switch -c feat/yourname-task
 For each subsequent task, start from the latest `origin/main` using `git fetch origin` and `git switch -c feat/yourname-next-task origin/main`.
 
 - Use one task branch per contributor and task. Parallel Codex sessions use separate checkouts or worktrees.
-- Open a PR against `main`; include the change, verification and any remaining limitations.
+- Keep changes local until the user explicitly asks to open or update a PR. When requested, target `main` and include the change, verification and any remaining limitations.
 - Peer review is recommended for changes to shared interfaces, dependencies or experiment logic; approval is not required for every PR. Resolve any review conversations, then squash merge. Use a new branch for the next task.
 - Fetch and merge `origin/main` into an active branch when needed; do not force-push shared history.
 
