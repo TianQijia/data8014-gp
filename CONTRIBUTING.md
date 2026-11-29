@@ -2,9 +2,10 @@
 
 Start each task from the latest `origin/main` on a branch named
 `feat/<user>-<task>`, `fix/<user>-<task>`, or `chore/<user>-<task>`. Use
-separate worktrees for concurrent tasks. Open a PR to `main`, describe the
-change, checks and limitations, and resolve review conversations before a
-squash merge. Do not force-push shared history or commit local reference
+separate worktrees for concurrent tasks. Keep changes local until the user
+explicitly asks to open or update a PR for those changes. PRs target `main`
+and describe the change, checks and limitations. Resolve review conversations
+before a squash merge. Do not force-push shared history or commit local reference
 materials, credentials, datasets, checkpoints or bulk outputs.
 
 ## Reproducing and sharing runs

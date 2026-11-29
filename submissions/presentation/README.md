@@ -2,7 +2,7 @@
 
 [Editable PowerPoint](topic-46b.pptx) · [Presentation PDF](topic-46b.pdf) · [English slide copy and Chinese speaking notes](storyboard.md)
 
-The thirteen-slide deck presents the string experiments, including the frozen-model length comparison and single-state placement comparison; register programs are a separate short supplement. The native [architecture map](assets/transformer-study-map.pptx) on slide 5 contains editable text, shapes and connectors. The presentation also uses editable data marks, generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
+The seventeen-slide deck presents the string experiments, including the frozen-model length comparison and single-state placement comparison; register programs are a separate short supplement. Slides 14–17 are Q&A backups after the references. The native [architecture map](assets/transformer-study-map.pptx) on slide 5 contains editable text, shapes and connectors. The presentation also uses editable data marks, generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
 
 ```powershell
 pwsh -NoProfile -File submissions/presentation/build.ps1

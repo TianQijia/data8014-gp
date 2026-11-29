@@ -1,0 +1,267 @@
+{
+  "schema": "rq2-historical-artifact-search-v1",
+  "scope": "Local bounded search only; unavailable_this_scope does not mean the artifacts do not exist elsewhere. Includes exact byte identity checks in local compressed project containers and member-level search.",
+  "protocol": "submissions/experiments/results/local/rq2-core-20261117/protocol-core-v2.json; expected identities pinned by submissions/experiments/tools/run_rq2_core.py.",
+  "historical_models": [
+    {
+      "arm": "0",
+      "seed": 102,
+      "checkpoint": {
+        "kind": "historical_checkpoint",
+        "expected_sha256": "e562fd01aa1d6a9197ed0820d9ba2a88578f1ad8088065df9add460e002dd8d2",
+        "status": "unavailable_this_scope"
+      },
+      "prediction": {
+        "kind": "historical_prediction",
+        "expected_sha256": "ac260b2511f4c9125667136964173e7f4af653653df657d6cf9660608c19ad50",
+        "status": "unavailable_this_scope"
+      }
+    },
+    {
+      "arm": "0",
+      "seed": 103,
+      "checkpoint": {
+        "kind": "historical_checkpoint",
+        "expected_sha256": "7adc924bc7cf9b43928a048200f5cf7bd8db3d41291fba07e3f56881e02c9b77",
+        "status": "unavailable_this_scope"
+      },
+      "prediction": {
+        "kind": "historical_prediction",
+        "expected_sha256": "06c6adaadd27d1d6f8592eca50292894dfa321c20c408028b1506e59faad38d3",
+        "status": "unavailable_this_scope"
+      }
+    },
+    {
+      "arm": "0",
+      "seed": 104,
+      "checkpoint": {
+        "kind": "historical_checkpoint",
+        "expected_sha256": "4a872ac85b3659bfd60313dc90a1c61fce97b9d9db54e68f95e683b4686b6785",
+        "status": "unavailable_this_scope"
+      },
+      "prediction": {
+        "kind": "historical_prediction",
+        "expected_sha256": "787abd0b48035f9e498a90e0c84eab28ba749daf78b4b158b0dc7b9c785a24ab",
+        "status": "unavailable_this_scope"
+      }
+    },
+    {
+      "arm": "narrow",
+      "seed": 102,
+      "checkpoint": {
+        "kind": "historical_checkpoint",
+        "expected_sha256": "172ac02db595b54e206f9a5740bb7af7fb87f8d5c7ab72cfc12b7e399736abcd",
+        "status": "unavailable_this_scope"
+      },
+      "prediction": {
+        "kind": "historical_prediction",
+        "expected_sha256": "c88968a17a20c687923348a467b1f541ff2ad5b9bf7d436416cd795a0cd4aa62",
+        "status": "unavailable_this_scope"
+      }
+    },
+    {
+      "arm": "narrow",
+      "seed": 103,
+      "checkpoint": {
+        "kind": "historical_checkpoint",
+        "expected_sha256": "397e2e4c0c36f1989c95cc9e695ca18bdfbb5c0d8e695753caeb040a71ef5dda",
+        "status": "unavailable_this_scope"
+      },
+      "prediction": {
+        "kind": "historical_prediction",
+        "expected_sha256": "790c74d24721db013a7584551b7ca09950315e5e919be49d1dcdb8ea5bd8c0d0",
+        "status": "unavailable_this_scope"
+      }
+    },
+    {
+      "arm": "narrow",
+      "seed": 104,
+      "checkpoint": {
+        "kind": "historical_checkpoint",
+        "expected_sha256": "f4a388c383c6033fdec717318c805519c5c30d8bb66de9c0b35b37b97e2f5be8",
+        "status": "unavailable_this_scope"
+      },
+      "prediction": {
+        "kind": "historical_prediction",
+        "expected_sha256": "20994db5397528889a79ddd7cb27261d7a27d9a423df388cc5a241de64182bca",
+        "status": "unavailable_this_scope"
+      }
+    }
+  ],
+  "additional_exact_hash_matches": [
+    {
+      "sha256": "0047fcbb08020ef704fe0f3ea14195297e1d2db767b57d51355eedd8cfe52069",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/narrow/train_narrow.jsonl",
+      "status": "found_hash_match"
+    },
+    {
+      "sha256": "6614a8044e4cdeb22dd1c8ef8041d5c605034beeeb97f81738b0d207d90d36c2",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/narrow/manifest.json",
+      "status": "found_hash_match"
+    },
+    {
+      "sha256": "c3aa6a7ef4a31cc90c218f1a7eba3c2055f121e8c4e6075be5a52187f51b0707",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/0/manifest.json",
+      "status": "found_hash_match"
+    },
+    {
+      "sha256": "d952f7010154ae7049d870a03f40bb3a9f650f9b989bf872106c51b5842546a3",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/0/train_narrow.jsonl",
+      "status": "found_hash_match"
+    },
+    {
+      "sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+      "path": "runs/narrow-direct-pair-20261112/fresh/test_heldout.jsonl",
+      "status": "found_hash_match"
+    }
+  ],
+  "expected_private_archive": {
+    "bytes": 368091885,
+    "sha256": "601d4715c5aa29e68586a33a031394ac226392c4d3a6f45c0c06c856abf3a855",
+    "status": "unavailable_this_scope"
+  },
+  "search_summary": {
+    "registered_worktrees": 11,
+    "eligible_local_json_jsonl_pt_pth_files_hashed": 3813,
+    "exact_historical_checkpoint_hash_matches": 0,
+    "exact_historical_prediction_hash_matches": 0,
+    "downloads_documents": "searched project-specific filenames only; no archive/model candidates found",
+    "github_release_pr_inventory": "reused prior project-specific inventory: 10 releases/52 listed assets, private archive absent; PR26 record contained no recoverable archive copy",
+    "archive_containers": "95 project containers screened (94 ZIP, 1 TAR); 29 distinct container hashes, 66 byte-identical duplicate paths; 5,669 member names enumerated. 990 candidate members were SHA-256 hashed (695 unique hash/size pairs); no target identities, encrypted relevant members, unreadable containers, or unsupported candidate formats."
+  },
+  "data_identities": {
+    "fixed_moment_manifest": {
+      "expected_sha256": "518aa42ab99290b65d275adf10159ba3d5528ec0c09f3ed58bbf94b2cb374ed4",
+      "observed_reconstruction_sha256": "ee5fa6a1e0cc4083222f56517cfec108eec2d2a51c9b8cbc60d42b8ad7b85d5e",
+      "status": "reconstruction_different_bytes",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/fixed-moment.json",
+      "bytes": 16591
+    },
+    "narrow_manifest": {
+      "expected_sha256": "6614a8044e4cdeb22dd1c8ef8041d5c605034beeeb97f81738b0d207d90d36c2",
+      "observed_reconstruction_sha256": "6614a8044e4cdeb22dd1c8ef8041d5c605034beeeb97f81738b0d207d90d36c2",
+      "status": "reconstruction_same_bytes",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/narrow/manifest.json",
+      "bytes": 8571
+    },
+    "narrow_training": {
+      "expected_sha256": "0047fcbb08020ef704fe0f3ea14195297e1d2db767b57d51355eedd8cfe52069",
+      "observed_reconstruction_sha256": "0047fcbb08020ef704fe0f3ea14195297e1d2db767b57d51355eedd8cfe52069",
+      "status": "reconstruction_same_bytes",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/narrow/train_narrow.jsonl",
+      "bytes": 2245437
+    },
+    "0_manifest": {
+      "expected_sha256": "c3aa6a7ef4a31cc90c218f1a7eba3c2055f121e8c4e6075be5a52187f51b0707",
+      "observed_reconstruction_sha256": "c3aa6a7ef4a31cc90c218f1a7eba3c2055f121e8c4e6075be5a52187f51b0707",
+      "status": "reconstruction_same_bytes",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/0/manifest.json",
+      "bytes": 16578
+    },
+    "0_training": {
+      "expected_sha256": "d952f7010154ae7049d870a03f40bb3a9f650f9b989bf872106c51b5842546a3",
+      "observed_reconstruction_sha256": "d952f7010154ae7049d870a03f40bb3a9f650f9b989bf872106c51b5842546a3",
+      "status": "reconstruction_same_bytes",
+      "path": "worktree/optional-string-controls/runs/optional-controls-20261129/rq2/reconstructed-data/0/train_narrow.jsonl",
+      "bytes": 2245437
+    }
+  },
+  "limitations": [
+    "No inference executed and no reconstructed checkpoint substituted.",
+    "Source/protocol Git identities and reconstructed data identity checks do not establish historical model availability or training reproduction.",
+    "Search covered local project data/runs/tmp, registered worktrees, designated GPU-platform artifact subtree, project-specific backup candidates, and project-specific filenames in Downloads/Documents; no system-wide scan was performed."
+  ],
+  "container_member_scan": {
+    "container_paths_discovered": 95,
+    "formats": {
+      "zip": 94,
+      "tar": 1
+    },
+    "distinct_container_sha256": 29,
+    "duplicate_container_paths_with_identical_container_bytes": 66,
+    "archive_members_listed_across_distinct_containers": 5669,
+    "candidate_members_hashed_by_file_extension_or_project_identity_names": 990,
+    "distinct_candidate_member_sha256_and_size_pairs": 695,
+    "encrypted_relevant_members": 0,
+    "unreadable_or_failed_containers": 0,
+    "exact_hash_matches_to_12_historical_models_5_data_identities_and_fresh_panel": 0,
+    "expected_428_member_private_archive": {
+      "bytes": 368091885,
+      "sha256": "601d4715c5aa29e68586a33a031394ac226392c4d3a6f45c0c06c856abf3a855",
+      "container_sha256_match": false,
+      "matching_member_hashes": 0
+    },
+    "formats_without_member_reader": 0,
+    "exclusions": [
+      "Skipped .venv and vendored test-deps archives.",
+      "Project container search covered local DATA8014 data/runs/tmp in the primary repo and all 11 registered DATA8014 worktrees, including the existing team-release-20261107 and worktree archive directories.",
+      "No credentials or unrelated project directories were inspected."
+    ],
+    "known_register_release_exclusion": {
+      "source": "runs/optional-controls-20261129/github-release-inventory.json",
+      "release_tags": [
+        "register-budget-diagnostic-20261116-v1",
+        "register-semantic-followup-20261117-v1",
+        "register-matched-ops-20261117-v1",
+        "register-position-ablation-20261113-v1",
+        "register-programs-20261113-v1"
+      ],
+      "basis": "The register releases are separately identified cohorts; all candidate checkpoint and prediction members were compared by SHA-256 and none matched the 12 pinned historical RQ2 hashes.",
+      "checkpoint_container_assets_hashed": [
+        "ablation-checkpoints.zip",
+        "register-calibration.zip",
+        "register-research-checkpoints.zip"
+      ],
+      "observed_model_member_seeds": [
+        42,
+        43,
+        44
+      ],
+      "candidate_checkpoint_prediction_member_exact_target_matches": 0
+    },
+    "pr26_evidence": "The PR26 evidence says its fixed-moment private archive had an indexed hash verification, but the PR file list contains no archive binary; the known 10-release/52-asset inventory has no matching archive. No PR payload or credential store was searched.",
+    "known_early_ordinary_position_f0": {
+      "source": "docs/project-records/formal-freeze.md and docs/project-records/guideline-evidence-20261117.md",
+      "queue_name": "Original F0 / ordinary positional encoding / formal 30,000-step nine-grid",
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "distinction": "Independent early F0 cohort; do not label or pool it as the later Broad paired-2D seed 102–104 cohort or as the fixed-moment/Narrow RQ2 queue."
+    },
+    "known_later_broad_2d_exclusion": {
+      "source": "runs/optional-controls-20261129/paired-2d-release-inventory.json",
+      "release_tag": "paired-2d-conditions-20261110",
+      "queue_name": "Later paired-2D Broad, seeds 102–104",
+      "checkpoint_count": 9,
+      "checkpoint_names": [
+        "direct-seed-102-last.pt",
+        "direct-seed-103-last.pt",
+        "direct-seed-104-last.pt",
+        "filler-seed-102-last.pt",
+        "filler-seed-103-last.pt",
+        "filler-seed-104-last.pt",
+        "state-seed-102-last.pt",
+        "state-seed-103-last.pt",
+        "state-seed-104-last.pt"
+      ],
+      "checkpoint_sha256s": [
+        "dfe5798eb6ccff3321f3bdb09ffdb41b176455feffdf3dbd9349b42e42555f60",
+        "636a2e13dcd6c2d1590e39186929a1370241e89b4f1227080962bd44a85f0b8e",
+        "f8d6383a3452eb88a8e61243e2a29359c9b5f7753e7ed7fe4fcaa8434d1843b0",
+        "1e130706e8c414b0c8f7819bd38d4ebe7be4f7d4f19d8f0837b481e3a0d158a2",
+        "9ab8b2d48c5d9c8cd0cb865115a307ade1fb0b5ae8ec3e742bbad4f6193d22f3",
+        "615c26ed9c25901f8a1b4c70f76daab189d530766f957ad3d029ca5f54c3d6b1",
+        "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+        "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+        "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539"
+      ],
+      "prediction_assets_present": [],
+      "prediction_files_downloaded": false,
+      "candidate_checkpoint_prediction_member_exact_target_matches": 0,
+      "basis": "This later Broad paired-2D cohort is independent of original ordinary-position F0 (seeds 11/23/37) and independent of the fixed-moment/Narrow RQ2 queue. Its nine checkpoint hashes differ from the six RQ2 hashes; the release inventory has no downloadable predictions."
+    }
+  },
+  "narrow_qualification_file": "narrow-qualification.json (separate Narrow shared-seen validation gate record)"
+}
