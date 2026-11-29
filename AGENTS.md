@@ -12,7 +12,8 @@
 - After repository initialization, develop on task branches from current `origin/main`, named `feat/<user>-<task>`, `fix/<user>-<task>` or `chore/<user>-<task>`. Continue an existing task branch when appropriate.
 - Give concurrent tasks separate checkouts or worktrees; do not switch branches underneath another active session.
 - Stage explicit task files and inspect the staged diff. Do not bulk-add local experiments, course reference files or generated output.
-- Submit changes through a PR to `main`. Peer review is recommended for changes to shared interfaces, dependencies or experiment logic, but is not a merge prerequisite. Resolve any review conversations before squash merging. Never bypass branch protection, force-push shared history, or discard someone else's changes.
+- Create a PR to `main`, including a draft PR, only when the user explicitly asks for one for the current changes. Otherwise complete the work and hand it off locally. If the branch already has an open PR, keep new changes local until the user explicitly asks to update that PR.
+- Peer review is recommended for changes to shared interfaces, dependencies or experiment logic, but is not a merge prerequisite. Resolve any review conversations before squash merging. Never bypass branch protection, force-push shared history, or discard someone else's changes.
 - To synchronize a published branch, merge `origin/main`; use a new task branch after its PR is merged.
 
 ## Agent routing

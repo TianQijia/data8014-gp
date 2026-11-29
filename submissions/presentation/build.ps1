@@ -65,13 +65,13 @@ function Slide($title, $notes, $source, $url) {
     $slide.Background.Fill.ForeColor.RGB = $paper
     $sections = @('COVER','CONTENTS','PRIOR','SETUP','RESULTS','DISCUSSION','REFERENCES')
     if ($pres.Slides.Count -ge 14) { $sections[6] = 'APPENDIX' }
-    $sectionBySlide = @(0,1,2,3,3,4,4,4,4,4,4,5,6,6,6)
+    $sectionBySlide = @(0,1,2,3,3,4,4,4,4,4,4,5,6,6,6,6,6)
     for ($j=0; $j -lt $sections.Count; $j++) {
         $current = $j -eq $sectionBySlide[$pres.Slides.Count-1]
         $color = if ($current) { $rust } else { $grey }
         [void](Box $slide (32+116*$j) 19 110 18 $sections[$j] 9 $color 'Arial' $current)
     }
-    [void](Box $slide 850 18 90 20 ('{0:D2} / 15' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
+    [void](Box $slide 850 18 90 20 ('{0:D2} / 17' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
     Rule $slide 36 43 924 43 $ink 1
     [void](Box $slide 40 58 880 76 $title 29 $ink 'Georgia' $true)
     Rule $slide 40 489 920 489 $line 1
@@ -88,7 +88,7 @@ Art $s 'hku-logo.png' 40 65 350 75 'Official University of Hong Kong logo.'
 Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $blue $true
 [void](Box $s 40 220 870 120 "When do intermediate execution steps`nimprove compositional generalization?" 37 $ink 'Georgia' $true)
 Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
-$s=Slide 'Contents' '课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献；第14–15页为问答备用。' 'Course guideline · topic 4.6b' ''
+$s=Slide 'Contents' '课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献；第14–17页为问答备用。' 'Course guideline · topic 4.6b' ''
 $s=Slide 'What might break as strings get longer?' 'Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。' 'Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5' 'https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf'
 Text $s 48 145 405 25 'WEISS · REVERSE ADDRESS' 14 $rust $true
 Text $s 48 183 405 105 'Reverse selects position n−1−i. Our C rule uses the original left neighbor.' 19 $ink $true
@@ -416,6 +416,35 @@ Text $s 45 369 870 28 'After the same answer prefix bb, the third token changes 
 Rule $s 45 402 915 402 $line 1
 Text $s 45 411 870 25 'Exact match to the edited-state answer in 1,067 cases' 15 $grey $true
 Text $s 45 440 870 30 'Readable state 98.27%      Masked access 0.02%' 16 $rust $true
+$s=Slide 'Knowing when to stop helps on familiar programs' '冻结的Narrow interleaved State模型，seed 102、103、104；每个模型在相同样本上比较自然生成和程序长度oracle控制。每段恰好生成n个合法字符后，只有模型提出EOS或分隔符时，oracle才依据已知程序长度纠正边界；它不生成或替换字符。Seen每模型378例，RC held-out每模型243例，表为原设计权重的终答精确匹配，三个seed等权均值。逐seed seen自然到控制为24.78到99.81、17.49到96.18、24.29到97.81%；held-out为0.00到0.62、0.00到0.00、0.15到0.31%。控制对这些checkpoint的已见程序帮助很大，对未见RC组合帮助很小；这是额外oracle控制，并非原模型自然分数。' 'Frozen Narrow interleaved State · weighted final-answer EM · seeds 102–104' 'https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_stop_diagnostic.md'
+Text $s 45 137 860 50 'The model writes every letter. After a full state, if it proposes a boundary, the rule uses program length to select continue or stop.' 17 $ink
+Text $s 45 204 300 30 'Evaluation panel' 16 $grey $true
+Text $s 435 204 190 30 'Natural' 16 $grey $true
+Text $s 690 204 200 30 'Program-length rule' 16 $rust $true
+Rule $s 45 239 910 239 $line 1
+Text $s 45 260 350 52 'Seen · 378 / model' 17 $ink $true
+Text $s 435 260 190 40 '22.19%' 22 $blue $true
+Text $s 690 260 200 40 '97.93%' 22 $rust $true
+Text $s 45 325 350 52 'RC held-out · 243 / model' 17 $ink $true
+Text $s 435 325 190 40 '0.05%' 22 $blue $true
+Text $s 690 325 200 40 '0.31%' 22 $rust $true
+Text $s 45 377 860 28 'Weighted final-answer EM · equal-seed means · same weights and examples' 15 $grey
+Rule $s 45 411 910 411 $line 1
+Text $s 45 426 860 42 'On unseen reversal followed by substitution, the same rule adds less than one percentage point.' 17 $ink $true
+$s=Slide 'Models can follow edits and still fail on a new order' '历史Narrow State基线与DoAugment比较，配对seed 102–104，完整三seed队列。DoAugment对每个合格多步训练样本以25%的概率随机替换中间状态，并由执行器重标后续状态和答案；保留原程序顺序及训练覆盖范围。Narrow训练中，替换后的状态可以被反转或旋转，但不会接在字符替换操作之前。Seen编辑状态跟随为编辑后最终答案的精确匹配，按面板抽样权重计算，每seed有756个合格例；自然生成的未见RC终答EM每seed有15552例。三个seed等权均值分别为72.15%到100.00%，以及0.08%到0.10%。熟悉程序中恢复编辑状态与未见操作顺序上的失败可以同时存在。' 'Narrow State · paired seeds 102–104 · weighted outcomes, mean across seeds' 'https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_tables.md'
+Text $s 45 137 860 58 'Some training states are replaced. The remaining targets are recomputed from each replacement.' 18 $ink
+Text $s 45 209 330 30 'Outcome' 15 $grey $true
+Text $s 470 209 180 30 'Baseline' 15 $grey $true
+Text $s 700 209 190 30 'DoAugment' 15 $rust $true
+Rule $s 45 244 910 244 $line 1
+Text $s 45 260 390 60 "Follows the edit on familiar programs`n756 eligible / seed" 17 $ink $true
+Text $s 470 267 180 40 '72.15%' 22 $blue $true
+Text $s 700 267 190 40 '100.00%' 22 $rust $true
+Text $s 45 337 390 60 "Solves unseen RC without help`n15,552 / seed" 17 $ink $true
+Text $s 470 344 180 40 '0.08%' 22 $blue $true
+Text $s 700 344 190 40 '0.10%' 22 $rust $true
+Rule $s 45 405 910 405 $line 1
+Text $s 45 421 865 48 'In Narrow training, an edited state can be reversed or rotated, but never precedes substitution.' 17 $ink $true
 # Group ranges use actual slide indices; both the number and label link to the first slide.
 $contents=$pres.Slides.Item(2)
 $groups=@(
@@ -423,7 +452,7 @@ $groups=@(
     @{First=6; Last=9; Label='String generalization'},
     @{First=10; Last=12; Label='State use and register programs'},
     @{First=13; Last=13; Label='References'},
-    @{First=14; Last=15; Label='Q&A backup'}
+    @{First=14; Last=17; Label='Q&A backup'}
 )
 for ($index=0; $index -lt $groups.Count; $index++) {
     $group=$groups[$index]

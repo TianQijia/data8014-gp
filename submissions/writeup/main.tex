@@ -415,4 +415,51 @@ Both answers begin with \op{bb}. The third character of the supplied state is st
 
 The \href{\fixed{1992d908455e7a7ca029cac9e12c63886c5fdd83}/results/core_three_questions/data/brief_findings.md}{one-character intervention} tests this idea on 1,067 held-out cases where all six models generated the correct original prefix. The greedy final answer matched the executor's edited-state answer on 98.27\% for State and 0.02\% for the separately trained masked-access control (weighted means over seeds 102--104). This measures how often a whole continuation followed the edit. The size of a change in token probability, and how faithfully an ordinary trace reflects the model's internal computation, remain open.
 
+\clearpage
+\section{What do stopping errors and state-replacement practice explain?}
+\label{app:stopping-augmentation}
+
+\paragraph{A stopping error can hide a correctly executed familiar program.}
+In the interleaved string model, each instruction arrives when its turn begins. After writing a state, the model must either request the next instruction with a separator or end the answer. An incorrect choice can spoil an otherwise correct execution. To measure this effect, we decoded the same examples twice with each of three frozen Narrow models. On the second pass, an external rule used the known number of instructions to choose between the separator and the end token. It acted only after the model had written a full string of legal characters and had itself proposed one of those two tokens. The model supplied every character in both passes.
+
+\begin{table}[h]
+\centering
+\caption{Weighted final-answer exact match (\%) for the interleaved models. Each seed saw the same 378 familiar and 243 held-out cases under both decoding conditions.}
+\label{tab:stop-lesson}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Familiar programs} & \multicolumn{2}{c}{Held-out programs with \op{RC}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Seed & Native & With stop rule & Native & With stop rule\\
+\midrule
+102 & 24.78 & 99.81 & 0.00 & 0.62\\
+103 & 17.49 & 96.18 & 0.00 & 0.00\\
+104 & 24.29 & 97.81 & 0.15 & 0.31\\
+\midrule
+Mean & 22.19 & 97.93 & 0.05 & 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On familiar programs, correcting that one decision brought every seed above 96\% exact match. On the held-out programs, which put substitution immediately after reversal, even the best of the three reached only 0.62\% with the same help. This isolates a large cost of the stopping decision on familiar programs and shows how much of the transfer problem persists when that decision is supplied. The \href{\fixed{7c851341155e4a0e50ac09d3736cdd16492f5ab5}/results/mechanistic_study/stop_diagnostic_protocol.md}{control protocol} selected one input per program template and length before examining outputs. The \href{\fixed{7c851341155e4a0e50ac09d3736cdd16492f5ab5}/results/mechanistic_study/data/narrow_stop_paired.csv}{paired results} give the original design weights and each seed's outcomes.
+
+\paragraph{Recovery on familiar instructions can improve while transfer to a new order stays poor.}
+In a second experiment, two sets of Narrow State models used the same 2D architecture, seeds and 30,000 training updates. The augmented models had a 25\% chance per multi-step example of replacing one intermediate state with a random string of the same length. The executor recomputed the remaining targets and the model learned to predict that suffix. The program itself stayed the same. In Narrow training, substitution (\op{C}) occurred only as a first instruction, so replacement gave the model practice reversing or rotating a new state. Applying \op{C} after reversal remained unseen.
+
+\begin{table}[h]
+\centering
+\caption{Final-answer scores (\%), averaged equally over seeds 102--104 after weighting each panel. The seen edit changes the correct answer. The held-out test starts from the original prompt.}
+\label{tab:augmentation-lesson}
+\begin{tabular}{lrrr}
+\toprule
+Readout & Cases per seed & Standard State & Augmented State\\
+\midrule
+Follows edit on familiar programs & 756 & 72.15 & 100.00\\
+Solves unseen \op{RC} programs unaided & 15,552 & 0.08 & 0.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every augmented model followed every scored edit on the familiar programs. On the unaided held-out test, two seeds scored below their baseline and one scored above it. All three remained below 0.2\%. The models had learned to continue from a different state under familiar instructions, while the missing operation order remained a separate obstacle. The \href{\fixed{7c851341155e4a0e50ac09d3736cdd16492f5ab5}/results/mechanistic_study/data/narrow_tables.md}{per-seed comparison} includes the historical Narrow State baseline and both evaluation panels.
+
 \end{document}
