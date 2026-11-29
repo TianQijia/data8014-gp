@@ -25,3 +25,5 @@ npm run dev
 ```
 
 Open the local URL printed by Slidev. Use `/presenter/` for presenter view with notes and `/notes-edit` to edit notes during development. Edit slide copy and notes in `slides.md`, shared framing in `components/DeckFrame.vue`, and styling in `style.css`. Build the static site with `npm run build`.
+
+To regenerate the same-version [PDF](topic-46b-slidev.pdf) and [PowerPoint](topic-46b-slidev.pptx), install the Playwright browser once with `npx playwright install chromium`, then run `npm run export:pdf` and `npm run export:pptx` from the Slidev directory. The PowerPoint export includes speaker notes and editable text and shapes. SVG artwork and some SVG lines are pictures. The PPTX command uses Python and repairs Slidev's local print-page links into internal slide jumps.

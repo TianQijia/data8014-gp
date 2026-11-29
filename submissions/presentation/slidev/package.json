@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "slidev",
-    "build": "slidev build"
+    "build": "slidev build",
+    "export:pdf": "slidev export --format pdf --with-clicks false --output ../topic-46b-slidev.pdf",
+    "export:pptx": "slidev export --format pptx-editable --with-clicks false --output ../topic-46b-slidev.pptx && python fix-pptx-links.py ../topic-46b-slidev.pptx"
   },
   "dependencies": {
     "@slidev/cli": "53.2.1",
@@ -18,5 +20,8 @@
     "pptxgenjs": {
       "image-size": "2.2.0"
     }
+  },
+  "devDependencies": {
+    "playwright-chromium": "1.65.1"
   }
 }
