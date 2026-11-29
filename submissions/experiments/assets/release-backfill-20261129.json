@@ -1,0 +1,210 @@
+{
+  "schema": "release-backfill-20261129-v1",
+  "record_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "releases": [
+    {
+      "tag": "rtc-length-placement-20261128-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/rtc-length-placement-20261128-v1",
+      "target_commit": "25f419674c8bdeeb890e5c15a7243db291abb882",
+      "manifest_name": "artifacts-manifest.json",
+      "scope": "Length-generation evaluation and fixed-placement training include checkpoints, per-example predictions, data and source. The length evaluation reuses nine published Broad 2D checkpoints and the extended test panel.",
+      "verification": "Published Release API sizes and SHA-256 matched independent hashes of all re-downloaded assets. The verifier checked ZIP membership and published member bytes. These checks do not reproduce the experiments.",
+      "assets": [
+        {
+          "name": "artifacts-manifest.json",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-length-placement-20261128-v1/artifacts-manifest.json",
+          "bytes": 84628,
+          "sha256": "4e51539f48ec178741daa6decb58cfb38fe292f9262fcd0e6f856ae208724b59"
+        },
+        {
+          "name": "rtc-fixed-placement-v1.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-length-placement-20261128-v1/rtc-fixed-placement-v1.zip",
+          "bytes": 128033463,
+          "sha256": "7f989dd58d64c9d404bc80849e22c90877932195b36bf6cfb63abe256e9dd123",
+          "zip_members": 152,
+          "member_extensions": {
+            ".json": 75,
+            ".jsonl": 34,
+            ".log": 24,
+            ".pt": 18,
+            ".zip": 1
+          }
+        },
+        {
+          "name": "rtc-length-evaluation-v1.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-length-placement-20261128-v1/rtc-length-evaluation-v1.zip",
+          "bytes": 2220485,
+          "sha256": "3b8969fa1d33fd1198f0208f006b5d611b49f33dd253026acda351cce83eda8e",
+          "zip_members": 45,
+          "member_extensions": {
+            ".json": 27,
+            ".jsonl": 9,
+            ".zip": 9
+          }
+        },
+        {
+          "name": "verify_followup_release.py",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/rtc-length-placement-20261128-v1/verify_followup_release.py",
+          "bytes": 2468,
+          "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0"
+        }
+      ]
+    },
+    {
+      "tag": "narrow-direct-pair-20261112-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/narrow-direct-pair-20261112-v1",
+      "target_commit": "68ad4d191aabe66912060f660b9ed36ee8c51b1b",
+      "manifest_name": "release-manifest.json",
+      "scope": "Seeds 103 and 104 each retain a final checkpoint, a recovery checkpoint and fresh predictions. Recovery checkpoints belong to those same two runs. The step-zero checkpoints were overwritten.",
+      "verification": "Published Release API sizes and SHA-256 matched independent hashes of all re-downloaded assets. The verifier checked ZIP membership and published member bytes. These checks do not reproduce the experiments.",
+      "assets": [
+        {
+          "name": "narrow-direct-evidence.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/narrow-direct-pair-20261112-v1/narrow-direct-evidence.zip",
+          "bytes": 2942353,
+          "sha256": "1ede17d9b775263d8094ee0e292c6169d7cb45113fb21df70f270c66fefc41ae",
+          "zip_members": 69,
+          "member_extensions": {
+            ".json": 27,
+            ".jsonl": 7,
+            ".lock": 1,
+            ".log": 6,
+            ".py": 27,
+            ".toml": 1
+          }
+        },
+        {
+          "name": "narrow-direct-weights.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/narrow-direct-pair-20261112-v1/narrow-direct-weights.zip",
+          "bytes": 36155315,
+          "sha256": "3df2eb171d9e2778815e894b5e303b7ca892268818a2c7a91fb7cfeba7f9f440",
+          "zip_members": 4,
+          "member_extensions": {
+            ".pt": 4
+          }
+        },
+        {
+          "name": "release-manifest.json",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/narrow-direct-pair-20261112-v1/release-manifest.json",
+          "bytes": 31043,
+          "sha256": "6fa3563bb5ae95868f8fa165d71cd016c07ee448c044b6bb85936064d1001193"
+        },
+        {
+          "name": "verify_followup_release.py",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/narrow-direct-pair-20261112-v1/verify_followup_release.py",
+          "bytes": 2468,
+          "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0"
+        }
+      ]
+    },
+    {
+      "tag": "optional-string-controls-20261129-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/optional-string-controls-20261129-v1",
+      "target_commit": "95ea65962f33ce29ecfb215b5cbc242bb6719c61",
+      "manifest_name": "release-manifest.json",
+      "scope": "Nine new training endpoints, three historical recovery checkpoints and 71 new per-example prediction files are included. Three byte-identical prediction files and historical model weights are referenced from existing Releases. Recovery checkpoints belong to existing runs. Six historical A/C core weights needed for this follow-up were not found and the six A/C runs were not performed. The shared c9fc source snapshot contains 63 Git-matching files and two additional historical configuration files.",
+      "verification": "Published Release API sizes and SHA-256 matched independent hashes of all re-downloaded assets. The verifier checked ZIP membership and published member bytes. These checks do not reproduce the experiments.",
+      "assets": [
+        {
+          "name": "optional-inputs-and-provenance.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/optional-inputs-and-provenance.zip",
+          "bytes": 10711195,
+          "sha256": "ce4c37bae42ae91f5698a9e46052af2f1434782be3e5932e4c858cc66204b6cd",
+          "zip_members": 436,
+          "member_extensions": {
+            ".json": 258,
+            ".jsonl": 34,
+            ".lock": 3,
+            ".log": 14,
+            ".md": 3,
+            ".py": 121,
+            ".toml": 3
+          }
+        },
+        {
+          "name": "optional-predictions-a.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/optional-predictions-a.zip",
+          "bytes": 37567136,
+          "sha256": "952ca99e0ceb1c8f5c399f19be8c0c71e8a074ba76583ab84233e47c4faf8c4f",
+          "zip_members": 37,
+          "member_extensions": {
+            ".jsonl": 37
+          }
+        },
+        {
+          "name": "optional-predictions-b.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/optional-predictions-b.zip",
+          "bytes": 33319896,
+          "sha256": "86272e34b58b640efc46a3e8fe22ca02d777e756fb5e64c3b0db1f8351c776ba",
+          "zip_members": 34,
+          "member_extensions": {
+            ".jsonl": 34
+          }
+        },
+        {
+          "name": "optional-weights.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/optional-weights.zip",
+          "bytes": 108243750,
+          "sha256": "70af8022655a6b7b5efece2ef3ef8d580e5d0166d2b34cc1eb180e33d3dbbac3",
+          "zip_members": 12,
+          "member_extensions": {
+            ".pt": 12
+          }
+        },
+        {
+          "name": "release-manifest.json",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/release-manifest.json",
+          "bytes": 272149,
+          "sha256": "ab9dbe5b7fb7ca00dc43e7aed81d43399281405239a8dfd42ee1bab0369c6bdb"
+        },
+        {
+          "name": "source-c9fc5e7d.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/source-c9fc5e7d.zip",
+          "bytes": 148260,
+          "sha256": "76671b531254a1168c9558ba1a741ca80579132e7f155d1e4ff9f4debb155cdb",
+          "zip_members": 65,
+          "member_extensions": {
+            ".json": 26,
+            ".lock": 1,
+            ".py": 37,
+            ".toml": 1
+          }
+        },
+        {
+          "name": "verify_followup_release.py",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/optional-string-controls-20261129-v1/verify_followup_release.py",
+          "bytes": 2468,
+          "sha256": "122ed35737cdf1fed26540c143fdd2ac5f4a881a303e7d56a13a0d8141dd92b0"
+        }
+      ]
+    },
+    {
+      "tag": "decoder-parity-benchmarks-20261111-v1",
+      "release_url": "https://github.com/TianQijia/data8014-gp/releases/tag/decoder-parity-benchmarks-20261111-v1",
+      "target_commit": "507b09053613c41e594a75c32ed99a29038c81ee",
+      "manifest_name": "release-manifest.json",
+      "manifest_location": "Inside the ZIP. It lists 62 of 63 ZIP members and excludes itself.",
+      "verification_command": "python verify.py from the extracted ZIP root",
+      "scope": "Technical inference benchmark from closed unmerged PR #20. Original recorded evidence, independently hash-matched later prediction replays, and reconstructed sources are identified separately. Historical prediction originals and source ZIPs were not recovered. This is not scientific training or a new research seed.",
+      "verification": "Published Release API size and SHA-256 matched an independent hash of the re-downloaded ZIP. The verifier checked 62 extracted files. These checks do not reproduce benchmarks or experiments.",
+      "assets": [
+        {
+          "name": "decoder-parity-benchmarks-20261111-v1.zip",
+          "download_url": "https://github.com/TianQijia/data8014-gp/releases/download/decoder-parity-benchmarks-20261111-v1/decoder-parity-benchmarks-20261111-v1.zip",
+          "bytes": 506230,
+          "sha256": "eec287051aa00e4196047ce5818220657e35d31b850fa60b400de31535aa665f",
+          "zip_members": 63,
+          "member_extensions": {
+            ".json": 18,
+            ".jsonl": 5,
+            ".md": 1,
+            ".py": 35,
+            ".rs": 3,
+            ".toml": 1
+          }
+        }
+      ]
+    }
+  ]
+}
