@@ -1,0 +1,41 @@
+{
+  "batch_size": 128,
+  "count": "nonpadding full prompt plus target, including BOS, markers and EOS",
+  "historical_summary_sha256": "d5baa898846ad393812f784a8b86a0963c0987b207779b236a9f4f2c00fe232b",
+  "rule": "per seed use 30000-update Filler token total; Direct closest whole update, earlier on ties",
+  "schema": "rtc-equal-token-plan-v1",
+  "seeds": {
+    "102": {
+      "delta_tokens": -619,
+      "historical_30000_tokens": {
+        "direct": 117229428,
+        "state_and_filler": 192386168
+      },
+      "step": 49233,
+      "target_tokens": 192386168,
+      "tokens": 192385549
+    },
+    "103": {
+      "delta_tokens": 1973,
+      "historical_30000_tokens": {
+        "direct": 117229836,
+        "state_and_filler": 192387444
+      },
+      "step": 49234,
+      "target_tokens": 192387444,
+      "tokens": 192389417
+    },
+    "104": {
+      "delta_tokens": -1525,
+      "historical_30000_tokens": {
+        "direct": 117229540,
+        "state_and_filler": 192386774
+      },
+      "step": 49233,
+      "target_tokens": 192386774,
+      "tokens": 192385249
+    }
+  },
+  "shuffle": "random.Random(seed + epoch).shuffle(indices)",
+  "train_sha256": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a"
+}

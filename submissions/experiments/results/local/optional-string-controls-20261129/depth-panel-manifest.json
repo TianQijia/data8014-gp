@@ -1,0 +1,64 @@
+{
+  "audit_file": "audit.json",
+  "audit_sha256": "8e344143b88c22449a78437e428924c6e94b0f0dbfbdddec9cfd5b3d7d204af2",
+  "f0_extension_manifest_sha256": "6f508e1d83a5a092a3bd77cd1d2de2f68df1052038a76cd85017eb947cbf8d07",
+  "fresh_panel_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+  "generator_sha256": "bfb9c338973874e96261d72b08275161cbd818e9f0df4f0d17410ebc146eae85",
+  "inputs_per_function_length": 64,
+  "panel_file": "panel.jsonl",
+  "panel_sha256": "3b01dff0cad908f30ba308e9f984483c1a0f1d065d8a6e7275e9632a60037ec8",
+  "rows": 13824,
+  "sampling": "SHA256-ranked programs; one template per function, equal weight per function and input length; 64 unique random inputs per function/length from SHA256-derived seeds; disjoint from every original manifest JSONL and fresh panel, and from each other.",
+  "schema": "optional-depth-panel-v1",
+  "scope": "Depth 4 Broad control and depth 5/6 functions novel relative to every shorter template independently at each n=8..16. Selected functions need not represent all candidate functions.",
+  "seed": 80142911,
+  "selected_programs": {
+    "4": [
+      "RTTT",
+      "TTRT",
+      "CCTT",
+      "TRTT",
+      "TCTT",
+      "RTTC",
+      "RRTC",
+      "CCCT"
+    ],
+    "5": [
+      "CTTCC",
+      "CTCCC",
+      "TCTTR",
+      "CRTTC",
+      "TTCTR",
+      "RTCCT",
+      "RTCTT",
+      "TTTTC"
+    ],
+    "6": [
+      "CCTTTC",
+      "CRTCCT",
+      "CTCTCR",
+      "TTTCCR",
+      "TCTTCR",
+      "TCCTTT",
+      "CTTCTR",
+      "RTTTCC"
+    ]
+  },
+  "source_files": {
+    "2d/test_heldout.jsonl": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "2d/test_seen.jsonl": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+    "2d/train_broad.jsonl": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "2d/train_narrow.jsonl": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+    "2d/validation_broad.jsonl": "39f59ed04e262f17c46146a72201f0948253b2740d1f99e45bde2957a91b87af",
+    "2d/validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+    "f0/test_heldout.jsonl": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+    "f0/test_seen.jsonl": "be195dd7829c9d8001184805c0ce18973e9f68ce61eae0a196f06c2159694535",
+    "f0/train_broad.jsonl": "5cbf49c1e0ec2f3a2491f2f3cbddf5c678cb825bdb0800227af19342b8fd424a",
+    "f0/train_narrow.jsonl": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+    "f0/validation_broad.jsonl": "39f59ed04e262f17c46146a72201f0948253b2740d1f99e45bde2957a91b87af",
+    "f0/validation_seen.jsonl": "448743f60feae0d20069156beef4e9477efa4d3ddb10377500944145dc1d0672",
+    "fresh/test_heldout.jsonl": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb"
+  },
+  "source_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "task_sha256": "0592e2ee4c249f1993634442de552b58e0ae30f8223ec864dbb5506bd4abe955"
+}

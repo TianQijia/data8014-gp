@@ -1,0 +1,709 @@
+{
+  "accuracy_summaries": {
+    "broad_direct": {
+      "bound_halfwidth": 0.011550887959947688,
+      "conservative_bootstrap_quantile_bound": [
+        0.39508491450918815,
+        0.4181866904290835
+      ],
+      "mean": 0.40663580246913583,
+      "per_seed": {
+        "102": 0.25359278549382713,
+        "103": 0.49081307870370366,
+        "104": 0.47550154320987653
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.24204189753387945,
+          0.2651436734537748
+        ],
+        "103": [
+          0.479262190743756,
+          0.5023639666636514
+        ],
+        "104": [
+          0.46395065524992884,
+          0.4870524311698242
+        ]
+      },
+      "range": [
+        0.25359278549382713,
+        0.49081307870370366
+      ],
+      "sample_sd": 0.13276006388772618
+    },
+    "broad_filler": {
+      "bound_halfwidth": 0.011550887959947688,
+      "conservative_bootstrap_quantile_bound": [
+        0.2335662995400523,
+        0.2566680754599477
+      ],
+      "mean": 0.2451171875,
+      "per_seed": {
+        "102": 0.20984037422839505,
+        "103": 0.3800877700617284,
+        "104": 0.14542341820987653
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.19828948626844736,
+          0.22139126218834274
+        ],
+        "103": [
+          0.3685368821017807,
+          0.3916386580216761
+        ],
+        "104": [
+          0.13387253024992884,
+          0.15697430616982422
+        ]
+      },
+      "range": [
+        0.14542341820987653,
+        0.3800877700617284
+      ],
+      "sample_sd": 0.12124429748842704
+    },
+    "broad_state": {
+      "bound_halfwidth": 0.011550887959947688,
+      "conservative_bootstrap_quantile_bound": [
+        0.9749138754145378,
+        0.9980156513344333
+      ],
+      "mean": 0.9864647633744855,
+      "per_seed": {
+        "102": 0.9603949652777777,
+        "103": 1.0,
+        "104": 0.998999324845679
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.9488440773178299,
+          0.9719458532377254
+        ],
+        "103": [
+          0.9884491120400523,
+          1.0115508879599477
+        ],
+        "104": [
+          0.9874484368857313,
+          1.0105502128056267
+        ]
+      },
+      "range": [
+        0.9603949652777777,
+        1.0
+      ],
+      "sample_sd": 0.02258265080307124
+    },
+    "narrow_direct": {
+      "bound_halfwidth": 0.011550887959947688,
+      "conservative_bootstrap_quantile_bound": [
+        0.2587519669783239,
+        0.2818537428982193
+      ],
+      "mean": 0.2703028549382716,
+      "per_seed": {
+        "102": 0.21685715663580246,
+        "103": 0.3251832561728395,
+        "104": 0.2688681520061728
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.20530626867585478,
+          0.22840804459575015
+        ],
+        "103": [
+          0.3136323682128918,
+          0.3367341441327872
+        ],
+        "104": [
+          0.2573172640462251,
+          0.2804190399661205
+        ]
+      },
+      "range": [
+        0.21685715663580246,
+        0.3251832561728395
+      ],
+      "sample_sd": 0.054177299116922976
+    },
+    "narrow_filler": {
+      "bound_halfwidth": 0.011550887959947688,
+      "conservative_bootstrap_quantile_bound": [
+        0.02219477176227453,
+        0.0452965476821699
+      ],
+      "empirical_paired_input_bootstrap": {
+        "mean_ci_95": [
+          0.032222543724279816,
+          0.03527681327160493
+        ],
+        "per_seed_ci_95": {
+          "102": [
+            0.021870177469135797,
+            0.026126060956790112
+          ],
+          "103": [
+            0.02601755401234567,
+            0.030743634259259245
+          ],
+          "104": [
+            0.046139262635030834,
+            0.051733699845678986
+          ]
+        },
+        "replicates": 10000,
+        "seed": 8014
+      },
+      "mean": 0.03374565972222222,
+      "per_seed": {
+        "102": 0.023967978395061727,
+        "103": 0.028368537808641972,
+        "104": 0.04890046296296296
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.012417090435114039,
+          0.035518866355009414
+        ],
+        "103": [
+          0.016817649848694285,
+          0.03991942576858966
+        ],
+        "104": [
+          0.03734957500301527,
+          0.060451350922910645
+        ]
+      },
+      "range": [
+        0.023967978395061727,
+        0.04890046296296296
+      ],
+      "sample_sd": 0.013307602215924811
+    },
+    "narrow_state": {
+      "bound_halfwidth": 0.011550887959947688,
+      "conservative_bootstrap_quantile_bound": [
+        -0.010280954832375672,
+        0.012820821087519705
+      ],
+      "mean": 0.0012699331275720163,
+      "per_seed": {
+        "102": 0.002965856481481481,
+        "103": 0.0008439429012345679,
+        "104": 0.0
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          -0.008585031478466208,
+          0.014516744441429169
+        ],
+        "103": [
+          -0.01070694505871312,
+          0.012394830861182256
+        ],
+        "104": [
+          -0.011550887959947688,
+          0.011550887959947688
+        ]
+      },
+      "range": [
+        0.0,
+        0.002965856481481481
+      ],
+      "sample_sd": 0.0015281285685071464
+    }
+  },
+  "archive_invocation": [
+    "submissions/experiments/tools/archive_optional_fresh.py",
+    "--summary",
+    "runs/optional-controls-20261129/narrow-fresh/summary.json",
+    "--previous-archive",
+    "runs/optional-controls-20261129/coverage-fresh-before-origin-correction.json",
+    "--output",
+    "submissions/experiments/results/local/optional-string-controls-20261129/coverage-fresh.corrected.json"
+  ],
+  "contrasts": {
+    "broad_minus_narrow_gain_vs_direct": {
+      "bound_halfwidth": 0.04620355183979075,
+      "conservative_bootstrap_quantile_bound": [
+        0.8026583308762586,
+        0.8950654345558401
+      ],
+      "mean": 0.8488618827160493,
+      "per_seed": {
+        "102": 0.9206934799382716,
+        "103": 0.8335262345679012,
+        "104": 0.7923659336419753
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.8744899280984808,
+          0.9668970317780623
+        ],
+        "103": [
+          0.7873226827281105,
+          0.879729786407692
+        ],
+        "104": [
+          0.7461623818021845,
+          0.838569485481766
+        ]
+      },
+      "range": [
+        0.7923659336419753,
+        0.9206934799382716
+      ],
+      "sample_sd": 0.06552386101795181
+    },
+    "broad_minus_narrow_gain_vs_filler": {
+      "bound_halfwidth": 0.04620355183979075,
+      "conservative_bootstrap_quantile_bound": [
+        0.7276197506293449,
+        0.8200268543089264
+      ],
+      "mean": 0.7738233024691357,
+      "per_seed": {
+        "102": 0.7715567129629628,
+        "103": 0.647436824845679,
+        "104": 0.9024763695987653
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.725353161123172,
+          0.8177602648027535
+        ],
+        "103": [
+          0.6012332730058882,
+          0.6936403766854697
+        ],
+        "104": [
+          0.8562728177589746,
+          0.9486799214385561
+        ]
+      },
+      "range": [
+        0.647436824845679,
+        0.9024763695987653
+      ],
+      "sample_sd": 0.1275348792211664
+    },
+    "broad_state_minus_direct": {
+      "bound_halfwidth": 0.023101775919895377,
+      "conservative_bootstrap_quantile_bound": [
+        0.5567271849854544,
+        0.6029307368252451
+      ],
+      "mean": 0.5798289609053497,
+      "per_seed": {
+        "102": 0.7068021797839505,
+        "103": 0.5091869212962963,
+        "104": 0.5234977816358024
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.6837004038640552,
+          0.7299039557038459
+        ],
+        "103": [
+          0.4860851453764009,
+          0.5322886972161917
+        ],
+        "104": [
+          0.500396005715907,
+          0.5465995575556978
+        ]
+      },
+      "range": [
+        0.5091869212962963,
+        0.7068021797839505
+      ],
+      "sample_sd": 0.11019459567151654
+    },
+    "broad_state_minus_filler": {
+      "bound_halfwidth": 0.023101775919895377,
+      "conservative_bootstrap_quantile_bound": [
+        0.7182457999545901,
+        0.7644493517943809
+      ],
+      "mean": 0.7413475758744855,
+      "per_seed": {
+        "102": 0.7505545910493826,
+        "103": 0.6199122299382716,
+        "104": 0.8535759066358024
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          0.7274528151294872,
+          0.773656366969278
+        ],
+        "103": [
+          0.5968104540183762,
+          0.6430140058581669
+        ],
+        "104": [
+          0.830474130715907,
+          0.8766776825556978
+        ]
+      },
+      "range": [
+        0.6199122299382716,
+        0.8535759066358024
+      ],
+      "sample_sd": 0.11710360924529672
+    },
+    "narrow_state_minus_direct": {
+      "bound_halfwidth": 0.023101775919895377,
+      "conservative_bootstrap_quantile_bound": [
+        -0.2921346977305949,
+        -0.24593114589080417
+      ],
+      "mean": -0.26903292181069954,
+      "per_seed": {
+        "102": -0.21389130015432098,
+        "103": -0.3243393132716049,
+        "104": -0.2688681520061728
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          -0.23699307607421635,
+          -0.1907895242344256
+        ],
+        "103": [
+          -0.3474410891915003,
+          -0.30123753735170955
+        ],
+        "104": [
+          -0.2919699279260682,
+          -0.24576637608627744
+        ]
+      },
+      "range": [
+        -0.3243393132716049,
+        -0.21389130015432098
+      ],
+      "sample_sd": 0.05522419091489974
+    },
+    "narrow_state_minus_filler": {
+      "bound_halfwidth": 0.023101775919895377,
+      "conservative_bootstrap_quantile_bound": [
+        -0.055577502514545574,
+        -0.009373950674754824
+      ],
+      "mean": -0.0324757265946502,
+      "per_seed": {
+        "102": -0.021002121913580245,
+        "103": -0.027524594907407406,
+        "104": -0.04890046296296296
+      },
+      "per_seed_conservative_bootstrap_quantile_bounds": {
+        "102": [
+          -0.044103897833475625,
+          0.002099654006315132
+        ],
+        "103": [
+          -0.050626370827302786,
+          -0.004422818987512029
+        ],
+        "104": [
+          -0.07200223888285834,
+          -0.02579868704306758
+        ]
+      },
+      "range": [
+        -0.04890046296296296,
+        -0.021002121913580245
+      ],
+      "sample_sd": 0.014593307954854955,
+      "seed_104_empirical_ci_95": [
+        -0.051733699845678986,
+        -0.04613926263503084
+      ],
+      "seed_104_inference": "Historical weighted State accuracy is exactly zero; all audited cluster weights are positive, so every answer indicator is zero. No historical generated tokens are reconstructed."
+    }
+  },
+  "interpretation_limit": "Narrow changes template diversity and repeated C in addition to contextual position; this result does not isolate position.",
+  "metric_unit": "fraction, not percentage points",
+  "panel": {
+    "data_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+    "name": "fresh held-out input panel",
+    "panel_manifest_sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+    "scope": "New input strings for the same held-out functions; models and functions are fixed.",
+    "weighting": "equal held-out functions, templates within function, and input lengths; shared input clusters"
+  },
+  "previous_derived_archive": {
+    "change": "Clarified Narrow Direct 103/104 origins as historical 2026-11-12 local runs; all quantitative fields unchanged.",
+    "path": "runs/optional-controls-20261129/coverage-fresh-before-origin-correction.json",
+    "sha256": "4d80e90de4ec76fbc09e7d625c6819047067292e46e1b0f3d757fd7634c44474"
+  },
+  "qualification": {
+    "path": "submissions/experiments/results/local/optional-string-controls-20261129/narrow-qualification.json",
+    "sha256": "4d499fed4eef14ce15e9807d6d1336db83fe41113c373adf83c376610ef15d87"
+  },
+  "rows": [
+    {
+      "checkpoint_sha256": "dfe5798eb6ccff3321f3bdb09ffdb41b176455feffdf3dbd9349b42e42555f60",
+      "condition": "direct",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": "9a5076fed41d645c410e7dd552be87370cb456e51ad98feb13d4eee56c6d928e",
+      "seed": 102,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.25359278549382713
+    },
+    {
+      "checkpoint_sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+      "condition": "state",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": null,
+      "seed": 102,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.9603949652777777
+    },
+    {
+      "checkpoint_sha256": "1e130706e8c414b0c8f7819bd38d4ebe7be4f7d4f19d8f0837b481e3a0d158a2",
+      "condition": "filler",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": "e04707c53e86ad75a5b5475e3c2d1bf72152335fd790331e693bb5d29866d46d",
+      "seed": 102,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.20984037422839505
+    },
+    {
+      "checkpoint_sha256": "636a2e13dcd6c2d1590e39186929a1370241e89b4f1227080962bd44a85f0b8e",
+      "condition": "direct",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": "f5dfd24ce5792fa476370ddda8df17a43cb3b110c1c26bb677e13aa535c2785c",
+      "seed": 103,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.49081307870370366
+    },
+    {
+      "checkpoint_sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+      "condition": "state",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": null,
+      "seed": 103,
+      "split": "broad",
+      "weighted_answer_exact_match": 1.0
+    },
+    {
+      "checkpoint_sha256": "9ab8b2d48c5d9c8cd0cb865115a307ade1fb0b5ae8ec3e742bbad4f6193d22f3",
+      "condition": "filler",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": "f346f393111c4ed99d1f9571856e0b0b2a24d1db31f22680728e5ee4d3a1bda6",
+      "seed": 103,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.3800877700617284
+    },
+    {
+      "checkpoint_sha256": "f8d6383a3452eb88a8e61243e2a29359c9b5f7753e7ed7fe4fcaa8434d1843b0",
+      "condition": "direct",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": "120bd10bfea7708df08220ba1baf6284d4fc939a9f157bc56af7752217d58d18",
+      "seed": 104,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.47550154320987653
+    },
+    {
+      "checkpoint_sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539",
+      "condition": "state",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": null,
+      "seed": 104,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.998999324845679
+    },
+    {
+      "checkpoint_sha256": "615c26ed9c25901f8a1b4c70f76daab189d530766f957ad3d029ca5f54c3d6b1",
+      "condition": "filler",
+      "origin": "historical accepted Broad evaluation",
+      "prediction_sha256": "d8f191e779079ae8069a28be2e68a8cae9d0122c4229f7b6a036e447c37ea53e",
+      "seed": 104,
+      "split": "broad",
+      "weighted_answer_exact_match": 0.14542341820987653
+    },
+    {
+      "checkpoint_sha256": "a4bfdb0814dfe2228b4dd05b99e14a1b4350848e58fcf5d49aee98d0b6ae7838",
+      "condition": "direct",
+      "origin": "archived research10",
+      "prediction_sha256": "dd8a354a61df890d4a0936cf7b6d1d88b6e0ec88a5b359a7ea53dd182638f22d",
+      "seed": 102,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.21685715663580246
+    },
+    {
+      "checkpoint_sha256": "4c6b234b34574f3c2c60afff47fea784318b069c927eee2828b0be92d02d4bb7",
+      "condition": "state",
+      "origin": "historical accepted Narrow evaluation",
+      "prediction_sha256": "325f08787886c86ffb11125d4badb991a721aca806cda2d12cb0f66b7a8276f3",
+      "seed": 102,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.002965856481481481
+    },
+    {
+      "checkpoint_sha256": "e496103fbf302af053a886a2a32681637a3fa809d9ec76b427b94d49a2f971c8",
+      "condition": "filler",
+      "origin": "new local full-prefix CUDA inference; per-example predictions rescored",
+      "prediction_sha256": "b2411fae5733dad1a8376076053608090885adcddde9560ba21899c4e1956853",
+      "seed": 102,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.023967978395061727
+    },
+    {
+      "checkpoint_sha256": "04b1042fbab7b5f511da83eb94dcc9a4f55ea7c6372b157ada312b59b7b72904",
+      "condition": "direct",
+      "origin": "historical local scientific training and prediction from 2026-11-12",
+      "prediction_sha256": "486461b2bfb6132e2cf731ec747a39344dd5b57eac97202e6f916f2ddbcf69d8",
+      "seed": 103,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.3251832561728395
+    },
+    {
+      "checkpoint_sha256": "37031560e4063e9f7946cc33b20cd5d813c3f990d6571c9788ea0711c8eaba47",
+      "condition": "state",
+      "origin": "historical accepted Narrow evaluation",
+      "prediction_sha256": "1d9283b50547dd00aa2fd2aa5643578218875d1d024ca55a1bcf382b24e21b33",
+      "seed": 103,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.0008439429012345679
+    },
+    {
+      "checkpoint_sha256": "6b7d1039ec31a1ea088bbe7eaf84ccdc9fa5ec6038a79c40188d911997f79cb3",
+      "condition": "filler",
+      "origin": "new local full-prefix CUDA inference; per-example predictions rescored",
+      "prediction_sha256": "2e2069cc1f4433afa176491fa1dcc080748c21bc8fa5d1f89854a7784af60c11",
+      "seed": 103,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.028368537808641972
+    },
+    {
+      "checkpoint_sha256": "deca01507512e5e1d02cdac04c0a74efa8369516b762b70ac7c7639555a4f8fd",
+      "condition": "direct",
+      "origin": "historical local scientific training and prediction from 2026-11-12",
+      "prediction_sha256": "e6f96d1d0cc634953726228a6013b84131ce51616f4787af630225d2f791cb74",
+      "seed": 104,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.2688681520061728
+    },
+    {
+      "checkpoint_sha256": "fd2cedbd0f5952926620d03fe19b1f06613551d9730573b7df691763fc93d823",
+      "condition": "state",
+      "origin": "historical accepted Narrow evaluation",
+      "prediction_sha256": "3a899b2afd000cf27d88b99e54e6fcae0863e194a9643c459aeb5bf192edc18e",
+      "seed": 104,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.0
+    },
+    {
+      "checkpoint_sha256": "52713e5a3df7001386d6b33f75985520383436173846733f98bff5a2fdcf2090",
+      "condition": "filler",
+      "origin": "new local full-prefix CUDA inference; per-example predictions rescored",
+      "prediction_sha256": "ddb1eb51a28a2f954fec58082611c812d509bdf886f69578a4d43d7b73f5e55a",
+      "seed": 104,
+      "split": "narrow",
+      "weighted_answer_exact_match": 0.04890046296296296
+    }
+  ],
+  "schema": "optional-string-coverage-fresh-archive-v1",
+  "selection_and_sanitization": "Selected model identities, point estimates and uncertainty fields from the unchanged raw summary and historical sources; normalized path separators in Filler directory locators. Raw summary and prediction bytes were not modified. No machine-specific absolute paths copied.",
+  "sources": {
+    "fresh_bound": {
+      "path": "runs/optional-string-controls/fresh-bootstrap-bound.json",
+      "sha256": "5c4cbffd8685a5637e6eb0602bcce2ee9e8ce49832f142b458f27664239c2d2c"
+    },
+    "historical_broad_summary": {
+      "path": "submissions/experiments/results/research10/paired-2d-conditions-20261110/paired-results.json",
+      "sha256": "d5baa898846ad393812f784a8b86a0963c0987b207779b236a9f4f2c00fe232b"
+    },
+    "historical_narrow_summary": {
+      "path": "submissions/experiments/results/local/narrow-direct-pair-20261112/paired-results.json",
+      "sha256": "5ee2d6b48e8c89def4a30e6180ec9a5c36cdc69fdef1041c7e8f33fa8279aee9"
+    },
+    "new_filler": [
+      {
+        "checkpoint_sha256": "e496103fbf302af053a886a2a32681637a3fa809d9ec76b427b94d49a2f971c8",
+        "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+        "data_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+        "directory": "runs/optional-controls-20261129/narrow-fresh/filler-102",
+        "evaluation_revision": null,
+        "evaluation_source_sha256": "3b9fb552c98da456e44bbc653f6103cb9c53a76f738b6353afe11b340799ae4f",
+        "fresh_panel_manifest_sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+        "inference_origin": "new local full-prefix CUDA inference",
+        "metrics_sha256": "c8e6158d2fd125577f4209dc2f08dad22a364aec031e4b34ce95000d462fc533",
+        "predictions_sha256": "b2411fae5733dad1a8376076053608090885adcddde9560ba21899c4e1956853",
+        "seed": 102,
+        "training_config_sha256": "7fce84880261f913e8a267553a648f6f56fd533b00e313731daf643176f7d596",
+        "training_data_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+        "training_max_steps": 30000,
+        "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+        "training_step": 30000
+      },
+      {
+        "checkpoint_sha256": "6b7d1039ec31a1ea088bbe7eaf84ccdc9fa5ec6038a79c40188d911997f79cb3",
+        "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+        "data_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+        "directory": "runs/optional-controls-20261129/narrow-fresh/filler-103",
+        "evaluation_revision": null,
+        "evaluation_source_sha256": "3b9fb552c98da456e44bbc653f6103cb9c53a76f738b6353afe11b340799ae4f",
+        "fresh_panel_manifest_sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+        "inference_origin": "new local full-prefix CUDA inference",
+        "metrics_sha256": "576aa547ef449dabd86af18a1652bc87f715ee1c4087383c88330e4517048a2d",
+        "predictions_sha256": "2e2069cc1f4433afa176491fa1dcc080748c21bc8fa5d1f89854a7784af60c11",
+        "seed": 103,
+        "training_config_sha256": "7fce84880261f913e8a267553a648f6f56fd533b00e313731daf643176f7d596",
+        "training_data_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+        "training_max_steps": 30000,
+        "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+        "training_step": 30000
+      },
+      {
+        "checkpoint_sha256": "52713e5a3df7001386d6b33f75985520383436173846733f98bff5a2fdcf2090",
+        "data_manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+        "data_sha256": "cf60f1d1d54318f8b98f0a9d4694dcb0b116169b7d0d2bc480ac79fdd7ad7ccb",
+        "directory": "runs/optional-controls-20261129/narrow-fresh/filler-104",
+        "evaluation_revision": null,
+        "evaluation_source_sha256": "3b9fb552c98da456e44bbc653f6103cb9c53a76f738b6353afe11b340799ae4f",
+        "fresh_panel_manifest_sha256": "7e320c8f43ca164a47d29852827b8f89b22fb0b4f9710b84f7e2e28410cfb844",
+        "inference_origin": "new local full-prefix CUDA inference",
+        "metrics_sha256": "bba91b9301494cc64cb84a5b1fe0f265ee3dce8e28635edb4ecc39def5cdd5b2",
+        "predictions_sha256": "ddb1eb51a28a2f954fec58082611c812d509bdf886f69578a4d43d7b73f5e55a",
+        "seed": 104,
+        "training_config_sha256": "7fce84880261f913e8a267553a648f6f56fd533b00e313731daf643176f7d596",
+        "training_data_sha256": "bca081704e99c8be2c06539a2827d45d8cfece87bbf8fcbccb8f76f7974aaede",
+        "training_max_steps": 30000,
+        "training_source_sha256": "4cda1976478c4e48de2b00c8f42caa8f53c62eee793cf00b823369af804d6cb2",
+        "training_step": 30000
+      }
+    ],
+    "raw_fresh_summary": {
+      "path": "runs/optional-controls-20261129/narrow-fresh/summary.json",
+      "sha256": "f12a3f4db61d8e8679d56ec85d3ab24b44aca0c861e527b7a4a7b42c39a1b4ad"
+    },
+    "summary_code": {
+      "path": "submissions/experiments/tools/summarize_optional_fresh.py",
+      "sha256": "fe5b8520e04a3573418bed5c7d824df9aa0ff7afbea765ea1c15de7fffbdfc4e"
+    }
+  },
+  "summary_invocation": {
+    "argv_without_interpreter": [
+      "submissions/experiments/tools/summarize_optional_fresh.py",
+      "--broad-summary",
+      "submissions/experiments/results/research10/paired-2d-conditions-20261110/paired-results.json",
+      "--narrow-summary",
+      "submissions/experiments/results/local/narrow-direct-pair-20261112/paired-results.json",
+      "--bound",
+      "runs/optional-string-controls/fresh-bootstrap-bound.json",
+      "--filler-102",
+      "runs/optional-controls-20261129/narrow-fresh/filler-102",
+      "--filler-103",
+      "runs/optional-controls-20261129/narrow-fresh/filler-103",
+      "--filler-104",
+      "runs/optional-controls-20261129/narrow-fresh/filler-104",
+      "--output",
+      "runs/optional-controls-20261129/narrow-fresh/summary.json"
+    ],
+    "interpreter": "not captured in raw summary; do not infer"
+  },
+  "uncertainty": "Listed outer bounds are conservative Hoeffding bounds on conditional paired-bootstrap quantiles, not reconstructed empirical intervals. Seed SD and range describe these three fits."
+}

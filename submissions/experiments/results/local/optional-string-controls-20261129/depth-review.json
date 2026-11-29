@@ -1,0 +1,358 @@
+{
+  "schema": "optional-depth-scientific-review-v1",
+  "cohort": "Broad segment-reset 2D, seeds 102/103/104, 30000 updates",
+  "artifacts": {
+    "raw_analysis": {
+      "path": "runs/optional-controls-20261129/depth/analysis-paired-2d.json",
+      "sha256": "744a475b616bb2f1a57d816b2165b896a6c7bc641457a3b4d090c0718720d307"
+    },
+    "depth-results.json": {
+      "sha256": "54f0a2181c5f1c1e7ec4dfad01b0cbe1a2b05369835efcb11603f27eadeece20",
+      "transformation": "Only the absolute interpreter in command[0] was replaced at the byte level by .venv/Scripts/python.exe. The replacement gives a portable invocation. All other bytes are preserved.",
+      "original_command0_utf8_sha256": "353bfff657061bdef59827a89badbfc97f1259bc2f34e381033aba004881f358"
+    },
+    "depth-panel-manifest.json": {
+      "sha256": "b739c325229eb34143e206a11153dcff9c17c761af48c17b503eba60f4abeb11",
+      "raw_path": "runs/optional-controls-20261129/depth/panel-v2/panel-manifest.json",
+      "transformation": "Byte-identical copy."
+    },
+    "raw_source_snapshot": "runs/optional-controls-20261129/depth/analysis-paired-2d-source-snapshot",
+    "raw_panel": {
+      "path": "runs/optional-controls-20261129/depth/panel-v2/panel.jsonl",
+      "sha256": "3b01dff0cad908f30ba308e9f984483c1a0f1d065d8a6e7275e9632a60037ec8"
+    },
+    "raw_alias_audit": {
+      "path": "runs/optional-controls-20261129/depth/panel-v2/audit.json",
+      "sha256": "8e344143b88c22449a78437e428924c6e94b0f0dbfbdddec9cfd5b3d7d204af2"
+    }
+  },
+  "checking": {
+    "depth_cells": {
+      "depths": [
+        4,
+        5,
+        6
+      ],
+      "classes_per_depth": 8,
+      "strings_per_function_and_input_length": 64,
+      "input_lengths": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "examples_per_depth_per_model": 4608,
+      "predictions_rescored": 124416,
+      "intervals": "10000 cluster resamples within depth, function and input length, with common resampling across models and seeds. Verification used seed 8014."
+    },
+    "prediction_binding": {
+      "direct-102": {
+        "metrics_sha256": "08c1e1e293f5cc88e27b83076dee3767a0bb66342d961042314b12402a1d5b75",
+        "predictions_sha256": "e90f11571cfa370249f35c66dac725e9411deeea326405dbbc49e71468de79cd",
+        "checkpoint_sha256": "dfe5798eb6ccff3321f3bdb09ffdb41b176455feffdf3dbd9349b42e42555f60"
+      },
+      "direct-103": {
+        "metrics_sha256": "58d0fe178858b6e0baaa93836c8bd4715d07de0e119b9c7cbb09bfa2a6beafe5",
+        "predictions_sha256": "be883517726d311e79dc6b289cb687891694869916d571ee2a84123dc396d403",
+        "checkpoint_sha256": "636a2e13dcd6c2d1590e39186929a1370241e89b4f1227080962bd44a85f0b8e"
+      },
+      "direct-104": {
+        "metrics_sha256": "4f58227630b4c9899fb6a486c005e76415f9339fe2ddf084c2c95dc5fdf6163c",
+        "predictions_sha256": "2588d5b9c3a7dd67f5ee1e56bfa3591bfa459793b4c78d975203be1a4b5f943e",
+        "checkpoint_sha256": "f8d6383a3452eb88a8e61243e2a29359c9b5f7753e7ed7fe4fcaa8434d1843b0"
+      },
+      "filler-102": {
+        "metrics_sha256": "fc9cbfdbd421951a4228c9d52035ddc406c6fcc57240b4e3f3c7286741f50aea",
+        "predictions_sha256": "c887b822a4b33a02a4e9fb3435d55acfca38ea105f970dec821a3eb884239bee",
+        "checkpoint_sha256": "1e130706e8c414b0c8f7819bd38d4ebe7be4f7d4f19d8f0837b481e3a0d158a2"
+      },
+      "filler-103": {
+        "metrics_sha256": "d2b98c69e13d45e190d7736790c27840dab12ff881615d27d8d4972f66033708",
+        "predictions_sha256": "22185ffb6cde38147b9f64d8ec63a55014cb37e86d8d4fc2e0c0364482d17507",
+        "checkpoint_sha256": "9ab8b2d48c5d9c8cd0cb865115a307ade1fb0b5ae8ec3e742bbad4f6193d22f3"
+      },
+      "filler-104": {
+        "metrics_sha256": "630fcc5d779b56e3bc8e03c7f8a7d4c2849f4fd13c6b83ff36d90d92d9b3e580",
+        "predictions_sha256": "69375f73f1720e49e04db9f8dbf7baf13d346e8cef25b75eb6f362daa5c70495",
+        "checkpoint_sha256": "615c26ed9c25901f8a1b4c70f76daab189d530766f957ad3d029ca5f54c3d6b1"
+      },
+      "state-102": {
+        "metrics_sha256": "503b99eb34e5d4fdf5475033c0ada81146d853ce8c077ad0ea28acbd1ae83775",
+        "predictions_sha256": "3e911357fb82fa0590b5ad1eea4ac14e6d90727fe971767cfd7e71bb3fc681c4",
+        "checkpoint_sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc"
+      },
+      "state-103": {
+        "metrics_sha256": "ef0f17d0338e769bd74ee920413b08ef9675a505c499df7094ada652391eba44",
+        "predictions_sha256": "7ea8f87a6175539012c542baa161f9e113c91306acd6348f8441994afacf5424",
+        "checkpoint_sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd"
+      },
+      "state-104": {
+        "metrics_sha256": "eddd9839174875ee59a94782d93f94926fb8eedafbb917a07cdd6770fe5d0d93",
+        "predictions_sha256": "a117f0950dafc324d1ddaeba234d383e455fe752603036d85c402d203d4b5e9f",
+        "checkpoint_sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539"
+      }
+    },
+    "source_inputs": "All 13824 panel strings are unique. The intersection with each of 7 distinct source-file hashes across 13 source entries is empty.",
+    "independent_n8_alias_check": {
+      "universe_strings": 65536,
+      "programs_lengths_0_to_6": 1093,
+      "truth_maps": 500,
+      "method": "Enumerate every length-8 input and execute R/T/C by one membership bit mask per character and position. Compare candidate maps to all shorter templates, Broad templates and original held-out templates.",
+      "depth_candidate_counts": {
+        "5": 144,
+        "6": 377
+      },
+      "candidate_relation_lists_checked": 1563,
+      "disagreements": 0
+    }
+  },
+  "observation": "Each seed contributes the same 4608 inputs per depth. Counts over three seeds describe model outputs on a common panel. A segment is delimited by the pipe token; the EOS count refers to the final generated token.",
+  "output_segments": {
+    "totals_across_seed": {
+      "filler-depth-5": {
+        "rows": 13824,
+        "segments": {
+          "4": 13803,
+          "5": 21
+        },
+        "segments_at_eos": {
+          "4": 13803,
+          "5": 21
+        },
+        "segments_at_generation_limit_without_eos": {}
+      },
+      "filler-depth-6": {
+        "rows": 13824,
+        "segments": {
+          "4": 12070,
+          "5": 1693,
+          "6": 61
+        },
+        "segments_at_eos": {
+          "4": 12070,
+          "5": 1693,
+          "6": 61
+        },
+        "segments_at_generation_limit_without_eos": {}
+      },
+      "state-depth-5": {
+        "rows": 13824,
+        "segments": {
+          "4": 13824
+        },
+        "segments_at_eos": {
+          "4": 13824
+        },
+        "segments_at_generation_limit_without_eos": {}
+      },
+      "state-depth-6": {
+        "rows": 13824,
+        "segments": {
+          "4": 13812,
+          "7": 12
+        },
+        "segments_at_eos": {
+          "4": 13812
+        },
+        "segments_at_generation_limit_without_eos": {
+          "7": 12
+        }
+      }
+    },
+    "by_seed": {
+      "filler-102": {
+        "5": {
+          "rows": 4608,
+          "segments": {
+            "4": 4588,
+            "5": 20
+          },
+          "segments_at_eos": {
+            "4": 4588,
+            "5": 20
+          },
+          "segments_at_generation_limit_without_eos": {}
+        },
+        "6": {
+          "rows": 4608,
+          "segments": {
+            "4": 3006,
+            "5": 1602
+          },
+          "segments_at_eos": {
+            "4": 3006,
+            "5": 1602
+          },
+          "segments_at_generation_limit_without_eos": {}
+        }
+      },
+      "filler-103": {
+        "5": {
+          "rows": 4608,
+          "segments": {
+            "4": 4607,
+            "5": 1
+          },
+          "segments_at_eos": {
+            "4": 4607,
+            "5": 1
+          },
+          "segments_at_generation_limit_without_eos": {}
+        },
+        "6": {
+          "rows": 4608,
+          "segments": {
+            "4": 4456,
+            "6": 61,
+            "5": 91
+          },
+          "segments_at_eos": {
+            "4": 4456,
+            "6": 61,
+            "5": 91
+          },
+          "segments_at_generation_limit_without_eos": {}
+        }
+      },
+      "filler-104": {
+        "5": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        },
+        "6": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        }
+      },
+      "state-102": {
+        "5": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        },
+        "6": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        }
+      },
+      "state-103": {
+        "5": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        },
+        "6": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        }
+      },
+      "state-104": {
+        "5": {
+          "rows": 4608,
+          "segments": {
+            "4": 4608
+          },
+          "segments_at_eos": {
+            "4": 4608
+          },
+          "segments_at_generation_limit_without_eos": {}
+        },
+        "6": {
+          "rows": 4608,
+          "segments": {
+            "4": 4596,
+            "7": 12
+          },
+          "segments_at_eos": {
+            "4": 4596
+          },
+          "segments_at_generation_limit_without_eos": {
+            "7": 12
+          }
+        }
+      }
+    }
+  },
+  "familiar_depth4_shorter_aliases": {
+    "domain": "All strings at each input length 8 through 16. Every operation sequence of length 0 through 3 was compared with every selected L4 template using the frozen executor ROBDD.",
+    "aliases": {
+      "RTTT": [],
+      "TTRT": [
+        "TR"
+      ],
+      "CCTT": [],
+      "TRTT": [
+        "RT"
+      ],
+      "TCTT": [],
+      "RTTC": [],
+      "RRTC": [
+        "TC"
+      ],
+      "CCCT": []
+    },
+    "interpretation": "Three familiar templates implement maps reachable at depth 2. All selected depth-5/6 functions passed the stricter novelty audit at every input length."
+  },
+  "position_and_capacity": {
+    "position_encoding": "segment_reset_2d",
+    "segment_index_base": 0,
+    "maximum_trained_gold_segment_index": {
+      "direct": 2,
+      "state_and_filler": 5
+    },
+    "maximum_gold_segment_index_at_depth": {
+      "direct": {
+        "4": 2,
+        "5": 2,
+        "6": 2
+      },
+      "state_and_filler": {
+        "4": 5,
+        "5": 6,
+        "6": 7
+      }
+    },
+    "gold_maximum_necessary_prefix_tokens": 126,
+    "model_context_tokens": 128,
+    "truncated_extra_allowance": "At n=16 and depth 6 for State/Filler, the 25-token prompt and 102-token gold target leave room for 2 extra generation decisions. Other cells retain the nominal allowance of 4."
+  }
+}

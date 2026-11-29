@@ -1,0 +1,660 @@
+{
+  "accuracy_summaries": {
+    "broad_direct": {
+      "mean": 0.4104938271604938,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.39894293920054613,
+        0.4220447151204415
+      ],
+      "per_seed": {
+        "102": 0.25808979552469136,
+        "103": 0.49439380787037035,
+        "104": 0.47899787808641975
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.24653890756474367,
+          0.26964068348463904
+        ],
+        "103": [
+          0.48284291991042266,
+          0.5059446958303181
+        ],
+        "104": [
+          0.46744699012647206,
+          0.49054876604636743
+        ]
+      },
+      "range": [
+        0.25808979552469136,
+        0.49439380787037035
+      ],
+      "sample_sd": 0.13221006129494492
+    },
+    "broad_filler": {
+      "mean": 0.2471225565843621,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.23557166862441442,
+        0.2586734445443098
+      ],
+      "per_seed": {
+        "102": 0.21226369598765432,
+        "103": 0.381787712191358,
+        "104": 0.14731626157407407
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.20071280802770664,
+          0.223814583947602
+        ],
+        "103": [
+          0.3702368242314103,
+          0.3933386001513057
+        ],
+        "104": [
+          0.13576537361412638,
+          0.15886714953402176
+        ]
+      },
+      "range": [
+        0.14731626157407407,
+        0.381787712191358
+      ],
+      "sample_sd": 0.12106019333463368
+    },
+    "broad_state": {
+      "mean": 0.9871640303497942,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.9756131423898464,
+        0.9987149183097419
+      ],
+      "per_seed": {
+        "102": 0.9633849344135802,
+        "103": 0.999927662037037,
+        "104": 0.9981794945987654
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.9518340464536325,
+          0.9749358223735279
+        ],
+        "103": [
+          0.9883767740770892,
+          1.0114785499969847
+        ],
+        "104": [
+          0.9866286066388177,
+          1.0097303825587132
+        ]
+      },
+      "range": [
+        0.9633849344135802,
+        0.999927662037037
+      ],
+      "sample_sd": 0.020611843076392033
+    },
+    "narrow_direct": {
+      "mean": 0.27499678497942387,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.2634458970194762,
+        0.28654767293937156
+      ],
+      "per_seed": {
+        "102": 0.22208960262345678,
+        "103": 0.33205536265432095,
+        "104": 0.2708453896604938
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.2105387146635091,
+          0.23364049058340447
+        ],
+        "103": [
+          0.32050447469437326,
+          0.34360625061426864
+        ],
+        "104": [
+          0.25929450170054613,
+          0.2823962776204415
+        ]
+      },
+      "range": [
+        0.22208960262345678,
+        0.33205536265432095
+      ],
+      "sample_sd": 0.05510029634323146
+    },
+    "narrow_filler": {
+      "empirical_input_bootstrap": {
+        "mean_ci_95": [
+          0.0305787639853395,
+          0.03346032664609052
+        ],
+        "per_seed_ci_95": {
+          "102": [
+            0.020628375771604937,
+            0.024860146604938262
+          ],
+          "103": [
+            0.02721113040123455,
+            0.03191309799382715
+          ],
+          "104": [
+            0.041051793981481476,
+            0.04636893566743825
+          ]
+        },
+        "replicates": 10000,
+        "seed": 8014
+      },
+      "mean": 0.03200552983539095,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.020454641875443262,
+        0.043556417795338635
+      ],
+      "per_seed": {
+        "102": 0.02275028935185185,
+        "103": 0.029574170524691357,
+        "104": 0.04369212962962963
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.011199401391904161,
+          0.03430117731179954
+        ],
+        "103": [
+          0.01802328256474367,
+          0.04112505848463904
+        ],
+        "104": [
+          0.03214124166968194,
+          0.055243017589577316
+        ]
+      },
+      "range": [
+        0.02275028935185185,
+        0.04369212962962963
+      ],
+      "sample_sd": 0.010680533677128831
+    },
+    "narrow_state": {
+      "mean": 0.0008238490226337448,
+      "mean_bootstrap_quantile_conservative_bound": [
+        -0.010727038937313943,
+        0.012374736982581434
+      ],
+      "per_seed": {
+        "102": 0.002013406635802469,
+        "103": 0.0004581404320987654,
+        "104": 0.0
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          -0.00953748132414522,
+          0.013564294595750157
+        ],
+        "103": [
+          -0.011092747527848923,
+          0.012009028392046454
+        ],
+        "104": [
+          -0.011550887959947688,
+          0.011550887959947688
+        ]
+      },
+      "range": [
+        0.0,
+        0.002013406635802469
+      ],
+      "sample_sd": 0.0010553476442228243
+    }
+  },
+  "archive_invocation": [
+    "submissions/experiments/tools/archive_optional_secondary.py",
+    "--summary",
+    "runs/optional-controls-20261129/secondary-heldout-summary.json",
+    "--output",
+    "submissions/experiments/results/local/optional-string-controls-20261129/coverage-original-heldout.json"
+  ],
+  "contrasts": {
+    "broad_minus_narrow_gain_vs_direct": {
+      "mean": 0.8508431391460904,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.8046395873062997,
+        0.8970466909858812
+      ],
+      "per_seed": {
+        "102": 0.9253713348765431,
+        "103": 0.8371310763888888,
+        "104": 0.7900270061728396
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.8791677830367524,
+          0.9715748867163339
+        ],
+        "103": [
+          0.7909275245490981,
+          0.8833346282286796
+        ],
+        "104": [
+          0.7438234543330489,
+          0.8362305580126304
+        ]
+      },
+      "range": [
+        0.7900270061728396,
+        0.9253713348765431
+      ],
+      "sample_sd": 0.06870616658537364
+    },
+    "broad_minus_narrow_gain_vs_filler": {
+      "mean": 0.7712231545781894,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.7250196027383986,
+        0.8174267064179801
+      ],
+      "per_seed": {
+        "102": 0.7718581211419752,
+        "103": 0.6472559799382716,
+        "104": 0.894555362654321
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.7256545693021844,
+          0.8180616729817659
+        ],
+        "103": [
+          0.6010524280984808,
+          0.6934595317780623
+        ],
+        "104": [
+          0.8483518108145303,
+          0.9407589144941118
+        ]
+      },
+      "range": [
+        0.6472559799382716,
+        0.894555362654321
+      ],
+      "sample_sd": 0.1236509141083786
+    },
+    "broad_state_minus_direct": {
+      "mean": 0.5766702031893004,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.553568427269405,
+        0.5997719791091958
+      ],
+      "per_seed": {
+        "102": 0.7052951388888888,
+        "103": 0.5055338541666666,
+        "104": 0.5191816165123457
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.6821933629689935,
+          0.7283969148087842
+        ],
+        "103": [
+          0.48243207824677126,
+          0.528635630086562
+        ],
+        "104": [
+          0.49607984059245036,
+          0.5422833924322411
+        ]
+      },
+      "range": [
+        0.5055338541666666,
+        0.7052951388888888
+      ],
+      "sample_sd": 0.1116012809830312
+    },
+    "broad_state_minus_filler": {
+      "mean": 0.7400414737654321,
+      "mean_bootstrap_quantile_conservative_bound": [
+        0.7169396978455367,
+        0.7631432496853274
+      ],
+      "per_seed": {
+        "102": 0.7511212384259258,
+        "103": 0.618139949845679,
+        "104": 0.8508632330246914
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          0.7280194625060304,
+          0.7742230143458212
+        ],
+        "103": [
+          0.5950381739257836,
+          0.6412417257655744
+        ],
+        "104": [
+          0.827761457104796,
+          0.8739650089445867
+        ]
+      },
+      "range": [
+        0.618139949845679,
+        0.8508632330246914
+      ],
+      "sample_sd": 0.11675659519746043
+    },
+    "narrow_state_minus_direct": {
+      "mean": -0.27417293595679015,
+      "mean_bootstrap_quantile_conservative_bound": [
+        -0.2972747118766855,
+        -0.2510711600368948
+      ],
+      "per_seed": {
+        "102": -0.22007619598765432,
+        "103": -0.3315972222222222,
+        "104": -0.2708453896604938
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          -0.2431779719075497,
+          -0.19697442006775895
+        ],
+        "103": [
+          -0.3546989981421176,
+          -0.30849544630232684
+        ],
+        "104": [
+          -0.2939471655803892,
+          -0.24774361374059845
+        ]
+      },
+      "range": [
+        -0.3315972222222222,
+        -0.22007619598765432
+      ],
+      "sample_sd": 0.05583492855165386,
+      "seed_104_empirical_ci_95": [
+        -0.2772355444637346,
+        -0.26451581790123446
+      ],
+      "seed_104_inference": "Exact historical accuracy 0 or 1 plus strictly positive weights determines every answer indicator; no generated tokens reconstructed."
+    },
+    "narrow_state_minus_filler": {
+      "mean": -0.0311816808127572,
+      "mean_bootstrap_quantile_conservative_bound": [
+        -0.05428345673265258,
+        -0.008079904892861825
+      ],
+      "per_seed": {
+        "102": -0.02073688271604938,
+        "103": -0.02911603009259259,
+        "104": -0.04369212962962963
+      },
+      "per_seed_bootstrap_quantile_conservative_bound": {
+        "102": [
+          -0.04383865863594476,
+          0.0023648932038459955
+        ],
+        "103": [
+          -0.05221780601248797,
+          -0.006014254172697214
+        ],
+        "104": [
+          -0.06679390554952501,
+          -0.020590353709734253
+        ]
+      },
+      "range": [
+        -0.04369212962962963,
+        -0.02073688271604938
+      ],
+      "sample_sd": 0.011616196661952065,
+      "seed_104_empirical_ci_95": [
+        -0.04636893566743826,
+        -0.041051793981481476
+      ],
+      "seed_104_inference": "Exact historical accuracy 0 or 1 plus strictly positive weights determines every answer indicator; no generated tokens reconstructed."
+    }
+  },
+  "interpretation_limit": "Exploratory secondary panels; selected architecture and prior models, fixed functions and three fitted seeds. Narrow changes multiple coverage factors.",
+  "metric_unit": "fraction, not percentage points",
+  "new_narrow_qualification": [
+    {
+      "condition": "filler",
+      "path": "runs/optional-controls-20261129/rq2/narrow-filler-gates/seed-102.json",
+      "seed": 102,
+      "sha256": "b9a1e67176c767c2dd4c93ff8156da4c979ec36368ab7969a508a3fc2bf14574"
+    },
+    {
+      "condition": "direct",
+      "path": "runs/optional-controls-20261129/narrow-direct-gates/direct-103.json",
+      "seed": 103,
+      "sha256": "91776169ec42f583872210984e46b2f202720b1a9531696aeee26f911e149307"
+    },
+    {
+      "condition": "filler",
+      "path": "runs/optional-controls-20261129/rq2/narrow-filler-gates/seed-103.json",
+      "seed": 103,
+      "sha256": "9c175096642518e229623a4cbeefd9dd722b7b38c72b08db7c7a7b1a21a405f3"
+    },
+    {
+      "condition": "direct",
+      "path": "runs/optional-controls-20261129/narrow-direct-gates/direct-104.json",
+      "seed": 104,
+      "sha256": "8ea4e3223fc4eb296b8d236c290053636f73703fcdaa05eee77fc8e1dc9d4f2a"
+    },
+    {
+      "condition": "filler",
+      "path": "runs/optional-controls-20261129/rq2/narrow-filler-gates/seed-104.json",
+      "seed": 104,
+      "sha256": "e70580b8ead90e0ee2613c4d549d8932ee5d44675f938e800d4eac53e6b5434d"
+    }
+  ],
+  "panel": "heldout",
+  "panel_sha256": "5182f00f7ebff37834bf6115db087472c4ca1e0ecc09e667a557807d691d9928",
+  "rows": [
+    {
+      "answer_exact_match": 0.25808979552469136,
+      "checkpoint_sha256": "dfe5798eb6ccff3321f3bdb09ffdb41b176455feffdf3dbd9349b42e42555f60",
+      "condition": "direct",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": "21d7756d118bf9e1941a224d4aa2658f64b29af4123b2192787eb934846d156d",
+      "seed": 102,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.9633849344135802,
+      "checkpoint_sha256": "d666ff47ea58b50a5ff179070ab1f50d19fdd0214ae42092959f698dec4cf4dc",
+      "condition": "state",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": null,
+      "seed": 102,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.21226369598765432,
+      "checkpoint_sha256": "1e130706e8c414b0c8f7819bd38d4ebe7be4f7d4f19d8f0837b481e3a0d158a2",
+      "condition": "filler",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": "fe365f201be22efaf2e87d53a9387db9b5094235068796fe0b4da0fb137d7a61",
+      "seed": 102,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.49439380787037035,
+      "checkpoint_sha256": "636a2e13dcd6c2d1590e39186929a1370241e89b4f1227080962bd44a85f0b8e",
+      "condition": "direct",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": "66368c20e079b6cc3e1333ddbd9e9f3755bf9b19b67bfdf417b2d0ef6f25d6e6",
+      "seed": 103,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.999927662037037,
+      "checkpoint_sha256": "490fd62cf92aa63d7e8600e322817a4e0203350034292435a811ccad814899fd",
+      "condition": "state",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": null,
+      "seed": 103,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.381787712191358,
+      "checkpoint_sha256": "9ab8b2d48c5d9c8cd0cb865115a307ade1fb0b5ae8ec3e742bbad4f6193d22f3",
+      "condition": "filler",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": "a2a866e2f2c41eff5a2995fbadfb663cfebcc8f42b1c3f3feb8a13acdc7f0c6c",
+      "seed": 103,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.47899787808641975,
+      "checkpoint_sha256": "f8d6383a3452eb88a8e61243e2a29359c9b5f7753e7ed7fe4fcaa8434d1843b0",
+      "condition": "direct",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": "380b81c0f701d81d5715c68416363a0858390bc9d1f1a478b6e1800636951693",
+      "seed": 104,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.9981794945987654,
+      "checkpoint_sha256": "3972700e551257b5385bf6ed62d9f4eea1724a64770b266b8eeb8f5974e9e539",
+      "condition": "state",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": null,
+      "seed": 104,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.14731626157407407,
+      "checkpoint_sha256": "615c26ed9c25901f8a1b4c70f76daab189d530766f957ad3d029ca5f54c3d6b1",
+      "condition": "filler",
+      "origin": "historical accepted Broad summary",
+      "predictions_sha256": "9d3f1ab98d575208558bae15f08be4cce7bb5c60f3a93517f58eadaa80c21ea2",
+      "seed": 104,
+      "split": "broad"
+    },
+    {
+      "answer_exact_match": 0.22208960262345678,
+      "checkpoint_sha256": "a4bfdb0814dfe2228b4dd05b99e14a1b4350848e58fcf5d49aee98d0b6ae7838",
+      "condition": "direct",
+      "origin": "historical accepted summary",
+      "predictions_sha256": "610c91671423074b2db2ace1783b8301f41deb3c11e86a759b1b675b67b75aff",
+      "seed": 102,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.002013406635802469,
+      "checkpoint_sha256": "4c6b234b34574f3c2c60afff47fea784318b069c927eee2828b0be92d02d4bb7",
+      "condition": "state",
+      "origin": "historical accepted summary",
+      "predictions_sha256": "04e5ddbf20a7a1db136e3abd48ffa1e826f4905375e50222764a8a5ccefffc48",
+      "seed": 102,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.02275028935185185,
+      "checkpoint_sha256": "e496103fbf302af053a886a2a32681637a3fa809d9ec76b427b94d49a2f971c8",
+      "condition": "filler",
+      "origin": "new local full-prefix inference",
+      "predictions_sha256": "2d20d7945ea44fe52a6cfbcbb3e0fb1b8ba9018cc970db6948d98b3780825db2",
+      "seed": 102,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.33205536265432095,
+      "checkpoint_sha256": "04b1042fbab7b5f511da83eb94dcc9a4f55ea7c6372b157ada312b59b7b72904",
+      "condition": "direct",
+      "origin": "new local full-prefix inference",
+      "predictions_sha256": "28a03acb3e304e81bf585f2937d49d9c222b848b9fcd22303ff484332873ca85",
+      "seed": 103,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.0004581404320987654,
+      "checkpoint_sha256": "37031560e4063e9f7946cc33b20cd5d813c3f990d6571c9788ea0711c8eaba47",
+      "condition": "state",
+      "origin": "historical accepted summary",
+      "predictions_sha256": "ceec94b80ef92ac17d0ea9eea7b28a8837433182808d34ee8ed11d0e48971d4c",
+      "seed": 103,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.029574170524691357,
+      "checkpoint_sha256": "6b7d1039ec31a1ea088bbe7eaf84ccdc9fa5ec6038a79c40188d911997f79cb3",
+      "condition": "filler",
+      "origin": "new local full-prefix inference",
+      "predictions_sha256": "2a6512828866308799e4e8468d863292126ad12a45fc8a232e8e9bc9ac71abb7",
+      "seed": 103,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.2708453896604938,
+      "checkpoint_sha256": "deca01507512e5e1d02cdac04c0a74efa8369516b762b70ac7c7639555a4f8fd",
+      "condition": "direct",
+      "origin": "new local full-prefix inference",
+      "predictions_sha256": "e61af7e42a6ffef4ec01fc5f0703cc96bbbda2708042a602abea4a3d0cad2251",
+      "seed": 104,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.0,
+      "checkpoint_sha256": "fd2cedbd0f5952926620d03fe19b1f06613551d9730573b7df691763fc93d823",
+      "condition": "state",
+      "origin": "historical accepted summary",
+      "predictions_sha256": "adf245ec960d51f55e822c0898db5cd0081c4806ccbaec9f13d75aa22bfd7024",
+      "seed": 104,
+      "split": "narrow"
+    },
+    {
+      "answer_exact_match": 0.04369212962962963,
+      "checkpoint_sha256": "52713e5a3df7001386d6b33f75985520383436173846733f98bff5a2fdcf2090",
+      "condition": "filler",
+      "origin": "new local full-prefix inference",
+      "predictions_sha256": "bf4a1c985f1e53205e81282f532c33ca91a882882fc6a3516ca728c0684bfb53",
+      "seed": 104,
+      "split": "narrow"
+    }
+  ],
+  "schema": "optional-string-secondary-archive-v1",
+  "selection_and_sanitization": "Selected per-seed points, paired gains, uncertainty and source hashes from the unchanged raw summary. Historical 2026-11-12 Direct103/104 weights are newly evaluated here; no historical predictions are fabricated. No machine-specific absolute path copied.",
+  "sources": {
+    "bootstrap_bound_sha256": "afaf8497662e4c87f3bee04dec5f4c4bb6ea7dd759d23ab5936e2d21eb224cde",
+    "evaluations_map_sha256": "1e5f05ea3ff71ac0112e953aa5be01195bd3b155ebe02f26c2fb3bf5628d3cab",
+    "historical_broad": {
+      "path": "submissions/experiments/results/research10/paired-2d-conditions-20261110/paired-results.json",
+      "sha256": "d5baa898846ad393812f784a8b86a0963c0987b207779b236a9f4f2c00fe232b"
+    },
+    "historical_narrow": {
+      "path": "submissions/experiments/results/research10/narrow-context-20261111/accepted.json",
+      "sha256": "e4b282f3360ecb6f66e5e8a1d985ea93b0afbc9572378144c139dbd367e8f0e8"
+    },
+    "historical_narrow_paired": {
+      "path": "submissions/experiments/results/local/narrow-direct-pair-20261112/paired-results.json",
+      "sha256": "5ee2d6b48e8c89def4a30e6180ec9a5c36cdc69fdef1041c7e8f33fa8279aee9"
+    },
+    "raw_summary": {
+      "path": "runs/optional-controls-20261129/secondary-heldout-summary.json",
+      "sha256": "f89d014920fda5a0c089b905f990d1d9acad64039d09a609b5146e6fa754a459"
+    },
+    "summary_code_sha256": "45d35b220cb40958ed657f8057a2c6ffc493b3dad2df9a9ce52ebbcf7ea121c6"
+  },
+  "summary_invocation": [
+    "submissions/experiments/tools/summarize_optional_secondary.py",
+    "--panel",
+    "heldout",
+    "--broad-summary",
+    "submissions/experiments/results/research10/paired-2d-conditions-20261110/paired-results.json",
+    "--narrow-accepted",
+    "submissions/experiments/results/research10/narrow-context-20261111/accepted.json",
+    "--narrow-paired",
+    "submissions/experiments/results/local/narrow-direct-pair-20261112/paired-results.json",
+    "--fresh-summary",
+    "runs/optional-controls-20261129/narrow-fresh/summary.json",
+    "--bound",
+    "runs/optional-controls-20261129/secondary-heldout-bound.json",
+    "--evaluations",
+    "runs/optional-controls-20261129/secondary-heldout-evaluations.json",
+    "--output",
+    "runs/optional-controls-20261129/secondary-heldout-summary.json"
+  ],
+  "uncertainty": "Conservative Hoeffding bounds contain conditional paired-bootstrap quantiles; empirical CIs are reported only when per-example indicators are identifiable."
+}
