@@ -64,13 +64,14 @@ function Slide($title, $notes, $source, $url) {
     $slide.FollowMasterBackground = 0
     $slide.Background.Fill.ForeColor.RGB = $paper
     $sections = @('COVER','CONTENTS','PRIOR','SETUP','RESULTS','DISCUSSION','REFERENCES')
-    $sectionBySlide = @(0,1,2,3,3,4,4,4,4,4,4,5,6)
+    if ($pres.Slides.Count -ge 14) { $sections[6] = 'APPENDIX' }
+    $sectionBySlide = @(0,1,2,3,3,4,4,4,4,4,4,5,6,6,6)
     for ($j=0; $j -lt $sections.Count; $j++) {
         $current = $j -eq $sectionBySlide[$pres.Slides.Count-1]
         $color = if ($current) { $rust } else { $grey }
         [void](Box $slide (32+116*$j) 19 110 18 $sections[$j] 9 $color 'Arial' $current)
     }
-    [void](Box $slide 850 18 90 20 ('{0:D2} / 13' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
+    [void](Box $slide 850 18 90 20 ('{0:D2} / 15' -f $pres.Slides.Count) 11 $ink 'Arial' $true)
     Rule $slide 36 43 924 43 $ink 1
     [void](Box $slide 40 58 880 76 $title 29 $ink 'Georgia' $true)
     Rule $slide 40 489 920 489 $line 1
@@ -87,7 +88,7 @@ Art $s 'hku-logo.png' 40 65 350 75 'Official University of Hong Kong logo.'
 Text $s 40 165 850 40 'DATA8014 Principles of Deep Representation Learning' 19 $blue $true
 [void](Box $s 40 220 870 120 "When do intermediate execution steps`nimprove compositional generalization?" 37 $ink 'Georgia' $true)
 Text $s 40 385 850 40 'Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2' 18 $grey
-$s=Slide 'Contents' '课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献。' 'Course guideline · topic 4.6b' ''
+$s=Slide 'Contents' '课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献；第14–15页为问答备用。' 'Course guideline · topic 4.6b' ''
 $s=Slide 'What might break as strings get longer?' 'Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。' 'Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5' 'https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf'
 Text $s 48 145 405 25 'WEISS · REVERSE ADDRESS' 14 $rust $true
 Text $s 48 183 405 105 'Reverse selects position n−1−i. Our C rule uses the original left neighbor.' 19 $ink $true
@@ -386,13 +387,43 @@ Link $s 45 245 870 38 'Nye et al. (2021). Show Your Work: Scratchpads for Interm
 Link $s 45 295 870 38 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
 Link $s 45 345 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
 Link $s 45 395 870 38 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
+$s=Slide 'The 2D run fits its training batches sooner' '事后配对预算诊断：Broad State，seed 102，相同训练数据、顺序和batch 128；两次独立从头训练，2D具有额外位置参数。日志每500次更新记录一次小批次总训练损失；表中是首次记录低于阈值的更新次数，不是完整数据集损失，也不是墙钟速度。1000次更新时2D与absolute损失分别0.060和0.534；2000次时分别0.009和0.159。30k和60k留出终答加权EM为独立评估指标。只有一个配对seed，不能推广为普遍训练速度或将差异完全归因于位置编码。' 'Post hoc Broad State · seed 102 · saved training logs and held-out evaluation' 'https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md'
+Text $s 45 137 860 25 'UPDATES TO FIRST LOGGED LOSS BELOW EACH THRESHOLD' 13 $rust $true
+Text $s 45 177 300 30 'Mini-batch total loss' 17 $grey $true
+Text $s 390 177 230 30 'Segment-reset 2D' 16 $rust $true
+Text $s 650 177 240 30 'Learned absolute' 16 $blue $true
+Rule $s 45 213 910 213 $line 1
+Text $s 45 230 300 32 '< 0.1' 21 $ink $true
+Text $s 410 230 190 32 '1,000' 21 $rust $true
+Text $s 650 230 210 32 '2,500' 21 $blue $true
+Text $s 45 275 300 32 '< 0.01' 21 $ink $true
+Text $s 410 275 190 32 '2,000' 21 $rust $true
+Text $s 650 275 210 32 '7,000' 21 $blue $true
+Text $s 45 320 865 36 'Loss recorded every 500 updates for one matched pair (seed 102).' 15 $grey
+Rule $s 45 361 910 361 $line 1
+Text $s 45 375 865 55 "Held-out weighted final EM · 2D / absolute`n30k updates  99.85% / 58.80%    ·    60k updates  99.80% / 60.24%" 16 $ink $true
+Link $s 45 444 860 25 'Training logs: rtc-budget-followup-20261117-v1' 12 'https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1'
+$s=Slide 'A readable state conditions the next token' '训练采用teacher forcing：每个目标token以前面的真实目标为条件；推理时使用模型已生成的前缀。在首次RC的R状态处，对六个模型共同正确的1067个前缀做单字符编辑；原始终答不必正确。随后贪心解码，跟随表示整条终答精确等于编辑后状态的执行器答案。State和独立训练的Masked模型分别为98.27%和0.02%，为seed 102–104的加权均值。Masked在每层屏蔽最终答案查询对中间轨迹的注意力；这一结果不证明所有自然轨迹都忠实。执行器示例中，两条答案均以bb开头，第三个字符从b变为a；示例并非模型预测，独立于下方的整串跟随测试。' 'Q3 · held-out strings · seeds 102–104 · weighted means' 'https://github.com/TianQijia/data8014-gp/blob/25f419674c8bdeeb890e5c15a7243db291abb882/results/core_three_questions/data/brief_findings.md'
+Text $s 45 138 850 25 'AUTOREGRESSIVE DECODING' 13 $rust $true
+Text $s 45 170 850 35 'p(next token | input, program, prefix so far)' 24 $ink $true
+Text $s 45 216 410 50 'Training: gold prefix (teacher forcing)' 16 $blue $true
+Text $s 495 216 410 50 'Inference: generated prefix' 16 $rust $true
+Rule $s 45 255 915 255 $line 1
+Text $s 45 270 850 28 'THE EXECUTOR APPLIES C TO THE SUPPLIED STATE' 13 $rust $true
+Text $s 45 301 850 35 'Oracle example: R-state bbacddcc → C bbbcddcc' 17 $ink $true
+Text $s 45 335 850 35 'Edit b→a:       baacddcc → C bbacddcc' 17 $blue $true
+Text $s 45 369 870 28 'After the same answer prefix bb, the third token changes from b to a.' 15 $ink $true
+Rule $s 45 402 915 402 $line 1
+Text $s 45 411 870 25 'Exact match to the edited-state answer in 1,067 cases' 15 $grey $true
+Text $s 45 440 870 30 'Readable state 98.27%      Masked access 0.02%' 16 $rust $true
 # Group ranges use actual slide indices; both the number and label link to the first slide.
 $contents=$pres.Slides.Item(2)
 $groups=@(
     @{First=3; Last=5; Label='Background and setup'},
     @{First=6; Last=9; Label='String generalization'},
     @{First=10; Last=12; Label='State use and register programs'},
-    @{First=13; Last=13; Label='References'}
+    @{First=13; Last=13; Label='References'},
+    @{First=14; Last=15; Label='Q&A backup'}
 )
 for ($index=0; $index -lt $groups.Count; $index++) {
     $group=$groups[$index]
