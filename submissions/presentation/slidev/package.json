@@ -13,5 +13,10 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "2.2.0"
+    }
   }
 }
