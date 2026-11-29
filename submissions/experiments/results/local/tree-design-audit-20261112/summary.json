@@ -1,0 +1,708 @@
+{
+  "run_type": "data-design-audit",
+  "seed": 8014,
+  "command": [
+    "python.exe",
+    "runs/tree-task-design-20261112/audit_tree_design.py",
+    "--output",
+    "runs/tree-task-design-20261112/summary.json"
+  ],
+  "source_head": "870067f5fe55e0b684882dfd56a2fd22d6b20112",
+  "tracked_source_dirty": false,
+  "script_sha256": "230812e2638c6705f260d3e7fd80a01246c1383732fe9cccc386b744d2a2c728",
+  "python_version": "3.12.10",
+  "runtime": {
+    "device": "CPU",
+    "platform": "Windows",
+    "elapsed_seconds_before_output": 0.15937720000511035
+  },
+  "scope": "Root-degree-two shapes with depth-four leaves in both branches; queries deduplicated by marked-tree isomorphism.",
+  "split": "Whole unlabelled trees; strict train excludes every tree with any 110 goal.",
+  "candidate_status": "rejected_as_clean_composition",
+  "candidate_rejection_reasons": [
+    "Selected training patterns 101 and 011 always have goal-parent degree 2; test pattern 110 has goal-parent degree 1.",
+    "Depth-3 branching state 0 never occurs in selected training queries but occurs in every 110 test query.",
+    "The candidate split therefore confounds composition with held-out local features."
+  ],
+  "shape_audits": {
+    "11": {
+      "counts": {
+        "all_shapes": 451,
+        "root_degree_2_shapes": 244,
+        "paired_depth4_goal_shapes": 12,
+        "marked_goal_queries": 21,
+        "strict_train_shapes_101_or_011_without_110": 2,
+        "strict_train_shapes_with_011": 1,
+        "strict_train_shapes_with_101": 1,
+        "test_shapes_with_110": 1
+      },
+      "query_pattern_counts": {
+        "000": 6,
+        "001": 4,
+        "010": 4,
+        "011": 1,
+        "100": 4,
+        "101": 1,
+        "110": 1
+      },
+      "query_distribution": [
+        {
+          "root_child_size": 4,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "000",
+          "queries": 6
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 3
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 3
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 3
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 1
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 1
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 1
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 1
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 1
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 1
+        }
+      ]
+    },
+    "13": {
+      "counts": {
+        "all_shapes": 2179,
+        "root_degree_2_shapes": 1196,
+        "paired_depth4_goal_shapes": 80,
+        "marked_goal_queries": 161,
+        "strict_train_shapes_101_or_011_without_110": 31,
+        "strict_train_shapes_with_011": 16,
+        "strict_train_shapes_with_101": 16,
+        "test_shapes_with_110": 17,
+        "shapes_110_in_both_root_branches": 1
+      },
+      "query_pattern_counts": {
+        "000": 23,
+        "001": 27,
+        "010": 27,
+        "011": 17,
+        "100": 27,
+        "101": 17,
+        "110": 17,
+        "111": 6
+      },
+      "query_distribution": [
+        {
+          "root_child_size": 4,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "000",
+          "queries": 23
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 12
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 12
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 12
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 6
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 6
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 6
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 6
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 6
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 6
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 3
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 3
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 3
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 5
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 3
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 5
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 5
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 3
+        }
+      ]
+    },
+    "16": {
+      "counts": {
+        "all_shapes": 24631,
+        "root_degree_2_shapes": 13726,
+        "paired_depth4_goal_shapes": 1075,
+        "marked_goal_queries": 2388,
+        "strict_train_shapes_101_or_011_without_110": 459,
+        "strict_train_shapes_with_011": 251,
+        "strict_train_shapes_with_101": 246,
+        "test_shapes_with_110": 301,
+        "shapes_110_in_both_root_branches": 20
+      },
+      "query_pattern_counts": {
+        "000": 214,
+        "001": 321,
+        "010": 321,
+        "011": 326,
+        "100": 321,
+        "101": 326,
+        "110": 326,
+        "111": 233
+      },
+      "query_distribution": [
+        {
+          "root_child_size": 4,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "000",
+          "queries": 214
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 99
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 99
+        },
+        {
+          "root_child_size": 5,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 99
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 48
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 48
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 48
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 48
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 48
+        },
+        {
+          "root_child_size": 6,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 48
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 46
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 46
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 46
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 46
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 46
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 46
+        },
+        {
+          "root_child_size": 7,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 23
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 36
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 36
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 60
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 36
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 60
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 60
+        },
+        {
+          "root_child_size": 8,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 36
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 36
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 36
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 60
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 36
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 60
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 60
+        },
+        {
+          "root_child_size": 9,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 54
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 33
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 33
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 66
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 33
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 66
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 66
+        },
+        {
+          "root_child_size": 10,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 66
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "010",
+          "queries": 23
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "100",
+          "queries": 23
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 1,
+          "branch_bits_depth_1_2_3": "110",
+          "queries": 46
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "001",
+          "queries": 23
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "011",
+          "queries": 46
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "101",
+          "queries": 46
+        },
+        {
+          "root_child_size": 11,
+          "goal_parent_degree": 2,
+          "branch_bits_depth_1_2_3": "111",
+          "queries": 54
+        }
+      ]
+    }
+  },
+  "minimal_motif_n11": {
+    "train_AA_BB_shape_classes": 2,
+    "test_AB_shape_classes": 1,
+    "train_test_overlap": 0,
+    "note": "Random labels and edge-card orders do not add structural classes."
+  },
+  "generator_checks": {
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "F",
+        "H"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "E",
+        "G"
+      ],
+      [
+        "G",
+        "J"
+      ],
+      [
+        "B",
+        "I"
+      ],
+      [
+        "E",
+        "K"
+      ]
+    ],
+    "root": "A",
+    "goal": "H",
+    "path": [
+      "A",
+      "B",
+      "D",
+      "F",
+      "H"
+    ],
+    "answer": "B",
+    "backward_trace_depth3_then_depth2": [
+      "F",
+      "D"
+    ],
+    "paired_goal": "J",
+    "paired_answer": "C",
+    "three_condition_outputs": {
+      "primary_target": "full forward path excluding known root",
+      "direct": [
+        "B",
+        "D",
+        "F",
+        "H"
+      ],
+      "state": [
+        "F",
+        "D",
+        "B",
+        "D",
+        "F",
+        "H"
+      ],
+      "filler": [
+        ".",
+        ".",
+        "B",
+        "D",
+        "F",
+        "H"
+      ],
+      "state_trace_length": 2,
+      "next_hop_metric": "B",
+      "confound": "The trace omits the first hop but repeats later answer-path nodes, providing auxiliary supervision and a reconstruction cue."
+    },
+    "shuffle_relabel_draws": 1000,
+    "rewire": {
+      "replace_edge_slots": [
+        [
+          [
+            "B",
+            "D"
+          ],
+          [
+            "B",
+            "E"
+          ]
+        ],
+        [
+          [
+            "C",
+            "E"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      ],
+      "path": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "H"
+      ],
+      "answer": "C",
+      "trace": [
+        "F",
+        "D"
+      ]
+    }
+  },
+  "interpretation": "Generator and data checks only; no model performance measured."
+}

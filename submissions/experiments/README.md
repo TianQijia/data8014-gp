@@ -24,6 +24,8 @@
 | 寄存器同操作数诊断与指南问题证据 | [诊断结果](results/local/register-matched-ops-20261117/README.md)、[指南问题证据](../../docs/project-records/guideline-evidence-20261117.md) |
 | 预算、同操作数、语义干预与 RTC 后续实验原始工件 | [后续实验 Release 索引](results/local/followup-releases-20261117/README.md) |
 | 字符串长度 × 组合的同权重对照，以及固定第 1 / 2 步监督的配对训练 | [数据、逐种子结果和重跑命令](results/local/rtc-length-placement-20261128/README.md) |
+| 树任务候选划分的历史 CPU 审计，未训练模型 | [设计审计](results/local/tree-design-audit-20261112/README.md) |
+| 网格任务的历史资格检查，未开放留出集 | [资格结果](results/local/grid-study-qualification-20261112/README.md) |
 
 ## 实验系列
 
