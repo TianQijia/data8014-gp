@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1671" height="941" viewBox="0 0 1671 941" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Decoder-only Transformer experiment map</title>
+  <desc id="map-desc">A four-block decoder, its forward and residual paths, and numbered callouts mapping the study's training, position, intervention and register experiments to model locations.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 13 11" refX="13" refY="5.5" markerWidth="13" markerHeight="11" orient="auto">
+      <path d="M0 0 L13 5.5 L0 11 Z" fill="#000"/></marker>
+    <style>
+      .sans { font-family: Arial, sans-serif; fill: #000; }
+      .heading { font-size: 27px; font-weight: 700; }
+      .body { font-size: 23px; }
+      .node-text { font-size: 23px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 20px; text-anchor: middle; }
+      .badge-text { font-size: 27px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .outline { fill: none; stroke: #000; stroke-width: 2; }
+      .flow { fill: none; stroke: #000; stroke-width: 3; marker-end: url(#arrow); }
+      .residual { fill: none; stroke: #000; stroke-width: 3; }
+    </style>
+  </defs>
+  <g id="heading" aria-label="Title and model specification" class="sans">
+    <text x="39" y="50" font-family="Georgia, serif" font-size="34" font-weight="700">Decoder-only Transformer</text>
+    <text x="39" y="85" font-size="22">d_model = 128  |  pre-LN  |  four decoder blocks</text>
+  </g>
+  <g id="left-callouts" class="sans">
+    <g id="training-targets" aria-label="Training targets">
+      <circle cx="57" cy="150" r="22" fill="#d9a6a3"/>
+      <text class="badge-text" x="57" y="150">1</text>
+      <text class="heading" x="95" y="159">Training targets</text>
+      <text class="body" x="58" y="193"><tspan x="58">Direct: answer only.</tspan>
+        <tspan x="58" dy="28">Filler: length-matched # tokens + answer.</tspan>
+        <tspan x="58" dy="28">State: true intermediate states + answer.</tspan></text>
+    </g>
+    <g id="training-input-coverage" aria-label="Training input coverage">
+      <circle cx="57" cy="316" r="22" fill="#c2dba9"/>
+      <text class="badge-text" x="57" y="316">2a</text>
+      <text class="heading" x="99" y="325">Training input coverage</text>
+      <text class="body" x="68" y="360"><tspan x="68">Narrow or Broad training inputs.</tspan>
+        <tspan x="68" dy="28">R → C is held out.</tspan></text>
+    </g>
+    <g id="position-encoding" aria-label="Position encoding">
+      <circle cx="58" cy="462" r="22" fill="#c2dba9"/>
+      <text class="badge-text" x="58" y="462">2b</text>
+      <text class="heading" x="102" y="470">Position encoding</text>
+      <text class="body" x="72" y="505"><tspan x="72">Learned absolute or segment-reset</tspan>
+        <tspan x="72" dy="28">2D position embeddings.</tspan></text>
+    </g>
+    <g id="target-density" aria-label="Target density">
+      <circle cx="58" cy="615" r="22" fill="#c2dba9"/>
+      <text class="badge-text" x="58" y="615">2c</text>
+      <text class="heading" x="102" y="623">Target density</text>
+      <text class="body" x="72" y="656"><tspan x="72">Dense targets keep every</tspan>
+        <tspan x="72" dy="28">intermediate state. Coarse targets</tspan>
+        <tspan x="72" dy="28">keep step 2 in 3–4-step programs.</tspan></text>
+    </g>
+  </g>
+  <g id="right-callouts" class="sans">
+    <g id="frozen-reprompt" aria-label="Frozen re-prompt">
+      <circle cx="1241" cy="149" r="22" fill="#a6cbe3"/>
+      <text class="badge-text" x="1241" y="149">3</text>
+      <text class="heading" x="1275" y="158">Frozen re-prompt</text>
+      <text class="body" x="1254" y="191"><tspan x="1254">Run C on the gold predecessor, or</tspan>
+        <tspan x="1254" dy="28">reset each operation using the</tspan>
+        <tspan x="1254" dy="28">prior prediction.</tspan></text>
+    </g>
+    <g id="inference-intervention" aria-label="Inference intervention">
+      <circle cx="1243" cy="315" r="22" fill="#fac592"/>
+      <text class="badge-text" x="1243" y="315">4a</text>
+      <text class="heading" x="1285" y="323">Inference intervention</text>
+      <text class="body" x="1259" y="355"><tspan x="1259">Edit the generated R-state prefix</tspan>
+        <tspan x="1259" dy="28">and re-decode.</tspan></text>
+    </g>
+    <g id="masked-state-attention" aria-label="Masked State attention">
+      <circle cx="1243" cy="453" r="22" fill="#fac592"/>
+      <text class="badge-text" x="1243" y="453">4b</text>
+      <text class="heading" x="1285" y="462">Masked State attention</text>
+      <text class="body" x="1259" y="491"><tspan x="1259">A separately trained model blocks</tspan>
+        <tspan x="1259" dy="28">final-answer queries from reading</tspan>
+        <tspan x="1259" dy="28">trace keys in every layer.</tspan></text>
+    </g>
+    <g id="supplementary-register-task" aria-label="Supplementary register task">
+      <circle cx="1243" cy="617" r="22" fill="#d1b8e6"/>
+      <text class="badge-text" x="1243" y="617">5</text>
+      <text class="heading" x="1282" y="625">Supplementary register task</text>
+      <text class="body" x="1258" y="658"><tspan x="1258">14 string tokens versus 22 register</tspan>
+        <tspan x="1258" dy="28">tokens. A fresh decoder has its own</tspan>
+        <tspan x="1258" dy="28">vocabulary and head. Held out:</tspan>
+        <tspan x="1258" dy="28">live MUL → ADD.</tspan></text>
+    </g>
+  </g>
+  <g id="decoder-architecture" class="sans" aria-label="Decoder architecture">
+    <g id="input-sequence">
+      <rect class="outline" x="552" y="73" width="547" height="50" rx="13"/>
+      <text class="node-text" x="844" y="104">Input token sequence</text>
+      <circle cx="581" cy="98" r="21" fill="#c2dba9"/>
+      <text class="badge-text" x="581" y="98">2a</text>
+      <circle cx="629" cy="98" r="21" fill="#a6cbe3"/>
+      <text class="badge-text" x="629" y="98">3</text>
+      <circle cx="678" cy="98" r="21" fill="#fac592"/>
+      <text class="badge-text" x="678" y="98">4a</text></g>
+    <g id="embeddings">
+      <rect class="outline" x="567" y="148" width="509" height="59" rx="13"/>
+      <text class="node-text" x="822" y="175">Token embedding + positional embedding</text>
+      <text class="detail" x="822" y="197">2D: token + segment + local offset</text>
+      <circle cx="1103" cy="176" r="21" fill="#c2dba9"/>
+      <text class="badge-text" x="1103" y="176">2b</text></g>
+    <g id="decoder-block">
+      <rect class="outline" x="508" y="229" width="630" height="459" rx="14"/>
+      <text class="heading" x="528" y="259">Decoder block ×4</text>
+      <text class="body" x="981" y="259">pre-LN</text>
+      <rect class="outline" x="655" y="284" width="347" height="42" rx="12"/>
+      <text class="node-text" x="829" y="313">LayerNorm</text>
+      <rect x="655" y="350" width="348" height="59" rx="12" fill="#b4d4e9" stroke="#000" stroke-width="2"/>
+      <text class="node-text" x="829" y="378">Causal self-attention</text>
+      <text class="detail" x="829" y="400">Q, K, V  ·  4 heads</text>
+      <circle cx="1032" cy="376" r="21" fill="#fac592"/>
+      <text class="badge-text" x="1032" y="376">4b</text>
+      <circle class="outline" cx="830" cy="449" r="21"/>
+      <text x="830" y="458" font-size="32" font-weight="700" text-anchor="middle">+</text>
+      <rect class="outline" x="655" y="493" width="347" height="42" rx="12"/>
+      <text class="node-text" x="829" y="522">LayerNorm</text>
+      <rect x="655" y="558" width="348" height="61" rx="12" fill="#b4d4e9" stroke="#000" stroke-width="2"/>
+      <text class="node-text" x="829" y="587">Feed-forward network</text>
+      <text class="detail" x="829" y="609">128 → 512 → 128  ·  GELU</text>
+      <circle class="outline" cx="830" cy="657" r="21"/>
+      <text x="830" y="666" font-size="32" font-weight="700" text-anchor="middle">+</text>
+    </g>
+    <g id="output-head">
+      <rect class="outline" x="648" y="713" width="360" height="45" rx="12"/>
+      <text class="node-text" x="828" y="743">Final LayerNorm</text>
+      <rect class="outline" x="648" y="781" width="360" height="44" rx="12"/>
+      <text class="node-text" x="828" y="811">Linear vocabulary head</text>
+      <circle cx="1035" cy="803" r="21" fill="#d1b8e6"/>
+      <text class="badge-text" x="1035" y="803">5</text>
+      <rect class="outline" x="648" y="850" width="360" height="45" rx="12"/>
+      <text class="node-text" x="828" y="880">Next-token logits</text></g>
+    <g id="loss">
+      <rect class="outline" x="1205" y="842" width="429" height="63" rx="13"/>
+      <circle cx="1241" cy="873" r="21" fill="#d9a6a3"/>
+      <text class="badge-text" x="1241" y="873">1</text>
+      <circle cx="1291" cy="873" r="21" fill="#c2dba9"/>
+      <text class="badge-text" x="1291" y="873">2c</text>
+      <text class="node-text" x="1463" y="870">Training targets / loss</text>
+      <text class="detail" x="1463" y="893">Logits + labels → cross-entropy</text></g>
+    <g id="forward-path" aria-label="Forward path">
+      <path class="flow" d="M830 123 V148"/>
+      <path class="flow" d="M830 207 V284"/>
+      <path class="flow" d="M830 326 V350"/>
+      <path class="flow" d="M830 409 V428"/>
+      <path class="flow" d="M830 470 V493"/>
+      <path class="flow" d="M830 535 V558"/>
+      <path class="flow" d="M830 619 V636"/>
+      <path class="flow" d="M830 678 V713"/>
+      <path class="flow" d="M830 758 V781"/>
+      <path class="flow" d="M830 825 V850"/>
+      <path class="flow" d="M1008 873 H1205"/>
+    </g>
+    <g id="residual-paths" aria-label="Residual bypasses">
+      <path class="residual" d="M830 273 H587 V449 H808" marker-end="url(#arrow)"/>
+      <path class="residual" d="M830 479 H1079 V657 H852" marker-end="url(#arrow)"/>
+      <text x="516" y="389" font-size="19">residual</text>
+      <text x="1008" y="567" font-size="19">residual</text>
+    </g>
+  </g>
+  <g id="legend" aria-label="Legend" class="sans" font-size="19">
+    <text x="39" y="874">Numbered badges link each study to its model location.</text>
+    <text x="39" y="904">Forward path</text>
+      <path class="flow" d="M171 899 H239"/>
+    <text x="283" y="904">Residual bypass</text>
+      <path class="residual" d="M438 899 H501"/>
+  </g>
+</svg>
