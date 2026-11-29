@@ -39,10 +39,12 @@ title: "Contents"
 <Link class="obj text" to="10" style="left:170.0px;top:274.0px;width:700.0px;height:24.23px;font-size:20.0px;">State use and register programs</Link>
 <Link class="obj text" to="13" style="left:55.0px;top:336.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">13</Link>
 <Link class="obj text" to="13" style="left:170.0px;top:336.0px;width:700.0px;height:24.23px;font-size:20.0px;">References</Link>
+<Link class="obj text" to="14" style="left:55.0px;top:398.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">14–17</Link>
+<Link class="obj text" to="14" style="left:170.0px;top:398.0px;width:700.0px;height:24.23px;font-size:20.0px;">Q&amp;A backup</Link>
 </div>
 
 <!--
-课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献。
+课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献；第14–17页为问答备用。
 -->
 
 ---
@@ -96,7 +98,8 @@ title: "Decoder-only Transformer"
 
 <!-- Slide 05: each object below is independently editable. -->
 <div class="deck-canvas">
-<Artwork name="transformer-study-map.svg" alt="Decoder-only Transformer architecture and numbered study callouts" style="left:0;top:0;width:960px;height:540px;" />
+<DeckFrame section="SETUP" :page="5" title="" caption="Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)" source="" />
+<Artwork name="transformer-study-map.svg" alt="Decoder-only Transformer architecture and numbered study callouts" style="left:89px;top:47px;width:782px;height:440px;" />
 </div>
 
 <!--
@@ -457,4 +460,118 @@ title: "References"
 
 <!--
 以下为本项目相关工作的完整标题和可点击来源；实验数值与可复核记录见各数据页链接及报告。
+-->
+
+---
+layout: none
+title: "The 2D run fits its training batches sooner"
+---
+
+<!-- Slide 14: Q&amp;A backup. -->
+<div class="deck-canvas">
+<DeckFrame section="APPENDIX" :page="14" title="The 2D run fits its training batches sooner" caption="Post hoc Broad State · seed 102 · saved training logs and held-out evaluation" source="https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md" />
+<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:15.75px;font-size:13.0px;font-weight:700;color:#E0522D;">UPDATES TO FIRST LOGGED LOSS BELOW EACH THRESHOLD</div>
+<div class="obj text" style="left:45.0px;top:177.0px;width:300.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#696C70;">Mini-batch total loss</div>
+<div class="obj text" style="left:390.0px;top:177.0px;width:230.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Segment-reset 2D</div>
+<div class="obj text" style="left:650.0px;top:177.0px;width:240.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#465A82;">Learned absolute</div>
+<svg class="obj line" style="left:45.0px;top:213.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:230.0px;width:300.0px;height:25.45px;font-size:21.0px;font-weight:700;">&lt; 0.1</div>
+<div class="obj text" style="left:410.0px;top:230.0px;width:190.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#E0522D;">1,000</div>
+<div class="obj text" style="left:650.0px;top:230.0px;width:210.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#465A82;">2,500</div>
+<div class="obj text" style="left:45.0px;top:275.0px;width:300.0px;height:25.45px;font-size:21.0px;font-weight:700;">&lt; 0.01</div>
+<div class="obj text" style="left:410.0px;top:275.0px;width:190.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#E0522D;">2,000</div>
+<div class="obj text" style="left:650.0px;top:275.0px;width:210.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#465A82;">7,000</div>
+<div class="obj text" style="left:45.0px;top:320.0px;width:865.0px;height:18.18px;font-size:15.0px;color:#696C70;">Loss recorded every 500 updates for one matched pair (seed 102).</div>
+<svg class="obj line" style="left:45.0px;top:361.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:375.0px;width:865.0px;height:38.78px;font-size:16.0px;font-weight:700;">Held-out weighted final EM · 2D / absolute<br>30k updates  99.85% / 58.80%    ·    60k updates  99.80% / 60.24%</div>
+<a class="obj text" href="https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1" style="left:45.0px;top:444.0px;width:860.0px;height:14.54px;font-size:12.0px;font-weight:700;color:#465A82;">Training logs: rtc-budget-followup-20261117-v1</a>
+</div>
+
+<!--
+事后配对预算诊断：Broad State，seed 102，相同训练数据、顺序和batch 128；两次独立从头训练，2D具有额外位置参数。日志每500次更新记录一次小批次总训练损失；表中是首次记录低于阈值的更新次数，不是完整数据集损失，也不是墙钟速度。1000次更新时2D与absolute损失分别0.060和0.534；2000次时分别0.009和0.159。30k和60k留出终答加权EM为独立评估指标。只有一个配对seed，不能推广为普遍训练速度或将差异完全归因于位置编码。
+Source: https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md
+-->
+
+---
+layout: none
+title: "A readable state conditions the next token"
+---
+
+<!-- Slide 15: Q&amp;A backup. -->
+<div class="deck-canvas">
+<DeckFrame section="APPENDIX" :page="15" title="A readable state conditions the next token" caption="Q3 · held-out strings · seeds 102–104 · weighted means" source="https://github.com/TianQijia/data8014-gp/blob/25f419674c8bdeeb890e5c15a7243db291abb882/results/core_three_questions/data/brief_findings.md" />
+<div class="obj text" style="left:45.0px;top:138.0px;width:850.0px;height:15.75px;font-size:13.0px;font-weight:700;color:#E0522D;">AUTOREGRESSIVE DECODING</div>
+<div class="obj text" style="left:45.0px;top:170.0px;width:850.0px;height:29.08px;font-size:24.0px;font-weight:700;">p(next token | input, program, prefix so far)</div>
+<div class="obj text" style="left:45.0px;top:216.0px;width:410.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#465A82;">Training: gold prefix (teacher forcing)</div>
+<div class="obj text" style="left:495.0px;top:216.0px;width:410.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Inference: generated prefix</div>
+<svg class="obj line" style="left:45.0px;top:255.0px;width:870.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="870.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:270.0px;width:850.0px;height:15.75px;font-size:13.0px;font-weight:700;color:#E0522D;">THE EXECUTOR APPLIES C TO THE SUPPLIED STATE</div>
+<div class="obj text" style="left:45.0px;top:301.0px;width:850.0px;height:20.6px;font-size:17.0px;font-weight:700;">Oracle example: R-state bbacddcc → C bbbcddcc</div>
+<div class="obj text" style="left:45.0px;top:335.0px;width:850.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#465A82;">Edit b→a:       baacddcc → C bbacddcc</div>
+<div class="obj text" style="left:45.0px;top:369.0px;width:870.0px;height:18.18px;font-size:15.0px;font-weight:700;">After the same answer prefix bb, the third token changes from b to a.</div>
+<svg class="obj line" style="left:45.0px;top:402.0px;width:870.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="870.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:411.0px;width:870.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Exact match to the edited-state answer in 1,067 cases</div>
+<div class="obj text" style="left:45.0px;top:440.0px;width:870.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Readable state 98.27%      Masked access 0.02%</div>
+</div>
+
+<!--
+训练采用teacher forcing：每个目标token以前面的真实目标为条件；推理时使用模型已生成的前缀。在首次RC的R状态处，对六个模型共同正确的1067个前缀做单字符编辑；原始终答不必正确。随后贪心解码，跟随表示整条终答精确等于编辑后状态的执行器答案。State和独立训练的Masked模型分别为98.27%和0.02%，为seed 102–104的加权均值。Masked在每层屏蔽最终答案查询对中间轨迹的注意力；这一结果不证明所有自然轨迹都忠实。执行器示例中，两条答案均以bb开头，第三个字符从b变为a；示例并非模型预测，独立于下方的整串跟随测试。
+Source: https://github.com/TianQijia/data8014-gp/blob/25f419674c8bdeeb890e5c15a7243db291abb882/results/core_three_questions/data/brief_findings.md
+-->
+
+---
+layout: none
+title: "Knowing when to stop helps on familiar programs"
+---
+
+<!-- Slide 16: Q&amp;A backup. -->
+<div class="deck-canvas">
+<DeckFrame section="APPENDIX" :page="16" title="Knowing when to stop helps on familiar programs" caption="Frozen Narrow interleaved State · weighted final-answer EM · seeds 102–104" source="https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_stop_diagnostic.md" />
+<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:41.2px;font-size:17.0px;">The model writes every letter. After a full state, if it proposes a boundary, the rule uses program length to select continue or stop.</div>
+<div class="obj text" style="left:45.0px;top:204.0px;width:300.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#696C70;">Evaluation panel</div>
+<div class="obj text" style="left:435.0px;top:204.0px;width:190.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#696C70;">Natural</div>
+<div class="obj text" style="left:690.0px;top:204.0px;width:200.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Program-length rule</div>
+<svg class="obj line" style="left:45.0px;top:239.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:260.0px;width:350.0px;height:20.6px;font-size:17.0px;font-weight:700;">Seen · 378 / model</div>
+<div class="obj text" style="left:435.0px;top:260.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">22.19%</div>
+<div class="obj text" style="left:690.0px;top:260.0px;width:200.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">97.93%</div>
+<div class="obj text" style="left:45.0px;top:325.0px;width:350.0px;height:20.6px;font-size:17.0px;font-weight:700;">RC held-out · 243 / model</div>
+<div class="obj text" style="left:435.0px;top:325.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">0.05%</div>
+<div class="obj text" style="left:690.0px;top:325.0px;width:200.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">0.31%</div>
+<div class="obj text" style="left:45.0px;top:377.0px;width:860.0px;height:18.18px;font-size:15.0px;color:#696C70;">Weighted final-answer EM · equal-seed means · same weights and examples</div>
+<svg class="obj line" style="left:45.0px;top:411.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:426.0px;width:860.0px;height:20.6px;font-size:17.0px;font-weight:700;">On unseen reversal followed by substitution, the same rule adds less than one percentage point.</div>
+</div>
+
+<!--
+冻结的Narrow interleaved State模型，seed 102、103、104；每个模型在相同样本上比较自然生成和程序长度oracle控制。每段恰好生成n个合法字符后，只有模型提出EOS或分隔符时，oracle才依据已知程序长度纠正边界；它不生成或替换字符。Seen每模型378例，RC held-out每模型243例，表为原设计权重的终答精确匹配，三个seed等权均值。逐seed seen自然到控制为24.78到99.81、17.49到96.18、24.29到97.81%；held-out为0.00到0.62、0.00到0.00、0.15到0.31%。控制对这些checkpoint的已见程序帮助很大，对未见RC组合帮助很小；这是额外oracle控制，并非原模型自然分数。
+Source: https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_stop_diagnostic.md
+-->
+
+---
+layout: none
+title: "Models can follow edits and still fail on a new order"
+---
+
+<!-- Slide 17: Q&amp;A backup. -->
+<div class="deck-canvas">
+<DeckFrame section="APPENDIX" :page="17" title="Models can follow edits and still fail on a new order" caption="Narrow State · paired seeds 102–104 · weighted outcomes, mean across seeds" source="https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_tables.md" />
+<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:21.81px;font-size:18px;">Some training states are replaced. The remaining targets are recomputed from each replacement.</div>
+<div class="obj text" style="left:45.0px;top:209.0px;width:330.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Outcome</div>
+<div class="obj text" style="left:470.0px;top:209.0px;width:180.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Baseline</div>
+<div class="obj text" style="left:700.0px;top:209.0px;width:190.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#E0522D;">DoAugment</div>
+<svg class="obj line" style="left:45.0px;top:244.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:260.0px;width:390.0px;height:41.2px;font-size:17.0px;font-weight:700;">Follows the edit on familiar programs<br>756 eligible / seed</div>
+<div class="obj text" style="left:470.0px;top:267.0px;width:180.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">72.15%</div>
+<div class="obj text" style="left:700.0px;top:267.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">100.00%</div>
+<div class="obj text" style="left:45.0px;top:337.0px;width:390.0px;height:41.2px;font-size:17.0px;font-weight:700;">Solves unseen RC without help<br>15,552 / seed</div>
+<div class="obj text" style="left:470.0px;top:344.0px;width:180.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">0.08%</div>
+<div class="obj text" style="left:700.0px;top:344.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">0.10%</div>
+<svg class="obj line" style="left:45.0px;top:405.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
+<div class="obj text" style="left:45.0px;top:421.0px;width:865.0px;height:20.6px;font-size:17.0px;font-weight:700;">In Narrow training, an edited state can be reversed or rotated, but never precedes substitution.</div>
+</div>
+
+<!--
+历史Narrow State基线与DoAugment比较，配对seed 102–104，完整三seed队列。DoAugment对每个合格多步训练样本以25%的概率随机替换中间状态，并由执行器重标后续状态和答案；保留原程序顺序及训练覆盖范围。Narrow训练中，替换后的状态可以被反转或旋转，但不会接在字符替换操作之前。Seen编辑状态跟随为编辑后最终答案的精确匹配，按面板抽样权重计算，每seed有756个合格例；自然生成的未见RC终答EM每seed有15552例。三个seed等权均值分别为72.15%到100.00%，以及0.08%到0.10%。熟悉程序中恢复编辑状态与未见操作顺序上的失败可以同时存在。
+Source: https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_tables.md
 -->
