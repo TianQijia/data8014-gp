@@ -16,7 +16,7 @@ The cover uses the official HKU identity from the university website: [HKU ident
 
 ## Slidev source
 
-The [Slidev deck](slidev/slides.md) is an editable web version of the thirteen-slide PowerPoint. Its text, diagrams and chart marks are HTML/SVG. The logo and three illustrations are shared with the original assets. Speaker notes are in the comments after each slide. To rehearse or edit, install Node.js 22.12 or newer and run:
+The [Slidev deck](slidev/slides.md) is an editable web version of the thirteen-slide PowerPoint. Its text, diagrams and chart marks are HTML/SVG. The logo and three illustrations are shared with the original assets. Slide 5 uses the editable, transparent [SVG architecture map](assets/transformer-study-map.svg). Speaker notes are in the comments after each slide. To rehearse or edit, install Node.js 22.12 or newer and run:
 
 ```powershell
 cd submissions/presentation/slidev

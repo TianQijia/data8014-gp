@@ -14,4 +14,3 @@ a.text:hover { text-decoration: underline; }
 .bottom-rule { left: 40px; top: 489px; width: 880px; background: #c1c8cd; }
 .frame-title { position: absolute; left: 40px; top: 58px; width: 880px; margin: 0 !important; color: #10172b; font: bold 29px/1.08 Georgia, serif !important; }
 .frame-caption { position: absolute; left: 40px; top: 497px; width: 875px; color: #696c70; font: 9px Arial, sans-serif; text-decoration: none; }
-.frame-defs { position: absolute; }
