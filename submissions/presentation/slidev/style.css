@@ -1,0 +1,17 @@
+.slidev-layout { padding: 0 !important; background: #fffaf2; }
+.deck-canvas { position: relative; width: 960px; height: 540px; overflow: hidden; background: #fffaf2; }
+.obj { position: absolute; box-sizing: border-box; }
+.text { font-family: Arial, sans-serif; font-weight: 400; color: #10172b; text-align: left; line-height: 1.08; white-space: normal; text-decoration: none; }
+a.text { cursor: pointer; }
+a.text:hover { text-decoration: underline; }
+.shape { color: #10172b; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.art { object-fit: contain; }
+.frame-nav { position: absolute; top: 19px; left: 32px; display: grid; grid-template-columns: repeat(7, 116px); font: 9px Arial, sans-serif; color: #696c70; }
+.frame-nav .active { color: #e0522d; font-weight: 700; }
+.frame-page { position: absolute; left: 850px; top: 18px; font: bold 11px Arial, sans-serif; color: #10172b; }
+.frame-rule { position: absolute; height: 1px; }
+.top-rule { left: 36px; top: 43px; width: 888px; background: #10172b; }
+.bottom-rule { left: 40px; top: 489px; width: 880px; background: #c1c8cd; }
+.frame-title { position: absolute; left: 40px; top: 58px; width: 880px; margin: 0 !important; color: #10172b; font: bold 29px/1.08 Georgia, serif !important; }
+.frame-caption { position: absolute; left: 40px; top: 497px; width: 875px; color: #696c70; font: 9px Arial, sans-serif; text-decoration: none; }
+.frame-defs { position: absolute; }

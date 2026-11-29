@@ -13,3 +13,15 @@ The script reads the native map from the repository-relative asset path for its 
 Design reference: [jiji262/claude-design-skill](https://github.com/jiji262/claude-design-skill), read without installation. Its Swiss editorial demo informed the aligned folio and restrained grid; its design principles informed the single accent and readable hierarchy. Research values and caveats link to primary result summaries.
 
 The cover uses the official HKU identity from the university website: [HKU identity specifications](https://www.hku.hk/en/about-hku/university-identity/basic-specifications).
+
+## Slidev source
+
+The [Slidev deck](slidev/slides.md) is an editable web version of the thirteen-slide PowerPoint. Its text, diagrams and chart marks are HTML/SVG. The logo and three illustrations are shared with the original assets. Speaker notes are in the comments after each slide. To rehearse or edit, install Node.js 22.12 or newer and run:
+
+```powershell
+cd submissions/presentation/slidev
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Slidev. Use `/presenter/` for presenter view with notes and `/notes-edit` to edit notes during development. Edit slide copy and notes in `slides.md`, shared framing in `components/DeckFrame.vue`, and styling in `style.css`. Build the static site with `npm run build`.

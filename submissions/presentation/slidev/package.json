@@ -1,0 +1,17 @@
+{
+  "name": "data8014-topic-46b-slidev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev",
+    "build": "slidev build"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
