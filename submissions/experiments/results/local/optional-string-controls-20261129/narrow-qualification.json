@@ -1,0 +1,56 @@
+{
+  "schema": "optional-string-narrow-qualification-v1",
+  "cohort": "New Narrow Filler, seeds 102–104",
+  "checker": "submissions/experiments/tools/check_optional_string_gate.py",
+  "device": "CPU; validation token rescoring and oracle checks only; CUDA_VISIBLE_DEVICES empty",
+  "manifest_sha256": "d8271523d1216f02fa7cd153905807af3d8e84bf7b30263a21cffe0bc14ffbd8",
+  "scope": "Narrow shared-seen qualification uses single-step, primitive, shared-seen overall, and each-depth checks. Broad-only checks are reported as diagnostics and are not part of Narrow shared-pass eligibility. No test panel was evaluated here.",
+  "all_three_shared_seen_pass": true,
+  "results": [
+    {
+      "seed": 102,
+      "checkpoint_sha256": "e496103fbf302af053a886a2a32681637a3fa809d9ec76b427b94d49a2f971c8",
+      "shared_seen_pass": true,
+      "all_six_pass": false,
+      "checks": {
+        "broad_seen_overall": false,
+        "each_broad_program_length": false,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "private_receipt": "runs/optional-controls-20261129/rq2/narrow-filler-gates/seed-102.json"
+    },
+    {
+      "seed": 103,
+      "checkpoint_sha256": "6b7d1039ec31a1ea088bbe7eaf84ccdc9fa5ec6038a79c40188d911997f79cb3",
+      "shared_seen_pass": true,
+      "all_six_pass": false,
+      "checks": {
+        "broad_seen_overall": false,
+        "each_broad_program_length": false,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "private_receipt": "runs/optional-controls-20261129/rq2/narrow-filler-gates/seed-103.json"
+    },
+    {
+      "seed": 104,
+      "checkpoint_sha256": "52713e5a3df7001386d6b33f75985520383436173846733f98bff5a2fdcf2090",
+      "shared_seen_pass": true,
+      "all_six_pass": false,
+      "checks": {
+        "broad_seen_overall": false,
+        "each_broad_program_length": false,
+        "each_program_length": true,
+        "each_single_primitive": true,
+        "seen_overall": true,
+        "single_step_overall": true
+      },
+      "private_receipt": "runs/optional-controls-20261129/rq2/narrow-filler-gates/seed-104.json"
+    }
+  ]
+}
