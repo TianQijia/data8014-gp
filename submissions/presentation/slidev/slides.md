@@ -6,89 +6,66 @@ fonts:
 background: "#FFFAF2"
 canvasWidth: 960
 aspectRatio: 16/9
-title: Intermediate execution steps and compositional generalization
+title: "When do intermediate execution steps improve compositional generalization?"
 transition: none
 ---
 
-<!-- Slide 01: each object below is independently editable. -->
+<!-- Slide 01: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="COVER" :page="1" title="" caption="HKU · DATA8014 · Group 22 / MedAI2" source="" />
+<DeckFrame section="Background &amp; setup" :page="1" title="" :sources='[{"label": "Research report", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf"}]' />
 <Artwork name="hku-logo.png" alt="Official University of Hong Kong logo." style="left:40.0px;top:68.85px;width:350.0px;height:67.31px;" />
-<div class="obj text" style="left:40.0px;top:165.0px;width:850.0px;height:23.02px;font-size:19.0px;font-weight:700;color:#465A82;">DATA8014 Principles of Deep Representation Learning</div>
-<div class="obj text" style="left:40.0px;top:220.0px;width:870.0px;height:89.67px;font-family:Georgia,sans-serif;font-size:37.0px;font-weight:700;">When do intermediate execution steps<br>improve compositional generalization?</div>
-<div class="obj text" style="left:40.0px;top:385.0px;width:850.0px;height:21.81px;font-size:18px;color:#696C70;">Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2</div>
+<div class="obj text" style="left:40.0px;top:165.0px;width:850.0px;height:23.02px;font-family:Arial,sans-serif;font-size:19.0px;font-weight:700;color:#465A82;text-align:left;">DATA8014 Principles of Deep Representation Learning</div>
+<div class="obj text" style="left:40.0px;top:220.0px;width:870.0px;height:89.67px;font-family:Georgia,sans-serif;font-size:37.0px;font-weight:700;color:#10172B;text-align:left;">When do intermediate execution steps<br>improve compositional generalization?</div>
+<div class="obj text" style="left:40.0px;top:385.0px;width:850.0px;height:21.81px;font-family:Arial,sans-serif;font-size:18px;font-weight:400;color:#696C70;text-align:left;">Xinfeng Zhang  ·  Qijia Tian  ·  Group 22 / MedAI2</div>
+<div class="obj text" style="left:40.0px;top:340.0px;width:850.0px;height:21.81px;font-family:Arial,sans-serif;font-size:18px;font-weight:700;color:#E0522D;text-align:left;">Written states reached 96–100% at familiar lengths in one training setup.</div>
 </div>
 
 <!--
-研究主题：中间执行步骤与组合泛化。DATA8014 Principles of Deep Representation Learning，Group 22。
+A model can reverse a string. It can also change letters according to a rule. Can it do both in an order it has never seen? At familiar lengths, one training setup solved 96 to 100 percent of those cases when the model wrote its intermediate results.
 -->
 
 ---
 layout: none
-title: "Contents"
+title: "Why compare written steps with filler tokens?"
 ---
 
-<!-- Slide 02: each object below is independently editable. -->
+<!-- Slide 02: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="CONTENTS" :page="2" title="Contents" caption="Course guideline · topic 4.6b" source="" />
-<Link class="obj text" to="3" style="left:55.0px;top:150.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">03–05</Link>
-<Link class="obj text" to="3" style="left:170.0px;top:150.0px;width:700.0px;height:24.23px;font-size:20.0px;">Background and setup</Link>
-<Link class="obj text" to="6" style="left:55.0px;top:212.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">06–09</Link>
-<Link class="obj text" to="6" style="left:170.0px;top:212.0px;width:700.0px;height:24.23px;font-size:20.0px;">String generalization</Link>
-<Link class="obj text" to="10" style="left:55.0px;top:274.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">10–12</Link>
-<Link class="obj text" to="10" style="left:170.0px;top:274.0px;width:700.0px;height:24.23px;font-size:20.0px;">State use and register programs</Link>
-<Link class="obj text" to="13" style="left:55.0px;top:336.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">13</Link>
-<Link class="obj text" to="13" style="left:170.0px;top:336.0px;width:700.0px;height:24.23px;font-size:20.0px;">References</Link>
-<Link class="obj text" to="14" style="left:55.0px;top:398.0px;width:100.0px;height:24.23px;font-size:20.0px;font-weight:700;color:#E0522D;">14–17</Link>
-<Link class="obj text" to="14" style="left:170.0px;top:398.0px;width:700.0px;height:24.23px;font-size:20.0px;">Q&amp;A backup</Link>
+<DeckFrame section="Background &amp; setup" :page="2" title="Why compare written steps with filler tokens?" :sources='[{"label": "Nye et al. (2021)", "url": "https://arxiv.org/abs/2112.00114"}, {"label": "Pfau et al. (2024)", "url": "https://arxiv.org/abs/2404.15758"}]' />
+<div class="obj text" style="left:45.0px;top:145.0px;width:390.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">Nye et al. · 2021</div>
+<div class="obj text" style="left:45.0px;top:185.0px;width:390.0px;height:48.47px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#10172B;text-align:left;">Writing intermediate results improved long addition and program execution.</div>
+<div class="obj text" style="left:505.0px;top:145.0px;width:390.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#465A82;text-align:left;">Pfau et al. · 2024</div>
+<div class="obj text" style="left:505.0px;top:185.0px;width:390.0px;height:48.47px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#10172B;text-align:left;">With suitable training, even filler dots helped on two algorithmic tasks.</div>
+<div class="obj shape" style="left:45.0px;top:309.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:340.0px;width:850.0px;height:53.32px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#10172B;text-align:left;">When familiar operations appear in a new order, what do the written values contribute beyond extra tokens?</div>
 </div>
 
 <!--
-课程研究问题及对应页面：一、中间状态是否优于仅增加输出长度（第6–7页）；二、在哪些条件下有帮助（第8、12页）；三、错误来自基本操作还是组合（第9页）；四、模型是否使用中间状态（第10页）。第3–5页介绍先前工作、任务和模型；第11页为寄存器补充验证，第13页为参考文献；第14–17页为问答备用。
+That question is about compositional generalization. We take operations a model knows and put them together in a new way. Two earlier studies explain our choice of controls. Nye and colleagues found that training models to write intermediate results improved long addition and program execution. Pfau and colleagues found that, with dense supervision, even meaningless dots helped on two algorithmic tasks. So we gave two models equally many places to write. How much difference does it make if those places contain the actual values?
 -->
 
 ---
 layout: none
-title: "What might break as strings get longer?"
+title: "The test is a familiar pair in a new order"
 ---
 
-<!-- Slide 03: each object below is independently editable. -->
+<!-- Slide 03: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="PRIOR" :page="3" title="What might break as strings get longer?" caption="Weiss et al. 2021, supplementary Fig. 10 · Zhou et al. 2024, §5" source="https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf" />
-<div class="obj text" style="left:48.0px;top:145.0px;width:405.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#E0522D;">WEISS · REVERSE ADDRESS</div>
-<div class="obj text" style="left:48.0px;top:183.0px;width:405.0px;height:46.05px;font-size:19.0px;font-weight:700;">Reverse selects position n−1−i. Our C rule uses the original left neighbor.</div>
-<div class="obj text" style="left:500.0px;top:145.0px;width:400.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">ZHOU · SCRATCHPAD FORMAT</div>
-<div class="obj text" style="left:500.0px;top:183.0px;width:400.0px;height:46.05px;font-size:19.0px;font-weight:700;">Indexed parity steps help; sorted mode counts hurt length generalization.</div>
-<svg class="obj line" style="left:48.0px;top:320.0px;width:864.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="864.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:48.0px;top:350.0px;width:850.0px;height:24.23px;font-size:20.0px;font-weight:700;">Prediction to test: given the correct predecessor, C may outlast reversal on longer inputs.</div>
+<DeckFrame section="Background &amp; setup" :page="3" title="The test is a familiar pair in a new order" :sources='[{"label": "Worked string example", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/results/core_three_questions/data/examples.md"}, {"label": "Training design", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf"}]' />
+<div class="obj text" style="left:45.0px;top:145.0px;width:510.0px;height:23.02px;font-family:Arial,sans-serif;font-size:19.0px;font-weight:700;color:#465A82;text-align:left;">Training excludes adjacent R → C.  T: rotate left.</div>
+<div class="obj text" style="left:45.0px;top:208.0px;width:510.0px;height:23.02px;font-family:Arial,sans-serif;font-size:19.0px;font-weight:700;color:#10172B;text-align:left;">bdcdaabdca  → R  acdbaadcdb</div>
+<div class="obj text" style="left:45.0px;top:245.0px;width:510.0px;height:23.02px;font-family:Arial,sans-serif;font-size:19.0px;font-weight:700;color:#E0522D;text-align:left;">acdbaadcdb  → C  acdbbadcdb</div>
+<div class="obj text" style="left:45.0px;top:307.0px;width:505.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:400;color:#10172B;text-align:left;">R: reverse. C: change a to b when the original left neighbor is b.</div>
+<div class="obj text" style="left:45.0px;top:352.0px;width:510.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:400;color:#10172B;text-align:left;">Direct:  acdbbadcdb</div>
+<div class="obj text" style="left:45.0px;top:382.0px;width:510.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:400;color:#465A82;text-align:left;">Filler:  ########## | acdbbadcdb</div>
+<div class="obj text" style="left:45.0px;top:412.0px;width:510.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:400;color:#E0522D;text-align:left;">State:  acdbaadcdb | acdbbadcdb</div>
+<Artwork name="string-rule.png" alt="Illustration of the C rule changing the adjacent letters ba to bb; explanatory artwork, not evidence." style="left:590.0px;top:167.5px;width:300.0px;height:225.0px;" />
 </div>
 
 <!--
-Weiss等在RASP反转例子中选择位置n−1−i的token，依赖序列长度及镜像位置；我们的C规则只依赖原字符串中左邻字符。这启发一个可证伪预测：给定正确前驱时C可能比R更能保持精确率，不能由RASP程序直接推断训练模型会学到该算法。Zhou等发现带位置索引的parity scratchpad可帮助长度泛化，而在mode中输出排序后的计数会增加任务难度并伤害泛化。我们的长度比较检验该启发，控制Filler和状态替换仍分别针对额外输出及状态使用。完整文献见末页。
-Source: https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf
--->
+Read the first string backwards. That gives the middle string, the result of R, or reversal. Find the two a’s after the first b. Our rule C changes an a to b when its original left neighbor is b. Only the first of those two a’s changes. A third operation, T, rotates a string one place to the left. Training includes all three operations on strings of eight to sixteen letters. It always excludes R immediately followed by C.
 
----
-layout: none
-title: "String task and supervision targets"
----
-
-<!-- Slide 04: each object below is independently editable. -->
-<div class="deck-canvas">
-<DeckFrame section="SETUP" :page="4" title="String task and supervision targets" caption="DATA8014 · Topic 4.6b · Group 22 / MedAI2" source="https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md" />
-<div class="obj text" style="left:45.0px;top:145.0px;width:510.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#465A82;">Training excludes adjacent R → C.</div>
-<div class="obj text" style="left:45.0px;top:208.0px;width:510.0px;height:23.02px;font-size:19.0px;font-weight:700;">bdcdaabdca  → R  acdbaadcdb</div>
-<div class="obj text" style="left:45.0px;top:245.0px;width:510.0px;height:23.02px;font-size:19.0px;font-weight:700;color:#E0522D;">acdbaadcdb  → C  acdbbadcdb</div>
-<div class="obj text" style="left:45.0px;top:307.0px;width:505.0px;height:20.6px;font-size:17.0px;">R: reverse. C: change a to b when the original left neighbor is b.</div>
-<div class="obj text" style="left:45.0px;top:352.0px;width:510.0px;height:18.18px;font-size:15.0px;">Direct:  acdbbadcdb</div>
-<div class="obj text" style="left:45.0px;top:382.0px;width:510.0px;height:18.18px;font-size:15.0px;color:#465A82;">Filler:  ########## | acdbbadcdb</div>
-<div class="obj text" style="left:45.0px;top:412.0px;width:510.0px;height:18.18px;font-size:15.0px;color:#E0522D;">State:  acdbaadcdb | acdbbadcdb</div>
-<Artwork name="string-rule.png" alt="Illustration of the C rule changing adjacent letters ba to bb; explanatory artwork, not evidence." style="left:590.0px;top:167.5px;width:300.0px;height:225.0px;" />
-</div>
-
-<!--
-主任务是字符串操作的未见组合；新增分析在模型支持的上下文内交叉比较训练内长度与更长输入。R反转；C同时把前一个字符为b的a变为b，首位不变。例子是执行器记录中的真实轨迹；图为示意图而非实验数据。Direct只监督答案，Filler与State均输出等长的中间段及答案。
-Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/examples.md
+Direct writes only the final answer. Filler first writes hash marks. State writes the actual letters in those same positions. We score the whole final string.
 -->
 
 ---
@@ -96,482 +73,593 @@ layout: none
 title: "Decoder-only Transformer"
 ---
 
-<!-- Slide 05: each object below is independently editable. -->
+<!-- Slide 04: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="SETUP" :page="5" title="" caption="Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 12)" source="" />
+<DeckFrame section="Background &amp; setup" :page="4" title="Decoder-only Transformer" :sources='[{"label": "Original overview (slide 5)", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/presentation/topic-46b.pptx"}, {"label": "Model and training", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf"}]' :hide-title="true" caption="Length transfer varies input length (slide 9) · State placement varies the supervised step (slide 6)" />
 <Artwork name="transformer-study-map.svg" alt="Decoder-only Transformer architecture and numbered study callouts" style="left:89px;top:47px;width:782px;height:440px;" />
+<a class="obj map-source" href="https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/presentation/topic-46b.pptx" aria-label="Original overview source" style="left:105px;top:53px;width:230px;height:22px;"></a>
+<a class="obj map-source" href="https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf" aria-label="Model and training source" style="left:105px;top:75px;width:260px;height:17px;"></a>
 </div>
 
 <!--
-Markers 2a, 2b and 2c show where we vary training coverage, position encoding and target density. The prefix edit (4a) and masked attention (4b) test whether the decoder uses its intermediate state.
-
-2a、2b、2c 分别标出训练覆盖范围、位置编码和监督密度。4a 改写中间状态，4b 屏蔽对它的注意力，用来检验模型是否依赖这一状态。
-
-Length transfer varies input length (slide 9); state placement varies the supervised step (slide 12). 长度迁移改变输入长度（第9页）；状态位置改变受监督的步骤（第12页）。
+Follow a token through our four-layer decoder. These numbers reappear beside the results. Green 2b marks how positions are counted. Orange 4a marks an edit to a written state, and 4b blocks the answer from reading it. Purple 5 takes the same question to a second task using registers.
 -->
 
 ---
 layout: none
-title: "F0 string replication varies sharply by seed"
+title: "Written states reached 96–100% in one training setup"
 ---
 
-<!-- Slide 06: each object below is independently editable. -->
+<!-- Slide 05: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="RESULTS" :page="6" title="F0 string replication varies sharply by seed" caption="Original F0 replication · 10 matched seeds · weighted held-out answer EM" source="https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md" />
-<div class="obj text" style="left:71.0px;top:138.0px;width:794.0px;height:18.18px;font-size:15.0px;font-weight:700;">Original learned-absolute positions; each row is one paired seed.</div>
-<div class="obj text" style="left:260.0px;top:168.0px;width:70.0px;height:13.33px;font-size:11.0px;color:#696C70;">0%</div>
-<div class="obj text" style="left:520.0px;top:168.0px;width:70.0px;height:13.33px;font-size:11.0px;color:#696C70;">50%</div>
-<div class="obj text" style="left:780.0px;top:168.0px;width:70.0px;height:13.33px;font-size:11.0px;color:#696C70;">100%</div>
-<svg class="obj line" style="left:270.0px;top:193.0px;width:520.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="520.0" y2="0.0" stroke="#696C70" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:202.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">109972</div>
-<svg class="obj line" style="left:512.79px;top:210.0px;width:16.9px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="16.9" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:512.79px;top:210.0px;width:1.66px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="1.66" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 21" style="left:525.69px;top:204.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 22" style="left:508.79px;top:208.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 23" style="left:509.95px;top:205.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:222.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">138782</div>
-<svg class="obj line" style="left:496.56px;top:230.0px;width:100.93px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="100.93" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:597.5px;top:230.0px;width:115.54px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="115.54" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 27" style="left:492.56px;top:224.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 28" style="left:593.5px;top:228.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 29" style="left:708.54px;top:225.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:242.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">290379</div>
-<svg class="obj line" style="left:494.33px;top:250.0px;width:87.62px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="87.62" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:480.29px;top:250.0px;width:101.66px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="101.66" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 33" style="left:490.33px;top:244.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 34" style="left:577.95px;top:248.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 35" style="left:475.79px;top:245.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:262.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">356837</div>
-<svg class="obj line" style="left:490.43px;top:270.0px;width:18.36px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="18.36" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:490.43px;top:270.0px;width:175.03px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="175.03" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 39" style="left:504.78px;top:264.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 40" style="left:486.43px;top:268.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 41" style="left:660.96px;top:265.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:282.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">430356</div>
-<svg class="obj line" style="left:455.43px;top:290.0px;width:98.75px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="98.75" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:516.06px;top:290.0px;width:38.12px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="38.12" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 45" style="left:451.43px;top:284.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 46" style="left:550.18px;top:288.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 47" style="left:511.56px;top:285.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:302.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">515983</div>
-<svg class="obj line" style="left:437.54px;top:310.0px;width:70.46px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="70.46" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:508.0px;top:310.0px;width:198.85px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="198.85" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 51" style="left:433.54px;top:304.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 52" style="left:504.0px;top:308.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 53" style="left:702.35px;top:305.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:322.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">574653</div>
-<svg class="obj line" style="left:496.46px;top:330.0px;width:18.04px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="18.04" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:489.13px;top:330.0px;width:25.38px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="25.38" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 57" style="left:492.46px;top:324.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 58" style="left:510.5px;top:328.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 59" style="left:484.63px;top:325.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:342.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">646456</div>
-<svg class="obj line" style="left:476.02px;top:350.0px;width:70.04px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="70.04" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:521.42px;top:350.0px;width:24.65px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="24.65" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 63" style="left:472.02px;top:344.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 64" style="left:542.07px;top:348.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 65" style="left:516.92px;top:345.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:362.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">687998</div>
-<svg class="obj line" style="left:488.19px;top:370.0px;width:45.08px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="45.08" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:488.19px;top:370.0px;width:15.34px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="15.34" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 69" style="left:529.28px;top:364.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 70" style="left:484.19px;top:368.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 71" style="left:499.03px;top:365.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:382.0px;width:120.0px;height:14.54px;font-size:12.0px;color:#696C70;">985617</div>
-<svg class="obj line" style="left:545.03px;top:390.0px;width:2.55px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="2.55" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:413.42px;top:390.0px;width:134.16px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="134.16" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 75" style="left:541.03px;top:384.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 76" style="left:543.58px;top:388.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 77" style="left:408.92px;top:385.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:71.0px;top:425.0px;width:834.0px;height:16.96px;font-size:14.0px;font-weight:700;">Dark: Direct   Blue: Filler   Rust: State  ·  State range 27.58–85.20%; wins both in 3/10.</div>
-<div class="obj shape" title="result-position-f0" style="left:45.0px;top:138.0px;width:20.0px;height:20.0px;background:#C4DAB0;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">2b</div>
-<div class="obj shape" title="result-targets-f0" style="left:45.0px;top:425.0px;width:20.0px;height:20.0px;background:#DAA8A5;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">1</div>
+<DeckFrame section="Results" :page="5" title="Written states reached 96–100% in one training setup" :sources='[{"label": "Ten-seed replication", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/figures/f0-ten-seed-replication-20261125/results.md"}, {"label": "Fresh-panel scores", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/figures/paired-2d-conditions-20261110/results.md"}, {"label": "Training-loss comparison", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/semantic-followup-20261117/README.md"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:175.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#DAA8A5;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">1</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:132.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Training targets</div>
+<div class="obj shape reference-card" style="left:390.0px;top:99.0px;width:183.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:390.0px;top:99.0px;width:30.0px;height:30.0px;background:#C4DAB0;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:390.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">2b</div>
+<div class="obj text" style="left:429.0px;top:106.44px;width:140.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Position encoding</div>
+<div class="obj text" style="left:45.0px;top:146.0px;width:315.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#465A82;text-align:left;">Learned absolute positions · 10 seeds</div>
+<div class="obj text" style="left:45.0px;top:166.0px;width:315.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:400;color:#696C70;text-align:left;">State − Filler · percentage points</div>
+<div class="obj shape" style="left:149.0px;top:199.0px;width:2.0px;height:148.0px;background:#10172B;border:0;"></div>
+<div class="obj shape" style="left:147.06px;top:200.0px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:219.33px;top:213.5px;width:8.0px;height:8.0px;background:#E0522D;border:1.5px solid #E0522D;border-radius:50%;"></div>
+<div class="obj shape" style="left:81.49px;top:227.0px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:257.08px;top:240.5px;width:8.0px;height:8.0px;background:#E0522D;border:1.5px solid #E0522D;border-radius:50%;"></div>
+<div class="obj shape" style="left:121.81px;top:254.0px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:272.16px;top:267.5px;width:8.0px;height:8.0px;background:#E0522D;border:1.5px solid #E0522D;border-radius:50%;"></div>
+<div class="obj shape" style="left:129.86px;top:281.0px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:130.32px;top:294.5px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:155.74px;top:308.0px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:60.89px;top:321.5px;width:8.0px;height:8.0px;background:transparent;border:1.5px solid #465A82;border-radius:50%;"></div>
+<div class="obj shape" style="left:51.0px;top:346.5px;width:231.0px;height:1.0px;background:#10172B;border:0;"></div>
+<div class="obj shape" style="left:50.5px;top:344.0px;width:1.0px;height:7.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:39.0px;top:353.0px;width:35.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">-30</div>
+<div class="obj shape" style="left:149.5px;top:344.0px;width:1.0px;height:7.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:138.0px;top:353.0px;width:35.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">0</div>
+<div class="obj shape" style="left:281.5px;top:344.0px;width:1.0px;height:7.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:270.0px;top:353.0px;width:35.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">40</div>
+<div class="obj text" style="left:45.0px;top:377.0px;width:315.0px;height:29.08px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">● beats both: 3/10 · 5/10 beat each<br>State range: 27.58–85.20%</div>
+<div class="obj shape" style="left:364.5px;top:132.0px;width:1.0px;height:253.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:390.0px;top:146.0px;width:510.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#E0522D;text-align:left;">Broad training · segment-reset 2D · fresh panel</div>
+<div class="obj text" style="left:390.0px;top:166.0px;width:510.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:400;color:#696C70;text-align:left;">15,552 rows/model · weighted final exact match (%)</div>
+<div class="obj shape" style="left:405.0px;top:190.0px;width:13.0px;height:13.0px;background:#E0522D;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:423.0px;top:189.0px;width:120.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:700;color:#10172B;text-align:left;">State</div>
+<div class="obj shape" style="left:555.0px;top:190.0px;width:13.0px;height:13.0px;background:#10172B;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:573.0px;top:189.0px;width:120.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:700;color:#10172B;text-align:left;">Direct</div>
+<div class="obj shape" style="left:705.0px;top:190.0px;width:13.0px;height:13.0px;background:#FFFAF2;border:2.0px solid #465A82;border-radius:0;"></div>
+<div class="obj text" style="left:723.0px;top:189.0px;width:120.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:700;color:#10172B;text-align:left;">Filler</div>
+<div class="obj shape" style="left:430.0px;top:364.5px;width:470.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:390.0px;top:358.0px;width:36.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">0</div>
+<div class="obj shape" style="left:430.0px;top:299.5px;width:470.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:390.0px;top:293.0px;width:36.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">50</div>
+<div class="obj shape" style="left:430.0px;top:234.5px;width:470.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:390.0px;top:228.0px;width:36.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">100</div>
+<div class="obj shape" style="left:448.0px;top:240.15px;width:34.0px;height:124.85px;background:#E0522D;border:1px solid #E0522D;border-radius:0;"></div>
+<div class="obj text" style="left:445.0px;top:225.15px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">96.04</div>
+<div class="obj shape" style="left:492.0px;top:332.03px;width:34.0px;height:32.97px;background:#10172B;border:1px solid #10172B;border-radius:0;"></div>
+<div class="obj text" style="left:489.0px;top:317.03px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">25.36</div>
+<div class="obj shape" style="left:536.0px;top:337.73px;width:34.0px;height:27.27px;background:#FFFAF2;border:2.0px solid #465A82;border-radius:0;"></div>
+<div class="obj text" style="left:533.0px;top:322.73px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">20.98</div>
+<div class="obj text" style="left:486.0px;top:370.0px;width:70.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">Seed 102</div>
+<div class="obj shape" style="left:598.0px;top:235.0px;width:34.0px;height:130.0px;background:#E0522D;border:1px solid #E0522D;border-radius:0;"></div>
+<div class="obj text" style="left:595.0px;top:220.0px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">100.00</div>
+<div class="obj shape" style="left:642.0px;top:301.2px;width:34.0px;height:63.8px;background:#10172B;border:1px solid #10172B;border-radius:0;"></div>
+<div class="obj text" style="left:639.0px;top:286.2px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">49.08</div>
+<div class="obj shape" style="left:686.0px;top:315.59px;width:34.0px;height:49.41px;background:#FFFAF2;border:2.0px solid #465A82;border-radius:0;"></div>
+<div class="obj text" style="left:683.0px;top:300.59px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">38.01</div>
+<div class="obj text" style="left:636.0px;top:370.0px;width:70.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">Seed 103</div>
+<div class="obj shape" style="left:748.0px;top:235.13px;width:34.0px;height:129.87px;background:#E0522D;border:1px solid #E0522D;border-radius:0;"></div>
+<div class="obj text" style="left:745.0px;top:220.13px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">99.90</div>
+<div class="obj shape" style="left:792.0px;top:303.18px;width:34.0px;height:61.82px;background:#10172B;border:1px solid #10172B;border-radius:0;"></div>
+<div class="obj text" style="left:789.0px;top:288.18px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">47.55</div>
+<div class="obj shape" style="left:836.0px;top:346.1px;width:34.0px;height:18.9px;background:#FFFAF2;border:2.0px solid #465A82;border-radius:0;"></div>
+<div class="obj text" style="left:833.0px;top:331.1px;width:43.0px;height:10.91px;font-family:Arial,sans-serif;font-size:9.0px;font-weight:700;color:#10172B;text-align:left;">14.54</div>
+<div class="obj text" style="left:786.0px;top:370.0px;width:70.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">Seed 104</div>
+<div class="obj text" style="left:45.0px;top:425.0px;width:870.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:700;color:#10172B;text-align:left;">Removing C changes the answer on 39.31% of the panel weight.</div>
+<div class="obj text" style="left:45.0px;top:443.0px;width:870.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:700;color:#10172B;text-align:left;">State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%</div>
+<div class="obj text" style="left:45.0px;top:463.0px;width:870.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:400;color:#696C70;text-align:left;">One matched pair first logged loss &lt;0.1 at 1,000 (2D) vs 2,500 (absolute) updates.</div>
 </div>
 
 <!--
-独立十个配对seed的原F0复现，固定更新，heldout加权最终答案EM。每一行的三个模型共享seed：State范围27.58至85.20%，State超过Direct和Filler共3/10 seed。配对点展示全部30个模型；均值和样本标准差不是置信区间。实验不能改写原三seed未过稳定性判据的结果。
-Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/f0-ten-seed-replication-20261125/results.md
+Start with the bars on the right. Each group is one training seed. Substitution appeared in several positions during training, and the position count restarted at each segment. On fresh strings of familiar lengths, State scored 96, 100 and almost 100 percent. Direct ranged from 25 to 49 percent, and Filler from 15 to 38. Skipping substitution would change the answer in about 39 percent of the panel by weight. State still scored at least 93 percent on those cases.
+
+On the left, ten other seeds used the same training file and a single position count. State beat each control in five seeds and both together in three. Test inputs and position parameter counts also differed. One matched pair reached low training loss sooner with segment resets. How much of the gap comes from position encoding remains open. Which step should a model write?
 -->
 
 ---
 layout: none
-title: "Broad 2D State beats both controls on all 3 seeds"
+title: "Writing the reversal first helped on the unseen order"
 ---
 
-<!-- Slide 07: each object below is independently editable. -->
+<!-- Slide 06: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="RESULTS" :page="7" title="Broad 2D State beats both controls on all 3 seeds" caption="Fresh held-out strings · 15,552 rows/model · paired seeds 102–104" source="https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md" />
-<div class="obj text" style="left:71.0px;top:137.0px;width:814.0px;height:18.18px;font-size:15.0px;font-weight:700;">2D = separate within-state and state-index positions · held-out EM (%)</div>
-<div class="obj text" style="left:235.0px;top:172.0px;width:70.0px;height:13.33px;font-size:11.0px;color:#696C70;">0</div>
-<div class="obj text" style="left:500.0px;top:172.0px;width:70.0px;height:13.33px;font-size:11.0px;color:#696C70;">50</div>
-<div class="obj text" style="left:760.0px;top:172.0px;width:70.0px;height:13.33px;font-size:11.0px;color:#696C70;">100</div>
-<svg class="obj line" style="left:250.0px;top:196.0px;width:530.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="530.0" y2="0.0" stroke="#696C70" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:216.0px;width:130.0px;height:16.96px;font-size:14.0px;color:#696C70;">Seed 102</div>
-<svg class="obj line" style="left:361.19px;top:225.0px;width:397.82px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="397.82" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 20" style="left:379.91px;top:216.5px;width:9.0px;height:9.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 21" style="left:356.69px;top:224.5px;width:9.0px;height:9.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 22" style="left:754.01px;top:220.0px;width:10.0px;height:10.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:254.0px;width:130.0px;height:16.96px;font-size:14.0px;color:#696C70;">Seed 103</div>
-<svg class="obj line" style="left:451.45px;top:263.0px;width:328.55px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="328.55" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 25" style="left:505.62px;top:254.5px;width:9.0px;height:9.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 26" style="left:446.95px;top:262.5px;width:9.0px;height:9.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 27" style="left:775.0px;top:258.0px;width:10.0px;height:10.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:292.0px;width:130.0px;height:16.96px;font-size:14.0px;color:#696C70;">Seed 104</div>
-<svg class="obj line" style="left:327.06px;top:301.0px;width:452.41px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="452.41" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 30" style="left:497.52px;top:292.5px;width:9.0px;height:9.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 31" style="left:322.56px;top:300.5px;width:9.0px;height:9.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 32" style="left:774.47px;top:296.0px;width:10.0px;height:10.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:71.0px;top:325.0px;width:834.0px;height:15.75px;font-size:13.0px;">Dark: Direct     Blue: Filler     Rust: State</div>
-<div class="obj text" style="left:45.0px;top:354.0px;width:860.0px;height:18.18px;font-size:15.0px;font-weight:700;">Deleting C from first RC changes answer: 39.31% of panel weight</div>
-<div class="obj text" style="left:45.0px;top:385.0px;width:860.0px;height:18.18px;font-size:15.0px;">State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%</div>
-<div class="obj text" style="left:45.0px;top:432.0px;width:870.0px;height:16.96px;font-size:14.0px;color:#696C70;">Same Broad training data; fresh inputs and different seed cohort. Encoding is not isolated.</div>
-<div class="obj shape" title="result-position-2d" style="left:45.0px;top:137.0px;width:20.0px;height:20.0px;background:#C4DAB0;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">2b</div>
-<div class="obj shape" title="result-targets-2d" style="left:45.0px;top:324.0px;width:20.0px;height:20.0px;background:#DAA8A5;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">1</div>
+<DeckFrame section="Results" :page="6" title="Writing the reversal first helped on the unseen order" :sources='[{"label": "Matched placement", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json"}, {"label": "State granularity", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/results/core_three_questions/data/eval_seam_groups.csv"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:175.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#DAA8A5;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">1</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:132.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Training targets</div>
+<div class="obj shape reference-card" style="left:505.0px;top:99.0px;width:159.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:505.0px;top:99.0px;width:30.0px;height:30.0px;background:#C4DAB0;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:505.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">2c</div>
+<div class="obj text" style="left:544.0px;top:106.44px;width:116.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Target density</div>
+<div class="obj text" style="left:45.0px;top:141.0px;width:425.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#E0522D;text-align:left;">One state · 4,091 rows · 6,000 updates</div>
+<div class="obj text" style="left:45.0px;top:160.0px;width:425.0px;height:13.33px;font-family:Arial,sans-serif;font-size:11.0px;font-weight:400;color:#696C70;text-align:left;">Held-out RC · 6,912 rows/model · weighted exact match (%)</div>
+<div class="obj shape" style="left:47.5px;top:188.5px;width:9.0px;height:9.0px;background:#465A82;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj text" style="left:62.0px;top:184.0px;width:90.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">Step 2</div>
+<div class="obj shape" style="left:155.5px;top:188.5px;width:9.0px;height:9.0px;background:#E0522D;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj text" style="left:170.0px;top:184.0px;width:90.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">Step 1</div>
+<div class="obj text" style="left:263.0px;top:184.0px;width:150.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#10172B;text-align:left;">□ Filler · pp = points</div>
+<div class="obj shape" style="left:110.0px;top:214.5px;width:245.0px;height:1.0px;background:#10172B;border:0;"></div>
+<div class="obj shape" style="left:109.5px;top:211.0px;width:1.0px;height:8.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:103.0px;top:220.0px;width:30.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">0</div>
+<div class="obj shape" style="left:179.5px;top:211.0px;width:1.0px;height:8.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:173.0px;top:220.0px;width:30.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">20</div>
+<div class="obj shape" style="left:249.5px;top:211.0px;width:1.0px;height:8.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:243.0px;top:220.0px;width:30.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">40</div>
+<div class="obj shape" style="left:319.5px;top:211.0px;width:1.0px;height:8.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:313.0px;top:220.0px;width:30.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">60</div>
+<div class="obj shape" style="left:354.5px;top:211.0px;width:1.0px;height:8.0px;background:#10172B;border:0;"></div>
+<div class="obj text" style="left:348.0px;top:220.0px;width:30.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">70</div>
+<div class="obj text" style="left:45.0px;top:247.0px;width:64.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">Seed 102</div>
+<div class="obj shape" style="left:114.24px;top:254.0px;width:225.89px;height:2.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj shape" style="left:109.74px;top:250.5px;width:9.0px;height:9.0px;background:#465A82;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj shape" style="left:335.63px;top:250.5px;width:9.0px;height:9.0px;background:#E0522D;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj shape" style="left:153.63px;top:251.0px;width:8.0px;height:8.0px;background:transparent;border:1.0px solid #10172B;border-radius:0;"></div>
+<div class="obj text" style="left:360.0px;top:245.0px;width:105.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#E0522D;text-align:left;">+64.54 pp</div>
+<div class="obj text" style="left:110.0px;top:265.0px;width:250.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">1.21% → 65.75%   □ 13.61%</div>
+<div class="obj text" style="left:45.0px;top:304.0px;width:64.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">Seed 103</div>
+<div class="obj shape" style="left:110.35px;top:311.0px;width:234.04px;height:2.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj shape" style="left:105.85px;top:307.5px;width:9.0px;height:9.0px;background:#465A82;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj shape" style="left:339.89px;top:307.5px;width:9.0px;height:9.0px;background:#E0522D;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj shape" style="left:163.54px;top:308.0px;width:8.0px;height:8.0px;background:transparent;border:1.0px solid #10172B;border-radius:0;"></div>
+<div class="obj text" style="left:360.0px;top:302.0px;width:105.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#E0522D;text-align:left;">+66.87 pp</div>
+<div class="obj text" style="left:110.0px;top:322.0px;width:250.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">0.10% → 66.97%   □ 16.44%</div>
+<div class="obj text" style="left:45.0px;top:361.0px;width:64.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">Seed 104</div>
+<div class="obj shape" style="left:148.6px;top:368.0px;width:73.64px;height:2.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj shape" style="left:144.1px;top:364.5px;width:9.0px;height:9.0px;background:#465A82;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj shape" style="left:217.74px;top:364.5px;width:9.0px;height:9.0px;background:#E0522D;border:1.0px solid transparent;border-radius:50%;"></div>
+<div class="obj shape" style="left:118.81px;top:365.0px;width:8.0px;height:8.0px;background:transparent;border:1.0px solid #10172B;border-radius:0;"></div>
+<div class="obj text" style="left:360.0px;top:359.0px;width:105.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#E0522D;text-align:left;">+21.04 pp</div>
+<div class="obj text" style="left:110.0px;top:379.0px;width:250.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:400;color:#696C70;text-align:left;">11.03% → 32.07%   □ 3.66%</div>
+<div class="obj text" style="left:45.0px;top:442.0px;width:415.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:400;color:#696C70;text-align:left;">Seen: step 2 higher in seeds 102 and 104.</div>
+<div class="obj shape" style="left:479.5px;top:140.0px;width:1.0px;height:320.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:505.0px;top:141.0px;width:405.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#465A82;text-align:left;">Separate granularity comparison</div>
+<div class="obj text" style="left:505.0px;top:174.0px;width:405.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">After every operation: ≈99% in both groups</div>
+<div class="obj text" style="left:505.0px;top:243.0px;width:400.0px;height:36.35px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#E0522D;text-align:left;">Boundary between R and C<br>Every two: 62.36%  ·  Filler: 8.91%</div>
+<div class="obj text" style="left:505.0px;top:315.0px;width:400.0px;height:36.35px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#465A82;text-align:left;">Boundary elsewhere<br>Every two: 37.22%  ·  Filler: 22.99%</div>
+<div class="obj text" style="left:505.0px;top:400.0px;width:400.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:400;color:#696C70;text-align:left;">Groups differ in template and depth; this contrast does not isolate position.</div>
 </div>
 
 <!--
-字符串Broad 2D fresh heldout：每模型15552行，seed102、103、104配对。State分别96.04、100.00、99.90；Direct为25.36、49.08、47.55；Filler为20.98、38.01、14.54。所有三个State均超过两个对照；新输入不构成新训练seed。原F0独立十seed复现只有3/10同时胜过两对照。例子中真实目标：Direct只输出最终串，Filler使用十个#和分隔符，State输出R状态和分隔符；EOS省略。目标长度匹配不保证FLOPs或固定更新下Direct目标token相等。F0和2D使用不同seed队列与测试输入，不能将差异单独归因于位置编码。首个RC的C影响最终答案的子集占fresh面板权重39.31%，不是样本比例；State在该子集93.46–100%，Direct 9.22–22.45%，Filler 3.55–17.72%，均为三seed范围。
-Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/paired-2d-conditions-20261110/results.md
+Here we trained models to write one intermediate string. Within each seed, they started from identical weights, saw the same examples in the same order, and ran for 6,000 updates. The test programs all began with reversal then substitution. A step-one target asks for the reversal. Step two already requires the unfamiliar pair.
+
+Follow each line from step two to step one. The gains were about 65, 67 and 21 percentage points. Step one also beat Filler in all three seeds. On familiar programs, step two won twice.
+
+On the right, a separate experiment varied how often the model wrote. Writing after every operation gave about 99 percent in both groups. Writing every two operations gave 62 percent when the break fell between R and C, and 37 elsewhere. Those groups contained different programs and depths. Does the model actually read the letters?
 -->
 
 ---
 layout: none
-title: "Coverage and sparse states show conditional effects"
+title: "One edited letter changed the continuation"
 ---
 
-<!-- Slide 08: each object below is independently editable. -->
+<!-- Slide 07: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="RESULTS" :page="8" title="Coverage and sparse states show conditional effects" caption="String held-out · 3 paired seeds · weighted answer EM" source="https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md" />
-<div class="obj text" style="left:71.0px;top:138.0px;width:384.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">COVERAGE · STATE ONLY</div>
-<div class="obj text" style="left:546.0px;top:138.0px;width:364.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#E0522D;">SPARSE TARGETS</div>
-<div class="obj text" style="left:45.0px;top:170.0px;width:430.0px;height:16.96px;font-size:14.0px;">Coverage = which training contexts include C; each dot a seed</div>
-<div class="obj text" style="left:165.0px;top:192.0px;width:65.0px;height:13.33px;font-size:11.0px;color:#696C70;">0%</div>
-<div class="obj text" style="left:420.0px;top:192.0px;width:65.0px;height:13.33px;font-size:11.0px;color:#696C70;">100%</div>
-<div class="obj text" style="left:45.0px;top:213.0px;width:120.0px;height:18.18px;font-size:15.0px;">k = 0</div>
-<svg class="obj line" style="left:170.0px;top:222.0px;width:275.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="275.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 20" style="left:165.62px;top:213.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 21" style="left:165.7px;top:217.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 22" style="left:165.5px;top:221.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:275.0px;width:120.0px;height:18.18px;font-size:15.0px;">TC-only</div>
-<svg class="obj line" style="left:170.0px;top:284.0px;width:275.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="275.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 25" style="left:377.0px;top:275.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 26" style="left:317.36px;top:279.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 27" style="left:440.34px;top:283.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:337.0px;width:120.0px;height:18.18px;font-size:15.0px;">Broad</div>
-<svg class="obj line" style="left:170.0px;top:346.0px;width:275.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="275.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 30" style="left:430.02px;top:337.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 31" style="left:440.5px;top:341.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 32" style="left:440.08px;top:345.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:520.0px;top:172.0px;width:380.0px;height:18.18px;font-size:15.0px;">One state at step 2; matched filler</div>
-<div class="obj text" style="left:520.0px;top:225.0px;width:390.0px;height:20.6px;font-size:17.0px;font-weight:700;">Seam cut · State 62.36% / Filler 8.91%</div>
-<div class="obj text" style="left:520.0px;top:270.0px;width:390.0px;height:16.96px;font-size:14.0px;color:#696C70;">4,608 rows / model</div>
-<div class="obj text" style="left:520.0px;top:325.0px;width:390.0px;height:20.6px;font-size:17.0px;font-weight:700;">Uncut · State 37.22% / Filler 22.99%</div>
-<div class="obj text" style="left:520.0px;top:370.0px;width:390.0px;height:16.96px;font-size:14.0px;color:#696C70;">10,368 rows / model</div>
-<div class="obj text" style="left:45.0px;top:440.0px;width:870.0px;height:16.96px;font-size:14.0px;">Training mixtures differ; seam groups use different templates. Neither contrast isolates a cause.</div>
-<div class="obj shape" title="result-coverage" style="left:45.0px;top:137.0px;width:20.0px;height:20.0px;background:#C4DAB0;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">2a</div>
-<div class="obj shape" title="result-density-sparse" style="left:520.0px;top:137.0px;width:20.0px;height:20.0px;background:#C4DAB0;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">2c</div>
+<DeckFrame section="Results" :page="7" title="One edited letter changed the continuation" :sources='[{"label": "One-character intervention", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/results/core_three_questions/data/brief_findings.md"}, {"label": "Worked example", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:127.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#F4C694;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">4a</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:84.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">State edit</div>
+<div class="obj shape reference-card" style="left:500.0px;top:99.0px;width:175.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:500.0px;top:99.0px;width:30.0px;height:30.0px;background:#F4C694;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:500.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">4b</div>
+<div class="obj text" style="left:539.0px;top:106.44px;width:132.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Masked attention</div>
+<div class="obj text" style="left:45.0px;top:144.0px;width:860.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">Executor example · C applied to a supplied state</div>
+<div class="obj text" style="left:45.0px;top:174.0px;width:850.0px;height:25.45px;font-family:Consolas,sans-serif;font-size:21.0px;font-weight:700;color:#10172B;text-align:left;">Original:&nbsp;&nbsp;b<span style="color:#E0522D">b</span>acddcc&nbsp;&nbsp;→&nbsp;&nbsp;bb<span style="color:#E0522D">b</span>cddcc</div>
+<div class="obj text" style="left:45.0px;top:211.0px;width:850.0px;height:25.45px;font-family:Consolas,sans-serif;font-size:21.0px;font-weight:700;color:#10172B;text-align:left;">Edited:&nbsp;&nbsp;&nbsp;&nbsp;b<span style="color:#E0522D">a</span>acddcc&nbsp;&nbsp;→&nbsp;&nbsp;bb<span style="color:#E0522D">a</span>cddcc</div>
+<div class="obj text" style="left:45.0px;top:257.0px;width:850.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:400;color:#10172B;text-align:left;">Edit the second state character b → a; the third output character changes.</div>
+<div class="obj shape" style="left:45.0px;top:304.5px;width:870.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:322.0px;width:850.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">Edited-answer exact match · all six models had the correct original prefix in 1,067 cases</div>
+<div class="obj text" style="left:45.0px;top:365.0px;width:400.0px;height:36.35px;font-family:Arial,sans-serif;font-size:30.0px;font-weight:700;color:#E0522D;text-align:left;">98.27%</div>
+<div class="obj text" style="left:500.0px;top:365.0px;width:400.0px;height:36.35px;font-family:Arial,sans-serif;font-size:30.0px;font-weight:700;color:#465A82;text-align:left;">0.02%</div>
+<div class="obj text" style="left:45.0px;top:414.0px;width:400.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">State can read the edited prefix</div>
+<div class="obj text" style="left:500.0px;top:414.0px;width:400.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">Masked model trained with state access blocked</div>
 </div>
 
 <!--
-共同纯RC模板：k=0、TC-only、Broad下State三个seed分别为0.044/0.073/0%、76.908/55.222/99.942%、96.190/100/99.848%。训练集也改变C频率和位置，不能分离覆盖因素。Coarse State和Coarse Filler在接缝切中组为62.36%与8.91%，未切中组37.22%与22.99%；每seed分别4608和10368例。两个组是不同模板，差异不是状态位置的随机因果效应。
-Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/tables.md
+Watch the third letter of the answer. In the top row, its left neighbor in the supplied state is b, so C changes the a to b. Now change just the second letter of that state from b to a. Both answers still begin with two b’s. The third letter should now be a.
+
+We tested 1,067 cases where all six models had generated the correct original prefix. With a readable state, the weighted rate of exact agreement with the edited answer was 98.27 percent. For separately trained models whose answer could not attend to the state, it was 0.02 percent. Those models often got the original answer wrong too.
 -->
 
 ---
 layout: none
-title: "Long answers stop after 16 characters"
+title: "Models followed familiar edits and still missed the new order"
 ---
 
-<!-- Slide 09: each object below is independently editable. -->
+<!-- Slide 08: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="RESULTS" :page="9" title="Long answers stop after 16 characters" caption="Frozen Broad 2D State · seeds 102–104 · exact match" source="https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json" />
-<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:18.18px;font-size:15.0px;font-weight:700;">Broad 2D State · exact matches / 192 per seed; ranges across three models</div>
-<div class="obj text" style="left:45.0px;top:177.0px;width:200.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Input length</div>
-<div class="obj text" style="left:260.0px;top:177.0px;width:140.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">R alone</div>
-<div class="obj text" style="left:415.0px;top:177.0px;width:160.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">C on gold R</div>
-<div class="obj text" style="left:600.0px;top:177.0px;width:135.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Free RC</div>
-<div class="obj text" style="left:750.0px;top:177.0px;width:155.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Seen TC / RT</div>
-<svg class="obj line" style="left:45.0px;top:205.0px;width:865.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:222.0px;width:200.0px;height:20.6px;font-size:17.0px;font-weight:700;">14–16 · in range</div>
-<div class="obj text" style="left:260.0px;top:222.0px;width:140.0px;height:20.6px;font-size:17.0px;font-weight:700;">188–192</div>
-<div class="obj text" style="left:415.0px;top:222.0px;width:160.0px;height:20.6px;font-size:17.0px;font-weight:700;">191–192</div>
-<div class="obj text" style="left:600.0px;top:222.0px;width:135.0px;height:20.6px;font-size:17.0px;font-weight:700;">186–192</div>
-<div class="obj text" style="left:750.0px;top:222.0px;width:155.0px;height:20.6px;font-size:17.0px;font-weight:700;">188–192</div>
-<div class="obj text" style="left:45.0px;top:260.0px;width:200.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#E0522D;">17–19 · longer</div>
-<div class="obj text" style="left:260.0px;top:260.0px;width:140.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#E0522D;">0</div>
-<div class="obj text" style="left:415.0px;top:260.0px;width:160.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#E0522D;">0</div>
-<div class="obj text" style="left:600.0px;top:260.0px;width:135.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#E0522D;">0</div>
-<div class="obj text" style="left:750.0px;top:260.0px;width:155.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#E0522D;">0</div>
-<svg class="obj line" style="left:45.0px;top:306.0px;width:865.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:322.0px;width:860.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">POST-HOC 16-CHARACTER DIAGNOSTIC · not full exact match</div>
-<div class="obj text" style="left:45.0px;top:356.0px;width:860.0px;height:19.39px;font-size:16.0px;">R equals reverse(first 16 of input): 187 / 192 / 191 of 192</div>
-<div class="obj text" style="left:45.0px;top:390.0px;width:860.0px;height:19.39px;font-size:16.0px;">C on gold R equals first 16 of correct C: 184 / 192 / 192 of 192</div>
-<div class="obj text" style="left:45.0px;top:438.0px;width:860.0px;height:16.96px;font-size:14.0px;color:#696C70;">On long RC, Direct and Filler also scored 0/192 per seed. State scored 0/192 even with the correct reversal.</div>
-<div class="obj shape" title="result-gold-predecessor" style="left:390.0px;top:176.0px;width:20.0px;height:20.0px;background:#A7CAE2;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">3</div>
+<DeckFrame section="Results" :page="8" title="Models followed familiar edits and still missed the new order" :sources='[{"label": "Paired augmentation results", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/results/mechanistic_study/data/narrow_tables.md"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:279.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#C4DAB0;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">2a</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:236.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Same Narrow training coverage</div>
+<div class="obj shape reference-card" style="left:500.0px;top:99.0px;width:295.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:500.0px;top:99.0px;width:30.0px;height:30.0px;background:#F4C694;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:500.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">4a</div>
+<div class="obj text" style="left:539.0px;top:106.44px;width:252.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Familiar edit test (evaluation)</div>
+<div class="obj text" style="left:45.0px;top:145.0px;width:860.0px;height:21.81px;font-family:Arial,sans-serif;font-size:18px;font-weight:400;color:#10172B;text-align:left;">Narrow training: some states are replaced and later targets are recomputed.</div>
+<div class="obj text" style="left:45.0px;top:209.0px;width:330.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">Outcome</div>
+<div class="obj text" style="left:470.0px;top:209.0px;width:180.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">Baseline</div>
+<div class="obj text" style="left:700.0px;top:209.0px;width:190.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">With state replacements</div>
+<div class="obj shape" style="left:45.0px;top:243.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:260.0px;width:390.0px;height:41.2px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Follows the edit on familiar programs<br>756 eligible / seed</div>
+<div class="obj text" style="left:470.0px;top:267.0px;width:180.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#465A82;text-align:left;">72.15%</div>
+<div class="obj text" style="left:700.0px;top:267.0px;width:190.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#E0522D;text-align:left;">100.00%</div>
+<div class="obj text" style="left:45.0px;top:337.0px;width:390.0px;height:41.2px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Solves unseen RC without help<br>15,552 / seed</div>
+<div class="obj text" style="left:470.0px;top:344.0px;width:180.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#465A82;text-align:left;">0.08%</div>
+<div class="obj text" style="left:700.0px;top:344.0px;width:190.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#E0522D;text-align:left;">0.10%</div>
+<div class="obj shape" style="left:45.0px;top:404.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:421.0px;width:865.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">In Narrow training, an edited state can be reversed or rotated, but never precedes substitution.</div>
 </div>
 
 <!--
-同一批Broad 2D State冻结权重，seed 102、103、104；每个长度组每模型每任务192例，每种长度64例，C在每个长度组有96个活跃例。训练范围内长度14至16的新输入：R单步188、192、192；给定正确R的孤立C为191、192、192；自由RC为186、192、192；已见TC和RT范围188至192，分母均为192。长度17至19时这些完整EM全为0，原上下文给正确R前缀的RC也为0。所有长输入的终答均在16字符后终止；长RC上Direct和Filler每seed也均为0/192，即使给State正确R前缀也为0/192。自由RC轨迹包含两个16字符段及分隔符。事后前16字符诊断：长R中187、192、191例等于输入前16字符的反转，但都不等于完整正确反转的前16字符；正确R前驱下的C有184、192、192例与正确C答案前16字符一致。seed102的17字符例子：输入baabdaaaabbabdacc，正确R为ccadbabbaaaadbaab，生成cadbabbaaaadbaab，即前16字符的反转。该诊断不等于完整任务成功；预测没有在完整EM上得到支持。长输入相对位置17至19未见于非填充训练序列，最大总长度67低于模型支持的128。换输入是评估而非独立训练。
-Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json
+Could practice with edits teach a model the missing order? In this narrower training set, substitution appeared only as the first operation. Sometimes we replaced an intermediate string and recomputed everything that followed. The replacement could then be reversed or rotated, but it never fed into substitution during training.
+
+On familiar programs, the models went from following 72 percent of edits to following every one we scored. On unseen programs containing R then C, unaided accuracy went from 0.08 to 0.10 percent. The very same models still missed almost every new combination.
 -->
 
 ---
 layout: none
-title: "String state edits change continuations"
+title: "At 17–19 characters, familiar orders failed too"
 ---
 
-<!-- Slide 10: each object below is independently editable. -->
+<!-- Slide 09: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="RESULTS" :page="10" title="String state edits change continuations" caption="String · 1,067 shared correct-prefix cases · 3 paired seeds" source="https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md" />
-<div class="obj text" style="left:71.0px;top:145.0px;width:824.0px;height:20.6px;font-size:17.0px;font-weight:700;">Same one-character state edit · oracle final answer must change</div>
-<div class="obj text" style="left:45.0px;top:200.0px;width:460.0px;height:23.02px;font-size:19.0px;font-weight:700;">State sees edited prefix</div>
-<div class="obj text" style="left:45.0px;top:240.0px;width:450.0px;height:31.5px;font-size:26.0px;font-weight:700;color:#E0522D;">98.27% follows edit</div>
-<div class="obj text" style="left:71.0px;top:315.0px;width:434.0px;height:23.02px;font-size:19.0px;font-weight:700;">Masked final query cannot see it</div>
-<div class="obj text" style="left:45.0px;top:355.0px;width:450.0px;height:31.5px;font-size:26.0px;font-weight:700;color:#465A82;">0.02% follows edit</div>
-<Artwork name="state-access.png" alt="Token sequence with its middle-state window visible or covered; conceptual illustration." style="left:560.0px;top:180.0px;width:330.0px;height:220.0px;" />
-<div class="obj text" style="left:45.0px;top:442.0px;width:840.0px;height:16.96px;font-size:14.0px;color:#696C70;">Follow = exact agreement with the edited-state oracle answer.</div>
-<div class="obj shape" title="result-state-edit" style="left:45.0px;top:145.0px;width:20.0px;height:20.0px;background:#F4C694;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">4a</div>
-<div class="obj shape" title="result-masked-attention" style="left:45.0px;top:316.0px;width:20.0px;height:20.0px;background:#F4C694;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">4b</div>
+<DeckFrame section="Results" :page="9" title="At 17–19 characters, familiar orders failed too" :sources='[{"label": "Length panel and predictions", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json"}]' />
+<div class="obj text" style="left:45.0px;top:145.0px;width:860.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#E0522D;text-align:left;">At lengths 17–19, every tested cell scored 0 / 192 per seed.</div>
+<div class="obj text" style="left:45.0px;top:190.0px;width:860.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#10172B;text-align:left;">This includes familiar TC and RT as well as unseen RC.</div>
+<div class="obj text" style="left:45.0px;top:235.0px;width:860.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#465A82;text-align:left;">One archived 17-character example · seed 102</div>
+<div class="obj text" style="left:45.0px;top:268.0px;width:860.0px;height:69.07px;font-family:Consolas,sans-serif;font-size:19.0px;font-weight:400;color:#10172B;text-align:left;">Input       baabdaaaabbabdacc<br>Full R      ccadbabbaaaadbaab<br>Generated   cadbabbaaaadbaab  (missing leading c)</div>
+<div class="obj shape reference-card" style="left:45.0px;top:345.0px;width:279.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:345.0px;width:30.0px;height:30.0px;background:#A7CAE2;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:351.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">3</div>
+<div class="obj text" style="left:84.0px;top:352.44px;width:236.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Re-prompt on correct reversal</div>
+<div class="obj text" style="left:345.0px;top:351.0px;width:570.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#10172B;text-align:left;">C alone, given the correct reversal as a new input, also scored 0/192.</div>
+<div class="obj text" style="left:45.0px;top:395.0px;width:860.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">Post hoc: generated R equalled reversal of the first 16 input characters in 187 / 192, 192 / 192 and 191 / 192 cases.</div>
 </div>
 
 <!--
-在首次RC的R输出处，对六个模型共同正确前缀的1067个案例进行单字符干预。State反事实跟随率98.27%，Masked为0.02%，均为三配对seed的加权均值。Masked最终答案query被屏蔽，不能读取中间段。跟随要求最终答案精确匹配改写状态后的执行器答案。插图仅为示意；不能推广为所有自然轨迹忠实。
-Source: https://github.com/TianQijia/data8014-gp/blob/main/results/core_three_questions/data/brief_findings.md
+What happens past the training length? At fourteen to sixteen letters, State solved 186 to 192 of the 192 unseen RC cases. At seventeen to nineteen, even familiar orders scored zero. Giving substitution the full, correct reversal as a fresh input still gave zero. Look at the missing c. This model reversed only the first sixteen input letters, dropping the character that should have come first. That pattern appeared in at least 187 of 192 long cases per seed.
 -->
 
 ---
 layout: none
-title: "Register programs provide secondary validation"
+title: "Writing register values improved accuracy in all six seeds"
 ---
 
-<!-- Slide 11: each object below is independently editable. -->
+<!-- Slide 10: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="RESULTS" :page="11" title="Register programs provide secondary validation" caption="Register replication · 6 paired seeds · 6,144 held-out rows/model" source="https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md" />
-<div class="obj text" style="left:71.0px;top:140.0px;width:464.0px;height:18.18px;font-size:15.0px;font-weight:700;">Held-out live MUL → ADD · exact match</div>
-<div class="obj text" style="left:185.0px;top:172.0px;width:45.0px;height:13.33px;font-size:11.0px;color:#696C70;">0%</div>
-<div class="obj text" style="left:430.0px;top:172.0px;width:55.0px;height:13.33px;font-size:11.0px;color:#696C70;">100%</div>
-<div class="obj text" style="left:45.0px;top:202.0px;width:50.0px;height:15.75px;font-size:13.0px;color:#696C70;">45</div>
-<svg class="obj line" style="left:252.38px;top:210.0px;width:7.77px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="7.77" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:260.15px;top:210.0px;width:153.35px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="153.35" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 19" style="left:248.38px;top:204.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 20" style="left:256.15px;top:208.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 21" style="left:409.0px;top:205.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:236.0px;width:50.0px;height:15.75px;font-size:13.0px;color:#696C70;">46</div>
-<svg class="obj line" style="left:268.73px;top:244.0px;width:15.72px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="15.72" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:268.73px;top:244.0px;width:154.62px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="154.62" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 25" style="left:280.45px;top:238.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 26" style="left:264.73px;top:242.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 27" style="left:418.85px;top:239.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:270.0px;width:50.0px;height:15.75px;font-size:13.0px;color:#696C70;">47</div>
-<svg class="obj line" style="left:259.45px;top:278.0px;width:34.55px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="34.55" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:259.45px;top:278.0px;width:154.3px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="154.3" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 31" style="left:290.0px;top:272.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 32" style="left:255.45px;top:276.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 33" style="left:409.25px;top:273.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:304.0px;width:50.0px;height:15.75px;font-size:13.0px;color:#696C70;">48</div>
-<svg class="obj line" style="left:258.65px;top:312.0px;width:22.77px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="22.77" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:258.65px;top:312.0px;width:144.02px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="144.02" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 37" style="left:277.42px;top:306.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 38" style="left:254.65px;top:310.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 39" style="left:398.17px;top:307.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:338.0px;width:50.0px;height:15.75px;font-size:13.0px;color:#696C70;">49</div>
-<svg class="obj line" style="left:242.65px;top:346.0px;width:37.23px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="37.23" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:242.65px;top:346.0px;width:148.15px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="148.15" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 43" style="left:275.88px;top:340.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 44" style="left:238.65px;top:344.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 45" style="left:386.3px;top:341.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:45.0px;top:372.0px;width:50.0px;height:15.75px;font-size:13.0px;color:#696C70;">50</div>
-<svg class="obj line" style="left:239.07px;top:380.0px;width:14.58px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="14.58" y1="0" x2="0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<svg class="obj line" style="left:239.07px;top:380.0px;width:196.73px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="196.73" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj shape" title="椭圆 49" style="left:249.65px;top:374.0px;width:8.0px;height:8.0px;background:#10172B;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 50" style="left:235.07px;top:378.0px;width:8.0px;height:8.0px;background:#465A82;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj shape" title="椭圆 51" style="left:431.3px;top:375.5px;width:9.0px;height:9.0px;background:#E0522D;border:1px solid transparent;border-radius:50%;"></div>
-<div class="obj text" style="left:71.0px;top:405.0px;width:454.0px;height:15.75px;font-size:13.0px;color:#696C70;">Dark: Direct   Blue: Filler   Rust: State</div>
-<div class="obj text" style="left:45.0px;top:435.0px;width:480.0px;height:16.96px;font-size:14.0px;font-weight:700;">State &gt; both in 6/6. Means: State 89.33% · Direct 33.72% · Filler 25.91%</div>
-<svg class="obj line" style="left:535.0px;top:145.0px;width:1.0px;height:300.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="0.0" y2="300.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:570.0px;top:145.0px;width:325.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">CONTROLLED EDIT · MOD 7</div>
-<div class="obj text" style="left:570.0px;top:180.0px;width:330.0px;height:23.02px;font-size:19.0px;font-weight:700;">After step 2: [6, 0, 5]</div>
-<div class="obj text" style="left:570.0px;top:220.0px;width:335.0px;height:19.39px;font-size:16.0px;">Final R1 = (R0 + R2) mod 7 = 4</div>
-<div class="obj text" style="left:570.0px;top:275.0px;width:335.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">R2 → 6 gives 5; R1 → 1 still gives 4.</div>
-<Artwork name="register-bank.png" alt="Three registers containing six, zero and five; explanatory artwork, not evidence." style="left:660.0px;top:325.0px;width:140.0px;height:105.0px;" />
-<div class="obj text" style="left:570.0px;top:445.0px;width:325.0px;height:15.75px;font-size:13.0px;color:#696C70;">Seen baselines were not fully fitted.</div>
-<div class="obj shape" title="result-register" style="left:45.0px;top:140.0px;width:20.0px;height:20.0px;background:#D0BAE6;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">5</div>
-<div class="obj shape" title="result-register-targets" style="left:45.0px;top:404.0px;width:20.0px;height:20.0px;background:#DAA8A5;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">1</div>
+<DeckFrame section="Results" :page="10" title="Writing register values improved accuracy in all six seeds" :sources='[{"label": "Register protocol", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/docs/register-programs.md"}, {"label": "Six-seed replication", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/figures/register-six-seed-replication-20261114/results.md"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:183.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#D0BAE6;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">5</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:140.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Register programs</div>
+<div class="obj text" style="left:45.0px;top:145.0px;width:870.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:400;color:#10172B;text-align:left;">Three registers hold values modulo 7. A later addition must read an earlier product that contributes to the answer.</div>
+<div class="obj text" style="left:45.0px;top:218.0px;width:865.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">Mean answer exact match (%) · six paired seeds 45–50</div>
+<div class="obj text" style="left:45.0px;top:260.0px;width:260.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#696C70;text-align:left;">Program panel</div>
+<div class="obj text" style="left:345.0px;top:260.0px;width:150.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#E0522D;text-align:left;">State</div>
+<div class="obj text" style="left:535.0px;top:260.0px;width:150.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:left;">Direct</div>
+<div class="obj text" style="left:725.0px;top:260.0px;width:150.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#465A82;text-align:left;">Filler</div>
+<div class="obj shape" style="left:45.0px;top:291.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:310.0px;width:260.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Held-out dependency</div>
+<div class="obj text" style="left:345.0px;top:310.0px;width:150.0px;height:24.23px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#E0522D;text-align:left;">89.33%</div>
+<div class="obj text" style="left:535.0px;top:310.0px;width:150.0px;height:24.23px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#10172B;text-align:left;">33.72%</div>
+<div class="obj text" style="left:725.0px;top:310.0px;width:150.0px;height:24.23px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#465A82;text-align:left;">25.91%</div>
+<div class="obj text" style="left:45.0px;top:366.0px;width:260.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Familiar programs</div>
+<div class="obj text" style="left:345.0px;top:366.0px;width:150.0px;height:24.23px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#E0522D;text-align:left;">96.09%</div>
+<div class="obj text" style="left:535.0px;top:366.0px;width:150.0px;height:24.23px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#10172B;text-align:left;">72.66%</div>
+<div class="obj text" style="left:725.0px;top:366.0px;width:150.0px;height:24.23px;font-family:Arial,sans-serif;font-size:20.0px;font-weight:700;color:#465A82;text-align:left;">65.55%</div>
+<div class="obj text" style="left:45.0px;top:434.0px;width:860.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">State beat both controls in 6/6 seeds · 12,000 updates · 6,144 held-out rows/model</div>
 </div>
 
 <!--
-六个新paired seeds 45至50每模型6144 heldout行，State分别89.40、93.34、89.50、85.07、80.32、98.32，均超过对应Direct和Filler；均值分别89.33、33.72、25.91%。Direct和Filler的seen均值72.66%、65.55%，拟合不充分，不能将收益全部归因组合泛化。另一个干预面板的程序初态[0,0,5]，第二步后[6,0,5]，最终R1=(R0+R2) mod7=4；改变R2到6使答案5，改变被覆盖的旧R1不改变答案。该干预来自另两份30k发现seed43和44的checkpoint，不属于六seed复制中的因果统计。
-Source: https://github.com/TianQijia/data8014-gp/blob/main/submissions/figures/register-six-seed-replication-20261114/results.md
+Does the advantage extend beyond strings? In our second task, a program updates three registers, each holding a value from zero to six. Imagine a multiplication writes a value that a later addition needs. That value helps determine the final answer. Training includes both operations but holds out this particular dependency.
+
+State writes the register values after each intermediate instruction. Filler writes the same number of hash marks, and Direct goes straight to the answer. On the held-out programs, six paired seeds averaged 89 percent for State, 34 for Direct and 26 for Filler. State won all six comparisons against both controls. Now look at the familiar-program row.
 -->
 
 ---
 layout: none
-title: "A state after step 1 helps on this held-out panel"
+title: "What carries over from strings to registers?"
 ---
 
-<!-- Slide 12: each object below is independently editable. -->
+<!-- Slide 11: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="DISCUSSION" :page="12" title="A state after step 1 helps on this held-out panel" caption="New matched triplets · weighted held-out final EM · 6,912 rows/model" source="https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json" />
-<div class="obj text" style="left:45.0px;top:140.0px;width:860.0px;height:19.39px;font-size:16.0px;font-weight:700;">Same 4,091 training examples and order · 6,000 updates per model</div>
-<div class="obj text" style="left:71.0px;top:178.0px;width:435.0px;height:18.18px;font-size:15.0px;">Step 1, step 2 or shared length-matched Filler</div>
-<svg class="obj line" style="left:45.0px;top:220.0px;width:865.0px;height:1.0px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:238.0px;width:140.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#696C70;">SEED</div>
-<div class="obj text" style="left:210.0px;top:238.0px;width:190.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#E0522D;">STEP 1</div>
-<div class="obj text" style="left:415.0px;top:238.0px;width:180.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">STEP 2</div>
-<div class="obj text" style="left:610.0px;top:238.0px;width:215.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#696C70;">SHARED FILLER</div>
-<div class="obj text" style="left:45.0px;top:273.0px;width:140.0px;height:20.6px;font-size:17.0px;font-weight:700;">102</div>
-<div class="obj text" style="left:210.0px;top:273.0px;width:190.0px;height:21.81px;font-size:18px;font-weight:700;color:#E0522D;">65.75%</div>
-<div class="obj text" style="left:415.0px;top:273.0px;width:180.0px;height:21.81px;font-size:18px;font-weight:700;color:#465A82;">1.21%</div>
-<div class="obj text" style="left:610.0px;top:273.0px;width:215.0px;height:21.81px;font-size:18px;font-weight:700;">13.61%</div>
-<div class="obj text" style="left:45.0px;top:315.0px;width:140.0px;height:20.6px;font-size:17.0px;font-weight:700;">103</div>
-<div class="obj text" style="left:210.0px;top:315.0px;width:190.0px;height:21.81px;font-size:18px;font-weight:700;color:#E0522D;">66.97%</div>
-<div class="obj text" style="left:415.0px;top:315.0px;width:180.0px;height:21.81px;font-size:18px;font-weight:700;color:#465A82;">0.10%</div>
-<div class="obj text" style="left:610.0px;top:315.0px;width:215.0px;height:21.81px;font-size:18px;font-weight:700;">16.44%</div>
-<div class="obj text" style="left:45.0px;top:357.0px;width:140.0px;height:20.6px;font-size:17.0px;font-weight:700;">104</div>
-<div class="obj text" style="left:210.0px;top:357.0px;width:190.0px;height:21.81px;font-size:18px;font-weight:700;color:#E0522D;">32.07%</div>
-<div class="obj text" style="left:415.0px;top:357.0px;width:180.0px;height:21.81px;font-size:18px;font-weight:700;color:#465A82;">11.03%</div>
-<div class="obj text" style="left:610.0px;top:357.0px;width:215.0px;height:21.81px;font-size:18px;font-weight:700;">3.66%</div>
-<div class="obj text" style="left:45.0px;top:414.0px;width:860.0px;height:18.18px;font-size:15.0px;font-weight:700;">Step 1 − step 2: +64.54, +66.87, +21.04 pp. Effect is specific to this panel and budget.</div>
-<div class="obj shape" title="result-placement-targets" style="left:45.0px;top:178.0px;width:20.0px;height:20.0px;background:#DAA8A5;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">1</div>
-<div class="obj shape" title="result-placement-density" style="left:520.0px;top:178.0px;width:20.0px;height:20.0px;background:#C4DAB0;border:1px solid transparent;border-radius:50%;font-size:11.0px;font-weight:700;text-align:center;">2c</div>
-<div class="obj text" style="left:546.0px;top:178.0px;width:364.0px;height:18.18px;font-size:15.0px;">Density fixed at one intermediate segment</div>
+<DeckFrame section="Discussion" :page="11" title="What carries over from strings to registers?" :sources='[{"label": "Research report", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf"}, {"label": "Register replication", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/figures/register-six-seed-replication-20261114/results.md"}]' />
+<div class="obj text" style="left:45.0px;top:141.0px;width:390.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#E0522D;text-align:left;">String programs</div>
+<div class="obj text" style="left:45.0px;top:190.0px;width:395.0px;height:43.62px;font-family:Arial,sans-serif;font-size:18px;font-weight:400;color:#10172B;text-align:left;">Writing the reversal first gained 21–67 percentage points on the tested unseen order.</div>
+<div class="obj text" style="left:45.0px;top:300.0px;width:395.0px;height:41.2px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:400;color:#10172B;text-align:left;">With edit training, Narrow models followed every familiar edit but solved only 0.10% of unseen RC.</div>
+<div class="obj shape" style="left:474.5px;top:145.0px;width:1.0px;height:245.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj shape reference-card" style="left:510.0px;top:140.0px;width:183.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:510.0px;top:140.0px;width:30.0px;height:30.0px;background:#D0BAE6;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:510.0px;top:146.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">5</div>
+<div class="obj text" style="left:549.0px;top:147.44px;width:140.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Register programs</div>
+<div class="obj text" style="left:510.0px;top:190.0px;width:390.0px;height:43.62px;font-family:Arial,sans-serif;font-size:18px;font-weight:400;color:#10172B;text-align:left;">Written states also helped on a new arithmetic dependency.</div>
+<div class="obj text" style="left:510.0px;top:280.0px;width:390.0px;height:61.8px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:400;color:#10172B;text-align:left;">Controls fit familiar programs less well, so some gap may reflect general execution. Next compare models at similar familiar accuracy.</div>
+<div class="obj text" style="left:45.0px;top:435.0px;width:865.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#465A82;text-align:left;">Written values can help, while the source of the gain depends on the task.</div>
 </div>
 
 <!--
-新训练的三组配对seed 102、103、104共享4091条RC-free训练例及顺序，每模型6000次更新；一个状态加终答，状态分别监督在第1步或第2步。保长操作令状态长度相同，共享一个等长Filler。评估同一别名审计的heldout面板，每模型6912行，RC位于第1、2步。逐seed加权终答EM：step1为65.75、66.97、32.07%，step2为1.21、0.10、11.03%，共享Filler为13.61、16.44、3.66%；step1减step2为64.54、66.87、21.04个百分点。删去目标C会改变答案的2434行上，step1也在三个seed领先。每模型20736行seen评估中step2在seed102和104超过step1，因此效果依赖测试组合。此前接缝切中与未切中组使用不同模板，不能隔离位置；新实验在同一测试面板比较独立训练的监督策略，但step1学习首个基本操作，而step2在测试时必须写出已组合的RC，所以结果不能归因于单一推理机制，且只支持该面板与训练预算。
-Source: https://github.com/TianQijia/data8014-gp/blob/bffd4ee02dcf4b3f749d527176f8bcb8d86e42d7/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json
+On strings, moving the same supervision to the reversal gained 21 to 67 percentage points on the unseen order. Yet the Narrow models followed every familiar edit and still missed almost every new combination.
+
+On registers, State also did better on familiar programs, scoring 96 percent against 73 and 66 for the controls. Some of its advantage may come from executing programs more reliably. We’d next compare models at similar familiar-program accuracy, then test how well each handles the unseen dependency. Thank you.
 -->
 
 ---
 layout: none
-title: "References"
+title: "References and Q&A"
 ---
 
-<!-- Slide 13: each object below is independently editable. -->
+<!-- Slide 12: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="REFERENCES" :page="13" title="References" caption="Full publication citations · click titles to open" source="" />
-<a class="obj text" href="https://proceedings.mlr.press/v139/weiss21a.html" style="left:45.0px;top:132.0px;width:870.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#465A82;">Weiss, Goldberg &amp; Yahav (2021). Thinking Like Transformers. ICML / PMLR 139.</a>
-<a class="obj text" href="https://proceedings.iclr.cc/paper_files/paper/2024/file/45ed1a72597594c097152ef9cc187762-Paper-Conference.pdf" style="left:45.0px;top:186.0px;width:870.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#465A82;">Zhou et al. (2024). What Algorithms Can Transformers Learn? A Study in Length Generalization. ICLR.</a>
-<a class="obj text" href="https://arxiv.org/abs/2112.00114" style="left:45.0px;top:245.0px;width:870.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models.</a>
-<a class="obj text" href="https://arxiv.org/abs/2404.15758" style="left:45.0px;top:295.0px;width:870.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">Pfau, Merrill &amp; Bowman (2024). Let&#x27;s Think Dot by Dot: Hidden Computation in Transformer Language Models.</a>
-<a class="obj text" href="https://proceedings.mlr.press/v235/ramesh24a.html" style="left:45.0px;top:345.0px;width:870.0px;height:33.93px;font-size:14.0px;font-weight:700;color:#465A82;">Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.</a>
-<a class="obj text" href="https://arxiv.org/abs/2307.13702" style="left:45.0px;top:395.0px;width:870.0px;height:16.96px;font-size:14.0px;font-weight:700;color:#465A82;">Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.</a>
+<DeckFrame section="References" :page="12" title="References and Q&amp;A" :sources='[{"label": "Research report", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf"}]' />
+<a class="obj text" href="https://proceedings.mlr.press/v139/weiss21a.html" style="left:45.0px;top:128.0px;width:870.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#465A82;text-align:left;">Weiss, Goldberg &amp; Yahav (2021). Thinking Like Transformers. ICML / PMLR 139.</a>
+<a class="obj text" href="https://proceedings.iclr.cc/paper_files/paper/2024/file/45ed1a72597594c097152ef9cc187762-Paper-Conference.pdf" style="left:45.0px;top:176.0px;width:870.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#465A82;text-align:left;">Zhou et al. (2024). What Algorithms Can Transformers Learn? A Study in Length Generalization. ICLR.</a>
+<a class="obj text" href="https://arxiv.org/abs/2112.00114" style="left:45.0px;top:224.0px;width:870.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#465A82;text-align:left;">Nye et al. (2021). Show Your Work: Scratchpads for Intermediate Computation with Language Models.</a>
+<a class="obj text" href="https://arxiv.org/abs/2404.15758" style="left:45.0px;top:272.0px;width:870.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#465A82;text-align:left;">Pfau, Merrill &amp; Bowman (2024). Let&#x27;s Think Dot by Dot: Hidden Computation in Transformer Language Models.</a>
+<a class="obj text" href="https://proceedings.mlr.press/v235/ramesh24a.html" style="left:45.0px;top:320.0px;width:870.0px;height:33.93px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#465A82;text-align:left;">Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.</a>
+<a class="obj text" href="https://arxiv.org/abs/2307.13702" style="left:45.0px;top:370.0px;width:870.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#465A82;text-align:left;">Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.</a>
+<div class="obj text" style="left:45.0px;top:443.0px;width:150.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">Q&amp;A backups:</div>
+<Link class="obj text" to="13" style="left:155.0px;top:443.0px;width:118.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:700;color:#465A82;text-align:left;">13 Coverage</Link>
+<Link class="obj text" to="14" style="left:275.0px;top:443.0px;width:118.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:700;color:#465A82;text-align:left;">14 Loss</Link>
+<Link class="obj text" to="15" style="left:395.0px;top:443.0px;width:118.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:700;color:#465A82;text-align:left;">15 Placement</Link>
+<Link class="obj text" to="16" style="left:515.0px;top:443.0px;width:118.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:700;color:#465A82;text-align:left;">16 Length</Link>
+<Link class="obj text" to="17" style="left:635.0px;top:443.0px;width:118.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:700;color:#465A82;text-align:left;">17 Registers</Link>
+<Link class="obj text" to="18" style="left:755.0px;top:443.0px;width:118.0px;height:12.12px;font-family:Arial,sans-serif;font-size:10.0px;font-weight:700;color:#465A82;text-align:left;">18 Stopping</Link>
 </div>
 
 <!--
-以下为本项目相关工作的完整标题和可点击来源；实验数值与可复核记录见各数据页链接及报告。
+Thank you for your questions. We can look at the individual register seeds and a worked edit, the two ways we supplied a correct reversal, or the full placement scores. The references here include the scratchpad and filler studies that motivated the controls.
 -->
 
 ---
 layout: none
-title: "The 2D run fits its training batches sooner"
+title: "Which training programs included substitution?"
 ---
 
-<!-- Slide 14: Q&amp;A backup. -->
+<!-- Slide 13: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="APPENDIX" :page="14" title="The 2D run fits its training batches sooner" caption="Post hoc Broad State · seed 102 · saved training logs and held-out evaluation" source="https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md" />
-<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:15.75px;font-size:13.0px;font-weight:700;color:#E0522D;">UPDATES TO FIRST LOGGED LOSS BELOW EACH THRESHOLD</div>
-<div class="obj text" style="left:45.0px;top:177.0px;width:300.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#696C70;">Mini-batch total loss</div>
-<div class="obj text" style="left:390.0px;top:177.0px;width:230.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Segment-reset 2D</div>
-<div class="obj text" style="left:650.0px;top:177.0px;width:240.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#465A82;">Learned absolute</div>
-<svg class="obj line" style="left:45.0px;top:213.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:230.0px;width:300.0px;height:25.45px;font-size:21.0px;font-weight:700;">&lt; 0.1</div>
-<div class="obj text" style="left:410.0px;top:230.0px;width:190.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#E0522D;">1,000</div>
-<div class="obj text" style="left:650.0px;top:230.0px;width:210.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#465A82;">2,500</div>
-<div class="obj text" style="left:45.0px;top:275.0px;width:300.0px;height:25.45px;font-size:21.0px;font-weight:700;">&lt; 0.01</div>
-<div class="obj text" style="left:410.0px;top:275.0px;width:190.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#E0522D;">2,000</div>
-<div class="obj text" style="left:650.0px;top:275.0px;width:210.0px;height:25.45px;font-size:21.0px;font-weight:700;color:#465A82;">7,000</div>
-<div class="obj text" style="left:45.0px;top:320.0px;width:865.0px;height:18.18px;font-size:15.0px;color:#696C70;">Loss recorded every 500 updates for one matched pair (seed 102).</div>
-<svg class="obj line" style="left:45.0px;top:361.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:375.0px;width:865.0px;height:38.78px;font-size:16.0px;font-weight:700;">Held-out weighted final EM · 2D / absolute<br>30k updates  99.85% / 58.80%    ·    60k updates  99.80% / 60.24%</div>
-<a class="obj text" href="https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1" style="left:45.0px;top:444.0px;width:860.0px;height:14.54px;font-size:12.0px;font-weight:700;color:#465A82;">Training logs: rtc-budget-followup-20261117-v1</a>
+<DeckFrame section="Appendix" :page="13" title="Which training programs included substitution?" :sources='[{"label": "Training coverage scores", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/results/core_three_questions/data/tables.md"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:183.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#C4DAB0;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">2a</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:140.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Training coverage</div>
+<div class="obj text" style="left:45.0px;top:145.0px;width:850.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Shared pure-RC templates · three State seeds (102–104)</div>
+<div class="obj text" style="left:45.0px;top:210.0px;width:240.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">Training coverage</div>
+<div class="obj text" style="left:335.0px;top:210.0px;width:150.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">102</div>
+<div class="obj text" style="left:510.0px;top:210.0px;width:150.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">103</div>
+<div class="obj text" style="left:685.0px;top:210.0px;width:150.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#696C70;text-align:left;">104</div>
+<div class="obj shape" style="left:45.0px;top:239.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:260.0px;width:240.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">C only first</div>
+<div class="obj text" style="left:335.0px;top:260.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">0.044%</div>
+<div class="obj text" style="left:510.0px;top:260.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">0.073%</div>
+<div class="obj text" style="left:685.0px;top:260.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">0%</div>
+<div class="obj text" style="left:45.0px;top:310.0px;width:240.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Late C only after T</div>
+<div class="obj text" style="left:335.0px;top:310.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">76.908%</div>
+<div class="obj text" style="left:510.0px;top:310.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">55.222%</div>
+<div class="obj text" style="left:685.0px;top:310.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">99.942%</div>
+<div class="obj text" style="left:45.0px;top:360.0px;width:240.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Broad C contexts</div>
+<div class="obj text" style="left:335.0px;top:360.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">96.190%</div>
+<div class="obj text" style="left:510.0px;top:360.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">100%</div>
+<div class="obj text" style="left:685.0px;top:360.0px;width:150.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">99.848%</div>
+<div class="obj text" style="left:45.0px;top:431.0px;width:850.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#696C70;text-align:left;">No Direct or Filler controls in this comparison; training mixtures also differ.</div>
 </div>
 
 <!--
-事后配对预算诊断：Broad State，seed 102，相同训练数据、顺序和batch 128；两次独立从头训练，2D具有额外位置参数。日志每500次更新记录一次小批次总训练损失；表中是首次记录低于阈值的更新次数，不是完整数据集损失，也不是墙钟速度。1000次更新时2D与absolute损失分别0.060和0.534；2000次时分别0.009和0.159。30k和60k留出终答加权EM为独立评估指标。只有一个配对seed，不能推广为普遍训练速度或将差异完全归因于位置编码。
-Source: https://github.com/TianQijia/data8014-gp/blob/1fc9d762bbc978ffc51a183094db6842a0194a87/submissions/experiments/results/local/semantic-followup-20261117/README.md
+These rows vary where substitution appeared in training. In the narrowest set it could occur only first. In the middle set it could also follow rotation. The Broad set allowed a wider range of positions and contexts while still excluding adjacent R then C. We scored the same held-out templates for every row. All three Broad State models scored above 96 percent, while the middle row varied considerably by seed. We only compare State here. Frequencies and positions also changed with the training set, so this sweep cannot tell us the effect of one previous operation by itself.
 -->
 
 ---
 layout: none
-title: "A readable state conditions the next token"
+title: "The segment-reset model fit its training batches sooner"
 ---
 
-<!-- Slide 15: Q&amp;A backup. -->
+<!-- Slide 14: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="APPENDIX" :page="15" title="A readable state conditions the next token" caption="Q3 · held-out strings · seeds 102–104 · weighted means" source="https://github.com/TianQijia/data8014-gp/blob/25f419674c8bdeeb890e5c15a7243db291abb882/results/core_three_questions/data/brief_findings.md" />
-<div class="obj text" style="left:45.0px;top:138.0px;width:850.0px;height:15.75px;font-size:13.0px;font-weight:700;color:#E0522D;">AUTOREGRESSIVE DECODING</div>
-<div class="obj text" style="left:45.0px;top:170.0px;width:850.0px;height:29.08px;font-size:24.0px;font-weight:700;">p(next token | input, program, prefix so far)</div>
-<div class="obj text" style="left:45.0px;top:216.0px;width:410.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#465A82;">Training: gold prefix (teacher forcing)</div>
-<div class="obj text" style="left:495.0px;top:216.0px;width:410.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Inference: generated prefix</div>
-<svg class="obj line" style="left:45.0px;top:255.0px;width:870.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="870.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:270.0px;width:850.0px;height:15.75px;font-size:13.0px;font-weight:700;color:#E0522D;">THE EXECUTOR APPLIES C TO THE SUPPLIED STATE</div>
-<div class="obj text" style="left:45.0px;top:301.0px;width:850.0px;height:20.6px;font-size:17.0px;font-weight:700;">Oracle example: R-state bbacddcc → C bbbcddcc</div>
-<div class="obj text" style="left:45.0px;top:335.0px;width:850.0px;height:20.6px;font-size:17.0px;font-weight:700;color:#465A82;">Edit b→a:       baacddcc → C bbacddcc</div>
-<div class="obj text" style="left:45.0px;top:369.0px;width:870.0px;height:18.18px;font-size:15.0px;font-weight:700;">After the same answer prefix bb, the third token changes from b to a.</div>
-<svg class="obj line" style="left:45.0px;top:402.0px;width:870.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="870.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:411.0px;width:870.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Exact match to the edited-state answer in 1,067 cases</div>
-<div class="obj text" style="left:45.0px;top:440.0px;width:870.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Readable state 98.27%      Masked access 0.02%</div>
+<DeckFrame section="Appendix" :page="14" title="The segment-reset model fit its training batches sooner" :sources='[{"label": "Matched training record", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/semantic-followup-20261117/README.md"}, {"label": "Archived logs", "url": "https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:183.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#C4DAB0;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">2b</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:140.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Position encoding</div>
+<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#E0522D;text-align:left;">Updates to first logged loss below each threshold</div>
+<div class="obj text" style="left:45.0px;top:177.0px;width:300.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#696C70;text-align:left;">Mini-batch total loss</div>
+<div class="obj text" style="left:390.0px;top:177.0px;width:230.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#E0522D;text-align:left;">Segment-reset 2D</div>
+<div class="obj text" style="left:650.0px;top:177.0px;width:240.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#465A82;text-align:left;">Learned absolute</div>
+<div class="obj shape" style="left:45.0px;top:212.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:230.0px;width:300.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#10172B;text-align:left;">&lt; 0.1</div>
+<div class="obj text" style="left:410.0px;top:230.0px;width:190.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#E0522D;text-align:left;">1,000</div>
+<div class="obj text" style="left:650.0px;top:230.0px;width:210.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#465A82;text-align:left;">2,500</div>
+<div class="obj text" style="left:45.0px;top:275.0px;width:300.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#10172B;text-align:left;">&lt; 0.01</div>
+<div class="obj text" style="left:410.0px;top:275.0px;width:190.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#E0522D;text-align:left;">2,000</div>
+<div class="obj text" style="left:650.0px;top:275.0px;width:210.0px;height:25.45px;font-family:Arial,sans-serif;font-size:21.0px;font-weight:700;color:#465A82;text-align:left;">7,000</div>
+<div class="obj text" style="left:45.0px;top:320.0px;width:865.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:400;color:#696C70;text-align:left;">Loss recorded every 500 updates for one matched pair (seed 102).</div>
+<div class="obj shape" style="left:45.0px;top:360.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:375.0px;width:865.0px;height:38.78px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">Held-out weighted final EM · 2D / absolute<br>30k updates  99.85% / 58.80%    ·    60k updates  99.80% / 60.24%</div>
+<a class="obj text" href="https://github.com/TianQijia/data8014-gp/releases/tag/rtc-budget-followup-20261117-v1" style="left:45.0px;top:444.0px;width:860.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#465A82;text-align:left;">Training logs: rtc-budget-followup-20261117-v1</a>
 </div>
 
 <!--
-训练采用teacher forcing：每个目标token以前面的真实目标为条件；推理时使用模型已生成的前缀。在首次RC的R状态处，对六个模型共同正确的1067个前缀做单字符编辑；原始终答不必正确。随后贪心解码，跟随表示整条终答精确等于编辑后状态的执行器答案。State和独立训练的Masked模型分别为98.27%和0.02%，为seed 102–104的加权均值。Masked在每层屏蔽最终答案查询对中间轨迹的注意力；这一结果不证明所有自然轨迹都忠实。执行器示例中，两条答案均以bb开头，第三个字符从b变为a；示例并非模型预测，独立于下方的整串跟随测试。
-Source: https://github.com/TianQijia/data8014-gp/blob/25f419674c8bdeeb890e5c15a7243db291abb882/results/core_three_questions/data/brief_findings.md
+For seed 102, two State models saw the same minibatches in the same order. The first recorded training-batch loss below 0.1 came at 1,000 updates with segment-reset positions and 2,500 with absolute positions. We logged once every 500 updates. The segment-reset model had an extra position table. Its held-out accuracy was also higher at 30,000 and 60,000 updates. These observations establish earlier fitting on these sampled batches for one pair. They leave open how much of the transfer gap comes from optimization.
 -->
 
 ---
 layout: none
-title: "Knowing when to stop helps on familiar programs"
+title: "Placement scores on familiar and unseen programs"
 ---
 
-<!-- Slide 16: Q&amp;A backup. -->
+<!-- Slide 15: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="APPENDIX" :page="16" title="Knowing when to stop helps on familiar programs" caption="Frozen Narrow interleaved State · weighted final-answer EM · seeds 102–104" source="https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_stop_diagnostic.md" />
-<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:41.2px;font-size:17.0px;">The model writes every letter. After a full state, if it proposes a boundary, the rule uses program length to select continue or stop.</div>
-<div class="obj text" style="left:45.0px;top:204.0px;width:300.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#696C70;">Evaluation panel</div>
-<div class="obj text" style="left:435.0px;top:204.0px;width:190.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#696C70;">Natural</div>
-<div class="obj text" style="left:690.0px;top:204.0px;width:200.0px;height:19.39px;font-size:16.0px;font-weight:700;color:#E0522D;">Program-length rule</div>
-<svg class="obj line" style="left:45.0px;top:239.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:260.0px;width:350.0px;height:20.6px;font-size:17.0px;font-weight:700;">Seen · 378 / model</div>
-<div class="obj text" style="left:435.0px;top:260.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">22.19%</div>
-<div class="obj text" style="left:690.0px;top:260.0px;width:200.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">97.93%</div>
-<div class="obj text" style="left:45.0px;top:325.0px;width:350.0px;height:20.6px;font-size:17.0px;font-weight:700;">RC held-out · 243 / model</div>
-<div class="obj text" style="left:435.0px;top:325.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">0.05%</div>
-<div class="obj text" style="left:690.0px;top:325.0px;width:200.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">0.31%</div>
-<div class="obj text" style="left:45.0px;top:377.0px;width:860.0px;height:18.18px;font-size:15.0px;color:#696C70;">Weighted final-answer EM · equal-seed means · same weights and examples</div>
-<svg class="obj line" style="left:45.0px;top:411.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:426.0px;width:860.0px;height:20.6px;font-size:17.0px;font-weight:700;">On unseen reversal followed by substitution, the same rule adds less than one percentage point.</div>
+<DeckFrame section="Appendix" :page="15" title="Placement scores on familiar and unseen programs" :sources='[{"label": "Placement scores", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/rtc-length-placement-20261128/placement-results.json"}, {"label": "Test design", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/rtc-length-placement-20261128/README.md"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:175.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#DAA8A5;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">1</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:132.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Training targets</div>
+<div class="obj text" style="left:45.0px;top:140.0px;width:860.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:left;">Seen: 20,736 rows/model · Held-out RC: 6,912 rows/model</div>
+<div class="obj text" style="left:45.0px;top:190.0px;width:100.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#696C70;text-align:left;">Seed</div>
+<div class="obj text" style="left:145.0px;top:190.0px;width:340.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#465A82;text-align:left;">Seen · step 1 / step 2 / filler</div>
+<div class="obj text" style="left:495.0px;top:190.0px;width:410.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#E0522D;text-align:left;">Held out · step 1 / step 2 / filler</div>
+<div class="obj shape" style="left:45.0px;top:219.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:245.0px;width:90.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">102</div>
+<div class="obj text" style="left:145.0px;top:245.0px;width:340.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#465A82;text-align:left;">90.46 / 95.45 / 67.02</div>
+<div class="obj text" style="left:495.0px;top:245.0px;width:410.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#E0522D;text-align:left;">65.75 / 1.21 / 13.61</div>
+<div class="obj text" style="left:45.0px;top:297.0px;width:90.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">103</div>
+<div class="obj text" style="left:145.0px;top:297.0px;width:340.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#465A82;text-align:left;">94.43 / 86.59 / 84.77</div>
+<div class="obj text" style="left:495.0px;top:297.0px;width:410.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#E0522D;text-align:left;">66.97 / 0.10 / 16.44</div>
+<div class="obj text" style="left:45.0px;top:349.0px;width:90.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">104</div>
+<div class="obj text" style="left:145.0px;top:349.0px;width:340.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#465A82;text-align:left;">84.17 / 86.43 / 87.98</div>
+<div class="obj text" style="left:495.0px;top:349.0px;width:410.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#E0522D;text-align:left;">32.07 / 11.03 / 3.66</div>
+<div class="obj text" style="left:45.0px;top:424.0px;width:860.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:400;color:#696C70;text-align:left;">Percentages · 4,091 training rows · 6,000 updates · one intermediate segment</div>
 </div>
 
 <!--
-冻结的Narrow interleaved State模型，seed 102、103、104；每个模型在相同样本上比较自然生成和程序长度oracle控制。每段恰好生成n个合法字符后，只有模型提出EOS或分隔符时，oracle才依据已知程序长度纠正边界；它不生成或替换字符。Seen每模型378例，RC held-out每模型243例，表为原设计权重的终答精确匹配，三个seed等权均值。逐seed seen自然到控制为24.78到99.81、17.49到96.18、24.29到97.81%；held-out为0.00到0.62、0.00到0.00、0.15到0.31%。控制对这些checkpoint的已见程序帮助很大，对未见RC组合帮助很小；这是额外oracle控制，并非原模型自然分数。
-Source: https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_stop_diagnostic.md
+Each model saw the same 6,912 held-out test rows and 20,736 familiar test rows. On the held-out programs, writing the first state beat both writing the second state and writing filler for every seed. On familiar programs, the second state did better for seeds 102 and 104. For example, seed 102 reached 95.45 percent with the second state and 90.46 with the first. The later target on a held-out program already requires the unfamiliar composition. This experiment measures what changes when we assign the full training and output policy.
 -->
 
 ---
 layout: none
-title: "Models can follow edits and still fail on a new order"
+title: "Length results by operation and program"
 ---
 
-<!-- Slide 17: Q&amp;A backup. -->
+<!-- Slide 16: independently editable objects. -->
 <div class="deck-canvas">
-<DeckFrame section="APPENDIX" :page="17" title="Models can follow edits and still fail on a new order" caption="Narrow State · paired seeds 102–104 · weighted outcomes, mean across seeds" source="https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_tables.md" />
-<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:21.81px;font-size:18px;">Some training states are replaced. The remaining targets are recomputed from each replacement.</div>
-<div class="obj text" style="left:45.0px;top:209.0px;width:330.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Outcome</div>
-<div class="obj text" style="left:470.0px;top:209.0px;width:180.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#696C70;">Baseline</div>
-<div class="obj text" style="left:700.0px;top:209.0px;width:190.0px;height:18.18px;font-size:15.0px;font-weight:700;color:#E0522D;">DoAugment</div>
-<svg class="obj line" style="left:45.0px;top:244.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:260.0px;width:390.0px;height:41.2px;font-size:17.0px;font-weight:700;">Follows the edit on familiar programs<br>756 eligible / seed</div>
-<div class="obj text" style="left:470.0px;top:267.0px;width:180.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">72.15%</div>
-<div class="obj text" style="left:700.0px;top:267.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">100.00%</div>
-<div class="obj text" style="left:45.0px;top:337.0px;width:390.0px;height:41.2px;font-size:17.0px;font-weight:700;">Solves unseen RC without help<br>15,552 / seed</div>
-<div class="obj text" style="left:470.0px;top:344.0px;width:180.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#465A82;">0.08%</div>
-<div class="obj text" style="left:700.0px;top:344.0px;width:190.0px;height:26.66px;font-size:22.0px;font-weight:700;color:#E0522D;">0.10%</div>
-<svg class="obj line" style="left:45.0px;top:405.0px;width:865.0px;height:1px;overflow:visible" aria-hidden="true"><line x1="0" y1="0" x2="865.0" y2="0.0" stroke="#C1C8CD" stroke-width="1.0"/></svg>
-<div class="obj text" style="left:45.0px;top:421.0px;width:865.0px;height:20.6px;font-size:17.0px;font-weight:700;">In Narrow training, an edited state can be reversed or rotated, but never precedes substitution.</div>
+<DeckFrame section="Appendix" :page="16" title="Length results by operation and program" :sources='[{"label": "Counts and token checks", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json"}, {"label": "Weiss et al. supplement", "url": "https://proceedings.mlr.press/v139/weiss21a/weiss21a-supp.pdf"}, {"label": "Zhou et al.", "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/45ed1a72597594c097152ef9cc187762-Paper-Conference.pdf"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:335.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#A7CAE2;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">3</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:292.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">C-only re-prompt on correct reversal</div>
+<div class="obj text" style="left:45.0px;top:145.0px;width:850.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:left;">Input length 14–16 · each seed and cell has 192 examples</div>
+<div class="obj text" style="left:45.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">Seed</div>
+<div class="obj text" style="left:168.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">R alone</div>
+<div class="obj text" style="left:291.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">C alone on gold R</div>
+<div class="obj text" style="left:414.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">RC with gold R</div>
+<div class="obj text" style="left:537.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">Seen TC</div>
+<div class="obj text" style="left:660.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">Seen RT</div>
+<div class="obj text" style="left:783.0px;top:198.0px;width:120.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#696C70;text-align:left;">Held-out RC</div>
+<div class="obj shape" style="left:45.0px;top:237.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">102</div>
+<div class="obj text" style="left:168.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">188</div>
+<div class="obj text" style="left:291.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">191</div>
+<div class="obj text" style="left:414.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">190</div>
+<div class="obj text" style="left:537.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">191</div>
+<div class="obj text" style="left:660.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">188</div>
+<div class="obj text" style="left:783.0px;top:255.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">186</div>
+<div class="obj text" style="left:45.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">103</div>
+<div class="obj text" style="left:168.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:291.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:414.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:537.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:660.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:783.0px;top:300.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:45.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">104</div>
+<div class="obj text" style="left:168.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:291.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:414.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:537.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:660.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:783.0px;top:345.0px;width:115.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#10172B;text-align:left;">192</div>
+<div class="obj text" style="left:45.0px;top:420.0px;width:860.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#E0522D;text-align:left;">At 17–19 characters: 0 / 192 in every cell, for every seed.</div>
 </div>
 
 <!--
-历史Narrow State基线与DoAugment比较，配对seed 102–104，完整三seed队列。DoAugment对每个合格多步训练样本以25%的概率随机替换中间状态，并由执行器重标后续状态和答案；保留原程序顺序及训练覆盖范围。Narrow训练中，替换后的状态可以被反转或旋转，但不会接在字符替换操作之前。Seen编辑状态跟随为编辑后最终答案的精确匹配，按面板抽样权重计算，每seed有756个合格例；自然生成的未见RC终答EM每seed有15552例。三个seed等权均值分别为72.15%到100.00%，以及0.08%到0.10%。熟悉程序中恢复编辑状态与未见操作顺序上的失败可以同时存在。
-Source: https://github.com/TianQijia/data8014-gp/blob/7c851341155e4a0e50ac09d3736cdd16492f5ab5/results/mechanistic_study/data/narrow_tables.md
+Reversal needs the length to locate the letter to copy. Substitution looks one letter to the left. Weiss and colleagues give a program for reversal, and Zhou and colleagues show that the format of intermediate steps can affect length generalization. That motivated checking individual letters as well as whole answers.
+
+In C alone, the correct reversal becomes the input to a new one-operation prompt. In RC with gold R, we keep the two-operation prompt and supply its first state. For seed 102 at lengths fourteen to sixteen, these gave 191 and 190 exact answers out of 192. On longer strings both gave zero. Isolated C still got the first sixteen letters right in 184, 192 and 192 cases across seeds. Even with the decoding allowance, the prompts used at most 67 of the model’s 128 positions.
+-->
+
+---
+layout: none
+title: "Register scores by seed and a worked edit"
+---
+
+<!-- Slide 17: independently editable objects. -->
+<div class="deck-canvas">
+<DeckFrame section="Appendix" :page="17" title="Register scores by seed and a worked edit" :sources='[{"label": "Six-seed replication", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/figures/register-six-seed-replication-20261114/results.md"}, {"label": "Register interventions", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/experiments/results/local/semantic-followup-20261117/README.md"}]' />
+<div class="obj shape reference-card" style="left:45.0px;top:99.0px;width:183.0px;height:30.0px;background:#FAFAFA;border:1px solid #C1C8CD;border-radius:0;"></div>
+<div class="obj shape reference-tile" style="left:45.0px;top:99.0px;width:30.0px;height:30.0px;background:#D0BAE6;border:1.0px solid transparent;border-radius:0;"></div>
+<div class="obj text" style="left:45.0px;top:105.9px;width:30.0px;height:30.0px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:700;color:#10172B;text-align:center;">5</div>
+<div class="obj text" style="left:84.0px;top:106.44px;width:140.0px;height:30.0px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">Register programs</div>
+<div class="obj text" style="left:45.0px;top:140.0px;width:470.0px;height:14.54px;font-family:Arial,sans-serif;font-size:12.0px;font-weight:700;color:#465A82;text-align:left;">Held-out live MUL → ADD · exact match (%)</div>
+<div class="obj text" style="left:45.0px;top:174.0px;width:75.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#696C70;text-align:left;">Seed</div>
+<div class="obj text" style="left:140.0px;top:174.0px;width:95.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#E0522D;text-align:left;">State</div>
+<div class="obj text" style="left:250.0px;top:174.0px;width:95.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#10172B;text-align:left;">Direct</div>
+<div class="obj text" style="left:360.0px;top:174.0px;width:95.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#465A82;text-align:left;">Filler</div>
+<div class="obj shape" style="left:45.0px;top:200.5px;width:455.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:211.0px;width:75.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">45</div>
+<div class="obj text" style="left:140.0px;top:211.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">89.40</div>
+<div class="obj text" style="left:250.0px;top:211.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#10172B;text-align:left;">24.95</div>
+<div class="obj text" style="left:360.0px;top:211.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#465A82;text-align:left;">28.06</div>
+<div class="obj text" style="left:45.0px;top:240.0px;width:75.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">46</div>
+<div class="obj text" style="left:140.0px;top:240.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">93.34</div>
+<div class="obj text" style="left:250.0px;top:240.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#10172B;text-align:left;">37.78</div>
+<div class="obj text" style="left:360.0px;top:240.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#465A82;text-align:left;">31.49</div>
+<div class="obj text" style="left:45.0px;top:269.0px;width:75.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">47</div>
+<div class="obj text" style="left:140.0px;top:269.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">89.50</div>
+<div class="obj text" style="left:250.0px;top:269.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#10172B;text-align:left;">41.60</div>
+<div class="obj text" style="left:360.0px;top:269.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#465A82;text-align:left;">27.78</div>
+<div class="obj text" style="left:45.0px;top:298.0px;width:75.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">48</div>
+<div class="obj text" style="left:140.0px;top:298.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">85.07</div>
+<div class="obj text" style="left:250.0px;top:298.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#10172B;text-align:left;">36.57</div>
+<div class="obj text" style="left:360.0px;top:298.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#465A82;text-align:left;">27.46</div>
+<div class="obj text" style="left:45.0px;top:327.0px;width:75.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">49</div>
+<div class="obj text" style="left:140.0px;top:327.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">80.32</div>
+<div class="obj text" style="left:250.0px;top:327.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#10172B;text-align:left;">35.95</div>
+<div class="obj text" style="left:360.0px;top:327.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#465A82;text-align:left;">21.06</div>
+<div class="obj text" style="left:45.0px;top:356.0px;width:75.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#10172B;text-align:left;">50</div>
+<div class="obj text" style="left:140.0px;top:356.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#E0522D;text-align:left;">98.32</div>
+<div class="obj text" style="left:250.0px;top:356.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#10172B;text-align:left;">25.46</div>
+<div class="obj text" style="left:360.0px;top:356.0px;width:95.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#465A82;text-align:left;">19.63</div>
+<div class="obj text" style="left:45.0px;top:400.0px;width:470.0px;height:31.5px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:700;color:#10172B;text-align:left;">State beat both in 6/6. Means (%)<br>State 89.33 · Direct 33.72 · Filler 25.91</div>
+<div class="obj shape" style="left:534.5px;top:145.0px;width:1.0px;height:300.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:570.0px;top:145.0px;width:325.0px;height:16.96px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:700;color:#465A82;text-align:left;">Controlled edit · mod 7</div>
+<div class="obj text" style="left:570.0px;top:180.0px;width:330.0px;height:23.02px;font-family:Arial,sans-serif;font-size:19.0px;font-weight:700;color:#10172B;text-align:left;">After step 2: [6, 0, 5]</div>
+<div class="obj text" style="left:570.0px;top:220.0px;width:335.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:400;color:#10172B;text-align:left;">Final R1 = (R0 + R2) mod 7 = 4</div>
+<div class="obj text" style="left:570.0px;top:275.0px;width:335.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#E0522D;text-align:left;">R2 → 6 gives 5; R1 → 1 still gives 4.</div>
+<div class="obj text" style="left:570.0px;top:340.0px;width:330.0px;height:33.93px;font-family:Arial,sans-serif;font-size:14.0px;font-weight:400;color:#696C70;text-align:left;">Separate intervention: discovery seeds 43 and 44, 30k updates.</div>
+<div class="obj text" style="left:570.0px;top:430.0px;width:330.0px;height:15.75px;font-family:Arial,sans-serif;font-size:13.0px;font-weight:400;color:#696C70;text-align:left;">Seen Direct 72.66% · Filler 65.55%</div>
+</div>
+
+<!--
+The table shows the six replication seeds at 12,000 updates. Each model faced 6,144 held-out programs. State’s exact-match scores ranged from 80 to 98 percent and beat both controls in every row. The worked example comes from separate discovery checkpoints, seeds 43 and 44 at 30,000 updates. Before the final addition, the registers hold six, zero and five. Adding six and five modulo seven gives four. If we change the five to six, the answer becomes five. If we change only the middle register, the addition overwrites it and the correct answer stays four.
+-->
+
+---
+layout: none
+title: "A stopping rule helped on familiar programs"
+---
+
+<!-- Slide 18: independently editable objects. -->
+<div class="deck-canvas">
+<DeckFrame section="Appendix" :page="18" title="A stopping rule helped on familiar programs" :sources='[{"label": "Stopping-rule comparison", "url": "https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/results/mechanistic_study/data/narrow_stop_diagnostic.md"}]' />
+<div class="obj text" style="left:45.0px;top:137.0px;width:860.0px;height:41.2px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:400;color:#10172B;text-align:left;">The model writes every letter. After a full state, if it proposes a boundary, the rule uses program length to select continue or stop.</div>
+<div class="obj text" style="left:45.0px;top:204.0px;width:300.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#696C70;text-align:left;">Evaluation panel</div>
+<div class="obj text" style="left:435.0px;top:204.0px;width:190.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#696C70;text-align:left;">Natural</div>
+<div class="obj text" style="left:690.0px;top:204.0px;width:200.0px;height:19.39px;font-family:Arial,sans-serif;font-size:16.0px;font-weight:700;color:#E0522D;text-align:left;">Program-length rule</div>
+<div class="obj shape" style="left:45.0px;top:238.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:260.0px;width:350.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">Seen · 378 / model</div>
+<div class="obj text" style="left:435.0px;top:260.0px;width:190.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#465A82;text-align:left;">22.19%</div>
+<div class="obj text" style="left:690.0px;top:260.0px;width:200.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#E0522D;text-align:left;">97.93%</div>
+<div class="obj text" style="left:45.0px;top:325.0px;width:350.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">RC held-out · 243 / model</div>
+<div class="obj text" style="left:435.0px;top:325.0px;width:190.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#465A82;text-align:left;">0.05%</div>
+<div class="obj text" style="left:690.0px;top:325.0px;width:200.0px;height:26.66px;font-family:Arial,sans-serif;font-size:22.0px;font-weight:700;color:#E0522D;text-align:left;">0.31%</div>
+<div class="obj text" style="left:45.0px;top:377.0px;width:860.0px;height:18.18px;font-family:Arial,sans-serif;font-size:15.0px;font-weight:400;color:#696C70;text-align:left;">Frozen Narrow interleaved models · seeds 102–104 · weighted EM, equal-seed means</div>
+<div class="obj shape" style="left:45.0px;top:410.5px;width:865.0px;height:1.0px;background:#C1C8CD;border:0;"></div>
+<div class="obj text" style="left:45.0px;top:426.0px;width:860.0px;height:20.6px;font-family:Arial,sans-serif;font-size:17.0px;font-weight:700;color:#10172B;text-align:left;">On unseen reversal followed by substitution, the same rule adds less than one percentage point.</div>
+</div>
+
+<!--
+These are three frozen models trained with a different, interleaved output format on Narrow data. Once a full state has been written, a rule can tell the model whether to stop or continue if the model proposes a boundary. The model still generates every letter. On familiar programs, the rule raised exact match from 22.19 to 97.93 percent. On the held-out order, accuracy went from 0.05 to 0.31 percent. Fixing that decision explains many familiar errors, while most errors on the unseen composition persist.
 -->

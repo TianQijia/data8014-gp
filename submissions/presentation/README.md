@@ -1,14 +1,16 @@
 # Topic 4.6b presentation
 
-[Editable PowerPoint](topic-46b.pptx) · [Presentation PDF](topic-46b.pdf) · [English slide copy and Chinese speaking notes](storyboard.md)
+[Editable PowerPoint](topic-46b.pptx) · [Presentation PDF](topic-46b.pdf) · [Timed English script and Q&A notes](storyboard.md)
 
-The seventeen-slide deck presents the string experiments, including the frozen-model length comparison and single-state placement comparison; register programs are a separate short supplement. Slides 14–17 are Q&A backups after the references. The native [architecture map](assets/transformer-study-map.pptx) on slide 5 contains editable text, shapes and connectors. The presentation also uses editable data marks, generated explanatory illustrations (not experimental evidence) and the official HKU mark. Image provenance and prompts are in [assets/image-prompts.md](assets/image-prompts.md). To rebuild on Windows with PowerShell 7 and Microsoft PowerPoint installed, from the repository root:
+Slides 1–11 form the English talk, with a rehearsal target of 9 minutes 35 seconds within the ten-minute slot. Slide 2 introduces the scratchpad and filler studies that motivate the controls. The numbers in the side annotations on slide 4 reappear on cards beside the corresponding experiments. Slide 10 reports the register-program replication, and slide 11 discusses what the string and register results establish. Slide 12 lists the references and links to the appendix on slides 13–18, which includes individual register seeds and a worked edit.
+
+The [PowerShell source](build.ps1) reads slide titles, English notes and source links from the [storyboard](storyboard.md). Slide 4 uses the text, shapes and connectors from [slide 5 of the original PowerPoint](assets/overview-slide5.pptx). The string-rule [illustration and provenance](assets/image-prompts.md) accompany the worked example on slide 3. Rebuild from the repository root on Windows with PowerShell 7 and Microsoft PowerPoint installed.
 
 ```powershell
 pwsh -NoProfile -File submissions/presentation/build.ps1
 ```
 
-The script reads the native map from the repository-relative asset path for its palette and rebuilds slide 5 with editable PowerPoint shapes, requests TrueType font embedding, exports a full 16:9, one-slide-per-page PDF using PowerPoint, stages both files before replacing the deck and PDF, and exports fresh slide PNGs to the managed `qa-render/` folder. It preserves image aspect ratios, closes only the presentation it creates and does not quit PowerPoint. The teaching team's notice shared by the user sets a 10-minute presentation limit.
+The script exports the native PPTX, a one-slide-per-page PDF and slide PNGs in `qa-render/`.
 
 Design reference: [jiji262/claude-design-skill](https://github.com/jiji262/claude-design-skill), read without installation. Its Swiss editorial demo informed the aligned folio and restrained grid; its design principles informed the single accent and readable hierarchy. Research values and caveats link to primary result summaries.
 
@@ -16,7 +18,7 @@ The cover uses the official HKU identity from the university website: [HKU ident
 
 ## Slidev source
 
-The [Slidev deck](slidev/slides.md) follows the 17-slide presentation from [PR #48, commit 38a1a3f](https://github.com/TianQijia/data8014-gp/pull/48), with Q&A backup on slides 14–17. Its text, diagrams and chart marks are HTML/SVG. The logo and three illustrations are shared with the original assets. Slide 5 uses the editable, transparent [SVG architecture map](assets/transformer-study-map.svg). Speaker notes are in the comments after each slide. To rehearse or edit, install Node.js 22.12 or newer and run:
+The [Slidev source](slidev/slides.md) contains the same 18 slides and source links. It shares the HKU logo and string illustration with the native deck. Its overview uses the [original Slidev diagram](assets/transformer-study-map.svg) at the size and position of slide 5 in the earlier presentation. To rehearse with Python 3 and Node.js 22.12 or newer, run the following commands from the repository root.
 
 ```powershell
 cd submissions/presentation/slidev
@@ -24,6 +26,6 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Slidev. Use `/presenter/` for presenter view with notes and `/notes-edit` to edit notes during development. Edit slide copy and notes in `slides.md`, shared framing in `components/DeckFrame.vue`, and styling in `style.css`. Build the static site with `npm run build`.
+Open the local URL printed by Slidev and use `/presenter/` for presenter view. Edit the English speaker notes in the storyboard. Starting Slidev, building the site with `npm run build`, or exporting a deck copies the notes into the Slidev source. When revising the slides, update the native builder and the Slidev source together. From slide 2 onward, the shared [frame](slidev/components/DeckFrame.vue) centers the section navigation and puts the slide number at the right. The map on slide 4 carries its own title. Its title and model specifications link to the source map and training details.
 
-To regenerate the same-version [PDF](topic-46b-slidev.pdf) and [PowerPoint](topic-46b-slidev.pptx), install the Playwright browser once with `npx playwright install chromium`, then run `npm run export:pdf` and `npm run export:pptx` from the Slidev directory. The PowerPoint export includes speaker notes and editable text and shapes. SVG artwork and some SVG lines are pictures. The PPTX command uses Python and repairs Slidev's local print-page links into internal slide jumps.
+To regenerate the Slidev [PDF](topic-46b-slidev.pdf) and [PowerPoint](topic-46b-slidev.pptx), install the Playwright browser once with `npx playwright install chromium`, then run `npm run export:pdf` and `npm run export:pptx` from the Slidev directory. The PPTX export restores internal slide jumps and the editable numbered cards. After rebuilding both decks, compare their rendered pages and speaker notes, including chart marks, arrow directions and source links.
