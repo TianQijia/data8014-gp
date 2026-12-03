@@ -18,7 +18,7 @@ The cover uses the official HKU identity from the university website: [HKU ident
 
 ## Slidev source
 
-The [Slidev source](slidev/slides.md) contains the same 18 slides and source links. It shares the HKU logo and string illustration with the native deck. Its overview uses the [original Slidev diagram](assets/transformer-study-map.svg) at the size and position of slide 5 in the earlier presentation. To rehearse with Python 3 and Node.js 22.12 or newer, run the following commands from the repository root.
+The native PowerPoint, PDF and storyboard are the current revision. The [Slidev source](slidev/slides.md) and its exports remain an earlier revision and have not been synchronized with these changes. It shares the HKU logo and string illustration with the native deck. Its overview uses the [original Slidev diagram](assets/transformer-study-map.svg) at the size and position of slide 5 in the earlier presentation. To rehearse with Python 3 and Node.js 22.12 or newer, run the following commands from the repository root.
 
 ```powershell
 cd submissions/presentation/slidev
@@ -26,6 +26,6 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Slidev and use `/presenter/` for presenter view. Edit the English speaker notes in the storyboard. Starting Slidev, building the site with `npm run build`, or exporting a deck copies the notes into the Slidev source. When revising the slides, update the native builder and the Slidev source together. From slide 2 onward, the shared [frame](slidev/components/DeckFrame.vue) centers the section navigation and puts the slide number at the right. The map on slide 4 carries its own title. Its title and model specifications link to the source map and training details.
+Open the local URL printed by Slidev and use `/presenter/` for presenter view. Starting Slidev, building the site with `npm run build`, or exporting a deck copies the storyboard notes into the Slidev source. Running these commands now would pair the earlier Slidev layouts with the current native speaker notes. From slide 2 onward, the shared [frame](slidev/components/DeckFrame.vue) centers the section navigation and puts the slide number at the right. The map on slide 4 carries its own title. Its title and model specifications link to the source map and training details.
 
-To regenerate the Slidev [PDF](topic-46b-slidev.pdf) and [PowerPoint](topic-46b-slidev.pptx), install the Playwright browser once with `npx playwright install chromium`, then run `npm run export:pdf` and `npm run export:pptx` from the Slidev directory. The PPTX export restores internal slide jumps and the editable numbered cards. After rebuilding both decks, compare their rendered pages and speaker notes, including chart marks, arrow directions and source links.
+To regenerate the Slidev [PDF](topic-46b-slidev.pdf) and [PowerPoint](topic-46b-slidev.pptx), install the Playwright browser once with `npx playwright install chromium`, then run `npm run export:pdf` and `npm run export:pptx` from the Slidev directory. The PPTX export restores internal slide jumps and the editable numbered cards. When Slidev is updated, compare its rendered pages and speaker notes with the native deck, including chart marks, arrow directions and source links.
