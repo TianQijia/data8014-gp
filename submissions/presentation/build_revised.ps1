@@ -42,7 +42,7 @@ $C_GOLD_BG  = 0xC7F3FE   # #FEF3C7 Soft Amber
 $C_PURP     = 0x9A346B   # #6B349A Royal Purple
 $C_PURP_BG  = 0xFAEAEE   # #EEEAFA Soft Purple
 
-# Parse speaker notes per slide from storyboard-revised.md
+# Parse bullet speaker notes per slide from storyboard-revised.md
 $slideNotes = @{}
 if (Test-Path $notesPath) {
     $rawNotes = [System.IO.File]::ReadAllText($notesPath, [System.Text.Encoding]::UTF8)
@@ -129,7 +129,7 @@ function Add-Header($slide, [string]$tag, [string]$title, [string]$slideNum) {
     $pill = Add-Box $slide 36 20 236 21 $C_RUST_BG $C_RUST 1.0 $true
     try { $pill.Adjustments.Item(1) = [single]0.35 } catch {}
     Add-Txt $slide 42 21 224 19 $tag 9.5 $C_RUST $true 2 | Out-Null
-    Add-Txt $slide 36 45 840 34 $title 21.5 $C_INK $true 1 | Out-Null
+    Add-Txt $slide 36 45 860 34 $title 21.5 $C_INK $true 1 | Out-Null
     Add-Line $slide 36 83 924 83 $C_BORDER 1.0 | Out-Null
     Add-Txt $slide 36 512 520 18 ("HKU DATA8014 $DOT Group 22 (MedAI2) $DOT Topic 4.6b") 9.0 $C_MUTED $false 1 | Out-Null
     Add-Txt $slide 830 512 94 18 $slideNum 9.5 $C_MUTED $true 3 | Out-Null
@@ -160,14 +160,12 @@ function Add-AnimGroup($slide, $shapes, [bool]$onClick = $true) {
     $first = $true
     foreach ($sh in $shapes) {
         if ($null -eq $sh) { continue }
-        # msoAnimEffectAppear = 1 (instant crisp reveal, works cleanly on both shapes and GIFs!)
         $trig = if ($first -and $onClick) { 1 } else { 2 }
-        $eff = $seq.AddEffect($sh, 1, 0, $trig)
+        $seq.AddEffect($sh, 1, 0, $trig) | Out-Null
         $first = $false
     }
 }
 
-# Helper to insert a slide that starts from overview-slide5.pptx and strips non-architecture clutter
 $keepArchNames = @(
     "decoder-frame","decoder-title","pre-ln","input","input-label",
     "embedding","embedding-title","embedding-detail",
@@ -192,7 +190,6 @@ function Add-ArchSlide($pres, [int]$insertIndex, [bool]$highlightPE) {
         }
     }
 
-    # Shift kept architecture stack left to x = 36..401 and down slightly by +4 pt
     $dx = -255.0
     $dy = 4.0
     for ($i = 1; $i -le $sl.Shapes.Count; $i++) {
@@ -221,7 +218,7 @@ function Add-ArchSlide($pres, [int]$insertIndex, [bool]$highlightPE) {
                 $sh.TextFrame.TextRange.Font.Bold = -1
             }
             if ($sh.Name -eq "embedding-detail") {
-                $sh.TextFrame.TextRange.Text = "1D Absolute vs. 1D RoPE vs. 2D (Row, Col)"
+                $sh.TextFrame.TextRange.Text = "1D Absolute -> 1D RoPE -> 2D Positional"
                 $sh.TextFrame.TextRange.Font.Color.RGB = [int]$C_INK
             }
         }
@@ -260,51 +257,55 @@ Add-Txt $s1 594 394 292 48 ("Core Benchmark  $DOT  0.83M Causal Transformer`r`n3
 Set-Notes $s1 $slideNotes[1]
 
 # ==============================================================================
-# SLIDE 2: Opening Motivation -> Verifiable String Sandbox
+# SLIDE 2: Introduction — CoT Intuition, 4 Draft Pitfalls & Q1-Q3
 # ==============================================================================
 $s2 = $pres.Slides.Add(2, 12)
-Add-Header $s2 "MOTIVATION" "Do Intermediate Reasoning Steps Truly Help Generalization?" "2 / 12"
+Add-Header $s2 "INTRODUCTION" "Background: Four Pitfalls of CoT & Our Three Questions" "2 / 13"
 
-Add-Txt $s2 36 92 880 24 "In large pre-trained LLMs, four confounding factors hide why Chain-of-Thought seems to work:" 13.5 $C_MUTED $true 1 | Out-Null
+# Top Intuition Strip (directly from Draft Section 1)
+Add-Box $s2 36 90 888 46 $C_CARD $C_BORDER 1.2 $true | Out-Null
+Add-Txt $s2 50 95 860 36 ("Problem: LMs fail when familiar ops appear in unseen orders.   CoT Intuition: Split unseen f3(f2(f1(s0))) into single steps s1 = f1(s0), s2 = f2(s1)...`r`nWhy high test accuracy alone can mislead — 4 confounding factors in standard evaluations:") 11.2 $C_INK $true 1 | Out-Null
 
 $conf = @(
-    @("1. Data Leakage", "Was the 'new' combination already seen somewhere in web-scale pre-training?", $C_RUST, $C_RUST_BG, 36),
-    @("2. Extra Compute Tokens", "Do extra tokens help simply by giving the Transformer more forward passes?", $C_BLUE, $C_BLUE_BG, 261),
-    @("3. Unverified Traces", "Does the model actually read its steps, or guess the answer via shortcuts?", $C_TEAL, $C_TEAL_BG, 486),
-    @("4. Fuzzy Step Grading", "Natural-language steps have no exact rule executor to score intermediate errors.", $C_GOLD, $C_GOLD_BG, 711)
+    @("1. Extra Compute", "Longer '#' token traces give more Transformer forward steps.", $C_RUST, $C_RUST_BG, 36),
+    @("2. Function Aliases", "Disguised training sequences equal test ops (e.g., TRTC = RC).", $C_BLUE, $C_BLUE_BG, 261),
+    @("3. No-Op Dilution", "Many random inputs never trigger a rule, inflating raw scores.", $C_GOLD, $C_GOLD_BG, 486),
+    @("4. Unused Traces", "Model writes nice steps via aux loss, yet predicts y from s0.", $C_PURP, $C_PURP_BG, 711)
 )
 foreach ($c in $conf) {
-    Add-Box $s2 $c[4] 124 213 136 $C_WHITE $c[2] 1.6 $true | Out-Null
-    Add-Box $s2 ($c[4]+12) 136 189 28 $c[3] -1 0 $true | Out-Null
-    Add-Txt $s2 ($c[4]+16) 140 181 22 $c[0] 11.5 $c[2] $true 2 | Out-Null
-    Add-Txt $s2 ($c[4]+14) 174 185 76 $c[1] 11.5 $C_INK $false 1 | Out-Null
+    Add-Box $s2 $c[4] 144 213 112 $C_WHITE $c[2] 1.6 $true | Out-Null
+    Add-Box $s2 ($c[4]+12) 154 189 26 $c[3] -1 0 $true | Out-Null
+    Add-Txt $s2 ($c[4]+16) 157 181 20 $c[0] 11.2 $c[2] $true 2 | Out-Null
+    Add-Txt $s2 ($c[4]+14) 188 185 60 $c[1] 11.0 $C_INK $false 1 | Out-Null
 }
 
+# [Click 1]: Strip away pitfalls with Exact Rule-Checked Tasks -> Ask Q1, Q2, Q3
 $g2 = @()
-$g2 += Add-Line $s2 480 268 480 298 $C_RUST 2.8 $true
-$g2 += Add-Box $s2 36 304 888 188 $C_WHITE $C_TEAL 2.2 $true
-$g2 += Add-Box $s2 54 320 300 28 $C_TEAL -1 0 $true
-$g2 += Add-Txt $s2 62 324 284 22 "Our Solution: Narrow the Scope!" 12.5 $C_WHITE $true 2
-$g2 += Add-Txt $s2 54 358 852 34 ("Build a closed, 100% verifiable String-Transformation Sandbox (trained from scratch):") 15.5 $C_INK $true 1
+$g2 += Add-Line $s2 480 262 480 288 $C_TEAL 2.6 $true
+$g2 += Add-Box $s2 36 292 888 206 $C_WHITE $C_TEAL 2.2 $true
+$g2 += Add-Box $s2 52 306 460 28 $C_TEAL -1 0 $true
+$g2 += Add-Txt $s2 60 310 444 20 "Our Approach: Two Exact Rule-Checked Symbolic Tasks" 12.0 $C_WHITE $true 2
+$g2 += Add-Txt $s2 526 310 384 22 "(1) String Transformations   +   (2) Mod-7 Registers" 11.5 $C_TEAL $true 1
+$g2 += Add-Txt $s2 52 340 856 22 "Exact rule executors eliminate ambiguity & leakage, letting us answer three core questions:" 12.0 $C_INK $true 1
 
-$pillars = @(
-    @("$CHK Zero Leakage", "Exact function audit proves unseen test combinations never appear in training.", 54),
-    @("$CHK Exact Step Oracle", "Every intermediate string s1, s2 has a single ground-truth answer.", 346),
-    @("$CHK Causal Interventions", "We can mask, swap, or edit 1 letter in s1 to test if the model reads it.", 638)
+$rqList = @(
+    @("Q1  When Do Steps Help?", "Under what conditions do intermediate steps improve unseen combinations?", $C_TEAL, $C_TEAL_BG, 52),
+    @("Q2  Single or Multi-Step?", "When composition fails, is the error in single ops or multi-step rollout?", $C_BLUE, $C_BLUE_BG, 346),
+    @("Q3  Truly Use States?", "Do models genuinely read their written states to predict the final answer?", $C_RUST, $C_RUST_BG, 640)
 )
-foreach ($p in $pillars) {
-    $g2 += Add-Box $s2 $p[2] 398 268 78 $C_TEAL_BG $C_TEAL 1.0 $true
-    $g2 += Add-Txt $s2 ($p[2]+12) 405 244 22 $p[0] 12 $C_TEAL $true 1
-    $g2 += Add-Txt $s2 ($p[2]+12) 428 244 42 $p[1] 10.5 $C_INK $false 1
+foreach ($rq in $rqList) {
+    $g2 += Add-Box $s2 $rq[4] 370 268 112 $rq[3] $rq[2] 1.4 $true
+    $g2 += Add-Txt $s2 ($rq[4]+12) 380 244 24 $rq[0] 12.2 $rq[2] $true 1
+    $g2 += Add-Txt $s2 ($rq[4]+12) 410 244 64 $rq[1] 11.0 $C_INK $false 1
 }
 Add-AnimGroup $s2 $g2 $true
 Set-Notes $s2 $slideNotes[2]
 
 # ==============================================================================
-# SLIDE 3: String Task Setup (Play-Once R/T/C + Click-1 T->C->R)
+# SLIDE 3: String Task Setup (Looping R/T/C + Click-1 T->C->R)
 # ==============================================================================
 $s3 = $pres.Slides.Add(3, 12)
-Add-Header $s3 "TASK SANDBOX" "Equal-Length String Transformations: R, T, C" "3 / 12"
+Add-Header $s3 "TASK SANDBOX" "Equal-Length String Transformations: R, T, C" "3 / 13"
 
 Add-Txt $s3 36 89 888 20 ("Alphabet {a, b, c, d}, length n = 8..16  $DOT  Three exact operations composed into 1-to-4 step programs:") 12.0 $C_MUTED $true 1 | Out-Null
 Add-Media $s3 "anim_rtc_once" 36 112 888 196 | Out-Null
@@ -318,14 +319,12 @@ Set-Notes $s3 $slideNotes[3]
 # SLIDE 4: Model Architecture & How We Train (Direct -> State -> Filler)
 # ==============================================================================
 $s4 = Add-ArchSlide $pres 3 $false
-Add-Header $s4 "MODEL & TRAINING" "Shared Transformer Architecture & Three Training Modes" "4 / 12"
+Add-Header $s4 "MODEL & TRAINING" "Shared Transformer Architecture & Three Training Modes" "4 / 13"
 
-# Architecture summary + Next-token loss strip under imported diagram (x = 36..401)
 Add-Txt $s4 36 88 365 18 ("0.83M Decoder-Only Transformer  $DOT  4 Layers, 4 Heads, d = 128") 10.5 $C_BLUE $true 2 | Out-Null
 Add-Box $s4 102 490 232 20 $C_BLUE_BG $C_BLUE 1.0 $true | Out-Null
 Add-Txt $s4 106 491 224 18 ("Objective: Next-Token Cross-Entropy Loss") 9.5 $C_BLUE $true 2 | Out-Null
 
-# Right Column (x = 424..924): 3 Paired Supervision Modes
 Add-Txt $s4 424 90 500 24 "Same model & prompt; only supervised target tokens change:" 12.5 $C_INK $true 1 | Out-Null
 
 # Mode 1: Direct (Initial)
@@ -364,14 +363,12 @@ Set-Notes $s4 $slideNotes[4]
 # SLIDE 5: Benchmark Split (100% Click-Controlled: Color = Same Function, Red Box = RC Test Set)
 # ==============================================================================
 $s5 = $pres.Slides.Add(5, 12)
-Add-Header $s5 "BENCHMARK SPLIT" "Preventing Function Leakage & Holding Out Unseen RC" "5 / 12"
+Add-Header $s5 "BENCHMARK SPLIT" "Preventing Function Leakage & Holding Out Unseen RC" "5 / 13"
 
-# Left Arena: 4x5 Program Grid (x = 36..610, y = 96..492)
 Add-Box $s5 36 96 574 396 $C_WHITE $C_BORDER 1.4 $true | Out-Null
 Add-Txt $s5 52 106 540 24 "Representative 1-to-4 Step Operation Sequences (120 Total)" 13.0 $C_INK $true 1 | Out-Null
 Add-Txt $s5 52 128 540 18 "Click 1: Same color = exact same input->output function   |   Click 2: Red box = Unseen RC Test Set" 10.0 $C_MUTED $false 1 | Out-Null
 
-# 20 chips: (label, colIdx, rowIdx, fnColorFill, fnColorBorder, hasRC, isDisguisedRC)
 $chips = @(
     @("R",    0, 0, $C_CARD,    $C_BORDER, $false, $false),
     @("T",    1, 0, $C_CARD,    $C_BORDER, $false, $false),
@@ -406,11 +403,9 @@ foreach ($ch in $chips) {
     $cx  = 54 + $ch[1] * 109
     $cy  = 162 + $ch[2] * 78
 
-    # Base neutral chip (Initial Screen)
     Add-Box $s5 $cx $cy 95 48 $C_CARD $C_BORDER 1.2 $true | Out-Null
     Add-Txt $s5 $cx ($cy + 11) 95 26 $lbl 14.0 $C_INK $true 2 "Consolas" | Out-Null
 
-    # [Click 1] Same-Function Colored Chip Overlay (for equivalent pairs!)
     if ($ch[3] -ne $C_CARD) {
         $cBox = Add-Box $s5 $cx $cy 95 48 $ch[3] $ch[4] 2.0 $true
         $cTxt = Add-Txt $s5 $cx ($cy + 7) 95 24 $lbl 14.0 $ch[4] $true 2 "Consolas"
@@ -419,7 +414,6 @@ foreach ($ch in $chips) {
         $g5_color += @($cBox, $cTxt, $cSub)
     }
 
-    # [Click 2] Red Box around all RC-containing sequences = Unseen Test Set!
     if ($ch[5]) {
         $rBox = Add-Box $s5 ($cx - 4) ($cy - 5) 103 58 -1 $C_RUST 2.8 $true
         $rTag = Add-Box $s5 ($cx + 49) ($cy - 11) 48 16 $C_RUST -1 0 $true
@@ -427,7 +421,6 @@ foreach ($ch in $chips) {
         $g5_split += @($rBox, $rTag, $rLbl)
     }
 
-    # [Click 2] Cross out disguised equivalent TRTC (= RC) from Training Set!
     if ($ch[6]) {
         $xLn1 = Add-Line $s5 ($cx + 6) ($cy + 6) ($cx + 89) ($cy + 42) $C_RUST 2.5
         $xLn2 = Add-Line $s5 ($cx + 6) ($cy + 42) ($cx + 89) ($cy + 6) $C_RUST 2.5
@@ -437,19 +430,16 @@ foreach ($ch in $chips) {
     }
 }
 
-# Right Explanation Cards (Initial -> Click 1 -> Click 2)
 Add-Box $s5 626 96 298 96 $C_WHITE $C_BORDER 1.4 $true | Out-Null
 Add-Txt $s5 640 106 270 22 "Step 1: Enumerate Programs" 12.5 $C_INK $true 1 | Out-Null
 Add-Txt $s5 640 130 270 54 "List all 120 programs of length 1-4 built from R, T, and C. Each single op is simple on its own." 11.0 $C_MUTED $false 1 | Out-Null
 
-# Right Step 2 Card ([Click 1])
 $cCard2 = Add-Box $s5 626 204 298 116 $C_WHITE $C_PURP 1.8 $true
 $cTit2  = Add-Txt $s5 640 214 270 22 "Step 2: Same Color = Same Function" 12.5 $C_PURP $true 1
 $cBod2  = Add-Txt $s5 640 238 270 76 ("Closed-world trap: different sequences compute the exact same output on ALL inputs!`r`n$DOT TC = RRTC,  CR = RRCR`r`n$DOT TRTC = RC  (disguised RC!)") 10.8 $C_INK $false 1
 $g5_color += @($cCard2, $cTit2, $cBod2)
 Add-AnimGroup $s5 $g5_color $true
 
-# Right Step 3 Card ([Click 2])
 $cCard3 = Add-Box $s5 626 332 298 160 $C_WHITE $C_RUST 2.2 $true
 $cTit3  = Add-Txt $s5 640 342 270 22 "Step 3: Train vs. Unseen RC Test" 12.5 $C_RUST $true 1
 $cBod3  = Add-Txt $s5 640 366 270 118 ("$DOT Unboxed = Training Set (8,192 rows)`r`n  Learns R, T, C well, zero RC!`r`n$DOT Red Box = Unseen RC Test (15,552)`r`n  Tests true composition of R + C!`r`n$DOT TRTC dropped so train cannot cheat.") 10.8 $C_INK $false 1
@@ -458,51 +448,68 @@ Add-AnimGroup $s5 $g5_split $true
 Set-Notes $s5 $slideNotes[5]
 
 # ==============================================================================
-# SLIDE 6: Model Baseline & Positional Encoding Ablation
+# SLIDE 6: Direct Conclusion Title + PE Ablation Chart + Reused State Box!
 # ==============================================================================
 $s6 = Add-ArchSlide $pres 5 $true
-Add-Header $s6 "BASELINE & ABLATION" "Why 1D Baseline Struggles & How 2D Unlocks 98.7%" "6 / 12"
+Add-Header $s6 "POSITIONAL ABLATION" "2D Positional Encoding Unlocks 98.7% Generalization" "6 / 13"
 
 Add-Txt $s6 36 88 365 18 ("Highlighted Module Ablation  $DOT  Same 0.83M Model & Broad Split") 10.5 $C_RUST $true 2 | Out-Null
 Add-Box $s6 44 490 350 20 $C_CARD $C_BORDER 1.0 $true | Out-Null
 Add-Txt $s6 48 491 342 18 ("Split Sizes:  Train 8,192  $DOT  Seen 24,192  $DOT  Unseen RC 15,552") 9.2 $C_INK $true 2 | Out-Null
 
-# Right Side ([Click 1]): Positional Encoding Ablation Chart + Takeaway Card
+# Right Side ([Click 1]): Top = PE Ablation Chart; Bottom = Reused Slide-4 State Box showing 2D State Split!
 $g6 = @()
-$g6 += Add-Box $s6 418 94 506 312 $C_WHITE $C_BORDER 1.2 $true
+$g6 += Add-Box $s6 418 92 506 254 $C_WHITE $C_BORDER 1.2 $true
 $p6  = Join-Path $media "c6_pe_ablation.png"
-$g6 += Add-PicFit $s6 $p6 424 100 494 300
+$g6 += Add-PicFit $s6 $p6 424 96 494 246
 
-$g6 += Add-Box $s6 418 416 506 86 $C_RUST_BG $C_RUST 2.0 $true
-$g6 += Add-Txt $s6 432 424 478 72 ("Why 1D fails (53.2% $APX Filler): String length varies (8-16), so column j of s1 and s2 shifts wildly; the model wastes capacity finding state boundaries.`r`nWhy 2D wins (98.7% | 97.8% vs. Direct 16.0% when C changes y): Resetting (Row = step, Col = 0..n-1) aligns columns across steps!") 10.8 $C_INK $true 1
+# Reused State Box from Slide 4 with explicit 2D segment split tags!
+$g6 += Add-Box $s6 418 356 506 146 $C_WHITE $C_TEAL 2.2 $true
+$g6 += Add-Box $s6 432 367 308 24 $C_TEAL -1 0 $true
+$g6 += Add-Txt $s6 440 369 292 20 "State Supervision  +  2D Positional Encoding" 11.2 $C_WHITE $true 1
+$g6 += Add-Txt $s6 746 369 166 20 "Splits every state!" 10.5 $C_TEAL $true 3
+
+$g6 += Add-Box $s6 432 398 478 34 $C_TEAL_BG $C_TEAL 1.2 $true
+$g6 += Add-Txt $s6 440 405 462 22 ("Prompt: abadbc | T C R  $ARR  Target: badbca | bbdbca | acbdbb") 10.8 $C_INK $true 1 "Consolas"
+
+# 3 clean 2D segment pills aligned right below badbca | bbdbca | acbdbb
+$g6 += Add-Box $s6 604 437 66 20 $C_RUST_BG $C_RUST 1.0 $true
+$g6 += Add-Txt $s6 604 438 66 18 "2D: Row 1" 8.8 $C_RUST $true 2
+$g6 += Add-Box $s6 676 437 66 20 $C_RUST_BG $C_RUST 1.0 $true
+$g6 += Add-Txt $s6 676 438 66 18 "2D: Row 2" 8.8 $C_RUST $true 2
+$g6 += Add-Box $s6 748 437 66 20 $C_RUST_BG $C_RUST 1.0 $true
+$g6 += Add-Txt $s6 748 438 66 18 "2D: Row 3" 8.8 $C_RUST $true 2
+
+$g6 += Add-Txt $s6 432 465 478 32 ("2D separates each state cleanly (Col 0..n-1) $ARR frees the model from locating state boundaries so it learns state info itself!") 10.5 $C_INK $true 1
 Add-AnimGroup $s6 $g6 $true
 Set-Notes $s6 $slideNotes[6]
 
 # ==============================================================================
-# SLIDE 7: Smooth Transition — Locking in 2D to Ask Q1, Q2, Q3
+# SLIDE 7: Roadmap — Contrasting Q2 (Failed Models) vs Q3 (Best-Performing Models)
 # ==============================================================================
 $s7 = $pres.Slides.Add(7, 12)
-Add-Header $s7 "RESEARCH ROADMAP" "Locking In Our 98.7% 2D Model to Probe Three Questions" "7 / 12"
+Add-Header $s7 "RESEARCH ROADMAP" "Locking In Our 2D Model to Probe Three Core Questions" "7 / 13"
 
-# Top Anchor Banner
-Add-Box $s7 36 102 888 76 $C_TEAL_BG $C_TEAL 2.0 $true | Out-Null
-Add-Txt $s7 54 112 852 28 ("Baseline Locked In:  2D Segment-Reset Transformer achieves 98.7% on Unseen RC!") 16.0 $C_TEAL $true 2 | Out-Null
-Add-Txt $s7 54 142 852 24 "Does that mean intermediate steps ALWAYS give modular composition? We test three deeper questions on this 2D model:" 12.5 $C_INK $false 2 | Out-Null
+Add-Box $s7 36 102 888 74 $C_TEAL_BG $C_TEAL 2.0 $true | Out-Null
+Add-Txt $s7 54 111 852 28 ("2D Baseline Locked In:  98.7% Accuracy on Unseen RC Combinations") 16.0 $C_TEAL $true 2 | Out-Null
+Add-Txt $s7 54 141 852 24 "Does that mean intermediate steps ALWAYS work? On this 2D model, we ask three contrasting questions:" 12.5 $C_INK $false 2 | Out-Null
 
 $qCards = @(
-    @("Q1", "When Do Steps Help —`r`nand Where Do They Fail?", "1. What if we supervise only ONE coarse state on 3-step unseen programs?`r`n2. What happens when C coverage, string width, or depth goes out of bounds?", $C_TEAL, $C_TEAL_BG, 36),
-    @("Q2", "Single-Step Bug or`r`nMulti-Step Bug?", "When a model gets 0% on unseen combinations, did it forget single ops R/T/C — or does continuous multi-step generation break?", $C_BLUE, $C_BLUE_BG, 342),
-    @("Q3", "Do 98.7% Models Truly`r`nUse Their States?", "Are high-scoring models causally reading their written states s1 to compute y — or just relying on auxiliary training loss & input s0?", $C_RUST, $C_RUST_BG, 648)
+    @("Q1", "BOUNDARIES", "When Do Steps Help —`r`nand Where Do They Fail?", "1. What if we supervise only ONE coarse state on 3-step unseen programs?`r`n2. What happens when C position, string width, or depth goes out of bounds?", $C_TEAL, $C_TEAL_BG, 36),
+    @("Q2", "ON FAILED MODELS", "Why Do Failed Models Break:`r`nSingle Step or Multi-Step?", "When a model gets 0% on unseen combinations, did it fail to learn single ops R/T/C — or fail only in continuous multi-step rollout?", $C_BLUE, $C_BLUE_BG, 342),
+    @("Q3", "ON BEST MODELS", "Do Best-Performing Models`r`nTruly Use Their States?", "In our highest-scoring models, does the final answer genuinely read intermediate states — or rely on shortcuts from input s0?", $C_RUST, $C_RUST_BG, 648)
 )
 foreach ($qc in $qCards) {
-    $qx = $qc[5]
-    Add-Line $s7 ($qx + 138) 178 ($qx + 138) 212 $qc[3] 2.4 $true | Out-Null
-    Add-Box $s7 $qx 216 276 262 $C_WHITE $qc[3] 2.0 $true | Out-Null
-    Add-Box $s7 ($qx + 18) 232 64 32 $qc[3] -1 0 $true | Out-Null
-    Add-Txt $s7 ($qx + 18) 236 64 24 $qc[0] 15.0 $C_WHITE $true 2 | Out-Null
-    Add-Txt $s7 ($qx + 18) 276 240 54 $qc[1] 15.0 $C_INK $true 1 | Out-Null
-    Add-Line $s7 ($qx + 18) 338 ($qx + 258) 338 $C_BORDER 1.0 | Out-Null
-    Add-Txt $s7 ($qx + 18) 350 240 112 $qc[2] 11.8 $C_MUTED $false 1 | Out-Null
+    $qx = $qc[6]
+    Add-Line $s7 ($qx + 138) 176 ($qx + 138) 212 $qc[4] 2.4 $true | Out-Null
+    Add-Box $s7 $qx 216 276 264 $C_WHITE $qc[4] 2.0 $true | Out-Null
+    Add-Box $s7 ($qx + 18) 232 56 30 $qc[4] -1 0 $true | Out-Null
+    Add-Txt $s7 ($qx + 18) 235 56 24 $qc[0] 14.5 $C_WHITE $true 2 | Out-Null
+    Add-Box $s7 ($qx + 82) 235 176 24 $qc[5] -1 0 $true | Out-Null
+    Add-Txt $s7 ($qx + 86) 238 168 18 $qc[1] 9.5 $qc[4] $true 2 | Out-Null
+    Add-Txt $s7 ($qx + 18) 274 240 54 $qc[2] 14.5 $C_INK $true 1 | Out-Null
+    Add-Line $s7 ($qx + 18) 336 ($qx + 258) 336 $C_BORDER 1.0 | Out-Null
+    Add-Txt $s7 ($qx + 18) 348 240 116 $qc[3] 11.5 $C_MUTED $false 1 | Out-Null
 }
 Set-Notes $s7 $slideNotes[7]
 
@@ -510,15 +517,13 @@ Set-Notes $s7 $slideNotes[7]
 # SLIDE 8: Q1 (2x2 Layout: Setup on Top, Results Below + Explicit Answer)
 # ==============================================================================
 $s8 = $pres.Slides.Add(8, 12)
-Add-Header $s8 "QUESTION 1  (BOUNDARIES)" "Q1: When Do Intermediate Steps Help — and Where Do They Fail?" "8 / 12"
+Add-Header $s8 "QUESTION 1  (BOUNDARIES)" "Q1: When Do Intermediate Steps Help — and Where Do They Fail?" "8 / 13"
 
-# Left Column (Initial): Coarse 1-State Placement (Setup GIF Top + Result Chart Bottom)
 Add-Box $s8 36 92 434 352 $C_WHITE $C_TEAL 1.6 $true | Out-Null
 Add-Media $s8 "anim_q1_setup_once" 44 98 418 136 | Out-Null
 $p8L = Join-Path $media "q1_res_left.png"
 Add-PicFit $s8 $p8L 44 238 418 200 | Out-Null
 
-# Right Column ([Click 1]): 3 Coverage & Scale Boundaries (Setup Top + Result Bottom) + Answer Bar
 $g8 = @()
 $g8 += Add-Box $s8 490 92 434 352 $C_WHITE $C_RUST 1.6 $true
 $p8RT = Join-Path $media "q1_setup_right.png"
@@ -535,9 +540,8 @@ Set-Notes $s8 $slideNotes[8]
 # SLIDE 9: Q2 (Clear Narrow & Broad L=8 Setup + Concrete Failure Mechanism + Answer)
 # ==============================================================================
 $s9 = $pres.Slides.Add(9, 12)
-Add-Header $s9 "QUESTION 2  (FAILURE MECHANISM)" "Q2: Single-Step Bug or Continuous Multi-Step Bug?" "9 / 12"
+Add-Header $s9 "QUESTION 2  (FAILED MODELS)" "Q2: Why Do Failed Models Break — Single Step or Multi-Step?" "9 / 13"
 
-# Left Column (Initial): Explicit Setup Box (Top) + Result Chart (Bottom)
 Add-Box $s9 36 92 444 352 $C_WHITE $C_BLUE 1.6 $true | Out-Null
 Add-Box $s9 48 102 420 122 $C_BLUE_BG $C_BLUE 1.0 $true | Out-Null
 Add-Txt $s9 58 108 400 20 "Test Two 0% Models (Weights 100% Frozen!):" 11.5 $C_BLUE $true 1 | Out-Null
@@ -546,7 +550,6 @@ Add-Txt $s9 58 130 400 90 ("1. Narrow: C trained ONLY at Step 1 $ARR tested on u
 $p9L = Join-Path $media "q2_res_left.png"
 Add-PicFit $s9 $p9L 46 230 424 208 | Out-Null
 
-# Right Column ([Click 1]): Two Plain-English Trace Failure Cards + Answer Bar
 $g9 = @()
 $g9 += Add-Box $s9 496 92 428 168 $C_WHITE $C_RUST 1.8 $true
 $g9 += Add-Box $s9 510 104 290 24 $C_RUST -1 0 $true
@@ -568,31 +571,40 @@ Add-AnimGroup $s9 $g9 $true
 Set-Notes $s9 $slideNotes[9]
 
 # ==============================================================================
-# SLIDE 10: Q3 (Plain Title + Explicit Op C GIF + Clear Controls + Whole-State Swap Setup)
+# SLIDE 10: Q3 (Looping GIF w/ 4s Final Pause + Minimal Key Numbers Only!)
 # ==============================================================================
 $s10 = $pres.Slides.Add(10, 12)
-Add-Header $s10 "QUESTION 3  (STATE USE)" "Q3: Do High-Scoring Models Actually Use Their Intermediate States?" "10 / 12"
+Add-Header $s10 "QUESTION 3  (BEST MODELS)" "Q3: Do Best-Performing Models Truly Use Their States?" "10 / 13"
 
-# Left Column (Initial): 1-Letter Edit Play-Once GIF + Clear Control Comparison
+# Left Column (Initial): Test A — Looping 4s-Pause GIF + 3 Crisp Key-Number Pills (Zero Wall of Text!)
 Add-Box $s10 36 92 450 352 $C_WHITE $C_TEAL 1.8 $true | Out-Null
-Add-Txt $s10 50 99 422 20 "Test A: 1-Letter Edit on State s1 (s0 Locked)" 12.0 $C_TEAL $true 1 | Out-Null
-Add-Media $s10 "anim_q3_edit_once" 46 121 430 174 | Out-Null
+Add-Txt $s10 50 100 422 22 "Test A: Edit 1 Letter in State s1  (s0 Locked)" 12.5 $C_TEAL $true 1 | Out-Null
+Add-Media $s10 "anim_q3_edit_once" 46 125 430 182 | Out-Null
 
-Add-Box $s10 48 302 426 132 $C_TEAL_BG $C_TEAL 1.2 $true | Out-Null
-Add-Txt $s10 58 308 406 122 ("$DOT 2D State (98.7% model):  98.3% answers flip to match edited s1!`r`n$DOT Mask s1 at Test Time (same model):  Unseen RC drops 98.7% $ARR 0.1%`r`n$DOT State-Blocked Control (MaskedAns):  Still writes s1 (same aux loss!),`r`n  but attention blocks y from reading s1 $ARR 11.1% RC acc, 0.02% follow.") 10.3 $C_INK $true 1 | Out-Null
+# 3 Big-Number Metric Tiles (Minimal Words!)
+$mTiles = @(
+    @("98.3%", "Best 2D State`r`nfollows edited s1", $C_TEAL, $C_TEAL_BG, 48),
+    @("0.1%",  "RC acc if s1 is`r`nhidden at test",   $C_RUST, $C_RUST_BG, 192),
+    @("0.02%", "Follow when s1`r`nattention blocked", $C_MUTED, $C_CARD,   336)
+)
+foreach ($mt in $mTiles) {
+    Add-Box $s10 $mt[4] 318 136 112 $mt[3] $mt[2] 1.4 $true | Out-Null
+    Add-Txt $s10 ($mt[4]+6) 328 124 38 $mt[0] 21.0 $mt[2] $true 2 | Out-Null
+    Add-Txt $s10 ($mt[4]+6) 372 124 48 $mt[1] 10.2 $C_INK $true 2 | Out-Null
+}
 
-# Right Column ([Click 1]): Whole-State Swap Setup Box + Result Chart + Answer Bar
+# Right Column ([Click 1]): Test B — Minimal 2-Line Setup Box + Big Chart + Crisp Answer
 $g10 = @()
 $g10 += Add-Box $s10 502 92 422 352 $C_WHITE $C_RUST 1.8 $true
-$g10 += Add-Box $s10 514 102 398 118 $C_RUST_BG $C_RUST 1.0 $true
-$g10 += Add-Txt $s10 524 108 378 20 "Test B Setup: Whole-State Swap (s1 -> s1')" 12.0 $C_RUST $true 1
-$g10 += Add-Txt $s10 524 130 378 84 ("Keep original input s0 LOCKED, but replace the ENTIRE intermediate state s1 with a brand-new string s1':`r`n  [ s0 (old) | Program | s1' (new!) ] $ARR predict next step`r`nDoes the model follow new s1', or get pulled back to old s0?") 10.3 $C_INK $false 1
+$g10 += Add-Box $s10 514 102 398 76 $C_RUST_BG $C_RUST 1.0 $true
+$g10 += Add-Txt $s10 524 108 378 22 ("Test B: Replace Whole s1 $ARR New s1'  (s0 Locked)") 12.0 $C_RUST $true 1
+$g10 += Add-Txt $s10 524 134 378 38 ("[ Old s0  |  Program  |  New s1' ]  $ARR  Does next op follow s1'?") 10.5 $C_INK $true 1 "Consolas"
 
 $p10R = Join-Path $media "q3_res_right.png"
-$g10 += Add-PicFit $s10 $p10R 512 226 402 210
+$g10 += Add-PicFit $s10 $p10R 512 188 402 246
 
-$g10 += Add-Box $s10 36 452 888 52 $C_TEAL_BG $C_TEAL 2.0 $true
-$g10 += Add-Txt $s10 50 458 860 40 ("Answer to Q3:  Yes — high-scoring models causally read s1 to compute y (98.3% follow; 0.1% if s1 is masked). However, global ops like R still peek back at old input s0 (41.7%), so steps are NOT 100% memoryless.") 11.2 $C_INK $true 1
+$g10 += Add-Box $s10 36 452 888 50 $C_TEAL_BG $C_TEAL 2.0 $true
+$g10 += Add-Txt $s10 50 462 860 30 ("Answer to Q3:  Yes — best models read s1 (98.3% follow; 0.1% if hidden), though global op R still partially looks back at s0 (41.7%).") 11.5 $C_INK $true 1
 Add-AnimGroup $s10 $g10 $true
 Set-Notes $s10 $slideNotes[10]
 
@@ -600,7 +612,7 @@ Set-Notes $s10 $slideNotes[10]
 # SLIDE 11: Cross-Task Check — Modulo-7 Register Programs
 # ==============================================================================
 $s11 = $pres.Slides.Add(11, 12)
-Add-Header $s11 "CROSS-TASK CHECK" "Replication on Modulo-7 Register Arithmetic Programs" "11 / 12"
+Add-Header $s11 "CROSS-TASK CHECK" "Replication on Modulo-7 Register Arithmetic Programs" "11 / 13"
 
 Add-Box $s11 36 96 888 64 $C_CARD $C_BORDER 1.2 $true | Out-Null
 Add-Txt $s11 52 104 856 48 ("Second Exact Sandbox:  3 registers (r0, r1, r2) over Z_7 updated by ADD, SUB, MUL  $DOT  6 fresh replication seeds (45-50)`r`nTraining excludes MUL $ARR ADD dependency; Held-Out Test evaluates unseen MUL $ARR ADD compositions.") 11.8 $C_INK $true 1 | Out-Null
@@ -614,17 +626,15 @@ Set-Notes $s11 $slideNotes[11]
 # SLIDE 12: Conclusions, Limitations & Future Outlook
 # ==============================================================================
 $s12 = $pres.Slides.Add(12, 12)
-Add-Header $s12 "CONCLUSIONS & OUTLOOK" "Summary: Do Intermediate Execution Steps Improve Generalization?" "12 / 12"
+Add-Header $s12 "CONCLUSIONS & OUTLOOK" "Summary: Do Intermediate Execution Steps Improve Generalization?" "12 / 13"
 
-# High-Level Overall Answer Banner
 Add-Box $s12 36 92 888 66 $C_RUST_BG $C_RUST 2.2 $true | Out-Null
 Add-Txt $s12 52 99 856 52 ("Overall Answer:  Intermediate steps do NOT automatically grant compositional generalization via extra tokens.`r`nThey work (up to 98.7%) ONLY when they decompose an unseen combination into aligned, well-covered single-step handoffs.") 12.5 $C_INK $true 1 | Out-Null
 
-# Three Specific Answers (Plain English — "State Use", zero "Faithful"!)
 $sumCards = @(
     @("Q1 $DOT When They Help", "State must split the unseen seam (79.1% vs 3.3%), use 2D column alignment (98.7% vs 53.2% 1D), and stay inside trained position, width & depth.", $C_TEAL, $C_TEAL_BG, 36),
     @("Q2 $DOT Why Failures Happen", "0% models still retain 99.6% single-op skill! Continuous prompts cause Step-1 interference & Step-2 handoff copy bugs; Step Reset restores 97.6-99.8%.", $C_BLUE, $C_BLUE_BG, 342),
-    @("Q3 $DOT Real State Use", "98.7% models genuinely read written states (98.3% 1-letter edit follow; 0.1% if masked), though global ops still partially attend to early input s0.", $C_RUST, $C_RUST_BG, 648)
+    @("Q3 $DOT Real State Use", "Best-performing models genuinely read written states (98.3% edit follow; 0.1% if hidden), though global ops still partially attend to early input s0.", $C_RUST, $C_RUST_BG, 648)
 )
 foreach ($sc in $sumCards) {
     $sx = $sc[4]
@@ -634,48 +644,88 @@ foreach ($sc in $sumCards) {
     Add-Txt $s12 ($sx + 14) 212 248 96 $sc[1] 10.8 $C_INK $false 1 | Out-Null
 }
 
-# Bottom 2-Column Section: Honest Limitations & Future Outlook (Models + Agents!)
-Add-Box $s12 36 326 434 150 $C_WHITE $C_BORDER 1.5 $true | Out-Null
+Add-Box $s12 36 326 434 166 $C_WHITE $C_BORDER 1.5 $true | Out-Null
 Add-Txt $s12 50 336 406 22 "Limitations of This Study" 12.5 $C_MUTED $true 1 | Out-Null
-Add-Txt $s12 50 362 406 106 ("$DOT Compact 0.83M Transformers in clean symbolic sandboxes, not web-scale natural-language LLMs.`r`n$DOT Explicit 2D (Row, Col) coordinates require known step boundaries & equal-length state grids.`r`n$DOT Coverage slices co-vary template diversity with step position.") 10.5 $C_INK $false 1 | Out-Null
+Add-Txt $s12 50 362 406 116 ("$DOT Compact 0.83M Transformers in clean symbolic sandboxes, not web-scale natural-language LLMs.`r`n$DOT Explicit 2D (Row, Col) coordinates require known step boundaries & equal-length state grids.`r`n$DOT Coverage slices co-vary template diversity with step position.") 10.8 $C_INK $false 1 | Out-Null
 
-Add-Box $s12 490 326 434 150 $C_WHITE $C_TEAL 1.8 $true | Out-Null
+Add-Box $s12 490 326 434 166 $C_WHITE $C_TEAL 1.8 $true | Out-Null
 Add-Txt $s12 504 336 406 22 "Future Extensions: Larger Models & Agents" 12.5 $C_TEAL $true 1 | Out-Null
-Add-Txt $s12 504 362 406 106 ("$DOT Structured State Scratchpads: Bring 2D alignment priors to larger code, math & state-tracking models.`r`n$DOT Multi-Step LLM Agent Loops: Our Q2 Step-Reset result (0% $ARR 99.8%) motivates resetting agent context per step — passing clean current state instead of growing history!") 10.5 $C_INK $false 1 | Out-Null
-
-Add-Txt $s12 36 484 888 22 ("Code, Checkpoints & Audits:  github.com/TianQijia/data8014-gp   |   Thank you! Questions welcome.") 11.0 $C_BLUE $true 2 | Out-Null
+Add-Txt $s12 504 362 406 116 ("$DOT Structured State Scratchpads: Bring 2D alignment priors to larger code, math & state-tracking models.`r`n$DOT Multi-Step LLM Agent Loops: Our Q2 Step-Reset result (0% $ARR 99.8%) motivates resetting agent context per step — passing clean current state instead of growing history!") 10.8 $C_INK $false 1 | Out-Null
 Set-Notes $s12 $slideNotes[12]
 
 # ==============================================================================
-# BACKUP SLIDE B1 & B2 (For Q&A Defense)
+# SLIDE 13: Dedicated Thank You & Q&A Slide (With Group Members' Names!)
 # ==============================================================================
 $s13 = $pres.Slides.Add(13, 12)
-Add-Header $s13 "Q&A BACKUP  B1" "Late-C Training Dose Sweep & Markovianity Phase Transition" "Backup B1"
+Set-SlideBg $s13 $C_BG
+Add-Box $s13 0 0 14 540 $C_RUST -1 0 $false | Out-Null
+
+if (Test-Path $hkuLogo) {
+    Add-PicFit $s13 $hkuLogo 54 40 165 56 | Out-Null
+}
+$pill13 = Add-Box $s13 54 118 335 26 $C_RUST_BG $C_RUST 1.2 $true
+try { $pill13.Adjustments.Item(1) = [single]0.35 } catch {}
+Add-Txt $s13 62 121 319 20 ("DATA8014 Fall 2026 $DOT Group 22 (MedAI2) $DOT Topic 4.6b") 10.5 $C_RUST $true 2 | Out-Null
+
+Add-Txt $s13 54 166 840 72 "Thank You!" 44 $C_INK $true 1 | Out-Null
+Add-Txt $s13 54 236 840 42 "Questions & Discussion Welcome" 22 $C_TEAL $true 1 | Out-Null
+
+Add-Line $s13 54 298 906 298 $C_BORDER 1.2 | Out-Null
+
+# Group Members Cards
+Add-Box $s13 54 322 410 108 $C_WHITE $C_BLUE 1.8 $true | Out-Null
+Add-Txt $s13 74 336 370 30 "Xinfeng Zhang" 19 $C_INK $true 1 | Out-Null
+Add-Txt $s13 74 368 370 46 ("Group 22 (MedAI2)  $DOT  DATA8014`r`nThe University of Hong Kong") 12 $C_MUTED $false 1 | Out-Null
+
+Add-Box $s13 496 322 410 108 $C_WHITE $C_TEAL 1.8 $true | Out-Null
+Add-Txt $s13 516 336 370 30 "Qijia Tian" 19 $C_INK $true 1 | Out-Null
+Add-Txt $s13 516 368 370 46 ("Group 22 (MedAI2)  $DOT  DATA8014`r`nThe University of Hong Kong") 12 $C_MUTED $false 1 | Out-Null
+
+Add-Box $s13 54 452 852 44 $C_CARD $C_BORDER 1.0 $true | Out-Null
+Add-Txt $s13 70 462 820 24 ("Repository, Reproducible Checkpoints & Audits:   github.com/TianQijia/data8014-gp") 12.0 $C_BLUE $true 2 | Out-Null
+Add-Txt $s13 830 512 94 18 "13 / 13" 9.5 $C_MUTED $true 3 | Out-Null
+Set-Notes $s13 $slideNotes[13]
+
+# ==============================================================================
+# BACKUP SLIDE B1 & B2 (After Q&A Slide for Live Defense)
+# ==============================================================================
+$s14 = $pres.Slides.Add(14, 12)
+Add-Header $s14 "Q&A BACKUP  B1" "Late-C Training Dose Sweep & Markovianity Phase Transition" "Backup B1"
 $figB1 = Join-Path $repo "results\mechanistic_study\figures\fig3_markovianity_and_phase_transition.png"
 if (Test-Path $figB1) {
-    Add-Box $s13 36 96 888 396 $C_WHITE $C_BORDER 1.2 $true | Out-Null
-    Add-PicFit $s13 $figB1 48 106 864 376 | Out-Null
+    Add-Box $s14 36 96 888 396 $C_WHITE $C_BORDER 1.2 $true | Out-Null
+    Add-PicFit $s14 $figB1 48 106 864 376 | Out-Null
 }
 
-$s14 = $pres.Slides.Add(14, 12)
-Add-Header $s14 "Q&A BACKUP  B2" "Full Q1 Condition Breakdown (Seam, Predecessor & Multi-C)" "Backup B2"
+$s15 = $pres.Slides.Add(15, 12)
+Add-Header $s15 "Q&A BACKUP  B2" "Full Q1 Condition Breakdown (Seam, Predecessor & Multi-C)" "Backup B2"
 $figB2 = Join-Path $repo "results\core_three_questions\figures\fig1_q1_conditions.png"
 if (Test-Path $figB2) {
-    Add-Box $s14 36 96 888 396 $C_WHITE $C_BORDER 1.2 $true | Out-Null
-    Add-PicFit $s14 $figB2 48 106 864 376 | Out-Null
+    Add-Box $s15 36 96 888 396 $C_WHITE $C_BORDER 1.2 $true | Out-Null
+    Add-PicFit $s15 $figB2 48 106 864 376 | Out-Null
 }
 
-if ($StaticPdf) {
-    $pres.SaveAs($OutPdf, 32)
-    Write-Host "Saved complete-frame PDF to $OutPdf"
-} else {
-    $pres.SaveAs($OutPptx)
-    Write-Host "Saved click-controlled PPTX to $OutPptx"
+try {
+    if ($StaticPdf) {
+        $pres.SaveAs($OutPdf, 32)
+        Write-Host "Saved complete-frame PDF to $OutPdf"
+    } else {
+        try {
+            $pres.SaveAs($OutPptx)
+            Write-Host "Saved click-controlled PPTX to $OutPptx"
+        } catch {
+            $fallback = Join-Path $here "topic-46b-latest.pptx"
+            $pres.SaveAs($fallback)
+            Write-Host "Target $OutPptx is open/locked; saved updated PPTX to $fallback"
+        }
+    }
+} finally {
+    try { $pres.Saved = -1; $pres.Close() } catch {}
+    try {
+        if ($ppt.Presentations.Count -eq 0) { $ppt.Quit() }
+    } catch {}
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($pres) | Out-Null
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) | Out-Null
+    [GC]::Collect()
+    [GC]::WaitForPendingFinalizers()
 }
-
-$pres.Close()
-$ppt.Quit()
-[System.Runtime.InteropServices.Marshal]::ReleaseComObject($pres) | Out-Null
-[System.Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) | Out-Null
-[GC]::Collect()
-[GC]::WaitForPendingFinalizers()

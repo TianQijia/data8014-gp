@@ -93,12 +93,25 @@ def save_gif_play_once(frames: list[Image.Image], durations_ms: list[int], name:
     """Save a GIF WITHOUT Netscape loop=0 so PowerPoint plays it ONCE and freezes on the last frame!"""
     frames[-1].save(OUT / f"{name}_final.png", dpi=(300, 300))
     pal = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
-    # Note: omitting `loop` omits the NETSCAPE2.0 looping extension -> plays once and holds!
     pal[0].save(
         OUT / f"{name}.gif",
         save_all=True,
         append_images=pal[1:],
         duration=durations_ms,
+        optimize=True,
+    )
+
+
+def save_gif_loop(frames: list[Image.Image], durations_ms: list[int], name: str):
+    """Save an auto-looping GIF (loop=0) with an explicit hold duration on the final frame."""
+    frames[-1].save(OUT / f"{name}_final.png", dpi=(300, 300))
+    pal = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
+    pal[0].save(
+        OUT / f"{name}.gif",
+        save_all=True,
+        append_images=pal[1:],
+        duration=durations_ms,
+        loop=0,
         optimize=True,
     )
 
@@ -189,8 +202,9 @@ def build_rtc_once():
         frames.append(im)
         durs.append(110)
 
-    durs[0] = 600
-    save_gif_play_once(frames, durs, "anim_rtc_once")
+    durs[0] = 700
+    durs[-1] = 2000
+    save_gif_loop(frames, durs, "anim_rtc_once")
 
 
 # ==============================================================================
@@ -331,25 +345,26 @@ def build_q3_edit_once():
 
     durs[0] = 900
     durs[9] = 500
-    save_gif_play_once(frames, durs, "anim_q3_edit_once")
+    durs[-1] = 4000
+    save_gif_loop(frames, durs, "anim_q3_edit_once")
 
 
 # ==============================================================================
 # 4. Slide 6 Chart: Positional Encoding Ablation (All 5 Tested Encodings!)
 # ==============================================================================
 def build_c6_pe_ablation():
-    fig, ax = plt.subplots(figsize=(5.7, 3.85))
+    fig, ax = plt.subplots(figsize=(5.9, 3.35))
     labels = [
-        "1D RoPE\n(Fixed len n=12)",
-        "1D Absolute\n(Baseline)",
-        "1D RoPE +\nColumn Tags",
-        "1D RoPE +\nRel. Bias",
-        "2D Segment-Reset\n(Row, Col Prior)",
+        "1D RoPE (Fixed n=12)",
+        "1D Absolute (Baseline)",
+        "1D RoPE + Column Tags",
+        "1D RoPE + Rel. Bias",
+        "2D Positional Encoding",
     ]
     state_vals = [17.8, 53.2, 70.3, 80.9, 98.7]
     filler_vals = [17.4, 52.2, 42.2, 31.5, 24.5]
     y = np.arange(len(labels))
-    h = 0.35
+    h = 0.36
 
     ax.barh(y - h / 2, filler_vals, height=h, color=FILLER, label="'#' Filler Control", zorder=2)
     bars = ax.barh(y + h / 2, state_vals, height=h,
@@ -367,14 +382,13 @@ def build_c6_pe_ablation():
         col = RUST if i == 4 else INK
         ax.text(v + 2.0, b.get_y() + b.get_height() / 2, txt,
                 va="center", ha="left",
-                fontsize=9.5 if i < 4 else 11.2,
+                fontsize=9.8 if i < 4 else 11.8,
                 fontweight="bold" if i in (1, 4) else "normal",
                 color=col)
 
-    # Crisp callout inside the winning 2D bar
     ax.text(49.0, bars[4].get_y() + bars[4].get_height() / 2,
             "96-100% across all seeds",
-            va="center", ha="center", fontsize=8.8, fontweight="bold", color="white", zorder=5)
+            va="center", ha="center", fontsize=9.2, fontweight="bold", color="white", zorder=5)
 
     ax.set_xlim(0, 136)
     ax.set_xticks([0, 25, 50, 75, 100])
@@ -382,9 +396,9 @@ def build_c6_pe_ablation():
     ax.set_axisbelow(True)
     ax.set_yticks(y, labels)
     ax.set_xlabel("Unseen RC Test Accuracy (%)")
-    ax.set_title("Positional Encoding Ablation (Same Broad Data)", loc="left", fontweight="bold", pad=10)
+    ax.set_title("Positional Encoding Ablation (Same Model & Data)", loc="left", fontweight="bold", pad=8)
     ax.legend(loc="lower right", fontsize=9.2)
-    fig.subplots_adjust(left=0.27, right=0.98, bottom=0.15, top=0.89)
+    fig.subplots_adjust(left=0.31, right=0.98, bottom=0.16, top=0.88)
     save_chart(fig, "c6_pe_ablation")
 
 
