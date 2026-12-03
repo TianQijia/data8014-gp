@@ -1,133 +1,106 @@
-# DATA8014 Topic 4.6b — Podium Cue Notes (8.5 Min, Bullet Format)
+# DATA8014 Topic 4.6b — 8-Minute Spoken Script (Plain Everyday English)
 
-> **How to use on stage**: Every slide note below has only **3–4 short bullets** (`Core` / `Setup` / `Result & Why` / `Say`). Glance down for 1 second, grab the keyword + number, and speak naturally!
+## Slide 1
+Hi everyone. Today Qijia and I are presenting Topic 4.6b: Do Intermediate Execution Steps Improve Compositional Generalization?
 
----
+Simply put, if a model learns basic operations during training, does writing intermediate steps really help it combine them in unseen ways at test time?
 
-## Slide 1 — Title Cover (~15s)
-- **[本页讲啥]** 开场点题：中间执行步骤到底能不能改善“未见组合泛化”？
-- **[Say]**:
-  - Hi everyone, we are Group 22 (Xinfeng Zhang & Qijia Tian).
-  - Our topic asks a simple question: **Do intermediate execution steps truly help a model combine familiar operations in unseen orders?**
+## Slide 2
+Large language models often use a scratchpad or Chain-of-Thought to write intermediate states before the final answer.
 
----
+We want to know whether those intermediate states themselves are truly useful, because there are three other explanations.
 
-## Slide 2 — Background (~45s)
-- **[本页讲啥]** LLMs 用 Scratchpad / CoT 先写中间状态再给答案；我们要测**中间状态本身到底有没有用**，因为有 3 种替代解释 → `[按空格]` 所以我们用可控的 Symbolic Tasks 来精确验证。
-- **[Top & 3 Alternative Explanations]**:
-  - LLMs use Scratchpad / Chain-of-Thought to write intermediate states before the final answer — **but do intermediate states themselves truly help?**
-  - Three alternative explanations could account for CoT gains without real state reasoning:
-    1. **Extra Compute Steps**: Longer sequences simply give the Transformer more forward computation steps.
-    2. **Equivalent Training Shortcuts**: Training op sequences may share the exact same input-output behavior as test combinations (solved by memory, steps unused).
-    3. **Unused Intermediate States**: Auxiliary loss teaches the model to write plausible steps, while the final answer still reads the initial input directly.
-- **[Click 1 — Why Symbolic Tasks]**:
-  - To separate real state reasoning from these three shortcuts, we build **controlled Symbolic Tasks** (String Transformations & Modulo-7 Registers) where every intermediate state and equivalence can be verified exactly.
+First, writing more steps makes the sequence longer, giving the Transformer more computation steps without actually using the state content.
 
----
+Second, training sequences may share the exact same input-output behavior as the test combination, so the model solves it by memory and leaves the steps unused.
 
-## Slide 3 — Task 1: Equal-Length String Transformations (~45s)
-- **[本页讲啥]** 介绍主任务：3 个等长字符串操作 `R / T / C`（顶部循环动图） → `[按空格]` 看一个 3 步例子 `T -> C -> R`。
-- **[Top (Looping GIF)]**:
-  - Strings of `a, b, c, d` (length 8–16), 3 exact ops:
-  - **R** = Reverse whole string; **T** = Shift 1st char to end; **C** = Rewrite every `ba -> bb` simultaneously.
-- **[Click 1 — Bottom Example]**:
-  - A program chains 1 to 4 ops: e.g., `T -> C -> R` turns `s0` into `s1`, `s2`, and final answer `y`.
+Third, training supervision may teach the model to write reasonable-looking steps, while its final answer still reads the initial input directly.
 
----
+[Click]
+To test this cleanly, we build controlled symbolic tasks—string transformations and modulo-7 registers—where we can check every state and every function exactly.
 
-## Slide 4 — Model Architecture & Three Training Modes (~50s)
-- **[本页讲啥]** 先指左边讲模型和 Loss → 右边依次出 `Direct` → `[按空格] State` → `[按空格] Filler`。
-- **[Left — Model & Objective]**:
-  - Same **0.83M 4-layer causal Transformer decoder** for all runs.
-  - Objective: standard **next-token cross-entropy loss** on target tokens.
-- **[Right — 3 Paired Modes]**:
-  - **1. Direct** (default): `s0 + ops -> y` (no intermediate steps).
-  - **[Click 1] 2. State**: `s0 + ops -> s1 | s2 | y` (supervise every intermediate string).
-  - **[Click 2] 3. '#' Filler**: replace `s1, s2` with `#` of the **exact same length** (controls for extra compute tokens!).
+## Slide 3
+Here is our main string task. We use equal-length strings over four letters—a, b, c, and d—and three simple operations.
 
----
+R reverses the whole string. T moves the first letter to the end. And C changes every adjacent "ba" pair into "bb" at the same time.
 
-## Slide 5 — Benchmark Split: Function Audit & Unseen RC (~55s)
-- **[本页讲啥]** 穷举 120 个操作序列 → `[按第1下]` 同色表示完全相同的函数 → `[按第2下]` 红框含 `RC` 做测试集，无框做训练集。
-- **[Initial]**: Enumerate all 120 programs of 1–4 steps.
-- **[Click 1 — Same Color = Same Function]**:
-  - Different op sequences can give the exact same output on all inputs (e.g., `TC = RRTC`, and `TRTC = RC`).
-- **[Click 2 — Red Box = Test Set, Unboxed = Train Set]**:
-  - **Why hold out `RC`?** To test true compositional generalization, the model must learn `R, T, C` individually in training, **never see `RC` together**, and be tested on **all `RC` programs** (`15,552` cases; `TRTC` also removed from train so it cannot cheat).
+[Click]
+A program runs one to four operations in order. For example, T then C then R turns input s0 into s1, then s2, and finally the answer y.
 
----
+## Slide 4
+On the left is our network. Every experiment uses the same 0.83-million-parameter, 4-layer causal Transformer, trained from scratch with standard next-token prediction loss.
 
-## Slide 6 — Ablation Conclusion: 2D Positional Encoding Unlocks 98.7% (~50s)
-- **[本页讲啥]** 左边高亮位置编码模块 → `[按空格]` 右上讲 1D 变体全不行、2D 飙到 `98.7%` → 右下指着 `State` 框说清原因：2D 帮模型把每个状态分段对齐，模型不用再费算力切分状态，能专心读状态内容。
-- **[Left]**: Same 0.83M Transformer & Broad data (`8,192` train / `15,552` unseen `RC`); we ablate the **Positional Embedding** block.
-- **[Click 1 — Top Right Results]**:
-  - Initial **1D Absolute** gets only **53.2%** (`≈` Filler **52.2%**); other 1D RoPE priors stay low or unstable across seeds.
-  - **2D Positional Encoding** jumps to **98.7%** (`97.8% vs Direct 16.0%` when `C` actually changes the answer)!
-- **[Bottom Right — Simple Reason]**:
-  - Look at the `State` box below: **2D gives each state its own segment & column `(0..n-1)`** — this frees the model from figuring out where states start/end, so it can focus on the state information itself!
+On the right are our three training modes on the exact same inputs. Direct is the natural baseline: given the input string and operations, it predicts only the final answer y.
 
----
+[Click]
+State adds step-by-step supervision: the model writes every intermediate string—s1, then s2—before y.
 
-## Slide 7 — Roadmap: Probing Our 2D Model on Q1, Q2, Q3 (~20s)
-- **[本页讲啥]** 简短过渡：锁定这个高分 2D 模型，对比追问三个问题（Q1 边界、Q2 失败模型错在哪、Q3 表现最好的模型真用状态了吗）。
-- **[Say]**:
-  - Locking in this 2D model, we test three questions:
-  - **Q1**: Where are the exact boundaries where steps help or fail?
-  - **Q2 (Failed Models)**: When accuracy drops to 0%, is it a single-step bug or a multi-step bug?
-  - **Q3 (Best Models)**: Do our best-performing models truly read their intermediate states?
+[Click]
+Third, Filler replaces every intermediate string with "#" symbols of the exact same length, checking whether extra compute tokens alone help.
 
----
+## Slide 5
+Next, how do we split training and testing? First, we list all 120 operation sequences of length 1 to 4.
 
-## Slide 8 — Q1: When Do Steps Help — and Where Do They Fail? (~55s)
-- **[本页讲啥]** 先讲左列（只给 1 个粗粒度状态：切开 `RC` vs 跳过 `RC`） → `[按空格]` 讲右列（3 条归零边界）+ 底部结论。
-- **[Left — Coarse 1-State Placement (`R -> C -> T`)]**:
-  - Setup (top): Supervise only **1 state** — either **after R** (splits `RC`) or **after C** (skips `RC`).
-  - Result (bottom): **Splits RC = 79.1%** vs. **Skips RC = 3.3%** (worse than `#` Filler `18.3%`; feeding true `s2` recovers `70.3%`).
-- **[Click 1 — Right Boundaries & Answer]**:
-  - Train `C` only at Step 1 (**Narrow**), Width `> 16`, or Depth `> 4` → **all drop to ~0%**.
-  - **Answer to Q1**: Steps help **only** when a state splits the unseen pair, within trained step positions, width, and depth.
+[Click]
+In this closed world, different sequences can produce the exact same output on all inputs. Here, same color means the exact same function—like TC and RRTC, or TRTC and RC.
 
----
+[Click]
+To test compositional generalization, we must test an unseen operation pair. So our training set teaches R, T, and C well, but never includes R followed right by C. All sequences with RC—inside the red boxes—form our unseen test set, we drop TRTC so the model cannot cheat, and the unboxed ones form our training set.
 
-## Slide 9 — Q2: Why Do Failed Models Break — Single Step or Multi-Step? (~55s)
-- **[本页讲啥]** 左边看两个 0% 冻结模型（`Narrow` 和 `Broad 8步`）单步其实 `99.6%`、逐步重置恢复到 `97.6%–99.8%` → `[按空格]` 右边讲两个直白原因。
-- **[Left — Frozen-Weight Test]**:
-  - Test two 0% models without changing weights: **Narrow** (`C` trained only at Step 1) & **Broad at Depth L=8**.
-  - Continuous prompt = **0%**, **Single op alone = 99.6%**, **Step-by-Step Reset = 97.6% & 99.8%**!
-- **[Click 1 — Right Why Continuous Fails]**:
-  - **Bug 1 (Step 1)**: Just seeing unfamiliar `R C` in the prompt makes attention mess up `R` at Step 1.
-  - **Bug 2 (Step 2)**: Even when `s1` is right, in **280 / 282** errors Step 2 ignores `s1` and copies `s0`!
-  - **Answer to Q2**: Single-step skills are intact (`99.6%`); failure comes purely from continuous multi-step interference.
+## Slide 6
+Keeping the model and data fixed, we tested different positional encodings—the highlighted block on the left.
 
----
+[Click]
+At first, we used 1D absolute positional encoding, and State got only 53.2 percent, almost the same as "#" Filler. Other 1D encodings with extra priors also stayed low or unstable across seeds.
 
-## Slide 10 — Q3: Do Best-Performing Models Truly Use Their States? (~50s)
-- **[本页讲啥]** 左边循环动图（结尾停 4 秒）：锁死 `s0` 只改 `s1` 一个字母，答案跟随率 **`98.3%`**（遮住 `s1` 掉到 `0.1%`） → `[按空格]` 右边把整条 `s1` 换成 `s1'`：局部 `T/C` `98%` 跟新串，全局 `R` 掉到 `41.7%`。
-- **[Left — Test A: Edit 1 Letter in `s1`]**:
-  - Lock `s0 = cdaccc`; flip 1 letter in `s1` (`c -> b`) to create `ba` → model applies `Op C (ba -> bb)` and flips `y` **98.3%** of the time!
-  - Hide `s1` at test time → accuracy drops **98.7% → 0.1%**; attention-blocked control (`MaskedAns`) gets **0.02%** follow.
-- **[Click 1 — Right Test B: Swap Whole `s1 -> s1'`]**:
-  - Keep old `s0`, replace entire `s1` with new `s1'`: local ops **T (98.4%)** & **C (97.6%)** follow `s1'`, but global **R drops to 41.7%** (>50% errors copy old `s0`).
-  - **Answer to Q3**: Yes — top models genuinely read `s1`, though global ops still partially peek back at `s0`.
+When we switched to 2D positional encoding, unseen RC accuracy jumped to 98.7 percent!
 
----
+Look at the State box on the bottom right: 2D gives each intermediate state its own row number and column index. That frees the model from wasting effort finding where each state starts, so it can focus on the state information itself.
 
-## Slide 11 — Cross-Task Check: Modulo-7 Registers (~25s)
-- **[本页讲啥]** 在 3 寄存器模 7 算术任务（6 个新种子，留出未见 `MUL -> ADD`）上全部复现。
-- **[Key Numbers]**:
-  - **State = 89.3%** vs. **Direct 33.7%** and **Filler 25.9%** (wins in 6/6 seeds).
-  - Step Reset = **99.7%** (Q2); editing an active register flips the answer **86.8%** of the time (Q3).
+## Slide 7
+Now we lock in this 98.7 percent 2D model and ask three clear questions.
 
----
+Q1 asks when intermediate steps help and where they fail.
 
-## Slide 12 — Summary, Limitations & Outlook (~30s)
-- **[本页讲啥]** 一句话总结 + Q1/Q2/Q3 回应 + 局限性与扩展（大模型结构化草稿、Agent 每步重置上下文）。
-- **[Say]**:
-  - **Overall**: Intermediate steps don't add magic compute — they work **only** when they split unseen combinations into aligned, well-covered step handoffs.
-  - **Q1** needs seam-splitting & 2D alignment; **Q2** shows 0% failures are multi-step context bugs (`99.6%` single-step); **Q3** proves best models read `s1` (`98.3%` follow).
-  - **Limitations & Future**: Tested on compact 0.83M symbolic tasks with explicit 2D indices; next, bring structured state alignment to larger models and **step-by-step context reset** to multi-step **LLM Agents**!
+Q2 looks at failed models: do they fail on single steps, or only in continuous multi-step generation?
 
----
+And Q3 looks at our best-performing models: do they truly read and use their intermediate states?
 
-## Slide 13 — Thank You & Q&A (~5s)
-- **[Say]**: Thank you for listening! Xinfeng and I are happy to take any questions.
+## Slide 8
+Here is Q1, with the experiment setup on top and results below.
+
+On the left, we test 3-step unseen programs R-C-T while supervising only one intermediate state. Putting that state right after R splits the unseen RC pair and reaches 79.1 percent. Putting it after C skips over RC, and accuracy drops to 3.3 percent—worse than "#" Filler! Giving the true state s2 brings it back to 70.3 percent, showing the state must split the unseen pair.
+
+[Click]
+On the right, if C is trained only at Step 1, or if test strings exceed length 16 or depth 4, accuracy drops to zero. So steps help only when they split the unseen pair within trained position, width, and depth.
+
+## Slide 9
+In Q2, why did those models get zero percent? We test two zero-percent models with frozen weights: Narrow, where C was trained only at Step 1, and Broad tested on 8-step programs.
+
+With a normal continuous prompt, both get zero. Yet on single operations alone, Narrow still gets 99.6 percent! And with a step-by-step reset—feeding each output string back with just the next single operation—accuracy jumps to 97.6 and 99.8 percent!
+
+[Click]
+On the right are the two reasons continuous generation fails. First, at Step 1, just seeing the unfamiliar "R C" prompt makes attention get Step 1 wrong. Second, even when Step 1 gets s1 right, in 280 out of 282 errors, Step 2 ignores s1 and copies the initial input s0! So single-step skills are fine; failure comes from multi-step interference.
+
+## Slide 10
+Now Q3: do our best models truly use their intermediate states?
+
+In Test A on the left, we keep input s0 locked and change one letter in s1 from c to b, creating "ba". As the animation shows, our 2D State model applies rule C and changes the next letter in the answer 98.3 percent of the time! Hiding s1 at test time drops accuracy to 0.1 percent, and blocking attention to s1 gives only 0.02 percent follow rate.
+
+[Click]
+In Test B on the right, we keep old s0 locked and replace the whole state s1 with a new string s1-prime. Local operations T and C follow the new state 98 percent of the time, while global reversal R drops to 41.7 percent, often copying old s0. So yes—best models truly read their states, though global operations still look back at early input.
+
+## Slide 11
+To check that this holds beyond strings, we tested 3-register arithmetic modulo 7, holding out unseen multiply-then-add steps across six new seeds.
+
+Everything holds up: State reaches 89.3 percent versus 33.7 for Direct and 25.9 for Filler, step-by-step reset hits 99.7 percent, and changing a used register flips the answer 86.8 percent of the time.
+
+## Slide 12
+To sum up: intermediate steps do not work just by adding extra tokens. They help—up to 98.7 percent—only when they split an unseen combination into aligned, well-trained single-step handoffs.
+
+Q1 shows states must split the unseen pair with 2D alignment; Q2 shows zero-percent failures come from multi-step interference while single steps stay at 99.6 percent; and Q3 shows our best models truly read their states.
+
+As a limitation, we use small 0.83M symbolic models with explicit 2D coordinates rather than natural-language LLMs. Looking ahead, we can bring structured state alignment to larger models, and use step-by-step context reset in multi-step LLM agent systems so long histories do not interfere.
+
+## Slide 13
+Thank you for listening! Xinfeng and I are happy to take your questions.

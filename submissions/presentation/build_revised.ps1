@@ -42,15 +42,15 @@ $C_GOLD_BG  = 0xC7F3FE   # #FEF3C7 Soft Amber
 $C_PURP     = 0x9A346B   # #6B349A Royal Purple
 $C_PURP_BG  = 0xFAEAEE   # #EEEAFA Soft Purple
 
-# Parse bullet speaker notes per slide from storyboard-revised.md
+# Parse clean plain-text spoken script per slide from storyboard-revised.md (zero Markdown clutter!)
 $slideNotes = @{}
 if (Test-Path $notesPath) {
     $rawNotes = [System.IO.File]::ReadAllText($notesPath, [System.Text.Encoding]::UTF8)
     $blocks = $rawNotes -split "(?m)^## Slide "
     for ($b = 1; $b -lt $blocks.Count; $b++) {
-        if ($blocks[$b] -match "^(\d+)") {
+        if ($blocks[$b] -match "^(\d+)\s*\r?\n([\s\S]*)$") {
             $idx = [int]$Matches[1]
-            $slideNotes[$idx] = ("Slide " + $blocks[$b]).Trim()
+            $slideNotes[$idx] = $Matches[2].Trim()
         }
     }
 }
