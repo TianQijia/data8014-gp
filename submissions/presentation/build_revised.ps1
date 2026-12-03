@@ -75,12 +75,8 @@ function Set-Notes($slide, [string]$text) {
     } catch {}
 }
 
-function Add-Box($slide, $l, $t, $w, $h, $fill, $border = -1, $bw = 1.2, $round = $true) {
-    $stype = if ($round) { 5 } else { 1 }
-    $sh = $slide.Shapes.AddShape($stype, [single]$l, [single]$t, [single]$w, [single]$h)
-    if ($round) {
-        try { $sh.Adjustments.Item(1) = [single]0.08 } catch {}
-    }
+function Add-Box($slide, $l, $t, $w, $h, $fill, $border = -1, $bw = 1.2, $round = $false) {
+    $sh = $slide.Shapes.AddShape(1, [single]$l, [single]$t, [single]$w, [single]$h)
     if ([int]$fill -ge 0) {
         $sh.Fill.Visible = -1
         $sh.Fill.Solid()
@@ -126,8 +122,7 @@ function Add-Line($slide, $x1, $y1, $x2, $y2, $color = 0xBCC6CD, $weight = 1.2, 
 
 function Add-Header($slide, [string]$tag, [string]$title, [string]$slideNum) {
     Set-SlideBg $slide $C_BG
-    $pill = Add-Box $slide 36 20 236 21 $C_RUST_BG $C_RUST 1.0 $true
-    try { $pill.Adjustments.Item(1) = [single]0.35 } catch {}
+    Add-Box $slide 36 20 236 21 $C_RUST_BG $C_RUST 1.0 $false | Out-Null
     Add-Txt $slide 42 21 224 19 $tag 9.5 $C_RUST $true 2 | Out-Null
     Add-Txt $slide 36 45 860 34 $title 21.5 $C_INK $true 1 | Out-Null
     Add-Line $slide 36 83 924 83 $C_BORDER 1.0 | Out-Null
@@ -242,8 +237,7 @@ $hkuLogo = Join-Path $assets "hku-logo.png"
 if (Test-Path $hkuLogo) {
     Add-PicFit $s1 $hkuLogo 48 36 165 56 | Out-Null
 }
-$pill1 = Add-Box $s1 48 116 335 26 $C_RUST_BG $C_RUST 1.2 $true
-try { $pill1.Adjustments.Item(1) = [single]0.35 } catch {}
+Add-Box $s1 48 116 335 26 $C_RUST_BG $C_RUST 1.2 $false | Out-Null
 Add-Txt $s1 56 119 319 20 ("DATA8014 Fall 2026 $DOT Group 22 (MedAI2) $DOT Topic 4.6b") 10.5 $C_RUST $true 2 | Out-Null
 
 Add-Txt $s1 48 160 850 118 "Do Intermediate Execution Steps`r`nImprove Compositional Generalization?" 34 $C_INK $true 1 | Out-Null
@@ -653,8 +647,7 @@ Add-Box $s13 0 0 14 540 $C_RUST -1 0 $false | Out-Null
 if (Test-Path $hkuLogo) {
     Add-PicFit $s13 $hkuLogo 54 40 165 56 | Out-Null
 }
-$pill13 = Add-Box $s13 54 118 335 26 $C_RUST_BG $C_RUST 1.2 $true
-try { $pill13.Adjustments.Item(1) = [single]0.35 } catch {}
+Add-Box $s13 54 118 335 26 $C_RUST_BG $C_RUST 1.2 $false | Out-Null
 Add-Txt $s13 62 121 319 20 ("DATA8014 Fall 2026 $DOT Group 22 (MedAI2) $DOT Topic 4.6b") 10.5 $C_RUST $true 2 | Out-Null
 
 Add-Txt $s13 54 166 840 72 "Thank You!" 44 $C_INK $true 1 | Out-Null
