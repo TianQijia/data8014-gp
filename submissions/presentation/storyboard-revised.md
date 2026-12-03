@@ -12,17 +12,16 @@
 
 ---
 
-## Slide 2 — Background, Four Pitfalls & Three Questions (~50s)
-- **[本页讲啥]** 按论文引言逻辑：模型做熟题强、新组合差 → CoT 想拆成单步，但常规评测有 4 个假象 → `[按空格]` 用确定性符号程序剥离假象，回答 Q1–Q3。
-- **[Top — Problem & 4 Pitfalls]**:
-  - LMs fail on unseen combinations; Chain-of-Thought tries to break `f_L...f_1(s0)` into single steps `s_t = f_t(s_{t-1})`.
-  - **But high test score alone can be fake** due to 4 pitfalls:
-    1. **Extra Compute**: extra tokens (`#`) give more forward passes.
-    2. **Function Aliases**: training ops secretly equal test ops (`TRTC = RC`).
-    3. **No-Op Dilution**: many inputs never trigger the rule (`ba -> bb`).
-    4. **Unused Traces**: model writes steps, but predicts `y` straight from `s0`.
-- **[Click 1 — Our Approach & Q1-Q3]**:
-  - To strip away all 4 pitfalls without natural-language ambiguity, we build **two exact rule-checked benchmarks** (Strings & Modulo-7 Registers) to answer **Q1 (When?)**, **Q2 (Single-step or multi-step bug?)**, and **Q3 (Do top models truly use states?)**.
+## Slide 2 — Background (~45s)
+- **[本页讲啥]** LLMs 用 Scratchpad / CoT 先写中间状态再给答案；我们要测**中间状态本身到底有没有用**，因为有 3 种替代解释 → `[按空格]` 所以我们用可控的 Symbolic Tasks 来精确验证。
+- **[Top & 3 Alternative Explanations]**:
+  - LLMs use Scratchpad / Chain-of-Thought to write intermediate states before the final answer — **but do intermediate states themselves truly help?**
+  - Three alternative explanations could account for CoT gains without real state reasoning:
+    1. **Extra Compute Steps**: Longer sequences simply give the Transformer more forward computation steps.
+    2. **Equivalent Training Shortcuts**: Training op sequences may share the exact same input-output behavior as test combinations (solved by memory, steps unused).
+    3. **Unused Intermediate States**: Auxiliary loss teaches the model to write plausible steps, while the final answer still reads the initial input directly.
+- **[Click 1 — Why Symbolic Tasks]**:
+  - To separate real state reasoning from these three shortcuts, we build **controlled Symbolic Tasks** (String Transformations & Modulo-7 Registers) where every intermediate state and equivalence can be verified exactly.
 
 ---
 

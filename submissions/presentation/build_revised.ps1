@@ -257,47 +257,37 @@ Add-Txt $s1 594 394 292 48 ("Core Benchmark  $DOT  0.83M Causal Transformer`r`n3
 Set-Notes $s1 $slideNotes[1]
 
 # ==============================================================================
-# SLIDE 2: Introduction — CoT Intuition, 4 Draft Pitfalls & Q1-Q3
+# SLIDE 2: Background — CoT Intermediate States, 3 Explanations & Symbolic Testbed
 # ==============================================================================
 $s2 = $pres.Slides.Add(2, 12)
-Add-Header $s2 "INTRODUCTION" "Background: Four Pitfalls of CoT & Our Three Questions" "2 / 13"
+Add-Header $s2 "INTRODUCTION" "Background" "2 / 13"
 
-# Top Intuition Strip (directly from Draft Section 1)
-Add-Box $s2 36 90 888 46 $C_CARD $C_BORDER 1.2 $true | Out-Null
-Add-Txt $s2 50 95 860 36 ("Problem: LMs fail when familiar ops appear in unseen orders.   CoT Intuition: Split unseen f3(f2(f1(s0))) into single steps s1 = f1(s0), s2 = f2(s1)...`r`nWhy high test accuracy alone can mislead — 4 confounding factors in standard evaluations:") 11.2 $C_INK $true 1 | Out-Null
+# Top Core Question Strip
+Add-Box $s2 36 92 888 60 $C_CARD $C_BORDER 1.2 $true | Out-Null
+Add-Txt $s2 52 99 856 46 ("LLMs use Scratchpad / Chain-of-Thought (CoT) to write intermediate states step by step before the final answer.`r`nCore Question:  Are intermediate states themselves truly useful — or do three alternative explanations explain the gain?") 12.0 $C_INK $true 1 | Out-Null
 
+# 3 Spacious Alternative Explanation Cards (1, 2, 3)
 $conf = @(
-    @("1. Extra Compute", "Longer '#' token traces give more Transformer forward steps.", $C_RUST, $C_RUST_BG, 36),
-    @("2. Function Aliases", "Disguised training sequences equal test ops (e.g., TRTC = RC).", $C_BLUE, $C_BLUE_BG, 261),
-    @("3. No-Op Dilution", "Many random inputs never trigger a rule, inflating raw scores.", $C_GOLD, $C_GOLD_BG, 486),
-    @("4. Unused Traces", "Model writes nice steps via aux loss, yet predicts y from s0.", $C_PURP, $C_PURP_BG, 711)
+    @("1. More Compute Steps", "Generating CoT steps lengthens the sequence, giving the Transformer extra forward computation steps without using state info.", $C_RUST, $C_RUST_BG, 36),
+    @("2. Equivalent Shortcuts", "Training sequences may match the test combination's exact input-output behavior — solved by memorization, leaving steps unused.", $C_BLUE, $C_BLUE_BG, 342),
+    @("3. Bypassing Written States", "Auxiliary supervision teaches plausible intermediate outputs, yet the final answer still reads the initial input directly.", $C_PURP, $C_PURP_BG, 648)
 )
 foreach ($c in $conf) {
-    Add-Box $s2 $c[4] 144 213 112 $C_WHITE $c[2] 1.6 $true | Out-Null
-    Add-Box $s2 ($c[4]+12) 154 189 26 $c[3] -1 0 $true | Out-Null
-    Add-Txt $s2 ($c[4]+16) 157 181 20 $c[0] 11.2 $c[2] $true 2 | Out-Null
-    Add-Txt $s2 ($c[4]+14) 188 185 60 $c[1] 11.0 $C_INK $false 1 | Out-Null
+    $cx = $c[4]
+    Add-Box $s2 $cx 166 276 144 $C_WHITE $c[2] 1.8 $true | Out-Null
+    Add-Box $s2 ($cx + 14) 178 248 28 $c[3] -1 0 $true | Out-Null
+    Add-Txt $s2 ($cx + 18) 181 240 22 $c[0] 12.0 $c[2] $true 2 | Out-Null
+    Add-Txt $s2 ($cx + 16) 216 244 84 $c[1] 11.2 $C_INK $false 1 | Out-Null
 }
 
-# [Click 1]: Strip away pitfalls with Exact Rule-Checked Tasks -> Ask Q1, Q2, Q3
+# [Click 1]: Controlled Symbolic Tasks for Exact Verification
 $g2 = @()
-$g2 += Add-Line $s2 480 262 480 288 $C_TEAL 2.6 $true
-$g2 += Add-Box $s2 36 292 888 206 $C_WHITE $C_TEAL 2.2 $true
-$g2 += Add-Box $s2 52 306 460 28 $C_TEAL -1 0 $true
-$g2 += Add-Txt $s2 60 310 444 20 "Our Approach: Two Exact Rule-Checked Symbolic Tasks" 12.0 $C_WHITE $true 2
-$g2 += Add-Txt $s2 526 310 384 22 "(1) String Transformations   +   (2) Mod-7 Registers" 11.5 $C_TEAL $true 1
-$g2 += Add-Txt $s2 52 340 856 22 "Exact rule executors eliminate ambiguity & leakage, letting us answer three core questions:" 12.0 $C_INK $true 1
-
-$rqList = @(
-    @("Q1  When Do Steps Help?", "Under what conditions do intermediate steps improve unseen combinations?", $C_TEAL, $C_TEAL_BG, 52),
-    @("Q2  Single or Multi-Step?", "When composition fails, is the error in single ops or multi-step rollout?", $C_BLUE, $C_BLUE_BG, 346),
-    @("Q3  Truly Use States?", "Do models genuinely read their written states to predict the final answer?", $C_RUST, $C_RUST_BG, 640)
-)
-foreach ($rq in $rqList) {
-    $g2 += Add-Box $s2 $rq[4] 370 268 112 $rq[3] $rq[2] 1.4 $true
-    $g2 += Add-Txt $s2 ($rq[4]+12) 380 244 24 $rq[0] 12.2 $rq[2] $true 1
-    $g2 += Add-Txt $s2 ($rq[4]+12) 410 244 64 $rq[1] 11.0 $C_INK $false 1
-}
+$g2 += Add-Line $s2 480 316 480 346 $C_TEAL 2.8 $true
+$g2 += Add-Box $s2 36 350 888 144 $C_WHITE $C_TEAL 2.2 $true
+$g2 += Add-Box $s2 54 366 370 30 $C_TEAL -1 0 $true
+$g2 += Add-Txt $s2 62 370 354 22 "Our Verification: Controlled Symbolic Tasks" 12.5 $C_WHITE $true 2
+$g2 += Add-Txt $s2 438 370 468 24 "Equal-Length String Transformations  +  Modulo-7 Registers" 12.0 $C_TEAL $true 1
+$g2 += Add-Txt $s2 54 408 852 74 ("$DOT Control compute length with '#' Filler, audit exact input-output equivalence, and edit intermediate states directly.`r`n$DOT Test cleanly when intermediate states help compositional generalization, why they fail, and whether models truly read them.") 11.8 $C_INK $false 1
 Add-AnimGroup $s2 $g2 $true
 Set-Notes $s2 $slideNotes[2]
 
