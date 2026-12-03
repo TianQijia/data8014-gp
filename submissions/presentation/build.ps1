@@ -338,6 +338,9 @@ Link $s 45 224 870 35 'Nye et al. (2021). Show Your Work: Scratchpads for Interm
 Link $s 45 272 870 35 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
 Link $s 45 320 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
 Link $s 45 370 870 35 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
+$repoUrl='https://github.com/TianQijia/data8014-gp'
+Text $s 45 408 140 25 'Project repository' 13 $grey
+Link $s 190 408 700 25 $repoUrl 14 $repoUrl
 $s = New-TalkSlide
 Tag $s 45 99 '2a' $green 'Training coverage'
 Text $s 45 145 850 45 'Shared pure-RC templates · three State seeds (102–104)' 17 $ink $true
