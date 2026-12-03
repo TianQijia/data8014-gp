@@ -84,13 +84,17 @@ function Add-Box($slide, $l, $t, $w, $h, $fill, $border = -1, $bw = 1.2, $round 
     } else {
         $sh.Fill.Visible = 0
     }
-    if ([int]$border -ge 0) {
-        $sh.Line.Visible = -1
-        $sh.Line.ForeColor.RGB = [int]$border
-        $sh.Line.Weight = [single]$bw
-    } else {
-        $sh.Line.Visible = 0
-    }
+    # Borderless editorial style across all cards and tags!
+    $sh.Line.Visible = 0
+    return $sh
+}
+
+function Add-TestFrame($slide, $l, $t, $w, $h, $color, $bw = 2.4) {
+    $sh = $slide.Shapes.AddShape(1, [single]$l, [single]$t, [single]$w, [single]$h)
+    $sh.Fill.Visible = 0
+    $sh.Line.Visible = -1
+    $sh.Line.ForeColor.RGB = [int]$color
+    $sh.Line.Weight = [single]$bw
     return $sh
 }
 
@@ -399,8 +403,8 @@ foreach ($ch in $chips) {
     }
 
     if ($ch[5]) {
-        $rBox = Add-Box $s5 ($cx - 4) ($cy - 5) 103 58 -1 $C_RUST 2.8 $true
-        $rTag = Add-Box $s5 ($cx + 49) ($cy - 11) 48 16 $C_RUST -1 0 $true
+        $rBox = Add-TestFrame $s5 ($cx - 4) ($cy - 5) 103 58 $C_RUST 2.4
+        $rTag = Add-Box $s5 ($cx + 49) ($cy - 11) 48 16 $C_RUST -1 0 $false
         $rLbl = Add-Txt $s5 ($cx + 49) ($cy - 11) 48 16 "TEST" 8.0 $C_WHITE $true 2
         $g5_split += @($rBox, $rTag, $rLbl)
     }
@@ -441,14 +445,13 @@ Add-Txt $s6 36 88 365 18 ("Highlighted Module Ablation  $DOT  Same 0.83M Model &
 Add-Box $s6 44 490 350 20 $C_CARD $C_BORDER 1.0 $true | Out-Null
 Add-Txt $s6 48 491 342 18 ("Split Sizes:  Train 8,192  $DOT  Seen 24,192  $DOT  Unseen RC 15,552") 9.2 $C_INK $true 2 | Out-Null
 
-# Right Side ([Click 1]): Top = PE Ablation Chart; Bottom = Reused Slide-4 State Box showing 2D State Split!
+# Right Side ([Click 1]): Top = PE Ablation Chart; Bottom = Reused Slide-4 State Strip showing 2D State Split!
 $g6 = @()
-$g6 += Add-Box $s6 418 92 506 254 $C_WHITE $C_BORDER 1.2 $true
 $p6  = Join-Path $media "c6_pe_ablation.png"
-$g6 += Add-PicFit $s6 $p6 424 96 494 246
+$g6 += Add-PicFit $s6 $p6 418 92 506 254
 
-# Reused State Box from Slide 4 with explicit 2D segment split tags!
-$g6 += Add-Box $s6 418 356 506 146 $C_WHITE $C_TEAL 2.2 $true
+# Reused State Strip from Slide 4 with explicit 2D segment split tags (borderless!)
+$g6 += Add-Box $s6 418 356 506 146 $C_CARD -1 0 $false
 $g6 += Add-Box $s6 432 367 308 24 $C_TEAL -1 0 $true
 $g6 += Add-Txt $s6 440 369 292 20 "State Supervision  +  2D Positional Encoding" 11.2 $C_WHITE $true 1
 $g6 += Add-Txt $s6 746 369 166 20 "Splits every state!" 10.5 $C_TEAL $true 3
@@ -498,96 +501,92 @@ foreach ($qc in $qCards) {
 Set-Notes $s7 $slideNotes[7]
 
 # ==============================================================================
-# SLIDE 8: Q1 (2x2 Layout: Setup on Top, Results Below + Explicit Answer)
+# SLIDE 8: Q1 (2x2 Borderless Layout: Setup on Top, Results Below + Explicit Answer)
 # ==============================================================================
 $s8 = $pres.Slides.Add(8, 12)
 Add-Header $s8 "QUESTION 1  (BOUNDARIES)" "Q1: When Do Intermediate Steps Help — and Where Do They Fail?" "8 / 13"
 
-Add-Box $s8 36 92 434 352 $C_WHITE $C_TEAL 1.6 $true | Out-Null
-Add-Media $s8 "anim_q1_setup_once" 44 98 418 136 | Out-Null
+Add-Media $s8 "anim_q1_setup_once" 38 94 426 140 | Out-Null
 $p8L = Join-Path $media "q1_res_left.png"
-Add-PicFit $s8 $p8L 44 238 418 200 | Out-Null
+Add-PicFit $s8 $p8L 38 238 426 202 | Out-Null
+Add-Line $s8 480 96 480 440 $C_BORDER 1.0 | Out-Null
 
 $g8 = @()
-$g8 += Add-Box $s8 490 92 434 352 $C_WHITE $C_RUST 1.6 $true
 $p8RT = Join-Path $media "q1_setup_right.png"
 $p8RB = Join-Path $media "q1_res_right.png"
-$g8 += Add-PicFit $s8 $p8RT 498 98 418 136
-$g8 += Add-PicFit $s8 $p8RB 498 238 418 200
+$g8 += Add-PicFit $s8 $p8RT 496 94 426 140
+$g8 += Add-PicFit $s8 $p8RB 496 238 426 202
 
-$g8 += Add-Box $s8 36 452 888 52 $C_TEAL_BG $C_TEAL 2.0 $true
+$g8 += Add-Box $s8 36 452 888 52 $C_TEAL_BG -1 0 $false
 $g8 += Add-Txt $s8 50 458 860 40 ("Answer to Q1:  Intermediate steps help ONLY when a state directly splits the unseen RC seam (79.1% vs. 3.3%), AND C was trained in Step 2+ positions within trained string width (<=16) and depth (<=4).") 11.5 $C_INK $true 1
 Add-AnimGroup $s8 $g8 $true
 Set-Notes $s8 $slideNotes[8]
 
 # ==============================================================================
-# SLIDE 9: Q2 (Clear Narrow & Broad L=8 Setup + Concrete Failure Mechanism + Answer)
+# SLIDE 9: Q2 (Borderless Narrow & Broad L=8 Setup + Concrete Failure Mechanism)
 # ==============================================================================
 $s9 = $pres.Slides.Add(9, 12)
 Add-Header $s9 "QUESTION 2  (FAILED MODELS)" "Q2: Why Do Failed Models Break — Single Step or Multi-Step?" "9 / 13"
 
-Add-Box $s9 36 92 444 352 $C_WHITE $C_BLUE 1.6 $true | Out-Null
-Add-Box $s9 48 102 420 122 $C_BLUE_BG $C_BLUE 1.0 $true | Out-Null
-Add-Txt $s9 58 108 400 20 "Test Two 0% Models (Weights 100% Frozen!):" 11.5 $C_BLUE $true 1 | Out-Null
-Add-Txt $s9 58 130 400 90 ("1. Narrow: C trained ONLY at Step 1 $ARR tested on unseen RC.`r`n2. Broad (L = 8): 4-step model tested on 8-step programs.`r`nCompare Continuous Prompt (all ops at once) vs. Step-by-Step Reset (re-feed current string + 1 op per step).") 10.3 $C_INK $false 1 | Out-Null
+Add-Box $s9 36 96 436 124 $C_BLUE_BG -1 0 $false | Out-Null
+Add-Txt $s9 50 104 408 20 "Test Two 0% Models (Weights 100% Frozen!):" 11.5 $C_BLUE $true 1 | Out-Null
+Add-Txt $s9 50 126 408 90 ("1. Narrow: C trained ONLY at Step 1 $ARR tested on unseen RC.`r`n2. Broad (L = 8): 4-step model tested on 8-step programs.`r`nCompare Continuous Prompt (all ops at once) vs. Step-by-Step Reset (re-feed current string + 1 op per step).") 10.3 $C_INK $false 1 | Out-Null
 
 $p9L = Join-Path $media "q2_res_left.png"
-Add-PicFit $s9 $p9L 46 230 424 208 | Out-Null
+Add-PicFit $s9 $p9L 36 228 436 212 | Out-Null
+Add-Line $s9 484 96 484 440 $C_BORDER 1.0 | Out-Null
 
 $g9 = @()
-$g9 += Add-Box $s9 496 92 428 168 $C_WHITE $C_RUST 1.8 $true
-$g9 += Add-Box $s9 510 104 290 24 $C_RUST -1 0 $true
-$g9 += Add-Txt $s9 518 106 274 20 "Bug 1: Prompt Interference at Step 1" 11.2 $C_WHITE $true 1
-$g9 += Add-Txt $s9 510 134 400 44 "Even though Step 1 only asks for R (Reverse), seeing the unfamiliar '<program> R C' header makes attention corrupt Step 1!" 10.8 $C_INK $false 1
-$g9 += Add-Box $s9 510 182 400 66 $C_CARD $C_BORDER 1.0 $true
-$g9 += Add-Txt $s9 518 188 384 54 ("Alone  [s0 | R]   $ARR  s1 = Exact R(s0)   (99.6% $CHK)`r`nUnseen [s0 | R C] $ARR  s1 = Wrong R(s0)!  (corrupted early $CRS)") 10.2 $C_INK $true 1 "Consolas"
+$g9 += Add-Box $s9 500 96 424 164 $C_CARD -1 0 $false
+$g9 += Add-Box $s9 514 108 290 24 $C_RUST -1 0 $false
+$g9 += Add-Txt $s9 522 110 274 20 "Bug 1: Prompt Interference at Step 1" 11.2 $C_WHITE $true 1
+$g9 += Add-Txt $s9 514 138 396 44 "Even though Step 1 only asks for R (Reverse), seeing the unfamiliar '<program> R C' header makes attention corrupt Step 1!" 10.8 $C_INK $false 1
+$g9 += Add-Box $s9 514 186 396 62 $C_WHITE -1 0 $false
+$g9 += Add-Txt $s9 522 192 380 50 ("Alone  [s0 | R]   $ARR  s1 = Exact R(s0)   (99.6% $CHK)`r`nUnseen [s0 | R C] $ARR  s1 = Wrong R(s0)!  (corrupted early $CRS)") 10.2 $C_INK $true 1 "Consolas"
 
-$g9 += Add-Box $s9 496 272 428 172 $C_WHITE $C_RUST 1.8 $true
-$g9 += Add-Box $s9 510 284 290 24 $C_RUST -1 0 $true
-$g9 += Add-Txt $s9 518 286 274 20 "Bug 2: Step 2 Ignores s1 & Copies s0" 11.2 $C_WHITE $true 1
-$g9 += Add-Txt $s9 510 314 400 48 "When Step 1 DOES write the right s1, Narrow never learned to apply C at Step 2 — in 280 / 282 errors, Step 2 copies input s0!" 10.8 $C_INK $false 1
-$g9 += Add-Box $s9 510 366 400 66 $C_RUST_BG $C_RUST 1.0 $true
-$g9 += Add-Txt $s9 518 372 384 54 ("Expected Step 2:  apply C to state s1`r`nActual (280/282): ignores s1 $ARR copies old input s0!") 10.5 $C_RUST $true 1 "Consolas"
+$g9 += Add-Box $s9 500 272 424 168 $C_CARD -1 0 $false
+$g9 += Add-Box $s9 514 284 290 24 $C_RUST -1 0 $false
+$g9 += Add-Txt $s9 522 286 274 20 "Bug 2: Step 2 Ignores s1 & Copies s0" 11.2 $C_WHITE $true 1
+$g9 += Add-Txt $s9 514 314 396 48 "When Step 1 DOES write the right s1, Narrow never learned to apply C at Step 2 — in 280 / 282 errors, Step 2 copies input s0!" 10.8 $C_INK $false 1
+$g9 += Add-Box $s9 514 366 396 62 $C_RUST_BG -1 0 $false
+$g9 += Add-Txt $s9 522 372 380 50 ("Expected Step 2:  apply C to state s1`r`nActual (280/282): ignores s1 $ARR copies old input s0!") 10.5 $C_RUST $true 1 "Consolas"
 
-$g9 += Add-Box $s9 36 452 888 52 $C_BLUE_BG $C_BLUE 2.0 $true
+$g9 += Add-Box $s9 36 452 888 52 $C_BLUE_BG -1 0 $false
 $g9 += Add-Txt $s9 50 458 860 40 ("Answer to Q2:  Failed models did NOT fail on individual operations (99.6% single-step accuracy). Failure happens ONLY in continuous multi-step generation due to prompt interference & broken step handoff (97.6%-99.8% with Step Reset).") 11.2 $C_INK $true 1
 Add-AnimGroup $s9 $g9 $true
 Set-Notes $s9 $slideNotes[9]
 
 # ==============================================================================
-# SLIDE 10: Q3 (Looping GIF w/ 4s Final Pause + Minimal Key Numbers Only!)
+# SLIDE 10: Q3 (Borderless Layout + Looping GIF w/ 4s Pause + Minimal Key Numbers)
 # ==============================================================================
 $s10 = $pres.Slides.Add(10, 12)
 Add-Header $s10 "QUESTION 3  (BEST MODELS)" "Q3: Do Best-Performing Models Truly Use Their States?" "10 / 13"
 
-# Left Column (Initial): Test A — Looping 4s-Pause GIF + 3 Crisp Key-Number Pills (Zero Wall of Text!)
-Add-Box $s10 36 92 450 352 $C_WHITE $C_TEAL 1.8 $true | Out-Null
-Add-Txt $s10 50 100 422 22 "Test A: Edit 1 Letter in State s1  (s0 Locked)" 12.5 $C_TEAL $true 1 | Out-Null
-Add-Media $s10 "anim_q3_edit_once" 46 125 430 182 | Out-Null
+Add-Txt $s10 40 96 436 22 "Test A: Edit 1 Letter in State s1  (s0 Locked)" 12.5 $C_TEAL $true 1 | Out-Null
+Add-Media $s10 "anim_q3_edit_once" 40 122 436 184 | Out-Null
 
-# 3 Big-Number Metric Tiles (Minimal Words!)
 $mTiles = @(
-    @("98.3%", "Best 2D State`r`nfollows edited s1", $C_TEAL, $C_TEAL_BG, 48),
-    @("0.1%",  "RC acc if s1 is`r`nhidden at test",   $C_RUST, $C_RUST_BG, 192),
-    @("0.02%", "Follow when s1`r`nattention blocked", $C_MUTED, $C_CARD,   336)
+    @("98.3%", "Best 2D State`r`nfollows edited s1", $C_TEAL, $C_TEAL_BG, 40),
+    @("0.1%",  "RC acc if s1 is`r`nhidden at test",   $C_RUST, $C_RUST_BG, 190),
+    @("0.02%", "Follow when s1`r`nattention blocked", $C_MUTED, $C_CARD,   340)
 )
 foreach ($mt in $mTiles) {
-    Add-Box $s10 $mt[4] 318 136 112 $mt[3] $mt[2] 1.4 $true | Out-Null
+    Add-Box $s10 $mt[4] 318 136 112 $mt[3] -1 0 $false | Out-Null
     Add-Txt $s10 ($mt[4]+6) 328 124 38 $mt[0] 21.0 $mt[2] $true 2 | Out-Null
     Add-Txt $s10 ($mt[4]+6) 372 124 48 $mt[1] 10.2 $C_INK $true 2 | Out-Null
 }
 
-# Right Column ([Click 1]): Test B — Minimal 2-Line Setup Box + Big Chart + Crisp Answer
+Add-Line $s10 490 96 490 440 $C_BORDER 1.0 | Out-Null
+
 $g10 = @()
-$g10 += Add-Box $s10 502 92 422 352 $C_WHITE $C_RUST 1.8 $true
-$g10 += Add-Box $s10 514 102 398 76 $C_RUST_BG $C_RUST 1.0 $true
-$g10 += Add-Txt $s10 524 108 378 22 ("Test B: Replace Whole s1 $ARR New s1'  (s0 Locked)") 12.0 $C_RUST $true 1
-$g10 += Add-Txt $s10 524 134 378 38 ("[ Old s0  |  Program  |  New s1' ]  $ARR  Does next op follow s1'?") 10.5 $C_INK $true 1 "Consolas"
+$g10 += Add-Box $s10 506 96 418 78 $C_RUST_BG -1 0 $false
+$g10 += Add-Txt $s10 518 104 394 22 ("Test B: Replace Whole s1 $ARR New s1'  (s0 Locked)") 12.0 $C_RUST $true 1
+$g10 += Add-Txt $s10 518 130 394 38 ("[ Old s0  |  Program  |  New s1' ]  $ARR  Does next op follow s1'?") 10.5 $C_INK $true 1 "Consolas"
 
 $p10R = Join-Path $media "q3_res_right.png"
-$g10 += Add-PicFit $s10 $p10R 512 188 402 246
+$g10 += Add-PicFit $s10 $p10R 506 184 418 252
 
-$g10 += Add-Box $s10 36 452 888 50 $C_TEAL_BG $C_TEAL 2.0 $true
+$g10 += Add-Box $s10 36 452 888 50 $C_TEAL_BG -1 0 $false
 $g10 += Add-Txt $s10 50 462 860 30 ("Answer to Q3:  Yes — best models read s1 (98.3% follow; 0.1% if hidden), though global op R still partially looks back at s0 (41.7%).") 11.5 $C_INK $true 1
 Add-AnimGroup $s10 $g10 $true
 Set-Notes $s10 $slideNotes[10]
@@ -598,12 +597,11 @@ Set-Notes $s10 $slideNotes[10]
 $s11 = $pres.Slides.Add(11, 12)
 Add-Header $s11 "CROSS-TASK CHECK" "Replication on Modulo-7 Register Arithmetic Programs" "11 / 13"
 
-Add-Box $s11 36 96 888 64 $C_CARD $C_BORDER 1.2 $true | Out-Null
+Add-Box $s11 36 96 888 64 $C_CARD -1 0 $false | Out-Null
 Add-Txt $s11 52 104 856 48 ("Second Exact Sandbox:  3 registers (r0, r1, r2) over Z_7 updated by ADD, SUB, MUL  $DOT  6 fresh replication seeds (45-50)`r`nTraining excludes MUL $ARR ADD dependency; Held-Out Test evaluates unseen MUL $ARR ADD compositions.") 11.8 $C_INK $true 1 | Out-Null
 
-Add-Box $s11 36 172 888 320 $C_WHITE $C_BORDER 1.4 $true | Out-Null
 $p11 = Join-Path $media "c11_registers.png"
-Add-PicFit $s11 $p11 48 182 864 298 | Out-Null
+Add-PicFit $s11 $p11 36 176 888 316 | Out-Null
 Set-Notes $s11 $slideNotes[11]
 
 # ==============================================================================

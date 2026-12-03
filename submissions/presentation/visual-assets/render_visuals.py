@@ -79,10 +79,10 @@ def lerp(a: float, b: float, t: float) -> float:
 
 
 def draw_tile(draw: ImageDraw.ImageDraw, cx: float, cy: float, size: int, ch: str,
-              fill=WHITE_RGB, outline=BORDER_RGB, txt_col=INK_RGB, lw: int = 2, font=None):
+              fill=CARD_RGB, outline=None, txt_col=INK_RGB, lw: int = 0, font=None):
     r = size // 2
     box = [int(cx - r), int(cy - r), int(cx + r), int(cy + r)]
-    draw.rectangle(box, fill=fill, outline=outline, width=lw)
+    draw.rectangle(box, fill=fill)
     f = font or load_font(int(size * 0.54), bold=True, mono=True)
     bbox = draw.textbbox((0, 0), ch, font=f)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
@@ -141,11 +141,13 @@ def build_rtc_once():
             (460, "T : Shift Left", "First char moves to end", TEAL_RGB, TEAL_SOFT),
             (900, "C : Rule ba -> bb", "Find 'ba' and flip to 'bb'", RUST_RGB, RUST_SOFT),
         ]
-        for px, title, sub, col, _ in panels:
-            dr.rectangle([px, 10, px + 400, H - 10], fill=WHITE_RGB, outline=col, width=2)
-            dr.rectangle([px + 18, 22, px + 205, 56], fill=col)
-            dr.text((px + 30, 28), title, fill=WHITE_RGB, font=f_badge)
-            dr.text((px + 20, 65), sub, fill=GREY_RGB, font=f_sub)
+        # Clean vertical hairline dividers instead of boxed panels
+        dr.line([(440, 24), (440, H - 24)], fill=(224, 217, 206), width=2)
+        dr.line([(880, 24), (880, H - 24)], fill=(224, 217, 206), width=2)
+        for px, title, sub, col, sft in panels:
+            dr.rectangle([px + 18, 20, px + 215, 54], fill=sft)
+            dr.text((px + 30, 27), title, fill=col, font=f_badge)
+            dr.text((px + 20, 64), sub, fill=GREY_RGB, font=f_sub)
 
         tile_sz, gap, y0 = 45, 56, 175
 
@@ -186,9 +188,8 @@ def build_rtc_once():
         if scan_pair >= 0:
             sx1 = x0_c + scan_pair * gap - tile_sz // 2 - 6
             sx2 = x0_c + (scan_pair + 1) * gap + tile_sz // 2 + 6
-            sc_col = RUST_RGB if scan_pair == 1 else GREY_RGB
-            dr.rectangle([sx1, y0 - tile_sz // 2 - 8, sx2, y0 + tile_sz // 2 + 8],
-                         fill=RUST_SOFT if scan_pair == 1 else None, outline=sc_col, width=3)
+            sc_col = RUST_RGB if scan_pair == 1 else (210, 204, 194)
+            dr.line([(sx1, y0 + tile_sz // 2 + 8), (sx2, y0 + tile_sz // 2 + 8)], fill=sc_col, width=4)
             if scan_pair == 1:
                 dr.text((1005, 104), "Match 'ba' -> 'bb'!", fill=RUST_RGB, font=f_badge)
         for i, ch in enumerate(chars_now):
@@ -235,7 +236,7 @@ def build_tcr_once():
             done = step > [8, 15, 21][k]
             fc = op_cols[k] if is_act else (op_softs[k] if done else CARD_RGB)
             tc = WHITE_RGB if is_act else (op_cols[k] if done else GREY_RGB)
-            dr.rectangle([bx, 10, bx + 105, 46], fill=fc, outline=op_cols[k], width=2)
+            dr.rectangle([bx, 10, bx + 105, 46], fill=fc)
             dr.text((bx + 20, 18), f"Step {k+1}: {op}", fill=tc, font=f_sub)
             if k < 2:
                 dr.text((bx + 116, 16), "->", fill=GREY_RGB, font=f_hdr)
@@ -249,9 +250,7 @@ def build_tcr_once():
             col = INK_RGB if idx == 0 else op_cols[idx - 1]
             soft = CARD_RGB if idx == 0 else op_softs[idx - 1]
             bw = 248
-            dr.rectangle([cx - bw // 2, 74, cx + bw // 2, 214],
-                         fill=WHITE_RGB, outline=col, width=3 if idx == 3 else 2)
-            dr.text((cx - bw // 2 + 14, 84), labels[idx], fill=col, font=f_sub)
+            dr.text((cx - bw // 2 + 12, 82), labels[idx], fill=col, font=f_op if idx == 3 else f_sub)
             sx = cx - 2.5 * 37
             for ci, ch in enumerate(states[idx]):
                 hi = (idx == 1 and ci == 5) or (idx == 2 and ci in (0, 1)) or (idx == 3)
@@ -295,15 +294,14 @@ def build_q3_edit_once():
         edited = step >= 8
         ans_updated = step >= 14
 
-        dr.rectangle([6, 6, W - 6, H - 6], fill=WHITE_RGB, outline=TEAL_RGB, width=2)
-        dr.rectangle([22, 18, W - 22, 50], fill=CARD_RGB, outline=BORDER_RGB, width=1)
-        dr.text((34, 25), "Input s0 = cdaccc  (kept LOCKED)      Program = R -> C", fill=INK_RGB, font=f_hdr)
+        dr.rectangle([16, 14, W - 16, 48], fill=CARD_RGB)
+        dr.text((28, 22), "Input s0 = cdaccc  (kept LOCKED)      Program = R -> C", fill=INK_RGB, font=f_hdr)
 
         st_chars = list("ccbadc") if edited else list("cccadc")
         ans_chars = list("ccbbdc") if ans_updated else list("cccadc")
 
-        dr.text((28, 82), "State  s1 :", fill=GREY_RGB, font=f_sub)
-        dr.text((28, 208), "Answer y  :", fill=GREY_RGB, font=f_sub)
+        dr.text((24, 82), "State  s1 :", fill=GREY_RGB, font=f_sub)
+        dr.text((24, 208), "Answer y  :", fill=GREY_RGB, font=f_sub)
 
         tsz, tgap, x0 = 40, 54, 195
         for i in range(6):
@@ -312,7 +310,6 @@ def build_q3_edit_once():
             draw_tile(
                 dr, x0 + i * tgap, 92, tsz, st_chars[i],
                 fill=RUST_RGB if (is_ed and edited) else (RUST_SOFT if is_pair_a else (BLUE_SOFT if is_ed else CARD_RGB)),
-                outline=RUST_RGB if (is_ed or is_pair_a) else BORDER_RGB,
                 txt_col=WHITE_RGB if (is_ed and edited) else INK_RGB, font=f_tile,
             )
 
@@ -321,23 +318,20 @@ def build_q3_edit_once():
             draw_tile(
                 dr, x0 + i * tgap, 218, tsz, ans_chars[i],
                 fill=TEAL_RGB if (is_fl and ans_updated) else (TEAL_SOFT if is_ans_b else CARD_RGB),
-                outline=TEAL_RGB if (is_fl or is_ans_b) else BORDER_RGB,
                 txt_col=WHITE_RGB if (is_fl and ans_updated) else INK_RGB, font=f_tile,
             )
 
-        # Bracket around 'ba' at (pos 2, pos 3) once edited, and explicit Op C arrow to Answer pos 3!
         x_p2 = x0 + 2 * tgap
         x_p3 = x0 + 3 * tgap
         mid_pair = (x_p2 + x_p3) / 2
         if edited:
-            dr.rectangle([x_p2 - 25, 67, x_p3 + 25, 117], outline=RUST_RGB, width=2)
-        dr.line([(mid_pair, 119), (x_p3, 191)], fill=TEAL_RGB if edited else GREY_RGB, width=3)
+            dr.line([(x_p2 - 20, 117), (x_p3 + 20, 117)], fill=RUST_RGB, width=4)
+        dr.line([(mid_pair, 120), (x_p3, 191)], fill=TEAL_RGB if edited else GREY_RGB, width=3)
         dr.polygon([(x_p3, 195), (x_p3 - 7, 183), (x_p3 + 7, 183)], fill=TEAL_RGB if edited else GREY_RGB)
 
         op_box_x = int(x_p3 + 24)
         dr.rectangle([op_box_x, 137, op_box_x + 210, 171],
-                     fill=TEAL_SOFT if edited else CARD_RGB,
-                     outline=TEAL_RGB if edited else BORDER_RGB, width=2)
+                     fill=TEAL_SOFT if edited else CARD_RGB)
         dr.text((op_box_x + 12, 145), "Op C :  ba -> bb", fill=TEAL_RGB if edited else GREY_RGB, font=f_sub)
 
         frames.append(im)
@@ -416,35 +410,32 @@ def build_q1_visuals():
     for step in range(20):
         im = Image.new("RGB", (W, H), BG_RGB)
         dr = ImageDraw.Draw(im)
-        dr.rectangle([4, 4, W - 4, H - 4], fill=WHITE_RGB, outline=BORDER_RGB, width=2)
-        dr.text((16, 12), "Exp A Setup: Unseen Program  R -> C -> T  (1 State Only)", fill=INK_RGB, font=f_b)
+        dr.text((12, 10), "Exp A Setup: Unseen Program  R -> C -> T  (1 State Only)", fill=INK_RGB, font=f_b)
 
         # Row 0: Fine reference (always shown)
-        dr.rectangle([16, 44, W - 16, 82], fill=CARD_RGB, outline=GREY_RGB, width=1)
-        dr.text((26, 54), "Fine (2 states):", fill=GREY_RGB, font=f_s)
-        dr.text((168, 54), "s0 --R--> [s1] --C--> [s2] --T--> y", fill=INK_RGB, font=f_m)
+        dr.rectangle([12, 42, W - 12, 80], fill=CARD_RGB)
+        dr.text((24, 52), "Fine (2 states):", fill=GREY_RGB, font=f_s)
+        dr.text((168, 52), "s0 --R--> [s1] --C--> [s2] --T--> y", fill=INK_RGB, font=f_m)
 
         # Row 1: Coarse Splits RC (appears at step >= 5)
         if step >= 5:
-            hi1 = 5 <= step <= 10
-            dr.rectangle([16, 92, W - 16, 134], fill=TEAL_SOFT, outline=TEAL_RGB, width=3 if hi1 else 2)
-            dr.text((26, 104), "Splits RC:", fill=TEAL_RGB, font=f_b)
-            dr.text((168, 104), "s0 --R-->", fill=INK_RGB, font=f_m)
-            dr.rectangle([252, 98, 304, 128], fill=TEAL_RGB)
-            dr.text((261, 104), "[s1]", fill=WHITE_RGB, font=f_m)
-            dr.text((312, 104), "-- C, T (seen!) --> y", fill=TEAL_RGB, font=f_m)
-            dr.text((535, 104), "Cuts RC!", fill=TEAL_RGB, font=f_s)
+            dr.rectangle([12, 90, W - 12, 132], fill=TEAL_SOFT)
+            dr.text((24, 102), "Splits RC:", fill=TEAL_RGB, font=f_b)
+            dr.text((168, 102), "s0 --R-->", fill=INK_RGB, font=f_m)
+            dr.rectangle([252, 96, 304, 126], fill=TEAL_RGB)
+            dr.text((261, 102), "[s1]", fill=WHITE_RGB, font=f_m)
+            dr.text((312, 102), "-- C, T (seen!) --> y", fill=TEAL_RGB, font=f_m)
+            dr.text((535, 102), "Cuts RC!", fill=TEAL_RGB, font=f_s)
 
         # Row 2: Coarse Skips RC (appears at step >= 12)
         if step >= 12:
-            hi2 = 12 <= step <= 17
-            dr.rectangle([16, 144, W - 16, 186], fill=RUST_SOFT, outline=RUST_RGB, width=3 if hi2 else 2)
-            dr.text((26, 156), "Skips RC:", fill=RUST_RGB, font=f_b)
-            dr.text((168, 156), "s0 -- R,C (unseen!) -->", fill=RUST_RGB, font=f_m)
-            dr.rectangle([372, 150, 424, 180], fill=RUST_RGB)
-            dr.text((381, 156), "[s2]", fill=WHITE_RGB, font=f_m)
-            dr.text((432, 156), "--T--> y", fill=INK_RGB, font=f_m)
-            dr.text((528, 156), "Too late!", fill=RUST_RGB, font=f_s)
+            dr.rectangle([12, 142, W - 12, 184], fill=RUST_SOFT)
+            dr.text((24, 154), "Skips RC:", fill=RUST_RGB, font=f_b)
+            dr.text((168, 154), "s0 -- R,C (unseen!) -->", fill=RUST_RGB, font=f_m)
+            dr.rectangle([372, 148, 424, 178], fill=RUST_RGB)
+            dr.text((381, 154), "[s2]", fill=WHITE_RGB, font=f_m)
+            dr.text((432, 154), "--T--> y", fill=INK_RGB, font=f_m)
+            dr.text((528, 154), "Too late!", fill=RUST_RGB, font=f_s)
 
         frames.append(im)
         durs.append(125)
@@ -457,17 +448,16 @@ def build_q1_visuals():
     # Top-Right Setup Image: 3 Boundary Tests (Train vs Test)
     im2 = Image.new("RGB", (W, H), BG_RGB)
     dr2 = ImageDraw.Draw(im2)
-    dr2.rectangle([4, 4, W - 4, H - 4], fill=WHITE_RGB, outline=BORDER_RGB, width=2)
-    dr2.text((18, 13), "Experiment B Setup: Push Beyond Training Coverage & Scale", fill=INK_RGB, font=f_b)
+    dr2.text((12, 10), "Exp B Setup: Push Beyond Training Coverage & Scale", fill=INK_RGB, font=f_b)
     brows = [
         ("1. Narrow Coverage:", "Train: C only at Step 1   ->   Test: C at Step 2 (RC)"),
         ("2. String Width:",    "Train: length 8 - 16      ->   Test: length 17 - 19"),
         ("3. Program Depth:",   "Train: 1 - 4 steps        ->   Test: 5 - 8 steps"),
     ]
     for idx, (lbl, desc) in enumerate(brows):
-        ry = 48 + idx * 49
-        dr2.rectangle([16, ry, W - 16, ry + 40], fill=RUST_SOFT, outline=RUST_RGB, width=1)
-        dr2.text((26, ry + 10), lbl, fill=RUST_RGB, font=f_b)
+        ry = 44 + idx * 49
+        dr2.rectangle([12, ry, W - 12, ry + 40], fill=RUST_SOFT)
+        dr2.text((24, ry + 10), lbl, fill=RUST_RGB, font=f_b)
         dr2.text((205, ry + 10), desc, fill=INK_RGB, font=load_font(14, bold=True))
     im2.save(OUT / "q1_setup_right.png", dpi=(300, 300))
 
