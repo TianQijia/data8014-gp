@@ -1,31 +1,29 @@
 # Topic 4.6b presentation
 
-[Editable PowerPoint](topic-46b.pptx) · [Presentation PDF](topic-46b.pdf) · [Timed English script and Q&A notes](storyboard.md)
+The authoritative 15-slide presentation is the [manually refined PowerPoint](topic-46b-revised.pptx). Its static export is [the PDF](topic-46b-revised.pdf). Slides 1–13 are the talk and slides 14–15 are backups. The speaker script is available in [Markdown](storyboard-revised.md) and [PDF](storyboard-revised.pdf).
 
-Slides 1–11 form the English talk, with a rehearsal target of 9 minutes 35 seconds within the ten-minute slot. Slide 2 introduces the scratchpad and filler studies that motivate the controls. The numbers in the side annotations on slide 4 reappear on cards beside the corresponding experiments. Slide 10 reports the register-program replication, and slide 11 discusses what the string and register results establish. Slide 12 lists the references and links to the appendix on slides 13–18, which includes individual register seeds and a worked edit.
-
-The [PowerShell source](build.ps1) reads slide titles, English notes and source links from the [storyboard](storyboard.md). Slide 4 uses the text, shapes and connectors from [slide 5 of the original PowerPoint](assets/overview-slide5.pptx). The string-rule [illustration and provenance](assets/image-prompts.md) accompany the worked example on slide 3. Rebuild from the repository root on Windows with PowerShell 7 and Microsoft PowerPoint installed.
+To refresh the PDF, run [export_pdf.ps1](export_pdf.ps1) from this directory on Windows with PowerPoint and the Arial and Consolas fonts installed.
 
 ```powershell
-pwsh -NoProfile -File submissions/presentation/build.ps1
+.\export_pdf.ps1
 ```
 
-The script exports the native PPTX, a one-slide-per-page PDF and slide PNGs in `qa-render/`.
+The temporary export shows the completed train/test split on slide 5 and the four finished animation frames on slides 3, 8 and 10. The saved PowerPoint stays intact.
 
-Design reference: [jiji262/claude-design-skill](https://github.com/jiji262/claude-design-skill), read without installation. Its Swiss editorial demo informed the aligned folio and restrained grid; its design principles informed the single accent and readable hierarchy. Research values and caveats link to primary result summaries.
+The [draft builder](build_revised.ps1) uses PowerPoint to create a draft without the later manual edits. It writes to ignored `qa-render/generated-draft.pptx` by default, or `qa-render/generated-draft.pdf` with `-StaticPdf`.
 
-The cover uses the official HKU identity from the university website: [HKU identity specifications](https://www.hku.hk/en/about-hku/university-identity/basic-specifications).
+Use the [visual generator](assets/render_visuals.py) to create new animation or chart variants with Pillow, NumPy and Matplotlib. Regenerate separately to preserve the GIFs used by the deck. The PDF export matches their bytes against the embedded animations. Images extracted from the edited deck are retained separately.
 
-## Slidev source
+## Visual assets
 
-The native PowerPoint, PDF and storyboard are the current revision. The [Slidev source](slidev/slides.md) and its exports remain an earlier revision and have not been synchronized with these changes. It shares the HKU logo and string illustration with the native deck. Its overview uses the [original Slidev diagram](assets/transformer-study-map.svg) at the size and position of slide 5 in the earlier presentation. To rehearse with Python 3 and Node.js 22.12 or newer, run the following commands from the repository root.
-
-```powershell
-cd submissions/presentation/slidev
-npm ci
-npm run dev
-```
-
-Open the local URL printed by Slidev and use `/presenter/` for presenter view. Starting Slidev, building the site with `npm run build`, or exporting a deck copies the storyboard notes into the Slidev source. Running these commands now would pair the earlier Slidev layouts with the current native speaker notes. From slide 2 onward, the shared [frame](slidev/components/DeckFrame.vue) centers the section navigation and puts the slide number at the right. The map on slide 4 carries its own title. Its title and model specifications link to the source map and training details.
-
-To regenerate the Slidev [PDF](topic-46b-slidev.pdf) and [PowerPoint](topic-46b-slidev.pptx), install the Playwright browser once with `npx playwright install chromium`, then run `npm run export:pdf` and `npm run export:pptx` from the Slidev directory. The PPTX export restores internal slide jumps and the editable numbered cards. When Slidev is updated, compare its rendered pages and speaker notes with the native deck, including chart marks, arrow directions and source links.
+| Slides | Assets and source |
+| --- | --- |
+| 1, 13 | [HKU logo](assets/hku-logo.png), from the [HKU identity specifications](https://www.hku.hk/en/about-hku/university-identity/basic-specifications). |
+| 3 | [RTC and TCR animation pairs](assets/animations/), generated by `render_visuals.py`. Each GIF has a matching `_final.png` still. |
+| 4, 6 | Editable architecture diagrams and the [positional-encoding ablation](assets/figures/c6_pe_ablation.png). The chart is generated by `render_visuals.py`. The [overview source](assets/overview-slide5.pptx) and shared Transformer study map ([PowerPoint](assets/transformer-study-map.pptx), [PDF](assets/transformer-study-map.pdf), [SVG](assets/transformer-study-map.svg)) are retained. |
+| 5 | [Program-count equation](assets/figures/slide5_program_count.png), extracted from the edited deck. |
+| 8 | [Q1 animation pair](assets/animations/) and [setup/result charts](assets/figures/), generated by `render_visuals.py` (`q1_setup_right`, `q1_res_left`, `q1_res_right`). |
+| 9 | [Q2 result chart](assets/figures/q2_res_left.png), generated by `render_visuals.py`, and [prompt/reset diagram](assets/figures/slide9_prompt_reset.png), extracted from the edited deck. |
+| 10 | [Q3 animation pair](assets/animations/) and [result chart](assets/figures/q3_res_right.png), generated by `render_visuals.py`. |
+| 11 | [Register chart](assets/figures/c11_registers.png), generated by `render_visuals.py`. |
+| 14–15 | [Markovianity](../../results/mechanistic_study/figures/fig3_markovianity_and_phase_transition.png) and [Q1 conditions](../../results/core_three_questions/figures/fig1_q1_conditions.png). The embedded deck images match these research figures pixel for pixel and differ in file bytes. |
