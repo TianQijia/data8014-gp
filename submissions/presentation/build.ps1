@@ -200,116 +200,65 @@ function Tag($s,$x,$y,$id,$fill,$label) {
 
 $s = New-TalkSlide
 Tag $s 45 99 '1' $pink 'Training targets'
-Tag $s 390 99 '2b' $green 'Position encoding'
-Text $s 45 146 315 22 'Learned absolute positions · 10 seeds' 12 $blue $true
-Text $s 45 166 315 22 'State − Filler · percentage points' 12 $grey
-$delta=@(@(0.32,0),@(22.22,1),@(-19.55,0),@(33.66,1),@(-7.33,0),@(38.23,1),@(-4.89,0),@(-4.75,0),@(2.95,0),@(-25.79,0))
-$zero=150
-$scale=3.3
-Rule $s $zero 199 $zero 347 $ink 2
-for ($i=0; $i -lt $delta.Count; $i++) {
-    $r=$delta[$i]
-    $x=$zero+$scale*$r[0]
-    $y=204+13.5*$i
-    $dot=$s.Shapes.AddShape(9,($x-4),($y-4),8,8)
-    $dot.Line.ForeColor.RGB=if ($r[1]) {$rust} else {$blue}
-    $dot.Line.Weight=1.5
-    if ($r[1]) { $dot.Fill.ForeColor.RGB=$rust } else { $dot.Fill.Visible=0 }
-}
-Rule $s 51 347 282 347 $ink 1
-foreach ($tick in @(-30,0,40)) {
-    $x=$zero+$scale*$tick
-    Rule $s $x 344 $x 351 $ink 1
-    Text $s ($x-12) 353 35 16 ([string]$tick) 10 $grey
-}
-Text $s 45 377 315 50 "● beats both: 3/10 · 5/10 beat each`nState range: 27.58–85.20%" 12 $ink $true
-Rule $s 365 132 365 385 $line 1
-Text $s 390 146 510 22 'Broad training · segment-reset 2D · fresh panel' 12 $rust $true
-Text $s 390 166 510 22 '15,552 rows/model · weighted final exact match (%)' 12 $grey
+Tag $s 520 99 '2b' $green 'Position encoding'
+Text $s 45 141 445 20 'Broad · segment-reset 2D · fresh held-out adjacent R→C' 11 $rust $true
+Text $s 45 160 445 34 "15,552 test cases/model · 27 templates / 24 functions`nInput lengths 8–16 · weighted final exact match (%)" 10 $grey
 $values=@(@(96.04,25.36,20.98),@(100.00,49.08,38.01),@(99.90,47.55,14.54))
 $colors=@($rust,$ink,$blue)
 $names=@('State','Direct','Filler')
 for ($j=0; $j -lt 3; $j++) {
-    $swatch=$s.Shapes.AddShape(1,(405+150*$j),190,13,13)
-    if ($j -eq 2) {
-        $swatch.Fill.ForeColor.RGB=$paper
-        $swatch.Line.ForeColor.RGB=$blue
-        $swatch.Line.Weight=2
-    } else {
-        $swatch.Fill.ForeColor.RGB=$colors[$j]
-        $swatch.Line.Visible=0
-    }
-    Text $s (423+150*$j) 189 120 18 $names[$j] 11 $ink $true
+    $swatch=$s.Shapes.AddShape(1,(70+120*$j),205,11,11)
+    if ($j -eq 2) { $swatch.Fill.ForeColor.RGB=$paper; $swatch.Line.ForeColor.RGB=$blue; $swatch.Line.Weight=2 }
+    else { $swatch.Fill.ForeColor.RGB=$colors[$j]; $swatch.Line.Visible=0 }
+    Text $s (85+120*$j) 201 100 18 $names[$j] 10 $ink $true
 }
 $base=365
-$height=130
+$height=120
 foreach ($tick in @(0,50,100)) {
     $y=$base-$height*$tick/100
-    Rule $s 430 $y 900 $y $line 1
-    Text $s 390 ($y-7) 36 16 ([string]$tick) 10 $grey
+    Rule $s 85 $y 475 $y $line 1
+    Text $s 45 ($y-7) 35 16 ([string]$tick) 10 $grey
 }
 for ($i=0; $i -lt 3; $i++) {
     for ($j=0; $j -lt 3; $j++) {
         $value=[double]$values[$i][$j]
-        $x=448+150*$i+44*$j
+        $x=96+125*$i+37*$j
         $h=$height*$value/100
-        $bar=$s.Shapes.AddShape(1,$x,($base-$h),34,$h)
-        if ($j -eq 2) {
-            $bar.Fill.ForeColor.RGB=$paper
-            $bar.Line.ForeColor.RGB=$blue
-            $bar.Line.Weight=2
-        } else {
-            $bar.Fill.ForeColor.RGB=$colors[$j]
-            $bar.Line.ForeColor.RGB=$colors[$j]
-        }
-        Text $s ($x-3) ($base-$h-15) 43 16 ('{0:F2}' -f $value) 9 $ink $true
+        $bar=$s.Shapes.AddShape(1,$x,($base-$h),29,$h)
+        if ($j -eq 2) { $bar.Fill.ForeColor.RGB=$paper; $bar.Line.ForeColor.RGB=$blue; $bar.Line.Weight=2 }
+        else { $bar.Fill.ForeColor.RGB=$colors[$j]; $bar.Line.ForeColor.RGB=$colors[$j] }
+        Text $s ($x-4) ($base-$h-15) 40 16 ('{0:F2}' -f $value) 9 $ink $true
     }
-    Text $s (486+150*$i) 370 70 18 ('Seed '+(102+$i)) 12 $ink $true
+    Text $s (116+125*$i) 370 75 18 ('Seed '+(102+$i)) 11 $ink $true
 }
-Text $s 45 425 870 18 'Removing C changes the answer on 39.31% of the panel weight.' 11 $ink $true
-Text $s 45 443 870 18 'State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%' 11 $ink $true
-Text $s 45 463 870 18 'One matched pair first logged loss <0.1 at 1,000 (2D) vs 2,500 (absolute) updates.' 11 $grey
+Rule $s 500 140 500 390 $line 1
+Text $s 520 145 390 22 'Separate absolute-position comparison · 10 seeds' 12 $blue $true
+Text $s 520 175 390 55 'Same Broad training file. Test inputs and position parameter count differ.' 12 $grey
+Text $s 520 240 390 26 'State range: 27.58–85.20%' 16 $ink $true
+Text $s 520 278 390 70 "5/10 beat Direct  ·  5/10 beat Filler`n3/10 beat both" 14 $ink $true
+Text $s 45 420 870 22 'Fresh 2D panel subset: removing C changes the final answer on 39.31% of panel weight.' 11 $ink $true
+Text $s 45 444 870 20 'On that subset: State 93.46–100% · Direct 9.22–22.45% · Filler 3.55–17.72%' 11 $ink $true
 $s = New-TalkSlide
 Tag $s 45 99 '1' $pink 'Training targets'
-Tag $s 505 99 '2c' $green 'Target density'
-Text $s 45 141 425 24 'One state · 4,091 rows · 6,000 updates' 12 $rust $true
-Text $s 45 160 425 24 'Held-out RC · 6,912 rows/model · weighted exact match (%)' 11 $grey
-Dot $s 52 193 $blue 9
-Text $s 62 184 90 20 'Step 2' 12 $ink $true
-Dot $s 160 193 $rust 9
-Text $s 170 184 90 20 'Step 1' 12 $ink $true
-Text $s 263 184 150 20 '□ Filler · pp = points' 12 $ink $true
-$scale=3.5
-$origin=110
-Rule $s $origin 215 ($origin+70*$scale) 215 $ink 1
-foreach ($tick in @(0,20,40,60,70)) {
-    $x=$origin+$tick*$scale
-    Rule $s $x 211 $x 219 $ink 1
-    Text $s ($x-7) 220 30 16 ([string]$tick) 10 $grey
-}
-$place=@(@('102',1.21,65.75,13.61,'+64.54'),@('103',0.10,66.97,16.44,'+66.87'),@('104',11.03,32.07,3.66,'+21.04'))
+Text $s 45 145 870 22 'Matched placements · one intermediate state · held-out R→C' 13 $rust $true
+Text $s 45 170 870 38 '4,091 training rows · 6,000 updates · 6,912 test rows/model · weighted exact match (%)' 11 $grey
+Text $s 45 216 90 24 'Seed' 12 $grey $true
+Text $s 165 210 165 38 "After R`n(step 1)" 12 $rust $true
+Text $s 350 210 190 38 "After R then C`n(step 2)" 12 $blue $true
+Text $s 570 210 155 38 "Step 1 gain`n(pp)" 12 $ink $true
+Text $s 755 210 160 38 "Shared Filler`n(independent)" 12 $grey $true
+Rule $s 45 255 915 255 $line 1
+$place=@(@('102','65.75%','1.21%','+64.54','13.61%'),@('103','66.97%','0.10%','+66.87','16.44%'),@('104','32.07%','11.03%','+21.04','3.66%'))
 for ($i=0; $i -lt 3; $i++) {
-    $r=$place[$i]
-    $y=255+$i*57
-    Text $s 45 ($y-8) 64 20 ('Seed '+$r[0]) 10 $grey
-    $a=$origin+$scale*$r[1]
-    $b=$origin+$scale*$r[2]
-    Rule $s $a $y $b $y $line 2
-    Dot $s $a $y $blue 9
-    Dot $s $b $y $rust 9
-    $q=$s.Shapes.AddShape(1,($origin+$scale*$r[3]-4),($y-4),8,8)
-    $q.Fill.Visible=0
-    $q.Line.ForeColor.RGB=$ink
-    Text $s 360 ($y-10) 105 20 ($r[4]+' pp') 13 $rust $true
-    Text $s 110 ($y+10) 250 15 ('{0:F2}% → {1:F2}%   □ {2:F2}%' -f $r[1],$r[2],$r[3]) 10 $grey
+    $r=$place[$i]; $y=275+48*$i
+    Text $s 45 $y 90 24 $r[0] 14 $ink $true
+    Text $s 165 $y 165 24 $r[1] 14 $rust $true
+    Text $s 350 $y 190 24 $r[2] 14 $blue $true
+    Text $s 570 $y 155 24 $r[3] 14 $ink $true
+    Text $s 755 $y 160 24 $r[4] 14 $grey
 }
-Text $s 45 442 415 30 'Seen: step 2 higher in seeds 102 and 104.' 12 $grey
-Rule $s 480 140 480 460 $line 1
-Text $s 505 141 405 24 'Separate granularity comparison' 12 $blue $true
-Text $s 505 174 405 55 'After every operation: ≈99% in both groups' 16 $ink $true
-Text $s 505 243 400 55 "Boundary between R and C`nEvery two: 62.36%  ·  Filler: 8.91%" 15 $rust $true
-Text $s 505 315 400 55 "Boundary elsewhere`nEvery two: 37.22%  ·  Filler: 22.99%" 15 $blue $true
-Text $s 505 400 400 45 'Groups differ in template and depth; this contrast does not isolate position.' 12 $grey
+Rule $s 735 210 735 415 $line 1
+Text $s 45 435 870 28 'Step 2 is intermediate in programs of 3–4 operations. Filler is a separate shared baseline.' 11 $grey
 $s = New-TalkSlide
 Tag $s 45 99 '4a' $orange 'State edit'
 Tag $s 500 99 '4b' $orange 'Masked attention'
@@ -322,40 +271,42 @@ $second.TextFrame.TextRange.Characters(13,1).Font.Color.RGB=$rust
 $second.TextFrame.TextRange.Characters(27,1).Font.Color.RGB=$rust
 Text $s 45 257 850 34 'Edit the second state character b → a; the third output character changes.' 15 $ink
 Rule $s 45 305 915 305 $line 1
-Text $s 45 322 850 28 'Edited-answer exact match · all six models had the correct original prefix in 1,067 cases' 15 $grey $true
+Text $s 45 310 850 45 'Followed the edit · all six models wrote the correct prefix on 1,067 cases. Some original final answers were wrong.' 14 $grey $true
 Text $s 45 365 400 45 '98.27%' 30 $rust $true
-Text $s 500 365 400 45 '0.02%' 30 $blue $true
-Text $s 45 414 400 45 'State can read the edited prefix' 16 $ink $true
-Text $s 500 414 400 45 'Masked model trained with state access blocked' 16 $ink $true
+Text $s 500 365 400 45 '0.02%' 26 $blue $true
+Text $s 45 414 400 45 '3 Broad State models · edited prefix visible' 15 $ink $true
+Text $s 500 414 400 45 '3 separately trained models with state access blocked' 15 $ink $true
 $s = New-TalkSlide
 Tag $s 45 99 '2a' $green 'Same Narrow training coverage'
 Tag $s 500 99 '4a' $orange 'Familiar edit test (evaluation)'
-Text $s 45 145 860 55 'Narrow training: some states are replaced and later targets are recomputed.' 18 $ink
+Text $s 45 145 860 55 'Narrow training: C occurs only first. Some states are replaced and later targets recomputed.' 18 $ink
 Text $s 45 209 330 30 'Outcome' 15 $grey $true
 Text $s 470 209 180 30 'Baseline' 15 $grey $true
 Text $s 700 209 190 30 'With state replacements' 14 $rust $true
 Rule $s 45 244 910 244 $line 1
-Text $s 45 260 390 60 "Follows the edit on familiar programs`n756 eligible / seed" 17 $ink $true
+Text $s 45 260 390 60 "Follows a supplied edit on familiar programs`n756 eligible / seed" 17 $ink $true
 Text $s 470 267 180 40 '72.15%' 22 $blue $true
 Text $s 700 267 190 40 '100.00%' 22 $rust $true
 Text $s 45 337 390 60 "Solves unseen RC without help`n15,552 / seed" 17 $ink $true
 Text $s 470 344 180 40 '0.08%' 22 $blue $true
 Text $s 700 344 190 40 '0.10%' 22 $rust $true
 Rule $s 45 405 910 405 $line 1
-Text $s 45 421 865 48 'In Narrow training, an edited state can be reversed or rotated, but never precedes substitution.' 17 $ink $true
+Text $s 45 421 865 48 'A supplied edit can precede reversal or rotation, but never substitution in Narrow training.' 16 $ink $true
 
 $s = New-TalkSlide
-Text $s 45 145 860 40 'At lengths 17–19, every tested cell scored 0 / 192 per seed.' 21 $rust $true
-Text $s 45 190 860 28 'This includes familiar TC and RT as well as unseen RC.' 16 $ink
-Text $s 45 235 860 22 'One archived 17-character example · seed 102' 12 $blue $true
+Text $s 45 140 860 36 'State held-out RC: 14–16 characters → 186–192 / 192 per seed' 18 $ink $true
+Text $s 45 177 860 36 'At 17–19: 0 / 192 in every tested cell and seed' 21 $rust $true
+Text $s 45 215 860 25 'The zeros include familiar TC and RT as well as unseen RC.' 15 $ink
+Text $s 45 244 860 22 'One archived 17-character example · seed 102' 12 $blue $true
 [void](Box $s 45 268 860 95 "Input       baabdaaaabbabdacc`rFull R      ccadbabbaaaadbaab`rGenerated   cadbabbaaaadbaab  (missing leading c)" 19 $ink 'Consolas')
 Tag $s 45 345 '3' $sky 'Re-prompt on correct reversal'
 Text $s 345 351 570 24 'C alone, given the correct reversal as a new input, also scored 0/192.' 13 $ink $true
-Text $s 45 395 860 65 'Post hoc: generated R equalled reversal of the first 16 input characters in 187 / 192, 192 / 192 and 191 / 192 cases.' 16 $ink $true
+Text $s 45 395 860 65 'Post hoc, on this 17–19 panel: generated R equalled reversal of the first 16 input characters in 187 / 192, 192 / 192 and 191 / 192 cases.' 15 $ink $true
 
 $s = New-TalkSlide
 Tag $s 45 99 '5' $purple 'Register programs'
-Text $s 45 145 870 53 'Three registers hold values modulo 7. A later addition must read an earlier product that contributes to the answer.' 17 $ink
+Text $s 45 140 870 46 'Three registers hold values modulo 7. A later addition reads an earlier product.' 17 $ink
+Text $s 45 190 870 27 'Worked example from slide 17 · [6, 0, 5] → R1 = (R0 + R2) mod 7 = 4' 14 $blue $true
 Text $s 45 218 865 25 'Mean answer exact match (%) · six paired seeds 45–50' 15 $grey $true
 Text $s 45 260 260 25 'Program panel' 14 $grey $true
 Text $s 345 260 150 25 'State' 15 $rust $true
@@ -370,16 +321,16 @@ Text $s 45 366 260 30 'Familiar programs' 17 $ink $true
 Text $s 345 366 150 30 '96.09%' 20 $rust $true
 Text $s 535 366 150 30 '72.66%' 20 $ink $true
 Text $s 725 366 150 30 '65.55%' 20 $blue $true
-Text $s 45 434 860 35 'State beat both controls in 6/6 seeds · 12,000 updates · 6,144 held-out rows/model' 14 $ink $true
+Text $s 45 425 870 45 '6/6 seeds · 12,000 updates · per model: 6,144 held-out, 12,288 familiar rows' 14 $ink $true
 $s = New-TalkSlide
 Text $s 45 141 390 28 'String programs' 16 $rust $true
 Text $s 45 190 395 90 'Writing the reversal first gained 21–67 percentage points on the tested unseen order.' 18 $ink
 Text $s 45 300 395 105 'With edit training, Narrow models followed every familiar edit but solved only 0.10% of unseen RC.' 17 $ink
 Rule $s 475 145 475 390 $line 1
 Tag $s 510 140 '5' $purple 'Register programs'
-Text $s 510 190 390 90 'Written states also helped on a new arithmetic dependency.' 18 $ink
-Text $s 510 280 390 115 'Controls fit familiar programs less well, so some gap may reflect general execution. Next compare models at similar familiar accuracy.' 17 $ink
-Text $s 45 435 865 35 'Written values can help, while the source of the gain depends on the task.' 16 $blue $true
+Text $s 510 190 390 90 'State scored higher on registers, including familiar programs.' 18 $ink
+Text $s 510 280 390 115 'How much of the gain is specific to transfer remains open. Compare models at similar familiar accuracy.' 17 $ink
+Text $s 45 425 865 50 'On strings, where the model wrote a state mattered. On registers, stronger execution may explain part of the gain.' 15 $blue $true
 $s = New-TalkSlide
 Link $s 45 128 870 35 'Weiss, Goldberg & Yahav (2021). Thinking Like Transformers. ICML / PMLR 139.' 15 'https://proceedings.mlr.press/v139/weiss21a.html'
 Link $s 45 176 870 38 'Zhou et al. (2024). What Algorithms Can Transformers Learn? A Study in Length Generalization. ICLR.' 15 'https://proceedings.iclr.cc/paper_files/paper/2024/file/45ed1a72597594c097152ef9cc187762-Paper-Conference.pdf'
@@ -387,6 +338,9 @@ Link $s 45 224 870 35 'Nye et al. (2021). Show Your Work: Scratchpads for Interm
 Link $s 45 272 870 35 "Pfau, Merrill & Bowman (2024). Let's Think Dot by Dot: Hidden Computation in Transformer Language Models." 14 'https://arxiv.org/abs/2404.15758'
 Link $s 45 320 870 40 'Ramesh et al. (2024). Compositional Capabilities of Autoregressive Transformers: A Study on Synthetic, Interpretable Tasks. ICML / PMLR 235.' 14 'https://proceedings.mlr.press/v235/ramesh24a.html'
 Link $s 45 370 870 35 'Lanham et al. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning.' 14 'https://arxiv.org/abs/2307.13702'
+$repoUrl='https://github.com/TianQijia/data8014-gp'
+Text $s 45 408 140 25 'Project repository' 13 $grey
+Link $s 190 408 700 25 $repoUrl 14 $repoUrl
 $s = New-TalkSlide
 Tag $s 45 99 '2a' $green 'Training coverage'
 Text $s 45 145 850 45 'Shared pure-RC templates · three State seeds (102–104)' 17 $ink $true

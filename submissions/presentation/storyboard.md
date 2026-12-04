@@ -12,7 +12,7 @@ Introduce the missing combination and the main result at familiar lengths.
 
 **Speaker notes**
 
-A model can reverse a string. It can also change letters according to a rule. Can it do both in an order it has never seen? At familiar lengths, one training setup solved 96 to 100 percent of those cases when the model wrote its intermediate results.
+A model can reverse a string. It can also change letters according to a rule. Can it do both in an order it has never seen? In one setup, when the model wrote its intermediate results, it solved 96 to 100 percent of those cases at familiar lengths.
 
 **Sources**
 
@@ -26,7 +26,7 @@ Connect the two earlier findings to the choice of a length-matched control.
 
 **Speaker notes**
 
-That question is about compositional generalization. We take operations a model knows and put them together in a new way. Two earlier studies explain our choice of controls. Nye and colleagues found that training models to write intermediate results improved long addition and program execution. Pfau and colleagues found that, with dense supervision, even meaningless dots helped on two algorithmic tasks. So we gave two models equally many places to write. How much difference does it make if those places contain the actual values?
+This is compositional generalization, putting known operations together in a new way. Nye and colleagues found that training models to write intermediate results improved long addition and program execution. Pfau and colleagues found that, with dense supervision, even meaningless dots helped on two algorithmic tasks. So we gave two models the same number of output positions. How much difference does it make if those positions contain the actual values?
 
 **Sources**
 
@@ -40,9 +40,9 @@ Trace the arrows, then point to the three targets for this one input.
 
 **Speaker notes**
 
-Read the first string backwards. That gives the middle string, the result of R, or reversal. Find the two a’s after the first b. Our rule C changes an a to b when its original left neighbor is b. Only the first of those two a’s changes. A third operation, T, rotates a string one place to the left. Training includes all three operations on strings of eight to sixteen letters. It always excludes R immediately followed by C.
+Let’s follow one example. Read the first string backwards. That gives the middle string, the result of R, or reversal. Now find the two a’s after the first b. Our rule C changes an a to b when its original left neighbor is b. Only the first of those two a’s changes. A third operation, T, rotates a string one place to the left. Training includes all three operations on strings of eight to sixteen letters, but always excludes R immediately followed by C.
 
-Direct writes only the final answer. Filler first writes hash marks. State writes the actual letters in those same positions. We score the whole final string.
+Direct writes only the final answer. Filler first writes hash marks. State writes the actual intermediate letters in those same positions. We score the whole final string.
 
 **Sources**
 
@@ -56,23 +56,23 @@ Point to 2b, 4a and 4b on the map. The same numbers mark the corresponding exper
 
 **Speaker notes**
 
-Follow a token through our four-layer decoder. These numbers reappear beside the results. Green 2b marks how positions are counted. Orange 4a marks an edit to a written state, and 4b blocks the answer from reading it. Purple 5 takes the same question to a second task using registers.
+This is our four-layer decoder. The map shows where the experiments connect to it: how positions are counted, and whether the final answer can read a written state. Later, we take the same question to a second task using registers.
 
 **Sources**
 
 [Original overview (slide 5)](https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/presentation/topic-46b.pptx) · [Model and training](https://github.com/TianQijia/data8014-gp/blob/fe70b855a54f5658946ab134d11cad1ccbdd1c25/submissions/writeup/main.pdf)
 
-## 5. Written states reached 96–100% in one training setup
+## 5. State reached 96–100% on unseen RC in one setup
 
 **2:30–3:55 · Effect and replication**
 
-Start with the right-hand bars, then move to the independent ten-seed comparison on the left.
+Start with the left-hand bars, then move to the independent ten-seed comparison on the right.
 
 **Speaker notes**
 
-Start with the bars on the right. Each group is one training seed. Substitution appeared in several positions during training, and the position count restarted at each segment. On fresh strings of familiar lengths, State scored 96, 100 and almost 100 percent. Direct ranged from 25 to 49 percent, and Filler from 15 to 38. Skipping substitution would change the answer in about 39 percent of the panel by weight. State still scored at least 93 percent on those cases.
+Start with the bars on the left. In the Broad training set, substitution appeared in several positions, and the position count restarted at each segment. On 15,552 fresh held-out test cases at familiar lengths, the three State seeds scored 96 to 100 percent. Direct ranged from 25 to 49 percent, and Filler from 15 to 38. The same 27 program templates appear on new input strings. The score weights held-out functions uniformly, then templates and input lengths within each function.
 
-On the left, ten other seeds used the same training file and a single position count. State beat each control in five seeds and both together in three. Test inputs and position parameter counts also differed. One matched pair reached low training loss sooner with segment resets. How much of the gap comes from position encoding remains open. Which step should a model write?
+On the right is an independent ten-seed comparison using the same Broad training file but a single absolute position count. State beat both controls in three of ten seeds. The seeds, test inputs, and position parameter counts also differed. How much position encoding contributes remains open. Which state should the model write?
 
 **Sources**
 
@@ -80,17 +80,15 @@ On the left, ten other seeds used the same training file and a single position c
 
 ## 6. Writing the reversal first helped on the unseen order
 
-**3:55–5:15 · Placement and granularity**
+**3:55–5:15 · Where to write the state**
 
-Trace the change from step two to step one for each seed, then distinguish the separate density comparison.
+Compare the step-two and step-one columns for each seed.
 
 **Speaker notes**
 
-Here we trained models to write one intermediate string. Within each seed, they started from identical weights, saw the same examples in the same order, and ran for 6,000 updates. The test programs all began with reversal then substitution. A step-one target asks for the reversal. Step two already requires the unfamiliar pair.
+We compared three matched policies. The model wrote the state after R, the state after R then C, or filler. Each seed used identical starting weights and example order for 6,000 updates. The filler target was separate and identical for both state placements. The held-out programs had three or four operations and began with R then C, so both written states were intermediate, not final answers.
 
-Follow each line from step two to step one. The gains were about 65, 67 and 21 percentage points. Step one also beat Filler in all three seeds. On familiar programs, step two won twice.
-
-On the right, a separate experiment varied how often the model wrote. Writing after every operation gave about 99 percent in both groups. Writing every two operations gave 62 percent when the break fell between R and C, and 37 elsewhere. Those groups contained different programs and depths. Does the model actually read the letters?
+Compare the columns for the state after R then C and the state after R. The paired gains were about 65, 67 and 21 percentage points. Writing after R also beat filler in all three seeds. Does the model actually read the letters it writes?
 
 **Sources**
 
@@ -104,9 +102,9 @@ Point to the second letter in the supplied state and the third letter in the ans
 
 **Speaker notes**
 
-Watch the third letter of the answer. In the top row, its left neighbor in the supplied state is b, so C changes the a to b. Now change just the second letter of that state from b to a. Both answers still begin with two b’s. The third letter should now be a.
+In the top row, C changes the third letter to b because its left neighbor is b. Change that neighbor to a, and the third letter should now stay a.
 
-We tested 1,067 cases where all six models had generated the correct original prefix. With a readable state, the weighted rate of exact agreement with the edited answer was 98.27 percent. For separately trained models whose answer could not attend to the state, it was 0.02 percent. Those models often got the original answer wrong too.
+We tested 1,067 cases where all six models had generated the correct original prefix. These were three State models and three separately trained Masked models. A correct original final answer was not required. The State models agreed exactly with the edited answer at a weighted rate of 98.27 percent. For the Masked models, whose answer could not attend to the state, it was 0.02 percent. Those models often got the original final answer wrong too.
 
 **Sources**
 
@@ -120,9 +118,9 @@ Use the two rows to distinguish success on familiar edits from unaided transfer.
 
 **Speaker notes**
 
-Could practice with edits teach a model the missing order? In this narrower training set, substitution appeared only as the first operation. Sometimes we replaced an intermediate string and recomputed everything that followed. The replacement could then be reversed or rotated, but it never fed into substitution during training.
+We now switch from supplied edits in the Broad setup to a narrower training set, where substitution appeared only as the first operation. Could practice with edits teach the missing order? Sometimes we replaced an intermediate string and recomputed everything that followed. The replacement never fed into substitution during training.
 
-On familiar programs, the models went from following 72 percent of edits to following every one we scored. On unseen programs containing R then C, unaided accuracy went from 0.08 to 0.10 percent. The very same models still missed almost every new combination.
+On eligible familiar edits, the models went from following 72 percent to 100 percent. On unseen programs containing R then C, unaided accuracy went from 0.08 to 0.10 percent.
 
 **Sources**
 
@@ -136,7 +134,7 @@ Compare familiar and unseen orders before pointing to the missing c in the examp
 
 **Speaker notes**
 
-What happens past the training length? At fourteen to sixteen letters, State solved 186 to 192 of the 192 unseen RC cases. At seventeen to nineteen, even familiar orders scored zero. Giving substitution the full, correct reversal as a fresh input still gave zero. Look at the missing c. This model reversed only the first sixteen input letters, dropping the character that should have come first. That pattern appeared in at least 187 of 192 long cases per seed.
+What happens past the training length? At fourteen to sixteen letters, State solved 186 to 192 of the 192 unseen R then C cases. Across the tested lengths seventeen to nineteen, even familiar orders scored zero out of 192. Giving substitution the full, correct reversal as a fresh input still gave zero. In this example, the missing leading c shows that the model reversed only the first sixteen input letters. That pattern appeared in at least 187 of 192 long cases per seed.
 
 **Sources**
 
@@ -150,9 +148,9 @@ Use the held-out dependency to explain the task, then read the top row across th
 
 **Speaker notes**
 
-Does the advantage extend beyond strings? In our second task, a program updates three registers, each holding a value from zero to six. Imagine a multiplication writes a value that a later addition needs. That value helps determine the final answer. Training includes both operations but holds out this particular dependency.
+Does the advantage extend beyond strings? Our second task updates three registers, with values from zero to six. In this example, the registers are six, zero and five. Adding six and five modulo seven gives four. Training includes multiplication and addition but holds out a dependency in which a multiplication result is needed by a later addition.
 
-State writes the register values after each intermediate instruction. Filler writes the same number of hash marks, and Direct goes straight to the answer. On the held-out programs, six paired seeds averaged 89 percent for State, 34 for Direct and 26 for Filler. State won all six comparisons against both controls. Now look at the familiar-program row.
+State writes intermediate register values. Filler writes hash marks, and Direct goes straight to the answer. On the held-out programs, six paired seeds averaged 89 percent for State, 34 for Direct and 26 for Filler. State beat both controls in all six seeds. On familiar programs, the corresponding averages were 96, 73 and 66 percent. Some of State’s advantage may reflect more reliable execution of familiar programs.
 
 **Sources**
 
@@ -166,9 +164,7 @@ Compare what each task establishes and identify the open question for registers.
 
 **Speaker notes**
 
-On strings, moving the same supervision to the reversal gained 21 to 67 percentage points on the unseen order. Yet the Narrow models followed every familiar edit and still missed almost every new combination.
-
-On registers, State also did better on familiar programs, scoring 96 percent against 73 and 66 for the controls. Some of its advantage may come from executing programs more reliably. We’d next compare models at similar familiar-program accuracy, then test how well each handles the unseen dependency. Thank you.
+So when do intermediate steps help? Written values helped on an unseen string order in one setup, and their placement mattered. But familiar edit-following did not ensure transfer, and longer strings exposed another limit. On registers, the advantage came alongside stronger familiar-program execution. A cautious next step is to compare models with similar familiar-program accuracy, then test their unseen dependencies. Thank you.
 
 **Sources**
 
@@ -196,7 +192,7 @@ State-only comparison on a common set of 10,368 rows. Each column is a training 
 
 **Speaker notes**
 
-These rows vary where substitution appeared in training. In the narrowest set it could occur only first. In the middle set it could also follow rotation. The Broad set allowed a wider range of positions and contexts while still excluding adjacent R then C. We scored the same held-out templates for every row. All three Broad State models scored above 96 percent, while the middle row varied considerably by seed. We only compare State here. Frequencies and positions also changed with the training set, so this sweep cannot tell us the effect of one previous operation by itself.
+These rows vary where substitution appeared in training. In the narrowest set it could occur only first. In the middle set it could also follow rotation. The Broad set allowed a wider range of positions and contexts while still excluding adjacent R then C. We scored the same held-out templates for every row. All three Broad State models scored above 96 percent, while the middle row varied considerably by seed. We only compare State here. Frequencies and positions also changed with the training set, so this sweep cannot tell us the effect of one previous operation by itself. In the fresh two-dimensional panel, cases where skipping substitution changes the answer account for 39.31 percent of the weighted panel; State scored at least 93 percent on those cases.
 
 **Sources**
 
@@ -224,7 +220,7 @@ Weighted final-answer exact match for every placement policy, split and paired s
 
 **Speaker notes**
 
-Each model saw the same 6,912 held-out test rows and 20,736 familiar test rows. On the held-out programs, writing the first state beat both writing the second state and writing filler for every seed. On familiar programs, the second state did better for seeds 102 and 104. For example, seed 102 reached 95.45 percent with the second state and 90.46 with the first. The later target on a held-out program already requires the unfamiliar composition. This experiment measures what changes when we assign the full training and output policy.
+Each model saw the same 6,912 held-out test rows and 20,736 familiar test rows. On the held-out programs, writing the first state beat both writing the second state and writing filler for every seed. On familiar programs, the second state did better for seeds 102 and 104. For example, seed 102 reached 95.45 percent with the second state and 90.46 with the first. The later target on a held-out program already requires the unfamiliar composition. This experiment measures what changes when we assign the full training and output policy. In a separate density comparison, writing after every operation reached about 99 percent in both template groups. Writing every two operations reached 62.36 percent when the break fell between R and C and 37.22 percent elsewhere. Program depth and template are confounded in that comparison.
 
 **Sources**
 
@@ -254,7 +250,7 @@ The table and the worked example refer to different checkpoints.
 
 **Speaker notes**
 
-The table shows the six replication seeds at 12,000 updates. Each model faced 6,144 held-out programs. State’s exact-match scores ranged from 80 to 98 percent and beat both controls in every row. The worked example comes from separate discovery checkpoints, seeds 43 and 44 at 30,000 updates. Before the final addition, the registers hold six, zero and five. Adding six and five modulo seven gives four. If we change the five to six, the answer becomes five. If we change only the middle register, the addition overwrites it and the correct answer stays four.
+The table shows the six replication seeds at 12,000 updates. Each model faced 6,144 held-out programs. State’s exact-match scores ranged from 80 to 98 percent and beat both controls in every row. The worked example comes from separate discovery checkpoints, seeds 43 and 44 at 30,000 updates. Before the final addition, the registers hold six, zero and five. Adding six and five modulo seven gives four. If we change the five to six, the answer becomes five. If we change only the middle register, the addition overwrites it and the correct answer stays four. In the separate discovery evaluation, both seeds scored 144 out of 144 on controlled relevant and irrelevant edits; those checkpoints and cases are separate from the six-seed replication.
 
 **Sources**
 
