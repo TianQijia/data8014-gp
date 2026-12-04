@@ -9,8 +9,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path(__file__).resolve().parent / "media"
-OUT.mkdir(parents=True, exist_ok=True)
+ANIMATIONS = Path(__file__).resolve().parent / "animations"
+FIGURES = Path(__file__).resolve().parent / "figures"
+for directory in (ANIMATIONS, FIGURES):
+    directory.mkdir(parents=True, exist_ok=True)
 
 # Warm Swiss-Editorial Palette
 BG_RGB = (255, 250, 242)    # #FFFAF2
@@ -91,10 +93,10 @@ def draw_tile(draw: ImageDraw.ImageDraw, cx: float, cy: float, size: int, ch: st
 
 def save_gif_play_once(frames: list[Image.Image], durations_ms: list[int], name: str):
     """Save a GIF WITHOUT Netscape loop=0 so PowerPoint plays it ONCE and freezes on the last frame!"""
-    frames[-1].save(OUT / f"{name}_final.png", dpi=(300, 300))
+    frames[-1].save(ANIMATIONS / f"{name}_final.png", dpi=(300, 300))
     pal = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
     pal[0].save(
-        OUT / f"{name}.gif",
+        ANIMATIONS / f"{name}.gif",
         save_all=True,
         append_images=pal[1:],
         duration=durations_ms,
@@ -104,10 +106,10 @@ def save_gif_play_once(frames: list[Image.Image], durations_ms: list[int], name:
 
 def save_gif_loop(frames: list[Image.Image], durations_ms: list[int], name: str):
     """Save an auto-looping GIF (loop=0) with an explicit hold duration on the final frame."""
-    frames[-1].save(OUT / f"{name}_final.png", dpi=(300, 300))
+    frames[-1].save(ANIMATIONS / f"{name}_final.png", dpi=(300, 300))
     pal = [f.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
     pal[0].save(
-        OUT / f"{name}.gif",
+        ANIMATIONS / f"{name}.gif",
         save_all=True,
         append_images=pal[1:],
         duration=durations_ms,
@@ -117,7 +119,7 @@ def save_gif_loop(frames: list[Image.Image], durations_ms: list[int], name: str)
 
 
 def save_chart(fig, name: str):
-    fig.savefig(OUT / f"{name}.png", dpi=300, facecolor=BG)
+    fig.savefig(FIGURES / f"{name}.png", dpi=300, facecolor=BG)
     plt.close(fig)
 
 
@@ -443,7 +445,6 @@ def build_q1_visuals():
     durs[0] = 500
     durs[10] = 400
     save_gif_play_once(frames, durs, "anim_q1_setup_once")
-    frames[-1].save(OUT / "q1_setup_left.png", dpi=(300, 300))
 
     # Top-Right Setup Image: 3 Boundary Tests (Train vs Test)
     im2 = Image.new("RGB", (W, H), BG_RGB)
@@ -459,7 +460,7 @@ def build_q1_visuals():
         dr2.rectangle([12, ry, W - 12, ry + 40], fill=RUST_SOFT)
         dr2.text((24, ry + 10), lbl, fill=RUST_RGB, font=f_b)
         dr2.text((205, ry + 10), desc, fill=INK_RGB, font=load_font(14, bold=True))
-    im2.save(OUT / "q1_setup_right.png", dpi=(300, 300))
+    im2.save(FIGURES / "q1_setup_right.png", dpi=(300, 300))
 
     # Bottom-Left Result Chart
     fig, ax = plt.subplots(figsize=(4.8, 2.35))
@@ -593,4 +594,4 @@ if __name__ == "__main__":
     build_c6_pe_ablation()
     build_q1_visuals()
     build_q2_q3_reg_charts()
-    print("Generated all play-once GIFs and Setup+Result visuals in", OUT)
+    print("Generated all play-once GIFs and Setup+Result visuals in", ANIMATIONS, "and", FIGURES)

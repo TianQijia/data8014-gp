@@ -10,11 +10,25 @@ Add-Type -AssemblyName System.Drawing
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repo = Split-Path -Parent (Split-Path -Parent $here)
 $assets = Join-Path $here "assets"
-$media = Join-Path $here "visual-assets\media"
+$animations = Join-Path $assets "animations"
+$figures = Join-Path $assets "figures"
+$draftDir = Join-Path $here "qa-render"
+New-Item -ItemType Directory -Force -Path $draftDir | Out-Null
 $notesPath = Join-Path $here "storyboard-revised.md"
 
-if (-not $OutPptx) { $OutPptx = Join-Path $here "topic-46b-revised.pptx" }
-if (-not $OutPdf)  { $OutPdf  = Join-Path $here "topic-46b-revised.pdf" }
+if (-not $OutPptx) { $OutPptx = Join-Path $draftDir "generated-draft.pptx" }
+if (-not $OutPdf)  { $OutPdf  = Join-Path $draftDir "generated-draft.pdf" }
+# Resolve in the caller's PowerShell location, not PowerPoint's process directory.
+$OutPptx = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutPptx)
+$OutPdf = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutPdf)
+$masters = @((Join-Path $here "topic-46b-revised.pptx"), (Join-Path $here "topic-46b-revised.pdf"))
+foreach ($destination in @($OutPptx, $OutPdf)) {
+    foreach ($master in $masters) {
+        if ([string]::Equals($destination, $master, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw "Draft output cannot overwrite the hand-edited master: $destination"
+        }
+    }
+}
 
 # Pure ASCII Unicode symbols
 $ARR  = [string][char]0x2192
@@ -42,17 +56,23 @@ $C_GOLD_BG  = 0xC7F3FE   # #FEF3C7 Soft Amber
 $C_PURP     = 0x9A346B   # #6B349A Royal Purple
 $C_PURP_BG  = 0xFAEAEE   # #EEEAFA Soft Purple
 
-# Parse clean plain-text spoken script per slide from storyboard-revised.md (zero Markdown clutter!)
+# Extract the spoken script for each main slide; keep presentation click cues.
+if (-not (Test-Path -LiteralPath $notesPath)) { throw "Storyboard not found: $notesPath" }
+$rawNotes = [System.IO.File]::ReadAllText($notesPath, [System.Text.Encoding]::UTF8)
 $slideNotes = @{}
-if (Test-Path $notesPath) {
-    $rawNotes = [System.IO.File]::ReadAllText($notesPath, [System.Text.Encoding]::UTF8)
-    $blocks = $rawNotes -split "(?m)^## Slide "
-    for ($b = 1; $b -lt $blocks.Count; $b++) {
-        if ($blocks[$b] -match "^(\d+)\s*\r?\n([\s\S]*)$") {
-            $idx = [int]$Matches[1]
-            $slideNotes[$idx] = $Matches[2].Trim()
-        }
-    }
+$pattern = '(?ms)^### Slide (\d+)\b[^\r\n]*\r?\n(.*?)(?=^### Slide \d+\b|^## Backup Slides\b|\z)'
+foreach ($block in [regex]::Matches($rawNotes, $pattern)) {
+    $idx = [int]$block.Groups[1].Value
+    if ($slideNotes.ContainsKey($idx)) { throw "Duplicate storyboard notes for slide $idx" }
+    $text = $block.Groups[2].Value
+    $text = [regex]::Replace($text, '(?m)^>[^\r\n]*(?:\r?\n|$)', '')
+    $text = [regex]::Replace($text, '(?m)^\s*---\s*$', '')
+    $text = $text.Replace('**', '').Replace('*', '').Replace('`', '').Trim()
+    if (-not $text) { throw "Missing spoken storyboard notes for slide $idx" }
+    $slideNotes[$idx] = $text
+}
+foreach ($idx in 1..13) {
+    if (-not $slideNotes.ContainsKey($idx)) { throw "Missing storyboard notes for slide $idx" }
 }
 
 function Set-SlideBg($slide, $color) {
@@ -62,17 +82,17 @@ function Set-SlideBg($slide, $color) {
 }
 
 function Set-Notes($slide, [string]$text) {
-    if (-not $text) { return }
-    try {
-        $ns = $slide.NotesPage.Shapes
-        for ($i = 1; $i -le $ns.Count; $i++) {
-            $sh = $ns.Item($i)
-            if ($sh.HasTextFrame -eq -1 -and $sh.PlaceholderFormat.Type -eq 2) {
-                $sh.TextFrame.TextRange.Text = $text
-                return
-            }
+    if ([string]::IsNullOrWhiteSpace($text)) { throw "Missing notes for slide $($slide.SlideIndex)" }
+    $ns = $slide.NotesPage.Shapes
+    for ($i = 1; $i -le $ns.Count; $i++) {
+        $sh = $ns.Item($i)
+        # PlaceholderFormat is only available on placeholder shapes.
+        if ($sh.Type -eq 14 -and $sh.PlaceholderFormat.Type -eq 2) {
+            $sh.TextFrame.TextRange.Text = $text
+            return
         }
-    } catch {}
+    }
+    throw "Notes body placeholder not found for slide $($slide.SlideIndex)"
 }
 
 function Add-Box($slide, $l, $t, $w, $h, $fill, $border = -1, $bw = 1.2, $round = $false) {
@@ -149,7 +169,7 @@ function Add-PicFit($slide, [string]$path, $bx, $by, $bw, $bh) {
 
 function Add-Media($slide, [string]$baseName, $bx, $by, $bw, $bh) {
     $ext = if ($StaticPdf) { "_final.png" } else { ".gif" }
-    $p = Join-Path $media ($baseName + $ext)
+    $p = Join-Path $animations ($baseName + $ext)
     return Add-PicFit $slide $p $bx $by $bw $bh
 }
 
@@ -171,8 +191,7 @@ $keepArchNames = @(
     "ln1","ln1-text","attention","attention-title","attention-detail",
     "add-attention","plus1-text","ln2","ln2-text","ffn","ffn-title","ffn-detail",
     "add-ffn","plus2-text","final-ln","final-ln-text","vocab-head","head-text",
-    "logits","logits-text","input-embed","embed-ln1","ln1-attention","attention-add",
-    "add-ln2","ln2-ffn","ffn-add","add-final","final-head","head-logits",
+    "logits","logits-text",
     "residual-attention-top","residual-attention-side","residual-attention",
     "residual-ffn-top","residual-ffn-side","residual-ffn","residual-label-1","residual-label-2"
 )
@@ -221,6 +240,30 @@ function Add-ArchSlide($pres, [int]$insertIndex, [bool]$highlightPE) {
                 $sh.TextFrame.TextRange.Font.Color.RGB = [int]$C_INK
             }
         }
+    }
+    # Recreate the main flow after moving the nodes. The source connectors are
+    # filtered above, so every generated diagram has exactly one of each link.
+    $archLinks = @(
+        @("input-embed", "input", "embedding"), @("embed-ln1", "embedding", "ln1"),
+        @("ln1-attention", "ln1", "attention"), @("attention-add", "attention", "add-attention"),
+        @("add-ln2", "add-attention", "ln2"), @("ln2-ffn", "ln2", "ffn"),
+        @("ffn-add", "ffn", "add-ffn"), @("add-final", "add-ffn", "final-ln"),
+        @("final-head", "final-ln", "vocab-head"), @("head-logits", "vocab-head", "logits")
+    )
+    foreach ($link in $archLinks) {
+        $from = $sl.Shapes.Item($link[1])
+        $to = $sl.Shapes.Item($link[2])
+        $arrow = $sl.Shapes.AddConnector(1, 0, 0, 1, 1)
+        $arrow.Name = $link[0]
+        # The two addition circles have eight sites; site 5 is their bottom.
+        $fromSite = if ($from.ConnectionSiteCount -eq 8) { 5 } else { 3 }
+        $arrow.ConnectorFormat.BeginConnect($from, $fromSite)
+        $arrow.ConnectorFormat.EndConnect($to, 1)
+        $arrow.Line.ForeColor.RGB = [int]7432016
+        $arrow.Line.Weight = [single]1.5
+        $arrow.Line.EndArrowheadStyle = 2
+        $arrow.Line.EndArrowheadLength = 2
+        $arrow.Line.EndArrowheadWidth = 2
     }
     return $sl
 }
@@ -447,7 +490,7 @@ Add-Txt $s6 48 491 342 18 ("Split Sizes:  Train 8,192  $DOT  Seen 24,192  $DOT  
 
 # Right Side ([Click 1]): Top = PE Ablation Chart; Bottom = Reused Slide-4 State Strip showing 2D State Split!
 $g6 = @()
-$p6  = Join-Path $media "c6_pe_ablation.png"
+$p6  = Join-Path $figures "c6_pe_ablation.png"
 $g6 += Add-PicFit $s6 $p6 418 92 506 254
 
 # Reused State Strip from Slide 4 with explicit 2D segment split tags (borderless!)
@@ -507,13 +550,13 @@ $s8 = $pres.Slides.Add(8, 12)
 Add-Header $s8 "QUESTION 1  (BOUNDARIES)" "Q1: When Do Intermediate Steps Help — and Where Do They Fail?" "8 / 13"
 
 Add-Media $s8 "anim_q1_setup_once" 38 94 426 140 | Out-Null
-$p8L = Join-Path $media "q1_res_left.png"
+$p8L = Join-Path $figures "q1_res_left.png"
 Add-PicFit $s8 $p8L 38 238 426 202 | Out-Null
 Add-Line $s8 480 96 480 440 $C_BORDER 1.0 | Out-Null
 
 $g8 = @()
-$p8RT = Join-Path $media "q1_setup_right.png"
-$p8RB = Join-Path $media "q1_res_right.png"
+$p8RT = Join-Path $figures "q1_setup_right.png"
+$p8RB = Join-Path $figures "q1_res_right.png"
 $g8 += Add-PicFit $s8 $p8RT 496 94 426 140
 $g8 += Add-PicFit $s8 $p8RB 496 238 426 202
 
@@ -532,7 +575,7 @@ Add-Box $s9 36 96 436 124 $C_BLUE_BG -1 0 $false | Out-Null
 Add-Txt $s9 50 104 408 20 "Test Two 0% Models (Weights 100% Frozen!):" 11.5 $C_BLUE $true 1 | Out-Null
 Add-Txt $s9 50 126 408 90 ("1. Narrow: C trained ONLY at Step 1 $ARR tested on unseen RC.`r`n2. Broad (L = 8): 4-step model tested on 8-step programs.`r`nCompare Continuous Prompt (all ops at once) vs. Step-by-Step Reset (re-feed current string + 1 op per step).") 10.3 $C_INK $false 1 | Out-Null
 
-$p9L = Join-Path $media "q2_res_left.png"
+$p9L = Join-Path $figures "q2_res_left.png"
 Add-PicFit $s9 $p9L 36 228 436 212 | Out-Null
 Add-Line $s9 484 96 484 440 $C_BORDER 1.0 | Out-Null
 
@@ -583,7 +626,7 @@ $g10 += Add-Box $s10 506 96 418 78 $C_RUST_BG -1 0 $false
 $g10 += Add-Txt $s10 518 104 394 22 ("Test B: Replace Whole s1 $ARR New s1'  (s0 Locked)") 12.0 $C_RUST $true 1
 $g10 += Add-Txt $s10 518 130 394 38 ("[ Old s0  |  Program  |  New s1' ]  $ARR  Does next op follow s1'?") 10.5 $C_INK $true 1 "Consolas"
 
-$p10R = Join-Path $media "q3_res_right.png"
+$p10R = Join-Path $figures "q3_res_right.png"
 $g10 += Add-PicFit $s10 $p10R 506 184 418 252
 
 $g10 += Add-Box $s10 36 452 888 50 $C_TEAL_BG -1 0 $false
@@ -600,7 +643,7 @@ Add-Header $s11 "CROSS-TASK CHECK" "Replication on Modulo-7 Register Arithmetic 
 Add-Box $s11 36 96 888 64 $C_CARD -1 0 $false | Out-Null
 Add-Txt $s11 52 104 856 48 ("Second Exact Sandbox:  3 registers (r0, r1, r2) over Z_7 updated by ADD, SUB, MUL  $DOT  6 fresh replication seeds (45-50)`r`nTraining excludes MUL $ARR ADD dependency; Held-Out Test evaluates unseen MUL $ARR ADD compositions.") 11.8 $C_INK $true 1 | Out-Null
 
-$p11 = Join-Path $media "c11_registers.png"
+$p11 = Join-Path $figures "c11_registers.png"
 Add-PicFit $s11 $p11 36 176 888 316 | Out-Null
 Set-Notes $s11 $slideNotes[11]
 
@@ -691,14 +734,8 @@ try {
         $pres.SaveAs($OutPdf, 32)
         Write-Host "Saved complete-frame PDF to $OutPdf"
     } else {
-        try {
-            $pres.SaveAs($OutPptx)
-            Write-Host "Saved click-controlled PPTX to $OutPptx"
-        } catch {
-            $fallback = Join-Path $here "topic-46b-latest.pptx"
-            $pres.SaveAs($fallback)
-            Write-Host "Target $OutPptx is open/locked; saved updated PPTX to $fallback"
-        }
+        $pres.SaveAs($OutPptx)
+        Write-Host "Saved click-controlled PPTX to $OutPptx"
     }
 } finally {
     try { $pres.Saved = -1; $pres.Close() } catch {}
