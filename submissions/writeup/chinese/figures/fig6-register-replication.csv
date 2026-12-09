@@ -1,0 +1,26 @@
+panel,split,condition,mean_em
+a,test_atomic,direct,99.98
+a,test_seen,direct,72.66
+a,test_heldout,direct,33.72
+a,test_atomic,filler,99.13
+a,test_seen,filler,65.55
+a,test_heldout,filler,25.91
+a,test_atomic,state,99.87
+a,test_seen,state,96.09
+a,test_heldout,state,89.33
+b,1D 编码 单步对比,连续历史上下文,92.49
+b,2D 编码 单步对比,连续历史上下文,97.05
+b,1D 编码 状态重启,连续历史上下文,90.97
+b,2D 编码 状态重启,连续历史上下文,97.22
+b,1D 编码 单步对比,独立单步 / 状态重启,100.0
+b,2D 编码 单步对比,独立单步 / 状态重启,99.77
+b,1D 编码 状态重启,独立单步 / 状态重启,100.0
+b,2D 编码 状态重启,独立单步 / 状态重启,100.0
+c,gold,2D-12000,96.76
+c,live_local,2D-12000,92.36
+c,dead_local,2D-12000,94.21
+c,live_coherent,2D-12000,94.91
+c,gold,2D-30000,100.0
+c,live_local,2D-30000,96.3
+c,dead_local,2D-30000,99.07
+c,live_coherent,2D-30000,100.0

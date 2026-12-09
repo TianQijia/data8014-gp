@@ -1,0 +1,27 @@
+panel,metric,model,mean_em
+a,Seen 中间状态,State (正常读取),99.78
+a,Seen 最终答案,State (正常读取),99.76
+a,未见 RC 中间状态,State (正常读取),99.51
+a,未见 RC 最终答案,State (正常读取),98.72
+a,Seen 中间状态,MaskedAns (屏蔽状态),99.25
+a,Seen 最终答案,MaskedAns (屏蔽状态),95.36
+a,未见 RC 中间状态,MaskedAns (屏蔽状态),37.66
+a,未见 RC 最终答案,MaskedAns (屏蔽状态),11.05
+a,Seen 最终答案,Direct (无中间状态),97.34
+a,未见 RC 最终答案,Direct (无中间状态),41.05
+b,未见 RC 单字符修改,State (正常读取),98.27
+b,未见 RC 整段替换,State (正常读取),96.56
+b,Seen 单字符修改,State (正常读取),93.41
+b,Seen 整段替换,State (正常读取),73.48
+b,Seen 对照 初态一并替换,State (正常读取),99.93
+b,未见 RC 单字符修改,MaskedAns (屏蔽状态),0.02
+b,未见 RC 整段替换,MaskedAns (屏蔽状态),0.0
+b,Seen 单字符修改,MaskedAns (屏蔽状态),0.0
+b,Seen 整段替换,MaskedAns (屏蔽状态),0.0
+b,Seen 对照 初态一并替换,MaskedAns (屏蔽状态),95.19
+c,仅换最新一步,Broad-2D-State,78.05
+c,同换最近两步,Broad-2D-State,98.79
+c,全前缀一致,Broad-2D-State,98.95
+c,下一步为 R (全局反转),Broad-2D-State,41.74
+c,下一步为 T (局部左移),Broad-2D-State,98.38
+c,下一步为 C (局部替换),Broad-2D-State,97.6

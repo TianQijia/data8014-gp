@@ -1,0 +1,136 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor,tikz,amsmath,amssymb}
+
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% Unified restrained academic palette (matching Figures 2-6)
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{subInk}{HTML}{4B5563}
+\definecolor{lineCol}{HTML}{334155}
+\definecolor{boxBg}{HTML}{F8FAFC}
+\definecolor{attnFill}{HTML}{DCE8F0}
+\definecolor{directCol}{HTML}{3E7088}
+\definecolor{fillerCol}{HTML}{B08B6E}
+\definecolor{stateCol}{HTML}{7A6FA6}
+\definecolor{maskCol}{HTML}{B86B6B}
+
+\tikzset{
+  every node/.style={font=\sffamily\footnotesize, text=ink},
+  wire/.style={line width=0.8pt, color=lineCol},
+  flow/.style={-{Stealth[length=4.5pt, width=3.4pt]}, line width=0.8pt, color=lineCol},
+  card/.style={
+    rectangle, rounded corners=3pt, draw=lineCol, line width=0.75pt,
+    fill=white, align=center, inner xsep=6pt, inner ysep=4.5pt
+  },
+  sublayer/.style={
+    rectangle, rounded corners=3pt, draw=lineCol, line width=0.7pt,
+    fill=attnFill, align=center, minimum width=3.55cm, minimum height=0.66cm, inner sep=3pt
+  },
+  lnbox/.style={
+    rectangle, rounded corners=2.5pt, draw=lineCol, line width=0.65pt,
+    fill=white, align=center, minimum width=3.55cm, minimum height=0.40cm, inner sep=2pt
+  },
+  plusnode/.style={
+    circle, draw=lineCol, line width=0.7pt, fill=white,
+    minimum size=0.38cm, inner sep=0pt, font=\sffamily\footnotesize\bfseries
+  },
+  targetcard/.style={
+    rectangle, rounded corners=3pt, draw=lineCol, line width=0.75pt,
+    fill=white, align=flush left, text width=5.10cm, inner xsep=6.5pt, inner ysep=4.5pt
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+% ================= LEFT: Shared Input & Positional Coordinates =================
+\node[card, fill=boxBg, text width=4.45cm, align=flush left, inner xsep=6.5pt, inner ysep=5.5pt] (input) at (0, 1.05) {
+  \textbf{Shared Input Prompt}\\[3pt]
+  {\scriptsize\texttt{<bos> bdcdaabdca}}\\[-1pt]
+  {\scriptsize\texttt{<program> R C <target>}}\\[5pt]
+  {\scriptsize\color{subInk}After \texttt{R}: $s_1 = \texttt{acdbaadcdb}$}\\[-1pt]
+  {\scriptsize\color{subInk}After \texttt{C}: $y = \texttt{acdbbadcdb}$}
+};
+
+\node[card, text width=4.45cm, align=flush left, inner xsep=6.5pt, inner ysep=5.5pt, below=0.36cm of input] (pos) {
+  \textbf{Positional Representations}\\[3pt]
+  {\scriptsize\textbf{1D Encoding:} global index $i = 0, \dots, T$}\\[-1pt]
+  {\scriptsize\color{subInk}Cross-step offset varies with $n$ and $L$}\\[4pt]
+  {\scriptsize\textbf{Segment-Reset 2D:} $E_{\text{tok}} + E_{\text{seg}}(r_i) + E_{\text{col}}(c_i)$}\\[-1pt]
+  {\scriptsize\color{subInk}At each delimiter: $r_i \leftarrow r_i+1,\; c_i \leftarrow 0$}
+};
+
+% ================= CENTER: Repo Decoder-Only Transformer Block =================
+\draw[rounded corners=4pt, draw=lineCol, line width=0.8pt, fill=boxBg] (3.05, -2.84) rectangle (7.75, 1.82);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (3.20, 1.72) {Decoder $\times 4$};
+\node[anchor=north east, font=\sffamily\scriptsize, text=subInk] at (7.60, 1.70) {Pre-LN, $d=128$};
+
+\node[card, minimum width=4.46cm, minimum height=0.50cm] (emb) at (5.52, 2.48) {\textbf{Token + Positional Embedding}};
+
+\node[lnbox] (ln1) at (5.52, 0.90) {\scriptsize LayerNorm};
+\node[sublayer] (attn) at (5.52, 0.14) {\textbf{Causal Self-Attention}\\[-1pt]{\scriptsize 4 heads}};
+\node[plusnode] (add1) at (5.52, -0.56) {$+$};
+
+\node[lnbox] (ln2) at (5.52, -1.12) {\scriptsize LayerNorm};
+\node[sublayer] (ffn) at (5.52, -1.84) {\textbf{Feed-Forward Network}\\[-1pt]{\scriptsize $128 \to 512 \to 128$, GELU}};
+\node[plusnode] (add2) at (5.52, -2.52) {$+$};
+
+\node[card, minimum width=4.46cm, minimum height=0.50cm] (head) at (5.52, -3.40) {\textbf{LayerNorm + Linear Output Head}};
+
+% Forward vertical axis
+\draw[flow] (emb.south) -- (ln1.north);
+\draw[flow] (ln1.south) -- (attn.north);
+\draw[flow] (attn.south) -- (add1.north);
+\draw[flow] (add1.south) -- (ln2.north);
+\draw[flow] (ln2.south) -- (ffn.north);
+\draw[flow] (ffn.south) -- (add2.north);
+\draw[flow] (add2.south) -- (head.north);
+
+% Clean residual bypass lines
+\draw[flow] (5.52, 1.26) -- (3.36, 1.26) -- (3.36, -0.56) -- (add1.west);
+\draw[flow] (5.52, -0.84) -- (3.36, -0.84) -- (3.36, -2.52) -- (add2.west);
+
+% Connect left cards into embedding orthogonally
+\coordinate (leftbus) at (2.72, 2.48);
+\draw[wire] (input.east) -- (input.east -| leftbus);
+\draw[wire] (pos.east) -- (pos.east -| leftbus);
+\draw[wire] (pos.east -| leftbus) -- (leftbus);
+\draw[flow] (leftbus) -- (emb.west);
+
+% ================= RIGHT: Paired Supervision & Control Targets =================
+\node[font=\sffamily\footnotesize\bfseries, anchor=south west] at (8.42, 2.28) {Seed-Paired Training Objectives};
+
+\node[targetcard, draw=directCol, line width=0.85pt] (t_direct) at (11.16, 1.62) {
+  {\color{directCol}\textbf{Direct} (final answer only)}\\[1pt]
+  {\scriptsize\texttt{acdbbadcdb <eos>}}
+};
+
+\node[targetcard, draw=fillerCol, line width=0.85pt] (t_filler) at (11.16, 0.34) {
+  {\color{fillerCol}\textbf{Filler} (length-matched filler tokens)}\\[1pt]
+  {\scriptsize\texttt{\#\#\#\#\#\#\#\#\#\# | acdbbadcdb <eos>}}
+};
+
+\node[targetcard, draw=stateCol, line width=0.85pt] (t_state) at (11.16, -0.94) {
+  {\color{stateCol}\textbf{State} (explicit intermediate states)}\\[1pt]
+  {\scriptsize\texttt{acdbaadcdb | acdbbadcdb <eos>}}
+};
+
+\node[targetcard, draw=maskCol, line width=0.85pt, densely dashed] (t_mask) at (11.16, -2.26) {
+  {\color{maskCol}\textbf{MaskedAns} (answer-masked control)}\\[1pt]
+  {\scriptsize Emits states; attention masked at answer tokens}
+};
+
+% Fork from output head to the four targets
+\coordinate (forkbase) at (8.10, -3.40);
+\draw[wire] (head.east) -- (forkbase);
+\draw[wire] (forkbase) -- (8.10, 1.62);
+\draw[flow] (8.10, 1.62) -- (t_direct.west);
+\draw[flow] (8.10, 0.34) -- (t_filler.west);
+\draw[flow] (8.10, -0.94) -- (t_state.west);
+\draw[flow] (8.10, -2.26) -- (t_mask.west);
+
+\end{tikzpicture}
+\end{document}

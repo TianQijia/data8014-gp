@@ -1,0 +1,18 @@
+panel,cohort,mode,mean_em
+a,narrow,nat,0.08
+a,cc,nat,46.08
+a,tc,nat,75.94
+a,broad,nat,98.72
+a,narrow,iso,99.63
+a,cc,iso,100.0
+a,tc,iso,100.0
+a,broad,iso,99.8
+a,narrow,rst,97.6
+a,cc,rst,100.0
+a,tc,rst,99.9
+a,broad,rst,99.4
+b,Narrow-种子 102,step1_fail_pct,54.17
+b,Narrow-种子 103,step1_fail_pct,100.0
+b,Narrow-种子 104,step1_fail_pct,96.88
+b,Narrow-三均值,step1_fail_pct,83.68
+b,Broad 2D-三均值,step1_fail_pct,0.29
