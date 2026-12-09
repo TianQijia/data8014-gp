@@ -82,6 +82,9 @@ def save_fig(fig, stem: str):
         path = OUT / f"{stem}.{ext}"
         meta = {"CreationDate": None} if ext == "pdf" else {"Date": None} if ext == "svg" else None
         fig.savefig(path, dpi=300, facecolor="white", bbox_inches="tight", pad_inches=0.04, metadata=meta)
+        if ext == "svg":
+            lines = [ln.rstrip() for ln in path.read_text(encoding="utf-8").splitlines()]
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     plt.close(fig)
 
 
