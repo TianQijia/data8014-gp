@@ -112,7 +112,7 @@ def plot_fig2_alignment():
     strata_json = read_json("submissions/experiments/results/research10/paired-2d-conditions-20261110/c-relevance.json")
 
     fig, axes = plt.subplots(
-        1, 3, figsize=(10.2, 3.05),
+        1, 3, figsize=(10.2, 2.68),
         gridspec_kw={"width_ratios": [1.42, 0.96, 1.24], "wspace": 0.27},
     )
     conds = [
@@ -228,7 +228,7 @@ def plot_fig3_boundaries():
     length_json = read_json("submissions/experiments/results/local/rtc-length-placement-20261128/length-composition.json")
     depth_json = read_json("submissions/experiments/results/local/optional-string-controls-20261129/depth-results.json")
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.0, 5.65), gridspec_kw={"hspace": 0.42, "wspace": 0.25})
+    fig, axes = plt.subplots(2, 2, figsize=(10.0, 4.82), gridspec_kw={"hspace": 0.40, "wspace": 0.25})
 
     # Panel a: Single-State Placement
     ax = axes[0, 0]
@@ -355,7 +355,7 @@ def plot_fig4_diagnosis():
     q2_csv = read_csv("results/core_three_questions/data/eval_q2_models.csv")
 
     fig, (ax_a, ax_b) = plt.subplots(
-        1, 2, figsize=(10.0, 3.05),
+        1, 2, figsize=(10.0, 2.68),
         gridspec_kw={"width_ratios": [1.15, 1.0], "wspace": 0.25},
     )
 
@@ -424,7 +424,7 @@ def plot_fig5_faithfulness():
     q3_seen = read_csv("results/core_three_questions/data/eval_q3_seen.csv")
     scopes_json = read_json("submissions/experiments/results/research10/rq3-2d-context-scopes-20261110/results.json")
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.0, 5.65), gridspec_kw={"hspace": 0.42, "wspace": 0.25})
+    fig, axes = plt.subplots(2, 2, figsize=(10.0, 4.82), gridspec_kw={"hspace": 0.40, "wspace": 0.25})
 
     # Panel a: Seen vs Held-out Trace & Answer
     ax = axes[0, 0]
@@ -586,7 +586,7 @@ def plot_fig6_register():
     sem_json = read_json("submissions/experiments/results/local/semantic-followup-20261117/summary.json")
 
     fig, axes = plt.subplots(
-        1, 3, figsize=(10.2, 3.05),
+        1, 3, figsize=(10.2, 2.68),
         gridspec_kw={"width_ratios": [1.12, 1.08, 1.22], "wspace": 0.27},
     )
 
